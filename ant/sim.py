@@ -71,3 +71,39 @@ def _highway_onset(history, window):
     while i >= 0 and history[i] == history[i + P]:
         i -= 1
     return i + 1
+
+
+# ---------------------------------------------------------------------------
+# Fast path: C implementation (ant/fastant.c), built on first use.
+# ---------------------------------------------------------------------------
+import ctypes, pathlib, subprocess
+
+_lib = None
+
+
+def _load():
+    global _lib
+    if _lib is None:
+        here = pathlib.Path(__file__).resolve().parent
+        so = here / "_fastant.so"
+        if not so.exists() or so.stat().st_mtime < (here / "fastant.c").stat().st_mtime:
+            subprocess.check_call(["gcc", "-O2", "-shared", "-fPIC", "-o", str(so),
+                                   str(here / "fastant.c")])
+        _lib = ctypes.CDLL(str(so))
+        _lib.run_ant.restype = ctypes.c_long
+        _lib.run_ant.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+                                 ctypes.c_long, ctypes.c_int,
+                                 ctypes.POINTER(ctypes.c_long)]
+    return _lib
+
+
+def run_fast(initial_black, max_steps=300_000, size=4096):
+    """Same contract as run(), ~50x faster. Returns a RunResult."""
+    lib = _load()
+    cells = list(initial_black)
+    n = len(cells)
+    xs = (ctypes.c_int * max(n, 1))(*[c[0] for c in cells])
+    ys = (ctypes.c_int * max(n, 1))(*[c[1] for c in cells])
+    steps = ctypes.c_long()
+    r = lib.run_ant(xs, ys, n, max_steps, size, ctypes.byref(steps))
+    return RunResult(r if r >= 0 else None, steps.value, r == -2)

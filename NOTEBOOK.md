@@ -62,3 +62,47 @@ onset increases. Run several restarts, record the best patterns and their
 onsets in `results/002_*.json`. Compare the best found to the 63,808 seen
 in 001. If the simulator is too slow for enough evaluations, speed it up
 first and note that here.
+
+---
+
+## Entry 002 — 2026-10-29 (scheduled run)
+
+**Did:** (1) Added a C port of the simulator (`ant/fastant.c`, built on
+first use by `ant.sim.run_fast`, same semantics and detection as `run`;
+cross-checked equal to `run` on 15 random patterns plus the empty grid).
+Typical run is ~1 ms. (2) Experiment 002
+(`experiments/002_hillclimb_5x5.py [K] [RESTARTS]`): hill-climbing over
+K x K patterns, random single-cell flips, accept if onset >= current
+(ties allowed), stop after 30*K*K/5 consecutive non-improving flips.
+Restart r uses `random.Random(1000 + r)`; max_steps 2M, grid 4096.
+Runs: K=5 x1500 restarts, K=7 x800, K=10 x400 (~290k evals each, ~1 min
+each on 4 cores). Outputs `results/002_hillclimb_{5x5,7x7,10x10}.json`.
+
+**Results:** No run was unresolved or left the grid; every pattern reached
+a highway (evidence at 2M steps, not proof).
+
+| K | restarts | median onset | top 3 onsets |
+|---|----------|--------------|--------------|
+| 5 | 1500 | 26,669 | 110,496 / 101,096 / 99,077 |
+| 7 | 800 | 36,430 | 173,738 / 169,736 / 168,927 |
+| 10 | 400 | 49,369 | 159,997 / 134,262 / 118,343 |
+
+Best 5x5 (onset 110,496): `#.#.. / ...#. / .###. / ..#.. / #..#.`
+Compared with random sampling (001): 5x5 max 63,808 -> 110,496 (1.7x).
+
+**Interpretation:** Hill-climbing roughly doubles the best onset over
+random search and lifts the median ~6-10x, so the landscape is
+exploitable. Best-of-run grows with K from 5 to 7, but the 10x10 best
+(fewer restarts, 400, and a single-flip climber that may be getting stuck
+in larger spaces) is lower than 7x7; no growth law can be claimed. Onsets
+are ~10^5, still same order as the empty grid x10 — nothing like
+unbounded delay. Caveat: the best values are maxima over different
+numbers of restarts and K's search spaces differ, so comparisons across K
+are weak. No inspection of the record patterns' structure yet.
+
+**Next step:** Experiment 003 — improve the optimiser and test whether the
+plateau is real: simulated annealing or a (mu+lambda) evolutionary search
+with 2-cell flips/shifts, equal evaluation budgets (~1M evals) per K in
+{5,7,10,15}, record best-of-budget. Also, for the 5x5 record patterns,
+dump the grid of black cells at the onset step and measure the
+highway-start region size/step count, to start Phase 2.
