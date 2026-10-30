@@ -106,3 +106,56 @@ with 2-cell flips/shifts, equal evaluation budgets (~1M evals) per K in
 {5,7,10,15}, record best-of-budget. Also, for the 5x5 record patterns,
 dump the grid of black cells at the onset step and measure the
 highway-start region size/step count, to start Phase 2.
+
+---
+
+## Entry 003 — 2026-10-30 (scheduled run)
+
+**Did:** (1) `experiments/003_anneal_vs_climb.py [CHAINS] [BUDGET]`: equal-budget
+comparison, K in {5,7,10,15}, 32 chains x 20,000 evals per (K, method) =
+640k evals each. Methods: `hc` (002-style 1-flip hill-climb, ties accepted,
+no early stop) and `sa` (simulated annealing on log onset; moves: 1 flip /
+2 flips / 1-cell shift; T 0.5 -> 0.02 geometric). Seeds:
+`random.Random(3_000_000 + 1000*K + 100*(sa) + chain)`. max_steps 3M, grid
+4096. Output `results/003_anneal_vs_climb.json`.
+(2) `experiments/004_record_anatomy.py`: replays the top-10 5x5 records from
+002 and the empty grid, measuring state at highway onset
+(`results/004_record_anatomy.json`; deterministic).
+
+**Results:** No run left the grid or was unresolved at 3M steps in any
+evaluated move (0 non-ok moves) — evidence only, not proof.
+
+| K | hc median / best | sa median / best |
+|---|---|---|
+| 5 | 29,514 / 60,257 | 91,677 / 136,435 |
+| 7 | 37,821 / 101,988 | 92,626 / 153,480 |
+| 10 | 57,125 / 90,042 | 108,627 / 166,110 |
+| 15 | 66,230 / 148,913 | 121,262 / 168,058 |
+
+(Best = max over 32 chains.) Anatomy of the top 10 5x5 records from 002
+(onset 85k-110k) vs empty grid (9,976): at onset they have 3.1k-4.2k black
+cells (empty: 716), visited bounding boxes ~100-200 cells wide (empty:
+~50), max L1 distance 80-129 (empty: 48), and the ant is back within
+radius 3 of the origin 100-230 times after step 1000 (empty: 81).
+Wait, caveat: that "return" count counts entries into a 7x7 box, which in
+the chaotic phase just reflects ongoing local activity; it is not a
+clean measure of "escape and return" (open question 4).
+
+**Interpretation:** SA is clearly a better optimiser than the plain climber:
+medians ~2-3x higher at every K, and 5x5 best 136k beats 002's 110k (1500
+restarts) at far lower cost. But 7x7: SA best (153k) is below 002's best
+(174k), so neither is demonstrably near the optimum. Medians rise mildly
+with K (92k -> 121k, K=5 -> 15) and bests are flat-ish at ~150-170k for
+K>=7: this *looks like* a slowly growing or plateauing delay of order 10^5
+(~15x the empty grid), but chains per cell are few, so that is a weak
+statement — not a growth law. Long delays correspond to larger chaotic
+regions (~4k flipped cells vs 700), consistent with "more stuff to
+clean up", not obviously a distinct mechanism. The hc column here is weaker
+than 002 because chains have no restarts-on-stall.
+
+**Next step:** Experiment 005 — test whether the plateau is an optimiser
+artifact: run SA with a 10x larger budget (200k evals/chain, 8 chains) at
+K=7 and K=15 and see whether bests move well past ~170k. Also add a
+better "complexity" metric for Phase 2: record, per step, the L-inf radius
+of the non-white region and see if records show one long chaotic phase or
+several distinct quiet/active phases.
