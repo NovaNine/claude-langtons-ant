@@ -7,6 +7,23 @@ Rules for this notebook:
 
 ---
 
+## Practical lessons (tooling pitfalls; read first)
+
+- `ant.sim.run_fast` (C, ~1 ms/run) is the workhorse; `run` is the pure-Python
+  reference. Use `multiprocessing.Pool(4)` (4 cores here).
+- Budget: ~1.3 ms/eval at onset ~1e5; 3.2M evals took ~25 min on 4 cores.
+  Runs over ~10 min: start in background with a done-file
+  (`(cmd; echo done > /tmp/doneNNN) &`) and poll with a bounded
+  `until`/`for` loop on the file; never `pgrep -f` a pattern that matches
+  the waiting command. The tool's "background task completed" notice fires
+  when the launching shell returns, NOT when the job finishes - check the done-file.
+- A quick smoke test of an experiment writes its real results path; delete or
+  overwrite before trusting downstream scripts (006 once read a 2000-eval 005 file).
+- Result JSON schemas differ: 002 -> `results[*].{pattern,onset,status}`;
+  003/005 -> `results[*].{K,best,pattern}`.
+
+---
+
 ## Background (fixed)
 
 - Rules: white -> turn right, black -> turn left; flip cell; step forward.
@@ -159,3 +176,51 @@ K=7 and K=15 and see whether bests move well past ~170k. Also add a
 better "complexity" metric for Phase 2: record, per step, the L-inf radius
 of the non-white region and see if records show one long chaotic phase or
 several distinct quiet/active phases.
+
+---
+
+## Entry 004 — 2026-10-31 (scheduled run)
+
+**Did:** (1) `experiments/005_sa_long_budget.py`: SA exactly as in 003 but
+200,000 evals/chain (10x), 8 chains each at K=7 and K=15, best-so-far
+checkpointed every 20k evals. Seeds `random.Random(5_000_000 + 1000*K + chain)`,
+max_steps 3M, grid 4096. Output `results/005_sa_long_budget.json`.
+(2) `experiments/006_radius_profile.py` (deterministic): replays records to
+onset sampling every 500 steps the L-inf radius R of ever-visited cells and the
+black count; reports t50/t90 (step when R reaches 50%/90% of its final value)
+and the longest stretch with no growth of R. Output `results/006_radius_profile.json`.
+(Practical-lessons section added at top of this notebook.)
+
+**Results:** 0 non-ok moves (no leave-grid/unresolved at 3M) in ~3.2M evals -
+evidence, not proof.
+
+| K | median of chain bests | top 3 | 003 SA best (20k evals) |
+|---|---|---|---|
+| 7 | 154,387 | 157k / 174k / 180,554 | 153,480 |
+| 15 | 192,861 | 246k / 273k / **291,396** | 168,058 |
+
+Median across chains of best-so-far at 20k -> 200k evals: K=7 122.9k -> 153.9k
+(flat after ~80k); K=15 138k -> 182k (still creeping). Max across chains: K=7
+180k, flat after 80k evals; K=15 jumped 207k -> 291k late (between 100k and
+120k evals) - a single chain.
+Profile of records: the 291k K=15 record has R_end=119, 8,627 black cells at
+peak, and its radius reaches 90% of final only at step 280k (t50 = 27.5k), with
+a 123k-step stretch without radius growth. The 5x5 records: t90 at 55-130k,
+longest no-growth 13-43k. Empty grid: R=29, no-growth 3.5k.
+
+**Interpretation:** The 003 "plateau at ~170k" was partly an optimiser-budget
+artifact: with 10x budget the K=15 best rose 1.7x to 291k (and its median 1.6x),
+whereas K=7 saturated near 155-180k. So delay appears to grow with K here, but
+evidence is thin (8 chains, one outlier drives the max; no growth law). The
+long-delay record does not look like one steady expansion: the visited region
+stalls for >100k steps (the ant is wandering/building inside a region of
+radius ~60-100) and then makes a late push, i.e. the "quiet" phases are long.
+Note R sampled only as ever-visited extent; "no growth" does not mean the ant is
+inactive. Still no sign of anything other than eventual highways (all 3M-step
+bounded).
+
+**Next step:** Experiment 007 - scale K: SA at K=20, 25, 30 with ~100k evals x
+8 chains, plus continue the 291k K=15 pattern as seed (warm-start chains from it
+with low initial T) to see if it can be pushed past ~400k. Also record per-step
+"distinct cells visited in last 5000 steps" for the 291k record to
+characterise the long stall.
