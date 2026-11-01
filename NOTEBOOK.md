@@ -224,3 +224,47 @@ bounded).
 with low initial T) to see if it can be pushed past ~400k. Also record per-step
 "distinct cells visited in last 5000 steps" for the 291k record to
 characterise the long stall.
+
+---
+
+## Entry 005 — 2026-11-01 (scheduled run)
+
+**Did:** `experiments/007_scale_K_warmstart.py` (+ `ant.sim.trajectory`, a
+pure-Python replay returning per-step positions). (a) SA as in 005, 8 chains x
+60k evals at K=20, 25, 30; seeds `Random(7_000_000+1000*K+c)`. (b) 8 warm-start
+chains x 60k evals from the 291,396-step K=15 record of 005, T 0.05 -> 0.005,
+seeds `Random(7_500_000+c)`. (c) Stall anatomy of that record: distinct cells
+visited per 5000-step window. max_steps 3M, grid 4096. Output
+`results/007_scale_K_warmstart.json`. ~1.9M evals, ~12 min.
+
+**Results:** 0 non-ok moves (nothing left grid / unresolved at 3M) - evidence only.
+
+| K | median of chain bests | top 3 |
+|---|---|---|
+| 20 | 168,623 | 178k / 183k / 184k |
+| 25 | 219,832 | 222k / 231k / **358,078** |
+| 30 | 229,025 | 238k / 244k / 280k |
+| 15 warm | 291,396 | no chain improved on the seed |
+
+Stall profile of the 291k record: distinct cells per 5000-step window stay
+1,100-2,000 for the whole run (no window below 1,100, none near the 5000 max).
+There is no quiet phase.
+
+**Interpretation:** New best 358k (K=25), a single chain again; the other 7
+K=25 chains sit at ~220k. Medians rise with K (20: 169k, 25: 220k, 30: 229k)
+but K=30 at 60k evals/chain is probably under-optimised (005 showed budget
+matters), so K=20 < K=15-at-200k is a budget effect and no growth law can be
+claimed. Order of magnitude remains ~10^5-3.6x10^5 (~36x empty grid). Warm start
+with low T found nothing better in 480k evals: the 291k pattern is a sharp local
+optimum (neighbours are much shorter), so records are isolated spikes rather
+than the top of a smooth ridge. Correction to Entry 004: the "123k-step stretch
+without radius growth" is NOT a quiet phase - the ant keeps visiting 1.1-2k
+distinct cells per 5000 steps throughout, i.e. it is churning inside a bounded
+region (radius R is ever-visited extent, not activity).
+
+**Next step:** Experiment 008 - give K=25/30 the 005-sized budget (200k evals x
+8 chains) with higher-temperature warm restarts (T0 ~0.2) seeded from the 358k
+pattern, to test whether it is also an isolated spike; and look at the
+bounded-region churn: for the 291k and 358k records, measure the final highway
+direction/phase and the number of black cells left behind, to see whether long
+delays correlate with anything other than "more chaos".

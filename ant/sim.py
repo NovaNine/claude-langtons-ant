@@ -107,3 +107,24 @@ def run_fast(initial_black, max_steps=300_000, size=4096):
     steps = ctypes.c_long()
     r = lib.run_ant(xs, ys, n, max_steps, size, ctypes.byref(steps))
     return RunResult(r if r >= 0 else None, steps.value, r == -2)
+
+
+def trajectory(initial_black, n_steps, size=4096):
+    """Pure-Python replay: returns (xs, ys) lists of the ant position after each
+    step (relative to the start cell), for n_steps steps. Used for analysis."""
+    half = size // 2
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    x = y = half
+    d = 0
+    xs, ys = [], []
+    for _ in range(n_steps):
+        i = y * size + x
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        xs.append(x - half)
+        ys.append(y - half)
+    return xs, ys
