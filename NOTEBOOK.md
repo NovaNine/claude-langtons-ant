@@ -268,3 +268,42 @@ pattern, to test whether it is also an isolated spike; and look at the
 bounded-region churn: for the 291k and 358k records, measure the final highway
 direction/phase and the number of black cells left behind, to see whether long
 delays correlate with anything other than "more chaos".
+
+---
+
+## Entry 006 — 2026-11-02 (scheduled run)
+
+**Did:** `experiments/008_hot_restart_anatomy.py`. (a) 8 hot warm-restart SA
+chains (T 0.2 -> 0.02, same moves as 005/007) x 200k evals from the 358,078-step
+K=25 record of 007; seeds `Random(8_000_000+c)`; max_steps 3M, grid 4096
+(1.6M evals, ~10 min). (b) End-state anatomy (pure-Python replay): black count
+at onset and ant displacement over the 104 steps (and the next 104) after onset,
+for the empty grid, the 291k K=15 and 358k K=25 records, and the top-5 5x5
+records of 002. Output `results/008_hot_restart_anatomy.json`.
+(Smoke test wrote the real results path again; deleted before the full run.)
+
+**Results:** 0 non-ok moves in 1.6M evals (nothing left grid / unresolved at 3M)
+- evidence only. **No chain improved on 358,078** (all 8 bests = seed; checkpoint
+every 20k evals flat). Anatomy: every case drifts exactly (+-2, +-2) per 104
+steps, identical in both consecutive periods, i.e. the standard highway
+(empty (-2,+2); 291k (+2,-2); 358k (-2,+2); 5x5 tops mixed diagonals). Black
+cells at onset: empty 716; 5x5 records 3.4-4.2k; 291k: 8,660; 358k: 9,316.
+
+**Interpretation:** Even at T0=0.2 (10x hotter than 007's warm start) 1.6M evals
+never beat the seed, so the 358k pattern is again a sharp local optimum - but
+this shows the *search around it* fails, not that 358k is a global ceiling; the
+SA at this temperature may mostly wander away to ~200k-level patterns and never
+climb back (I did not log the chains' current values, only best-so-far, so I
+can't say how far they strayed). Highway direction looks unconstrained by delay
+(all four diagonals occur), as expected from symmetry. Black count at onset
+scales with onset roughly (~25 black cells per 1k steps for records; empty is
+~72 per 1k) - consistent with "more chaos, not a distinct mechanism", but only
+10 data points, no fit. Nothing suggests anything but an eventual highway.
+
+**Next step:** Experiment 009 - fix the logging gap: rerun hot restarts logging
+current/accepted onset distribution per 20k evals to see how far chains stray.
+More valuable: change the optimiser's objective/representation since single-
+flip SA keeps hitting isolated spikes - try a population (mu+lambda) with
+crossover on K=25 seeded from the top ~20 distinct chain bests across 005/007/008,
+and/or a larger K (40) with budget 200k x 8, and a quick literature check
+(Phase 3) on published long-delay Langton's-ant initial configurations.
