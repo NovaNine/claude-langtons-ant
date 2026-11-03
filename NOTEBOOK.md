@@ -307,3 +307,36 @@ flip SA keeps hitting isolated spikes - try a population (mu+lambda) with
 crossover on K=25 seeded from the top ~20 distinct chain bests across 005/007/008,
 and/or a larger K (40) with budget 200k x 8, and a quick literature check
 (Phase 3) on published long-delay Langton's-ant initial configurations.
+
+---
+
+## Entry 007 — 2026-11-03 (scheduled run)
+
+**Did:** `experiments/009_population_crossover.py` (mu+lambda, mu=40 distinct,
+lambda=500, 600 generations = 300,296 evals, ~4 min). Seeds: all 296 distinct
+chain-best patterns stored in results 003/005/007/008 (all fit the 25x25 box).
+Children: crossover of two random parents (rectangle / vertical / horizontal
+cut: parent A inside, B outside) plus 0-3 random flips. `random.Random(9_000_000)`,
+max_steps 3M, grid 4096. Output `results/009_population_crossover.json`
+(top-10 patterns included). Did not do the literature check or the K=40 run.
+
+**Results:** 0 non-ok children in 300k evals (nothing left grid / unresolved at
+3M) - evidence only. **New best 519,995** (was 358,078); top 6 are 447k-520k.
+Population median 178k -> 428k. Best-so-far: flat 358k until ~gen 75, 420k at
+gen 150, 460k at 225, 520k at gen ~300, flat after. Typical child is poor
+(median 8k-67k): crossover is mostly destructive, but occasionally recombines
+good halves.
+
+**Interpretation:** Recombination broke through where single-flip SA (005/007/008,
+~5M evals) could not improve 358k, so the earlier "isolated spikes" were at least
+partly a move-set limitation. The 520k jump over the previous best is from one
+population run, with one seed; the stagnation after gen 300 suggests the population
+has converged (diversity not measured). Still ~52x the empty grid and ~10^5-10^6
+order; no sign of anything but eventual highways. Whether crossover helps at
+equal budget vs SA is not tested cleanly (SA had more evals, different K).
+
+**Next step:** Experiment 010 - (a) repeat 009 with 3 different seeds and a
+diversity-preserving variant (e.g. mu=100, niching by Hamming distance) to see
+whether 520k is typical; (b) extend to K=40 by embedding the 009 top patterns
+in a bigger box and seeding with them; (c) literature check (Phase 3) on published
+long-delay initial configurations. Log pairwise Hamming diversity per generation.
