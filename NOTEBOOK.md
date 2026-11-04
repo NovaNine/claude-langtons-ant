@@ -340,3 +340,48 @@ diversity-preserving variant (e.g. mu=100, niching by Hamming distance) to see
 whether 520k is typical; (b) extend to K=40 by embedding the 009 top patterns
 in a bigger box and seeding with them; (c) literature check (Phase 3) on published
 long-delay initial configurations. Log pairwise Hamming diversity per generation.
+
+---
+
+## Entry 008 — 2026-11-04 (scheduled run)
+
+**Did:** `experiments/010_crossover_seeds_niching.py` (imports crossover/seed pool
+from 009; own `score` because of multiprocessing pickling). Same seed pool (296
+chain-bests), K=25 box, lambda=500, 600 generations (~300k evals per config, ~4 min
+each). Configs: A/B/C = mu 40, `Random(10_000_001/2/3)`; N = niched, mu 100,
+greedy selection requiring Hamming >= 15 from already chosen members,
+`Random(10_000_100)`. Logs mean pairwise Hamming distance of the population every
+20 gens. max_steps 3M, grid 4096. Output `results/010_crossover_seeds_niching.json`.
+Did not do the K=40 embedding or the literature check.
+
+**Results:** 0 non-ok children in ~1.2M evals (nothing left grid / unresolved at 3M)
+- evidence only.
+
+| config | final best | final mu-median | final mean Hamming |
+|---|---|---|---|
+| 009 (earlier, seed 9M) | 519,995 | 428k | not logged |
+| A | 453,233 | 356k | 6.9 |
+| B | 379,469 | 304k | 46.0 |
+| C | 367,600 | 290k | 89.7 |
+| N (niched, mu 100) | 358,078 (= seed best, no gain) | 153k | 572 |
+
+Seed-pool start: best 358,078, Hamming 720 (mu 40).
+
+**Interpretation:** The 520k of 009 is the top of a distribution, not typical: with
+different seeds the same procedure ends at 368k / 379k / 453k (n=3, plus the one
+520k). Crossover reliably lifts the population median (178k -> 290-356k) and
+sometimes the best, but the best gain over 358k is highly seed-dependent. The
+unniched populations collapse to near-clones (mean Hamming 7-90 of 625 cells), so
+late progress is essentially single-lineage mutation, consistent with the stagnation
+seen in 009. The niched variant, which kept diversity, did *not* improve the best at
+all in 300k evals: keeping the population spread out costs the exploitation that
+produced the gains, so this niche threshold/mu is too diversity-heavy (or needs more
+generations); one run, one setting, so I can't say niching is bad in general. Order
+of magnitude is still 3-5x10^5 (~35-52x empty grid); no sign of anything but
+eventual highways.
+
+**Next step:** Experiment 011 - (a) literature check (Phase 3), finally: look up
+published long-delay / large-transient finite initial configurations for Langton's
+ant to calibrate whether ~5x10^5 is unremarkable; (b) embed the best patterns
+(009 top 520k, 010-A 453k) into a K=40 box with a larger lambda, and try a lower
+niche threshold (e.g. 5) with mu 40 for a middle ground, 3 seeds.
