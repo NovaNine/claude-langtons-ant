@@ -385,3 +385,49 @@ published long-delay / large-transient finite initial configurations for Langton
 ant to calibrate whether ~5x10^5 is unremarkable; (b) embed the best patterns
 (009 top 520k, 010-A 453k) into a K=40 box with a larger lambda, and try a lower
 niche threshold (e.g. 5) with mu 40 for a middle ground, 3 seeds.
+
+---
+
+## Entry 009 — 2026-11-05 (scheduled run)
+
+**Did:** (1) Literature check (one web search; Phase 3 started, not finished).
+(2) `experiments/011_k40_embed_niche5.py`: 009/010 crossover machinery (imported)
+with the crossover box widened to 40x40 (lo=-20), seeded with the 334-pattern
+pool (003/005/007/008 chain bests + top-10s of 009 and 010; all keep their
+coordinates inside the larger box), mu 40, niche threshold Hamming >= 5, lambda 500,
+600 generations (~300k evals/config, ~4 min each). Seeds `Random(11_000_001..3)`.
+max_steps 3M, grid 4096. Output `results/011_k40_embed_niche5.json`.
+(Own `score` defined in the script: functions from dynamically-loaded modules
+can't be pickled for Pool - added to lessons below.)
+
+**Results:** 0 non-ok children in ~900k evals (nothing left grid / unresolved at 3M)
+- evidence only.
+
+| config | final best | final mu-median |
+|---|---|---|
+| K40-1 | 825,099 | 765k |
+| K40-2 | **935,737** | 740k |
+| K40-3 | 874,943 | 765k |
+
+Previous best 519,995 (K=25). Mean Hamming of populations ~16-21 at the end.
+Literature: found no published record for longest transients from finite starts of
+the standard ant. Sources say numerically a highway always appears from finite
+configurations, unproven; Lutfalla & Rao (arXiv 2409.10124) study transients of
+*generalised* ants (mostly 10^3-10^5 steps for sparse starts). So I can't calibrate
+our ~10^6 against a published number; not claiming novelty.
+
+**Interpretation:** All three seeds beat the K=25 record, by 1.6-1.8x, so unlike
+010 (where results were seed-dependent) this setting is consistently better. But it
+changes two things at once (K 25 -> 40 and niche 0 -> 5), so I can't attribute the gain to
+either; the pool also includes the 009/010 tops. Not checked whether the best
+patterns actually use cells outside the 25x25 box (bbox check done below if
+reported in results; otherwise unresolved). Best onset ~9x10^5, ~94x the empty grid;
+bounded, no sign of non-highway behaviour. Still no growth law.
+
+**Next step:** Experiment 012 - disentangle: K=25 with niche 5 (3 seeds) vs K=40
+niche 0 (3 seeds), same pool and budget; report whether top patterns use cells outside
+the central 25x25. Then continue K40-2 (935k) for more generations (>1500) to see if it
+plateaus. Optionally confirm the best patterns at 20M steps/grid 8192 for the record.
+
+Practical lesson to add: scoring functions for `Pool` must be defined in the script
+file itself (or a normal importable module), not in an `importlib`-loaded one.
