@@ -431,3 +431,13 @@ plateaus. Optionally confirm the best patterns at 20M steps/grid 8192 for the re
 
 Practical lesson to add: scoring functions for `Pool` must be defined in the script
 file itself (or a normal importable module), not in an `importlib`-loaded one.
+
+**Correction (same day, appended; applies to Entries 007-009):** the bounding box of the
+record patterns shows the "K=25 / K=40 box" labels are wrong. Pool patterns come from
+K up to 30 with differing offsets, and crossover keeps parent cells outside the nominal box. The 011
+bests span x -28..28, y -19..36 (010-A: x -20..14), and the 009 best spans x -15..28,
+y -19..36. So Entry 007's statement "all fit the 25x25 box" was false, and 011's gain is
+NOT evidence about box size K. Real comparison is only: wider mutation cells (40x40) +
+niche 5 + enlarged pool vs 009/010. Entry 010's "K=25" runs were similarly not
+confined to 25x25. Next-step experiment 012 should therefore track true bounding-box
+size, and the K-vs-delay question remains open.
