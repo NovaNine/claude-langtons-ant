@@ -441,3 +441,47 @@ NOT evidence about box size K. Real comparison is only: wider mutation cells (40
 niche 5 + enlarged pool vs 009/010. Entry 010's "K=25" runs were similarly not
 confined to 25x25. Next-step experiment 012 should therefore track true bounding-box
 size, and the K-vs-delay question remains open.
+
+---
+
+## Entry 010 — 2026-11-06 (scheduled run)
+
+**Did:** `experiments/012_disentangle_box_niche.py`: 2-factor disentangling of 011.
+Same 334-pattern seed pool, mu 40, lambda 500, 600 gens (~300k evals/config), max_steps
+3M, grid 4096. Factor 1: crossover-cut/mutation box 25x25 (lo=-12) vs 40x40 (lo=-20);
+factor 2: niche Hamming threshold 0 vs 5. New cells (25, niche 5) and (40, niche 0), 3
+seeds each, `Random(12_000_000 + 100*cfg + i)`; (40, niche 5) is 011. Also records the
+true bounding box of each config's top-10. Output `results/012_disentangle_box_niche.json`.
+(Smoke test deleted before the full run; ran in background with done-file, ~20 min.)
+
+**Results:** 0 non-ok children in ~1.8M evals (nothing left grid / unresolved at 3M) -
+evidence only.
+
+| box | niche | final bests (3 seeds) | mean of bests |
+|---|---|---|---|
+| 25 | 5 | 583,534 / 519,995 / 577,270 | ~560k |
+| 40 | 0 | 792,675 / 798,574 / 779,265 | ~790k |
+| 40 | 5 (011) | 825,099 / 935,737 / 874,943 | ~879k |
+| 25 | 0 (010 A/B/C, different seeds/runs) | 453k / 379k / 368k | ~400k |
+
+Note 25/niche5 seed 2 ended exactly at 009's 519,995 (a pool member reached again, not new).
+Final mean Hamming: 25/5 ~100-130; 40/0 ~4.5-6.7 (near-clones); 40/5 16-21 (011).
+True bboxes of best patterns: all configs, including box-25, reach x -20..28, y -19..36
+with ~500 black cells, ~55% of them outside the central 25x25.
+
+**Interpretation:** Widening the box is the dominant factor (25 -> 40 at niche 5: ~560k ->
+~880k, 1.6x, all 3 seeds above all 3 seeds). Niching adds a smaller gain at box 40
+(790k -> 880k, ~1.1x; the ranges barely overlap: 779-799k vs 825-936k, n=3 each, so
+suggestive only). The 25-box rows also exceed 010's runs (~400k), but those used a different
+seed set/runs and niche 0, so the 25/0 -> 25/5 effect is confounded; I did not run
+(25, 0) with these seeds. Caution on "box": since pool patterns already span ~50x56 cells,
+the box only controls where cuts and random flips land, so this is a statement about
+search moves, not about pattern size K, and still says nothing on the delay-vs-K question.
+Best onset remains ~9x10^5 (~94x empty grid), highways everywhere; no sign of non-highway
+behaviour. Unresolved: whether 936k is near a ceiling for this method.
+
+**Next step:** Experiment 013 - (a) continue the 936k (011 K40-2) lineage: restart the
+niche-5, box-40 population from 011's saved top-10s plus pool for 1500+ more gens (3
+seeds) to see if it plateaus; (b) re-verify the top 3 patterns at 20M steps / grid 8192
+(lingering "confirm at larger N" item); (c) add a true-size experiment: restrict patterns
+to a hard K x K window (clip cells outside) at K=20/30/40 to finally address delay vs K.
