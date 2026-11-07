@@ -485,3 +485,45 @@ niche-5, box-40 population from 011's saved top-10s plus pool for 1500+ more gen
 seeds) to see if it plateaus; (b) re-verify the top 3 patterns at 20M steps / grid 8192
 (lingering "confirm at larger N" item); (c) add a true-size experiment: restrict patterns
 to a hard K x K window (clip cells outside) at K=20/30/40 to finally address delay vs K.
+
+---
+
+## Entry 011 — 2026-11-07 (scheduled run)
+
+**Did:** `experiments/013_hard_window_and_verify.py`. (b) Re-ran the top 3 distinct
+patterns of 011/012 at max_steps 20M, grid 8192. (c) Hard-window delay-vs-size test:
+012's crossover machinery (mu 40, niche 5, lambda 500, 400 gens = ~200k evals/config,
+max_steps 3M, grid 4096) with every pattern clipped to a K x K window (lo=-K//2) after
+crossover/mutation; seed pool = 012's pool clipped to the window and rescored.
+K in {10,20,30,40}, 2 seeds each, `Random(13_000_000 + 100*K + i)`. Output
+`results/013_hard_window_and_verify.json`. (Smoke test at 2 gens deleted before full run;
+first smoke caught a `steps` vs `steps_run` field-name bug.)
+
+**Results:** (b) 935,737 / 874,943 / 825,099 all reproduce exactly, highway onset
+unchanged, no grid exit at 20M/8192 (evidence at that N, not proof). (c) 0 non-ok children
+in ~1.6M evals (nothing left grid / unresolved at 3M).
+
+| K (hard window) | clipped-pool seed best | final bests (2 seeds) |
+|---|---|---|
+| 10 | 132,476 | 142,508 / 184,110 |
+| 20 | 153,480 | 191,462 / 193,382 |
+| 30 | 174,004 | 239,427 / **406,014** |
+| 40 | 453,233 | 453,233 (no gain) / 467,578 |
+
+Best patterns' true bboxes fill much of the window (e.g. K30-2: x -15..14, y -15..14).
+
+**Interpretation:** With true size enforced, best onset rises with K: ~1.4-1.8e5 (K=10),
+1.9e5 (20), 2.4-4.1e5 (30), 4.5-4.7e5 (40). That is suggestive of growth with pattern size,
+but caveats are large: n=2 per K, K30-2 is a single outlier (406k vs 239k), K=40's result is
+dominated by a pre-existing pool member (453k from 010-A) that happens to fit the window, so
+its "gain" is ~3%, and the pool was optimised in larger boxes then clipped, which handicaps
+small K. Also, the 936k record needs a ~55x56 footprint, so it is not comparable to any K<=40
+row here. No growth law claimed; K=10 reaching 184k (vs ~110-180k from 002/003 at K=5-7)
+suggests small-K results are near saturation as seen before. Every pattern still reaches a
+highway; nothing non-highway seen. The 936k record is robust to 20M/8192 verification.
+
+**Next step:** Experiment 014 - make the K-scaling test fair: run the same hard-window crossover
+from *random/SA-fresh* pools per K (not the clipped big-box pool), K in {10,20,30,40,50,60},
+3 seeds, equal evals, so no K inherits a pre-optimised seed. Then plot best onset vs K
+(log-log) and fit only if the 3-seed spread allows. Optionally continue the 936k lineage
+for 1500+ gens (carried over from Entry 010's plan).
