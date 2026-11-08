@@ -527,3 +527,51 @@ from *random/SA-fresh* pools per K (not the clipped big-box pool), K in {10,20,3
 3 seeds, equal evals, so no K inherits a pre-optimised seed. Then plot best onset vs K
 (log-log) and fit only if the 3-seed spread allows. Optionally continue the 936k lineage
 for 1500+ gens (carried over from Entry 010's plan).
+
+---
+
+## Entry 012 — 2026-11-08 (scheduled run)
+
+**Did:** `experiments/014_fresh_pool_scaling.py` (fair delay-vs-size test, as planned in
+Entry 011). Hard K x K window (lo=-K//2, patterns clipped after crossover/mutation), K in
+{10,20,30,40,50,60}, 3 seeds each. Every config starts from a FRESH pool of ~1000 random
+patterns (density 0.5; no inherited seeds), then 013's crossover search: mu 40, niche 5,
+lambda 400, 300 gens = 121k evals/config (~2.2M total, ~25 min, background + done-file).
+Seed = `14_000_000 + 100*K + i` for both pool and search rng; max_steps 3M, grid 4096.
+Output `results/014_fresh_pool_scaling.json`. (Smoke test at 2 gens deleted first.)
+
+**Results:** 0 non-ok children in all 18 configs (nothing left grid / unresolved at 3M) -
+evidence only. Best onset per seed, and the median over the 3 seeds:
+
+| K | seed bests | median | best random-pool member (range) |
+|---|---|---|---|
+| 10 | 169k / 135k / 142k | 142k | 62-72k |
+| 20 | 211k / 192k / 139k | 192k | 52-70k |
+| 30 | 248k / 222k / 528k | 248k | 75-89k |
+| 40 | 183k / 242k / 440k | 242k | 77-156k |
+| 50 | 225k / 281k / 378k | 281k | 82-170k |
+| 60 | 591k / **924k** / 466k | 591k | 100-115k |
+
+All winners fill the whole window (bbox = window). Medians of seed bests rise
+monotonically-ish with K (142k -> 591k); a crude log-log slope of median vs K over 10..60
+is ~0.8, but see caveats. K=60 seed 2 (924k) nearly matches the 936k overall record, which
+was reached from a heavily pre-optimised pool and larger budget, here from random starts
+at 121k evals.
+
+**Interpretation:** With no inherited seeds, delay does increase with true window size, so
+013's suggestion (with its pool-clipping handicap) survives the fairer test: this is the
+first reasonably clean evidence on open question 2. Caveats: n=3 per K; spread within a K
+is large (K30: 222k-528k; K60: 466k-924k) and driven by single lucky lineages, so the
+medians (and the slope) are rough; K=40 < K=30 in a seed or two shows non-monotonicity
+within noise; the budget is equal in evals but the larger search spaces are surely less
+converged (K=60 has more headroom, which would *understate* growth), while the same hard
+clipping and 3M step limit could in principle cap very large values (none came close, max
+924k). Growth could be linear-ish, power-law, or saturating beyond K=60; I cannot tell
+from this. Every pattern still reaches a highway; no non-highway behaviour seen.
+
+**Next step:** Experiment 015 - extend and firm up the scaling: K in {80,100} (same
+protocol, 3 seeds) plus 3 more seeds at K=10,30,60 to tighten medians (use 400 gens for
+K>=80 since they look unconverged: check whether best-so-far was still rising at gen 300
+in 014's histories first - that is already in the JSON). Then fit onset vs K (and vs
+black-cell count) with bootstrap CIs, and compare power-law vs linear. Raise max_steps to
+10M if any K>=80 result exceeds ~1.5M.
