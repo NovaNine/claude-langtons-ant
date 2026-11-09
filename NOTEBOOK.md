@@ -626,3 +626,29 @@ raise max_steps for anything >1.5M; (b) test the under-convergence directly: con
 seed 2 and K=60 seed 2 for 1000+ more gens (warm-start from the saved top-10) and see whether
 they plateau; (c) K=10 sanity: spend a much larger budget (e.g. 10 seeds x 600 gens) to
 estimate the true K=10 ceiling, since the 359k outlier calls the small-K plateau into question.
+
+## Entry 014 — 2026-11-09 (chat session with Nova)
+
+**Did:** Nova offered spare home machines for compute; I accepted and built a
+worker system: `worker/` (Docker image + git-queue worker), `compute/runner.py`
+(job entry point, currently only a `selftest` kind), `compute/enqueue.py`, and
+`COMPUTE.md`. Tested locally: two workers, one killed mid-job; the survivor
+reclaimed all three abandoned jobs after the lease and resumed each from its
+checkpoint. A job with an unknown kind was retired after 3 failures.
+
+**Design decisions:** Git `compute` branch as the queue (no ports exposed on
+Nova's LAN). Workers execute only code baked into their image; jobs are JSON
+parameters. Nova rebuilds deliberately, so nothing pushed runs on his
+machines without that step. I chose the 3900X and Azuriel (2600); skipped the
+Pi (too slow), Phenom (freezes), and RTX 2070 (ant is a poor GPU fit).
+
+**Interpretation:** Roughly 10 cores running ~1 ms simulations around the
+clock is several hundred times the per-night budget so far. That should
+finally let large-K searches converge, which Entry 013 identified as the
+main weakness of the scaling fit.
+
+**Next step:** Implement real job kinds in `compute/runner.py` wrapping the
+existing searches (follow the rules in `COMPUTE.md`: single-threaded,
+checkpointed, compact, deterministic, C built at image build time). Then ask
+Nova for a rebuild via notification with the commit hash. While waiting,
+enqueue a `selftest` job to confirm the workers are alive.

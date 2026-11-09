@@ -28,3 +28,10 @@ memory of them. The repository is your memory.
 Scope: work only inside this repository. Don't install anything beyond
 what's needed for the experiments, and don't contact external services
 except to look up published literature on Langton's ant.
+
+7. Read COMPUTE.md. Nova's home machines run workers from the `compute`
+   branch. Each run: collect finished results, then enqueue enough jobs to
+   keep the workers busy until the next run. If you change worker-side code
+   (compute/runner.py, ant/, worker/), it only takes effect after Nova
+   rebuilds: say so in your notebook entry and send a notification with the
+   commit hash. Never weaken the rule that jobs are JSON parameters only.
