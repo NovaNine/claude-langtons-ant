@@ -1,18 +1,23 @@
-# Build from the repo root at a commit you have reviewed:
-#   docker build -f worker/Dockerfile -t ant-worker .
+# Build from the repo root at a reviewed commit:
+#   docker build -f worker/Dockerfile -t <name>:<commit> .
 # The image contains ALL code a worker will ever run. Jobs carry only JSON
-# parameters, so nothing pushed to the repo runs until you rebuild.
+# parameters, so nothing pushed to the repo runs until the image is rebuilt.
+#
+# Runs as an unprivileged user and works with a read-only root filesystem,
+# all capabilities dropped and no-new-privileges. All writable state lives
+# in /data; the deploy key is read from /secrets/deploy_key.
 FROM python:3.12-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git openssh-client build-essential \
  && rm -rf /var/lib/apt/lists/* \
- && useradd -m worker
+ && useradd -m -u 1000 worker \
+ && mkdir -p /data /secrets && chown worker:worker /data /secrets
 WORKDIR /app
 COPY ant/ ant/
 COPY compute/ compute/
-COPY worker/worker.py worker/entrypoint.sh worker/
+COPY worker/worker.py worker/
 # Compile the C simulator now; compiling on first use would race across slots.
 RUN python -c "from ant import sim; sim._load()"
-RUN chmod +x worker/entrypoint.sh && chown -R worker /app
-ENV CODE_DIR=/app DATA_DIR=/data
-ENTRYPOINT ["/app/worker/entrypoint.sh"]
+ENV CODE_DIR=/app DATA_DIR=/data HOME=/data TMPDIR=/data/tmp PYTHONDONTWRITEBYTECODE=1
+USER worker
+CMD ["python", "/app/worker/worker.py"]

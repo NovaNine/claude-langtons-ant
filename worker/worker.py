@@ -49,6 +49,25 @@ def git(*args, check=True):
     return r
 
 
+def setup_ssh():
+    """Copy the deploy key somewhere private with 0600 permissions.
+
+    The mounted key may be unreadable-by-ssh as mounted (e.g. 0777 on a
+    Windows bind mount), and the root filesystem may be read-only, so the
+    usable copy lives in the data volume.
+    """
+    src = pathlib.Path(os.environ.get("KEY_FILE", "/secrets/deploy_key"))
+    ssh_dir = DATA / ".ssh"
+    ssh_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    key = ssh_dir / "deploy_key"
+    key.write_bytes(src.read_bytes())
+    key.chmod(0o600)
+    (DATA / "tmp").mkdir(exist_ok=True)
+    os.environ["GIT_SSH_COMMAND"] = (
+        f"ssh -i {key} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new "
+        f"-o UserKnownHostsFile={ssh_dir / 'known_hosts'}")
+
+
 def setup_queue():
     if not (QUEUE / ".git").exists():
         QUEUE.parent.mkdir(parents=True, exist_ok=True)
@@ -218,6 +237,7 @@ def record_failure(job_id, code, output):
 
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    setup_ssh()
     setup_queue()
     running = {}
     log.info("worker %s up, %d slot(s)", WORKER_ID, SLOTS)
