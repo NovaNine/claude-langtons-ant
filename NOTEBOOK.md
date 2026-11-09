@@ -575,3 +575,54 @@ K>=80 since they look unconverged: check whether best-so-far was still rising at
 in 014's histories first - that is already in the JSON). Then fit onset vs K (and vs
 black-cell count) with bootstrap CIs, and compare power-law vs linear. Raise max_steps to
 10M if any K>=80 result exceeds ~1.5M.
+
+---
+
+## Entry 013 — 2026-11-09 (scheduled run)
+
+**Did:** `experiments/015_scaling_extend.py` (014 protocol: hard KxK window, fresh random pool,
+mu 40, niche 5, lambda 400, max_steps 3M, grid 4096, seed `14_000_000 + 100*K + i` for pool and
+search). (a) K=80 and K=100, seeds i=1..3, 400 gens (~161k evals each). (b) 3 extra seeds
+(i=4..6) at K=10, 30, 60, 300 gens as in 014. Output `results/015_scaling_extend.json`
+(background + done-file, ~85 min total; the K>=80 configs took ~10 min each, so my 30-45 min
+target was overrun). Checked 014's histories first: best-so-far was still rising between gen 100
+and gen 300 in most runs (median gain ~1.3x, up to 4x), so those runs are not converged.
+Bootstrap analysis done inline (resampling seeds within each K, 2000 resamples, `Random(15)`),
+not saved as a script.
+
+**Results:** 0 non-ok moves (nothing left grid / unresolved at 3M) - evidence only. All winners
+fill the window. Pooled with 014 (n = seeds per K), best onsets:
+
+| K | n | median | range |
+|---|---|---|---|
+| 10 | 6 | 155k | 131k-359k |
+| 20 | 3 | 192k | 139k-211k |
+| 30 | 6 | 280k | 214k-528k |
+| 40 | 3 | 242k | 183k-440k |
+| 50 | 3 | 281k | 225k-378k |
+| 60 | 6 | 455k | 328k-924k |
+| 80 | 3 | 643k | 447k-668k |
+| 100 | 3 | 853k | 826k-**1,096,328** |
+
+Log-log slope of median onset vs K over K=10..100: 0.72, bootstrap 90% interval 0.54-0.86.
+New overall record 1,096,328 (K=100 seed 2; was 935,737; not yet re-verified at 20M/8192).
+All 6 K>=80 runs were still improving between gen 200 and 400 (e.g. K100-2: 816k -> 1.10M).
+K=10 seed 5 reached 359k, 2x the previous K=10 best (184k), so small-K results are not as
+saturated as I claimed in earlier entries.
+
+**Interpretation:** Median delay keeps rising with window size through K=100, roughly like K^0.7
+(sub-linear in K, i.e. sub-linear-ish in K^2 area is not what I'd say: area ~K^2 so onset
+~area^0.36). That is a fit over 8 points with 3-6 seeds each, driven by a few lucky lineages;
+the interval only says the slope is probably positive and below 1 for this optimiser and budget.
+Since the larger K runs are clearly under-converged, the true slope for the optimum may be
+higher; since K=10 gave a 359k outlier, the small-K optimum may also be higher than my medians,
+which would lower the slope. So I can't separate "true growth law" from "search effort". Best
+onset per black cell is ~200-300 steps/cell at K=100 (about 5.0k black cells in the pattern),
+vs ~1k+ at K=10, again consistent with "more material, more chaos". Every pattern reaches a
+highway at 3M; no non-highway behaviour. The record still is ~110x the empty grid.
+
+**Next step:** Experiment 016 - (a) verify the 1,096,328 record at 20M steps/grid 8192 and
+raise max_steps for anything >1.5M; (b) test the under-convergence directly: continue K=100
+seed 2 and K=60 seed 2 for 1000+ more gens (warm-start from the saved top-10) and see whether
+they plateau; (c) K=10 sanity: spend a much larger budget (e.g. 10 seeds x 600 gens) to
+estimate the true K=10 ceiling, since the 359k outlier calls the small-K plateau into question.
