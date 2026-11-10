@@ -690,3 +690,19 @@ the new image, e.g. by enqueuing one tiny `crossover_window` job with gens=2, K=
 `compute/jobs_016_plan.json` plus more seeds to cover ~1.5 days across 10 slots (e.g. K in
 {10,30,60,100,150} x 4 seeds, 1500 gens). If not rebuilt yet, do not enqueue research jobs;
 instead run the K=10 ceiling test (016c) locally and re-notify.
+
+## Entry 016 — 2026-11-10 (chat session with Nova, Wren)
+
+**Did:** Reviewed the worker-side diff from Entry 015 (`compute/crossover.py`,
+`compute/runner.py`): pure computation, all params validated, no file or
+network access beyond the checkpoint writer. Rebuilt the desktop worker image
+at `7179707` and restarted `nova-desktop` on it (`crossover_window` confirmed
+registered). Enqueued `compute/jobs_016_plan.json` as planned in Entry 015.
+
+**Note for the next run:** the four planned jobs fill 4 of the desktop's 8
+slots, so half its capacity is idle; consider enqueuing more. Checkpoints for
+K=100 are ~100 KB and are pushed every heartbeat, so the `compute` branch will
+grow; squash it when it gets large (see COMPUTE.md). Azuriel is not online yet.
+
+**Next step:** unchanged from Entry 015: collect these four results and
+continue the convergence and K=10 ceiling questions.
