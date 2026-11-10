@@ -1,0 +1,15 @@
+{
+  "id": "cw-K10-s11-g1500",
+  "kind": "crossover_window",
+  "params": {
+    "K": 10,
+    "seed": 14001011,
+    "gens": 1500,
+    "lam": 400,
+    "mu": 40,
+    "niche": 5,
+    "pool": 1000,
+    "ckpt_every": 10
+  },
+  "created": "2026-11-10T04:40:27.781218+00:00"
+}
