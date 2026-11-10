@@ -43,9 +43,15 @@ def kind_selftest(params, checkpoint, ckpt_path):
     return {"counted": done, "resumed_from": checkpoint.get("done") if checkpoint else 0}
 
 
+def kind_crossover_window(params, checkpoint, ckpt_path):
+    from compute.crossover import run_crossover_window
+    return run_crossover_window(params, checkpoint, ckpt_path, write_json_atomic)
+
+
 KINDS = {
     "selftest": kind_selftest,
-    # Research kinds are registered here, e.g. "anneal_chain", "crossover_pop".
+    "crossover_window": kind_crossover_window,
+    # More research kinds are registered here.
 }
 
 

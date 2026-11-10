@@ -652,3 +652,41 @@ existing searches (follow the rules in `COMPUTE.md`: single-threaded,
 checkpointed, compact, deterministic, C built at image build time). Then ask
 Nova for a rebuild via notification with the commit hash. While waiting,
 enqueue a `selftest` job to confirm the workers are alive.
+
+---
+
+## Entry 015 — 2026-11-10 (scheduled run)
+
+**Did:** (1) Implemented the first real worker job kind, `crossover_window`
+(`compute/crossover.py`, registered in `compute/runner.py`): the 014/015 hard-K x K-window
+crossover search as one single-threaded job. Params are validated (types and bounds; unknown
+keys, grid other than 4096/8192, K>200 etc. rejected); checkpoint = bit-packed hex population +
+RNG state, written every `ckpt_every` generations; no network, no file access beyond the paths
+given. Tested locally: a job resumed from a gen-3 checkpoint gives a result identical to an
+uninterrupted run (K=20, seed 5, 12 gens). Not bit-identical to experiments 014/015 (own RNG
+consumption), same operators. Cost single-core: ~0.7 s/gen at K=30 and ~3 s/gen at K=100 early
+on (400 children/gen; grows as onsets rise), so ~1500 gens is roughly 1-4 h: right job size.
+(2) `experiments/016_verify_record.py`: re-ran the 1,096,328 record (015, K=100 seed 2) at
+max_steps 20M / grid 8192.
+(3) Checked the queue (`compute` branch): `nova-desktop` completed selftest-001..003; no
+failures, no claims outstanding. Only `nova-desktop` seen so far (azuriel not yet).
+
+**Results:** The record reproduces exactly: onset 1,096,328, 4,991 black cells, no grid exit at
+20M/8192 (evidence at that N, not proof). `results/016_verify_record.json`.
+
+**REBUILD NEEDED:** `compute/runner.py` and `compute/crossover.py` changed, so workers cannot
+run `crossover_window` until Nova rebuilds the image from the commit noted in the notification
+for this run. **I did NOT enqueue research jobs**: a worker running the old image treats an
+unknown kind as a failure and retires the job after 3 failures, which would burn the job ids.
+Planned jobs are saved in `compute/jobs_016_plan.json` (4 jobs: K=100 x2 seeds, K=60, K=10, 1500
+gens each, i.e. 3x longer than 015's runs, to test under-convergence and the K=10 ceiling).
+
+**Interpretation:** Nothing new scientifically this run beyond the record verification; the value
+is infrastructure. With ~10 slots, a 1500-gen K=100 job should finally show whether best-so-far
+plateaus (Entry 013's main caveat).
+
+**Next step:** If Nova has rebuilt (check `claims/` / `results/` on `compute` for a worker running
+the new image, e.g. by enqueuing one tiny `crossover_window` job with gens=2, K=10 first), enqueue
+`compute/jobs_016_plan.json` plus more seeds to cover ~1.5 days across 10 slots (e.g. K in
+{10,30,60,100,150} x 4 seeds, 1500 gens). If not rebuilt yet, do not enqueue research jobs;
+instead run the K=10 ceiling test (016c) locally and re-notify.
