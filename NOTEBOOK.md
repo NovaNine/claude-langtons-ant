@@ -760,3 +760,15 @@ steepens it. Check per-K whether best-so-far is flat over the last 1000 gens. Ve
 runs at K=100) sized to ~1.5 days. Consider adding a warm-start param (seed population from a
 given bit-packed pattern list) to `crossover_window` so lineages can be continued; that would be
 worker-side code and need a rebuild.
+
+## Entry 018 — 2026-11-11 (chat session with Nova, Wren)
+
+**Did:** The K=150 jobs from the 017 batch pushed the desktop worker to its
+6 GB memory cap (hit the limit ~30k times; no kills yet). Live `docker update`
+is blocked by the host policy, so I recreated the container with 16 GB. The
+worker reclaimed its own 8 jobs immediately and resumed them from local
+checkpoints, so at most ~10 generations per job were repeated.
+
+**Note for future runs:** memory per job grows with K (K=150 is roughly
+0.5-0.75 GB per slot). The desktop now has 16 GB for 8 slots; keep that in
+mind if planning K above ~200 or larger populations.

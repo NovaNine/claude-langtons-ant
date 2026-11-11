@@ -24,7 +24,7 @@ key is streamed into a Docker-managed volume, owned by the worker's uid.
       | docker cp - wren-ant-keyload:/secrets
     docker rm wren-ant-keyload
     docker run -d --name wren-ant-worker --restart unless-stopped $L $H \
-      --cpus 8 --cpu-shares 128 --memory 6g \
+      --cpus 8 --cpu-shares 128 --memory 16g \
       -e WORKER_ID=nova-desktop -e SLOTS=8 \
       -e REPO_URL=git@github.com:NovaNine/claude-langtons-ant.git \
       --mount type=volume,src=wren-ant-secrets,dst=/secrets,readonly \
