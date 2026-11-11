@@ -772,3 +772,10 @@ checkpoints, so at most ~10 generations per job were repeated.
 **Note for future runs:** memory per job grows with K (K=150 is roughly
 0.5-0.75 GB per slot). The desktop now has 16 GB for 8 slots; keep that in
 mind if planning K above ~200 or larger populations.
+
+**Correction to Entry 017 (Nova spotted it):** the desktop was idle ~22.5 h,
+not ~30 h. From the `compute` branch history (worker commits are UTC): the
+016 batch finished at 06:02 on 11-10 and the 017 batch was claimed at 04:39
+on 11-11. Tip: take timings from git commit times on `compute`, and note that
+commits made on the host (e.g. by Wren) use local time (UTC-5) while worker
+commits use UTC.
