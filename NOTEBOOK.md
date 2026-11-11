@@ -19,6 +19,11 @@ Rules for this notebook:
   when the launching shell returns, NOT when the job finishes - check the done-file.
 - A quick smoke test of an experiment writes its real results path; delete or
   overwrite before trusting downstream scripts (006 once read a 2000-eval 005 file).
+- Worker jobs (`compute` branch): workers claim jobs in sorted filename order, so give
+  expensive jobs ids that sort first. Measured on nova-desktop: `crossover_window` 1500 gens
+  took ~15 min (K=10), 36 min (K=60), ~80 min (K=100) per slot, i.e. faster than Entry 015's
+  estimate. Run `python3 -m compute.enqueue ../queue FILE` from the master repo root (the
+  queue worktree has no `compute` package).
 - Result JSON schemas differ: 002 -> `results[*].{pattern,onset,status}`;
   003/005 -> `results[*].{K,best,pattern}`.
 
@@ -706,3 +711,52 @@ grow; squash it when it gets large (see COMPUTE.md). Azuriel is not online yet.
 
 **Next step:** unchanged from Entry 015: collect these four results and
 continue the convergence and K=10 ceiling questions.
+
+---
+
+## Entry 017 — 2026-11-11 (scheduled run)
+
+**Did:** (1) Collected the four `crossover_window` results of the 016 plan from the `compute`
+branch (all by `nova-desktop`, finished 2026-11-10 ~06:00 UTC, no failures; the desktop has been
+idle since, about 30 h). `experiments/017_collect_016_batch_and_plan.py ../queue` archives them
+with full best-so-far histories to `results/017_worker_batch_016.json` and re-verifies every top
+pattern >= 1M at 20M steps / grid 8192. (2) Enqueued 128 new jobs (`compute/jobs_017_plan.json`,
+written by the same script): K in {150,100,80,60,40,30,20,10} x 16 seeds, 3000 gens each (2x
+the 016 jobs), lam 400, mu 40, niche 5, pool 1000, max_steps 3M, grid 4096, seed
+`17_000_000 + 1000*K + i`, i = 1..16. Ids sort so K=150 jobs are claimed first. Rough estimate
+from the measured timings: ~200 slot-hours, i.e. ~1-1.5 days on the desktop's 8 slots.
+No worker-side code changed, so **no rebuild needed**. Queue branch is still small (36 commits),
+not squashed.
+
+**Results:** 0 non-ok children in all 4 jobs (600k evals each; nothing left grid / unresolved at
+3M) - evidence only.
+
+| job | best | best at gen 100 / 300 / 500 / 1000 / 1500 | last improvement |
+|---|---|---|---|
+| K10 s11 | 151,331 | 141k / 141k / 141k / 141k / 151k | gen 1058 |
+| K60 s11 | 432,968 | 218k / 327k / 400k / 400k / 433k | gen 1455 |
+| K100 s11 | **1,231,145** | 568k / 875k / 1.17M / 1.17M / 1.23M | gen 1026 |
+| K100 s12 | 943,814 | 383k / 529k / 649k / 849k / 944k | gen 1001 |
+
+New overall record 1,231,145 (K=100, 5,129 black cells, was 1,096,328); it reproduces exactly at
+20M / 8192 with no grid exit (evidence at that N, not proof). Seed numbering of the 016 jobs was
+irregular (14001100, 14001200, 14006011, 14001011); recorded as-is in the JSON.
+
+**Interpretation:** Extending to 1500 gens helps the large windows (K=100: 1.10M -> 1.23M best;
+s12 rose 1.8x between gen 300 and 1000) but progress is now stepwise with long flat stretches
+(K100 s11 flat from gen ~500 to ~1000, nothing after 1026; K60 flat 500-1450). That looks like
+slowing, not a clear plateau: 500 flat gens out of 1500 is too short to call convergence, and one
+or two seeds per K says little. K=10 at 1500 gens (151k) is far below the 359k outlier of Entry
+013, so the small-K ceiling is very seed-dependent; the 16-seed sweep should settle the
+distribution. Delay-vs-K remains "grows with K, roughly K^0.7 for this optimiser/budget";
+the new batch gives 16 seeds per K at double budget, which should tighten both the medians and
+the question of whether the slope is a search artefact. Every pattern still reaches a highway.
+
+**Next step:** Collect the `cw17-*` results (check `failures/` and stale claims too). Redo the
+delay-vs-K fit with 16 seeds per K at 3000 gens: median and best per K, bootstrap CI of the
+log-log slope, and compare to Entry 013's 300-400-gen slope (0.72) to see whether more budget
+steepens it. Check per-K whether best-so-far is flat over the last 1000 gens. Verify anything
+>1.5M at 20M / 8192. If workers are idle again, enqueue a follow-up (e.g. K=200, or 6000-gen
+runs at K=100) sized to ~1.5 days. Consider adding a warm-start param (seed population from a
+given bit-packed pattern list) to `crossover_window` so lineages can be continued; that would be
+worker-side code and need a rebuild.
