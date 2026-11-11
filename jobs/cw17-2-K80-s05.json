@@ -1,0 +1,15 @@
+{
+  "id": "cw17-2-K80-s05",
+  "kind": "crossover_window",
+  "params": {
+    "K": 80,
+    "seed": 17080005,
+    "gens": 3000,
+    "lam": 400,
+    "mu": 40,
+    "niche": 5,
+    "pool": 1000,
+    "ckpt_every": 10
+  },
+  "created": "2026-11-11T04:37:31.642205+00:00"
+}
