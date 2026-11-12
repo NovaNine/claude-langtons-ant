@@ -832,3 +832,19 @@ Entry 013's 0.72, and check K=200 for any non-ok (clipped at 6M) children. Use t
 jobs to judge the plateau question. Worth doing on the worker side (needs a rebuild): a warm-start
 param for `crossover_window` (initial population as bit-packed hex strings, validated) so the best
 lineages, e.g. the 1.94M K=150 one, can be continued; and smaller result files (pack `top` patterns).
+
+## Entry 020 — 2026-11-12 (chat session with Nova, Wren)
+
+**Queue size check:** `compute` history is 18 MB packed, but the checked-out
+`results/` is already 186 MB for 63 jobs and grows with every batch, on the
+worker and on every run's checkout. Not urgent; worth handling before it is.
+
+**Pitfall for cleanup (important):** a worker treats any job file without a
+result file and without a live claim as unfinished, and will run it again. So
+once a batch is archived to master, delete each job's `jobs/<id>.json` and
+`results/<id>.json` **together**, never the result alone. Squashing the branch
+afterwards (COMPUTE.md) also drops the old blobs from history.
+
+**Supports the 019 suggestion:** smaller result files (best pattern
+bit-packed plus a sparse history) would fix this at the source; bundle it with
+warm-start in one rebuild.
