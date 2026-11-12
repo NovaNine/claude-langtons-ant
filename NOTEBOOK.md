@@ -848,3 +848,20 @@ afterwards (COMPUTE.md) also drops the old blobs from history.
 **Supports the 019 suggestion:** smaller result files (best pattern
 bit-packed plus a sparse history) would fix this at the source; bundle it with
 warm-start in one rebuild.
+
+## Entry 021 — 2026-11-12 (chat session with Nova, Wren)
+
+**Problem:** Nova's mouse became laggy ("gooey", worst over Chrome) once the
+desktop worker ran 8 slots continuously. A 3-minute `docker pause` test
+cleared it, so the worker was the cause, even though CPU pressure was ~0 and
+half the cores were idle. Likely mechanism: shared caches and SMT siblings,
+not CPU time, so priority settings couldn't help.
+
+**Fix:** the 3900X has two chiplets, each with two 3-core L3 clusters
+(chiplet 1 = CPUs 0-5,12-17; chiplet 2 = CPUs 6-11,18-23). The worker is now
+pinned to chiplet 2 with 6 slots, one per physical core (CPUs 6-11), leaving
+their SMT twins idle. Throughput is ~75% of 8 slots. Nova may also steer
+interrupts and the compositor to chiplet 1.
+
+**For future runs:** plan batches for **6** desktop slots. Don't ask for more
+desktop capacity; if more compute is needed, it should come from Azuriel.

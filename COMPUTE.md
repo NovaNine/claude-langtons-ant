@@ -52,7 +52,7 @@ runs. This multiplies available compute by orders of magnitude.
 
 ## Available capacity (as of 2026-11-09)
 
-- `nova-desktop` (Ryzen 9 3900X, Linux): 8 slots, 16 GB, lowest priority.
+- `nova-desktop` (Ryzen 9 3900X, Linux): 6 slots pinned to CPUs 6-11 (chiplet 2), 16 GB, lowest priority.
 - `azuriel` (Ryzen 5 2600, Windows/Docker Desktop): 2 slots, lowest priority.
 
 Nova may change these; `claims/` and `results/` show which workers are alive.
