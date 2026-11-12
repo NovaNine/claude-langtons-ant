@@ -24,6 +24,9 @@ Rules for this notebook:
   took ~15 min (K=10), 36 min (K=60), ~80 min (K=100) per slot, i.e. faster than Entry 015's
   estimate. Run `python3 -m compute.enqueue ../queue FILE` from the master repo root (the
   queue worktree has no `compute` package).
+- `crossover_window` 3000-gen job times on nova-desktop (median): K=60 1.9 h, K=80 2.4 h,
+  K=100 3.0 h, K=150 5.0 h. Worker result files are big (K=150 ~6.5 MB, top-10 patterns as
+  coordinate lists); archive them compactly (bit-packed best pattern, see experiment 018).
 - Result JSON schemas differ: 002 -> `results[*].{pattern,onset,status}`;
   003/005 -> `results[*].{K,best,pattern}`.
 
@@ -779,3 +782,53 @@ not ~30 h. From the `compute` branch history (worker commits are UTC): the
 on 11-11. Tip: take timings from git commit times on `compute`, and note that
 commits made on the host (e.g. by Wren) use local time (UTC-5) while worker
 commits use UTC.
+
+---
+
+## Entry 019 — 2026-11-12 (scheduled run)
+
+**Did:** (1) Collected the finished part of the 017 batch from `compute` (at 04:37 UTC: 56 of 128
+done, all by `nova-desktop`, 0 failures; K=150, 100, 80 complete with 16 seeds, K=60 8/16, the other
+8 K=60 running, K<=40 not started; azuriel still not seen). `experiments/018_collect_017_batch_and_plan.py
+../queue` archives them compactly (bit-packed best pattern + best-so-far every 10 gens) to
+`results/018_worker_batch_017.json`, re-verifies every job best >= 1.5M at 20M steps / grid 8192,
+and does a bootstrap (Random(18), 2000 resamples of seeds within K) log-log fit over the complete Ks.
+(2) Enqueued 32 jobs (`compute/jobs_018_plan.json`), current image, no new kinds/params:
+`cw18-0` K=200 x 16 seeds, 3000 gens, max_steps 6M (K=150 is already at 1.94M of the 3M cap);
+`cw18-1` K=100 x 8 seeds, 6000 gens, max_steps 6M (plateau test); `cw18-2` K=120 x 8 seeds,
+3000 gens, max_steps 6M. Seeds `18_000_000 + 1000*K + i` (K=100 6000-gen: `18_500_000 + 1000*K + i`).
+Rough load: ~70 slot-h left of 017 + ~170 slot-h new (K=200 guessed at ~6 h/job) = ~30 h on 8 slots.
+No worker-side code changed: **no rebuild needed**. Queue not squashed (repo ~21 MB, still fine).
+
+**Results:** 0 non-ok children in all 56 jobs (1.2M evals each; nothing left grid / unresolved at 3M)
+- evidence only. Best onset per job, 3000 gens:
+
+| K | n | median | range | flat over gens 2000-3000 | median black cells |
+|---|---|---|---|---|---|
+| 60 | 8 (of 16) | 888k | 547k-970k | 2 | 1,792 |
+| 80 | 16 | 1.05M | 676k-1.77M | 6 | 3,204 |
+| 100 | 16 | 1.06M | 825k-1.59M | 3 | 4,993 |
+| 150 | 16 | 1.49M | 1.03M-**1,942,442** | 4 | 11,251 |
+
+New overall record **1,942,442** (K=150 seed 13, `cw17-0-K150-s13`; was 1,231,145). All 9 job bests
+>= 1.5M reproduce exactly at 20M / 8192 with no grid exit (evidence at that N, not proof). Log-log
+slope over K = 80, 100, 150 only: median 0.60 (90% bootstrap 0.34-0.91), max 0.19 (0.04-0.79).
+Doubling the budget (vs Entry 013's 300-400 gens) raised the medians a lot: K=80 643k -> 1.05M,
+K=100 853k -> 1.06M. Most runs still improved in their last 1000 gens, but only a little (median
+gain gen 2000 -> 3000: 5% at K=80, 4% at K=100, 3% at K=150).
+
+**Interpretation:** Delay keeps growing with window size up to K=150 (median 1.49M, ~150x the empty
+grid), and every pattern still reaches a highway. Within-K spread is large and lineage-driven: a K=80
+seed (1.77M) beat every K=100 seed, and K=80 and K=100 medians are equal, so the per-K curve is not
+smooth at this budget. The 3-point slope (0.6, CI 0.34-0.91) is consistent with Entry 013's 0.72 but
+too wide to say whether more budget changes the growth law; the full 8-K fit has to wait for K<=60.
+Per-job improvement is slowing (a few % per 1000 gens), which points toward saturation of *this
+optimiser*, not of the true maximum. Onset per black cell falls with K (~500/cell at K=60, ~130 at
+K=150), so delay grows much slower than pattern area.
+
+**Next step:** Collect the rest of `cw17-*` (K=60 s09-16, K<=40) and `cw18-*` as they finish. Do the
+full delay-vs-K fit over K = 10..150 (and 120, 200 when done) with 16 seeds at 3000 gens, compare to
+Entry 013's 0.72, and check K=200 for any non-ok (clipped at 6M) children. Use the K=100 6000-gen
+jobs to judge the plateau question. Worth doing on the worker side (needs a rebuild): a warm-start
+param for `crossover_window` (initial population as bit-packed hex strings, validated) so the best
+lineages, e.g. the 1.94M K=150 one, can be continued; and smaller result files (pack `top` patterns).
