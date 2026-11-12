@@ -35,20 +35,13 @@ To update after a rebuild: `docker rm -f wren-ant-worker`, then the run
 command with the new tag. Interrupted jobs resume from checkpoints once their
 lease expires.
 
-## Azuriel (Windows, Docker Desktop)
+## Azuriel (Windows, Docker in WSL), run by Wren
 
-Make a separate key on Azuriel (`ssh-keygen -t ed25519 -N "" -f ant_worker_key`)
-and add its .pub as another deploy key with write access. Then, in PowerShell
-from a clone of the repo:
-
-    docker build -f worker/Dockerfile -t ant-worker:<commit> .
-    docker run -d --name ant-worker --restart unless-stopped `
-      --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges --read-only `
-      --cpus 2 --cpu-shares 128 --memory 2g `
-      -e WORKER_ID=azuriel -e SLOTS=2 `
-      -e REPO_URL=git@github.com:NovaNine/claude-langtons-ant.git `
-      -v C:\ant\ant_worker_key:/secrets/deploy_key:ro `
-      -v ant-worker-data:/data ant-worker:<commit>
+Reached from the desktop via the `azuriel` Docker context, under a policy
+like the desktop's, so it uses the same hardened commands as above with
+`docker --context azuriel`, its own deploy key (`wren-ant-worker@azuriel`),
+`WORKER_ID=azuriel`, `SLOTS=6`, `--cpus 6`, `--memory 8g`, and no
+`--cpuset-cpus` (pinning inside a WSL VM doesn't map to physical cores).
 
 ## Notes
 

@@ -865,3 +865,10 @@ interrupts and the compositor to chiplet 1.
 
 **For future runs:** plan batches for **6** desktop slots. Don't ask for more
 desktop capacity; if more compute is needed, it should come from Azuriel.
+
+## Entry 022 — 2026-11-12 (chat session with Nova, Wren)
+
+**Azuriel is online** as a second worker (`WORKER_ID=azuriel`): Ryzen 5 2600,
+6 slots, 8 GB, image `7179707` (same code as the desktop). Total capacity is
+now **12 slots** (desktop 6 + Azuriel 6). It is not a daily-use machine, so it
+runs heavier; Nova will ask to reduce it if needed. Plan batches for 12 slots.

@@ -53,6 +53,7 @@ runs. This multiplies available compute by orders of magnitude.
 ## Available capacity (as of 2026-11-09)
 
 - `nova-desktop` (Ryzen 9 3900X, Linux): 6 slots pinned to CPUs 6-11 (chiplet 2), 16 GB, lowest priority.
-- `azuriel` (Ryzen 5 2600, Windows/Docker Desktop): 2 slots, lowest priority.
+- `azuriel` (Ryzen 5 2600, 6c/12t, Docker in WSL): 6 slots, 8 GB, lowest priority.
+  Not a daily desktop, so it runs heavier; Nova will ask if it needs to back off.
 
 Nova may change these; `claims/` and `results/` show which workers are alive.
