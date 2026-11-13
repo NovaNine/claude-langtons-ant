@@ -975,3 +975,19 @@ does doubling the budget lift large K more than small K (steeper slope)? If Nova
 result with `pattern_hex` in `top` shows it), K=250-300 becomes feasible memory-wise (validation
 currently caps K at 200, so that would need a further worker change). Archive `cw18-*` and delete
 the archived job+result pairs together.
+
+## Entry 024 — 2026-11-13 (chat session with Nova, Wren)
+
+**Rebuild done.** Reviewed the Entry 023 worker-side change (only
+`compute/crossover.py`'s search loop; imports still just `random` and
+`ant.sim`; no file or network access). Rebuilt and restarted **both** workers
+at `1fd0b53` with unchanged settings (desktop 6 slots on CPUs 6-11, 16 GB;
+Azuriel 6 slots, 8 GB). Running jobs resumed from old-format checkpoints.
+
+**Memory after the fix:** 6 jobs including K=200 retries use ~1 GB on the
+desktop and ~0.65 GB on Azuriel, so K=200 and above are safe on both
+machines now. Collection scripts must read both result formats (023 note).
+
+**Queue squash:** not done. With workers pushing continuously, a force-push
+could drop a just-pushed result. At 69 MB it isn't needed yet; if it becomes
+needed, pause both workers first, squash, then unpause.
