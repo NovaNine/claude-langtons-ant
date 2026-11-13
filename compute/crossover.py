@@ -14,6 +14,9 @@ Params (all validated; JSON only):
   ckpt_every (gens between checkpoints, 1..1000).
 Checkpoint: population as bit-packed hex strings + rng state, written at
 generation boundaries, so a resumed job gives exactly the same result.
+Result: params, evals, non_ok, best, best_history, and top (10 best) as
+{onset, pattern_hex}; decode with unpack(pattern_hex, K). (Before entry 023
+the top entries carried "pattern" as a coordinate list instead.)
 """
 import random
 from ant.sim import run_fast
@@ -64,16 +67,34 @@ def rng_from_json(s):
     return r
 
 
-def select(cands, mu, niche):
-    order = sorted(cands.items(), key=lambda t: (-t[1], sorted(t[0])))
-    if not niche:
-        return order[:mu]
+def to_mask(pat, K):
+    """Pattern (iterable of (x, y)) -> int bitmask; same bits as pack()."""
+    lo = -(K // 2)
+    n = 0
+    for (x, y) in pat:
+        n |= 1 << ((y - lo) * K + (x - lo))
+    return n
+
+
+def select(cands, mu, niche, K):
+    """Top-mu selection with Hamming niching over {bitmask: onset}.
+
+    Order is (-onset, sorted cell list), exactly as in the original
+    frozenset-based version; cell lists are only materialised for ties.
+    """
+    by_score = {}
+    for m, s in cands.items():
+        by_score.setdefault(s, []).append(m)
     chosen = []
-    for p, s in order:
-        if all(len(p ^ q) >= niche for q, _ in chosen):
-            chosen.append((p, s))
-            if len(chosen) == mu:
-                break
+    for s in sorted(by_score, reverse=True):
+        group = by_score[s]
+        if len(group) > 1:
+            group = sorted(group, key=lambda m: sorted(unpack(format(m, "x"), K)))
+        for m in group:
+            if not niche or all((m ^ q).bit_count() >= niche for q, _ in chosen):
+                chosen.append((m, s))
+                if len(chosen) == mu:
+                    return chosen
     return chosen
 
 
@@ -104,48 +125,67 @@ def run_crossover_window(params, checkpoint, ckpt_path, write_json_atomic):
     def score(pat):
         return run_fast(pat, max_steps=P["max_steps"], size=P["grid"]).highway_onset
 
+    # Patterns are held as int bitmasks (K*K bits) so that memory stays small
+    # at large K (the frozenset version peaked at ~2 GB per job at K=200 while
+    # building the 1000-pattern pool). Only the mu parents are kept as
+    # frozensets for make_child. RNG use is unchanged, so results (and
+    # checkpoints) are identical to the frozenset version.
     if checkpoint:
         rng = rng_from_json(checkpoint["rng"])
-        pop = [(unpack(h, K), s) for h, s in checkpoint["pop"]]
+        pop = [(int(h, 16), s) for h, s in checkpoint["pop"]]
         gen, hist, bad = checkpoint["gen"], checkpoint["hist"], checkpoint["bad"]
         evals = checkpoint["evals"]
     else:
         rng = random.Random(P["seed"])
         cells = [(x, y) for x in range(lo, lo + K) for y in range(lo, lo + K)]
-        seeds = list({frozenset(c for c in cells if rng.random() < 0.5)
-                      for _ in range(P["pool"])})
-        cands, bad = {}, 0
-        for s in seeds:
-            v = score(s)
+        cands, seen, bad = {}, set(), 0
+        for _ in range(P["pool"]):
+            pat = [c for c in cells if rng.random() < 0.5]
+            m = to_mask(pat, K)
+            if m in seen:
+                continue
+            seen.add(m)
+            v = score(pat)
             if v:
-                cands[s] = v
+                cands[m] = v
             else:
                 bad += 1
-        pop = select(cands, P["mu"], P["niche"])
-        gen, hist, evals = 0, [], len(seeds)
+        evals = len(seen)
+        del seen
+        pop = select(cands, P["mu"], P["niche"], K)
+        gen, hist = 0, []
         if len(pop) < 2:
             raise RuntimeError("initial pool produced fewer than 2 valid patterns")
+
+    sets = {}                     # bitmask -> frozenset, for current parents only
+
+    def as_set(m):
+        if m not in sets:
+            sets[m] = unpack(format(m, "x"), K)
+        return sets[m]
 
     def save():
         write_json_atomic(ckpt_path, dict(
             gen=gen, hist=hist, bad=bad, evals=evals,
-            rng=rng_state_to_json(rng), pop=[[pack(p, K), s] for p, s in pop]))
+            rng=rng_state_to_json(rng), pop=[[format(m, "x"), s] for m, s in pop]))
 
     while gen < P["gens"]:
-        kids = [make_child(*[x[0] for x in rng.sample(pop, 2)], rng, K)
-                for _ in range(P["lam"])]
         cands = dict(pop)
-        for k in kids:
+        for _ in range(P["lam"]):
+            a, b = rng.sample(pop, 2)
+            k = make_child(as_set(a[0]), as_set(b[0]), rng, K)
             s = score(k)
             if s:
-                cands[k] = s
+                cands[to_mask(k, K)] = s
             else:
                 bad += 1
-        evals += len(kids)
-        pop = select(cands, P["mu"], P["niche"])
+        evals += P["lam"]
+        pop = select(cands, P["mu"], P["niche"], K)
+        keep = {m for m, _ in pop}
+        sets = {m: v for m, v in sets.items() if m in keep}
         hist.append(pop[0][1])
         gen += 1
         if gen % P["ckpt_every"] == 0 and gen < P["gens"]:
             save()
     return dict(params=P, evals=evals, non_ok=bad, best=pop[0][1], best_history=hist,
-                top=[dict(onset=s, pattern=sorted(p)) for p, s in pop[:10]])
+                top=[dict(onset=s, pattern_hex=format(m, "x")) for m, s in pop[:10]])

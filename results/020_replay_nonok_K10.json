@@ -1,0 +1,19 @@
+{
+ "job": "cw17-7-K10-s04",
+ "params": {
+  "K": 10,
+  "seed": 17010004,
+  "gens": 3000,
+  "lam": 400,
+  "mu": 40,
+  "niche": 5,
+  "pool": 1000,
+  "max_steps": 3000000,
+  "grid": 4096,
+  "ckpt_every": 10
+ },
+ "replay_matches_worker": true,
+ "non_ok": 4,
+ "n_distinct": 0,
+ "patterns": []
+}

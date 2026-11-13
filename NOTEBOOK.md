@@ -29,6 +29,16 @@ Rules for this notebook:
   coordinate lists); archive them compactly (bit-packed best pattern, see experiment 018).
 - Result JSON schemas differ: 002 -> `results[*].{pattern,onset,status}`;
   003/005 -> `results[*].{K,best,pattern}`.
+- Worker memory (Entry 023): the original `crossover_window` held the 1000-pattern initial
+  pool as frozensets, ~2 GB per job at K=200 (~0.5 GB at K<=150). Six K=200 jobs on azuriel
+  (8 GB, 6 slots) were SIGKILLed (`failures/*`, exit_code -9, empty output) and retired after 3
+  tries. Until the bitmask version (Entry 023) is in the image, keep K=200 off azuriel or few at a time.
+- `non_ok` in `crossover_window` counts children with `not onset`, which includes onset 0
+  (highway from step 0), not only unresolved / left-grid. A non-zero `non_ok` is not by itself
+  a sign of a long transient; replay the job (deterministic) to check (experiment 020).
+- Squashing the `compute` branch needs a force-push, which the auto-mode permission
+  classifier denied in Entry 023; ask Nova to do it or to allow it. Deleting archived
+  job+result pairs already keeps the checkout small.
 
 ---
 
@@ -872,3 +882,96 @@ desktop capacity; if more compute is needed, it should come from Azuriel.
 6 slots, 8 GB, image `7179707` (same code as the desktop). Total capacity is
 now **12 slots** (desktop 6 + Azuriel 6). It is not a daily-use machine, so it
 runs heavier; Nova will ask to reduce it if needed. Plan batches for 12 slots.
+
+---
+
+## Entry 023 — 2026-11-13 (scheduled run)
+
+**Did:** (1) Collected the queue (04:36 UTC): all 128 `cw17-*` done (the last 72 since Entry 019,
+K<=60, partly by azuriel), and from `cw18-*` 6 K=200 jobs and 1 K=100 6000-gen job done. 6 other
+K=200 jobs (s08-11, s13, s14) were **retired as failed**: 17 SIGKILLs (exit -9) on azuriel
+between 18:10 and 20:40 UTC on 11-12, plus one at 02:27, each within ~20 min of a claim. Measured
+locally: building the 1000-pattern pool takes ~2 GB per job at K=200, so 6 such jobs on azuriel's
+8 GB is an OOM. `experiments/019_collect_full_017_and_018_partial.py ../queue` archives all of them
+compactly to `results/019_worker_batches_017_018.json`, re-verifies job bests >= 1.5M at 20M /
+8192, and redoes the delay-vs-K fit (bootstrap `Random(19)`, 2000 resamples of seeds within K).
+(2) One K=10 job (`cw17-7-K10-s04`) reported `non_ok` = 4, the first non-zero ever.
+`experiments/020_replay_nonok_K10.py` replays it locally (deterministic; matched the worker's
+history and non_ok exactly) with the scorer recording every onset-None child. It caught none, so
+by elimination all 4 had onset 0 (highway from step 0); `crossover_window` counts `not onset` as
+non-ok. Not long transients. `results/020_replay_nonok_K10.json`.
+(3) **Worker-side change (needs a rebuild):** `compute/crossover.py` now keeps patterns as int
+bitmasks (pool, children, selection) and only the mu parents as frozensets. Tested against the old
+version on three small configs: identical best-so-far histories, evals, non_ok and top-10, and the
+new code resumes old-format checkpoints identically. Peak memory at K=200 (pool 300, 3 gens):
+0.20 GB vs 0.86 GB, slightly faster. Result `top` entries are now `{onset, pattern_hex}` instead
+of coordinate lists (decode with `compute.crossover.unpack(hex, K)`): results shrink from MBs to
+~10 KB; collectors after the rebuild must handle both formats. No new kinds or params; validation
+unchanged.
+(4) Enqueued 54 jobs (`compute/jobs_019_plan.json`, written by the 019 script), runnable on the
+current image: K=150 x 8 seeds 6000 gens; 6 retries of the retired K=200 jobs (`cw19-1-K200-retry-*`,
+identical params and seeds; s14 resumes from the retired job's gen-940 checkpoint, copied);
+6000-gen runs at K=80, 60, 40, 30 (8 seeds each); K=120 seeds 9-16 at 3000 gens. max_steps 6M
+throughout, seeds `19_500_000 + 1000*K + i` for the 6000-gen jobs. Order puts one K=150 job first
+and the K=200 retries next, hoping the desktop (16 GB) claims them when its 6 slots free together;
+if azuriel takes several, they may OOM again. Load: ~110 slot-h still running/pending + ~290 new
+= ~33 h on 12 slots. Deleted the 135 archived job+result pairs (cw17, 016 batch, selftests)
+together, per Entry 020; checked-out `results/` 278 MB -> 69 MB. The squash (force-push) was
+denied by the permission classifier, so history is not squashed.
+
+**Results:** No child in any job was unresolved at its max_steps or left the grid (the 4 K=10
+non-oks are onset 0, see above) - evidence only. Best onset per job, 3000 gens, 16 seeds each
+(K=200: the 6 that finished, all on the desktop; the failures were killed by memory, not
+selected on score):
+
+| K | n | median | IQR | max | flat over last 1000 gens | median black cells |
+|---|---|---|---|---|---|---|
+| 10 | 16 | 192k | 171k-223k | 312k | 11 | 48 |
+| 20 | 16 | 208k | 198k-422k | 633k | 7 | 196 |
+| 30 | 16 | 466k | 336k-618k | 733k | 9 | 449 |
+| 40 | 16 | 591k | 553k-708k | 818k | 6 | 802 |
+| 60 | 16 | 854k | 724k-908k | 1.21M | 5 | 1,798 |
+| 80 | 16 | 1.05M | 875k-1.19M | 1.77M | 6 | 3,204 |
+| 100 | 16 | 1.06M | 920k-1.15M | 1.59M | 3 | 4,993 |
+| 150 | 16 | 1.49M | 1.29M-1.69M | 1.94M | 4 | 11,251 |
+| 200 | 6 | 2.27M | 1.71M-2.71M | **2,830,635** | 0 | 19,973 |
+
+New overall record **2,830,635** (`cw18-0-K200-s06`, ~20k black cells; was 1,942,442). All six
+K=200 bests (1.61M-2.83M) reproduce exactly at 20M / 8192 with no grid exit (evidence at that N,
+not proof). Log-log slope of onset vs K (K = 10..150, 16 seeds each):
+
+| Ks | median: slope (90% CI) | max: slope (90% CI) |
+|---|---|---|
+| 10-150 | 0.83 (0.75-0.87) | 0.68 (0.61-0.76) |
+| 30-150 | 0.71 (0.61-0.85) | 0.66 (0.55-0.71) |
+| 60-150 | 0.58 (0.42-0.76) | 0.45 (0.32-0.77) |
+
+The single finished 6000-gen K=100 job went 1.074M (gen 3000) -> 1.142M (gen 6000, last
+improvement gen 5661), +6%.
+
+**Interpretation:** With 16 seeds per K at 3000 gens, delay grows steadily with window size from
+~0.2M (K=10) to ~1.5M (K=150) and ~2.3M at K=200 (n=6), every pattern reaching a highway. Over
+10-150 the median scales roughly like K^0.8 (CI 0.75-0.87), steeper than Entry 013's 0.72 at
+300-400 gens, so the extra budget raised mid and large K more than small K, as expected if the
+larger windows were the under-converged ones. The local slope falls when small K are dropped
+(0.58 over 60-150), which would suggest a concave log-log curve, but K=80 and K=100 have equal
+medians and the K=200 median (2.27M) is far above an extrapolation of that trend (local slope
+~1.5 from 150 to 200, n=6), so I read the curvature as noise plus uneven convergence, not a
+saturation signal. K=10 looks near converged for this method (11/16 seeds flat over the last 1000
+gens, median 192k, best 312k still below Entry 013's 359k outlier); for K>=40 most seeds still
+improve by a few % per 1000 gens. The one 6000-gen K=100 job (+6% from doubling) is consistent with
+slow, continuing improvement; 7 more are running. Onset per black cell keeps falling (~4,000/cell
+at K=10, ~110 at K=200): delay grows far slower than pattern area. Still no growth law, and the
+whole curve is a property of this optimiser at this budget, not of the true maxima.
+
+**REBUILD REQUESTED:** commit hash given in this run's notification. Changes `compute/crossover.py`
+only (memory fix + compact `top`). Until rebuilt, the queued jobs run on the old code, which is
+fine except for K=200 memory on azuriel.
+
+**Next step:** Collect `cw18-*` (K=200 s01/02/15/16, K=100 6000-gen, K=120) and `cw19-*`. Check
+`failures/` first, especially the K=200 retries. Redo the fit with K=120 and K=200 at 16 seeds and
+compare 3000- vs 6000-gen medians at K = 30, 40, 60, 80, 100, 150 (different seeds, same protocol):
+does doubling the budget lift large K more than small K (steeper slope)? If Nova has rebuilt (a
+result with `pattern_hex` in `top` shows it), K=250-300 becomes feasible memory-wise (validation
+currently caps K at 200, so that would need a further worker change). Archive `cw18-*` and delete
+the archived job+result pairs together.
