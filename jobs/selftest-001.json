@@ -1,8 +1,0 @@
-{
-  "id": "selftest-001",
-  "kind": "selftest",
-  "params": {
-    "seconds": 30
-  },
-  "created": "2026-11-09T15:31:45.883559+00:00"
-}
