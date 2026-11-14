@@ -39,6 +39,10 @@ Rules for this notebook:
 - Squashing the `compute` branch needs a force-push, which the auto-mode permission
   classifier denied in Entry 023; ask Nova to do it or to allow it. Deleting archived
   job+result pairs already keeps the checkout small.
+- Pushing to `compute`: workers push heartbeats every few seconds, so the first push is usually
+  rejected. `git worktree add ../queue origin/compute` gives a detached HEAD; commit there and loop
+  `git push origin HEAD:compute || (git fetch origin compute && git rebase origin/compute)` a few
+  times (Entry 026 needed 3 tries).
 
 ---
 
@@ -999,3 +1003,86 @@ needed, pause both workers first, squash, then unpause.
 share his engine. Same image (`1fd0b53`), settings, and CPU pinning (CPUs
 6-11, verified). Old container, image, and volumes removed from Nova's engine.
 Jobs resumed from their last pushed checkpoints. Azuriel is unchanged.
+
+---
+
+## Entry 026 — 2026-11-14 (scheduled run)
+
+**Did:** (1) Collected the queue (~04:30 UTC): all 32 `cw18-*` done (16 K=200 incl. the 6 retired
+ones, now covered by their `cw19-1` retries; 8 K=100 6000-gen; 8 K=120) and 10 `cw19-*` (6 K=200
+retries, 1 K=150 6000-gen, 3 K=80 6000-gen). No new failures since Entry 023; both workers alive,
+12 slots busy. `experiments/021_collect_018_019_fit_K200.py ../queue` reads both result formats,
+archives compactly to `results/021_worker_batches_018_019.json`, re-verifies every job best >= 1.5M
+at 20M / 8192, and redoes the delay-vs-K fit (bootstrap `Random(21)`, 2000 resamples). Since `gens`
+only stops the loop, a 6000-gen job's best at gen 3000 is a valid extra sample of the 3000-gen
+protocol; fits are given strict (16 seeds of 3000-gen jobs) and pooled.
+(2) `experiments/022_window_occupancy.py`: replays the 64 job-best patterns of the 3000-gen sweep at
+K = 10, 40, 100, 200 to onset and measures how the transient sits relative to the K x K window.
+Deterministic. `results/022_window_occupancy.json`.
+(3) Enqueued 40 jobs (`compute/jobs_021_plan.json`, current image, no new kinds/params, all pass
+`validate`): `cw21-0` K=200 6000 gens x 8 (budget doubling at the largest K; ~11 h/job on the desktop,
+longer than the 1-4 h guideline but checkpointed), `cw21-1` K=175 3000 gens x 16 (fills 150-200),
+`cw21-2/3` K=20 and K=10 6000 gens x 8. Seeds `21_000_000 + 1000*K + i` (3000-gen) and
+`21_500_000 + 1000*K + i` (6000-gen); max_steps 6M. Pending cw19 jobs sort first. Load: ~160
+slot-h left of cw19 + ~250 new = ~34 h on 12 slots. Deleted the 42 archived job+result pairs
+together (plus `failures/cw18-*` and the copied cw18 s14 checkpoint); checked-out queue `results/`
+164 MB -> empty. No worker-side code changed: **no rebuild needed**.
+
+**Results:** No child in any job was unresolved at max_steps or left the grid (non_ok 0
+everywhere) - evidence only. All 11 newly verified bests (1.74M-2.68M) reproduce exactly at
+20M / 8192 with no grid exit. No new record (still 2,830,635).
+
+| K | gens | n | median | IQR | max |
+|---|---|---|---|---|---|
+| 120 | 3000 | 8 | 1.27M | 1.18M-1.36M | 1.37M |
+| 200 | 3000 | **16** | **2.25M** | 2.02M-2.52M | 2.83M |
+| 100 | 6000 | 8 | 1.24M | 1.09M-1.46M | 1.74M |
+
+Log-log slope of 3000-gen onset vs K (strict, 16 seeds per K, K = 10..200, 9 Ks):
+
+| Ks | median: slope (90% CI) | max: slope (90% CI) |
+|---|---|---|
+| 10-200 | 0.85 (0.78-0.88) | 0.69 (0.65-0.77) |
+| 30-200 | 0.77 (0.71-0.87) | 0.69 (0.64-0.74) |
+| 60-200 | 0.77 (0.68-0.89) | 0.60 (0.54-0.85) |
+| 100-200 | 1.08 (0.95-1.26) | 0.81 (0.73-1.27) |
+
+Pooled (adds K=120 and gen-3000 values of 6000-gen jobs) agrees within 0.03 everywhere.
+Budget doubling (same lineage, best at gen 6000 / gen 3000): K=100 median x1.059 (8 jobs,
+1.00-1.14), K=80 x1.08 (3), K=150 x1.04 (1).
+
+Window occupancy (median over 16 job bests per K):
+
+| K | onset | first exit | frac. of transient inside window | exits | max distance beyond window edge (range) | window cells visited | window cells in original colour at onset |
+|---|---|---|---|---|---|---|---|
+| 10 | 192k | 34 | 0.02 | 378 | 82 (64-118) | 100% | 0.50 |
+| 40 | 591k | 292 | 0.10 | 1,485 | 113 (86-152) | 100% | 0.50 |
+| 100 | 1.06M | 1,965 | 0.41 | 4,010 | 93 (77-106) | 100% | 0.50 |
+| 200 | 2.25M | 10,514 | 0.72 | 5,979 | 83 (60-126) | 100% | 0.50 |
+
+**Interpretation:** K=200 at 16 seeds confirms that delay keeps growing with window size: median
+2.25M, ~225x the empty grid, every pattern reaching a highway. The overall slope (0.85, CI
+0.78-0.88) is a bit steeper than Entry 023's 0.83 over 10-150, and the large-K local slope is about
+1 (1.08, CI 0.95-1.26): over K = 100..200 the median onset is close to *linear in K* (~11k steps
+per unit of K), not saturating. Entry 023's concave 60-150 slope (0.58) was noise / the flat K=80-100
+pair; with K=200 at full n, 60-200 gives 0.77. Doubling the budget adds only ~4-8% at K = 80-150,
+so the curve is near this optimiser's ceiling at 3000 gens, not far below it; larger K is still the
+less converged end, so if anything the true slope is underestimated. Again: a property of this
+optimiser and budget, not of the true maxima.
+The occupancy data is a first mechanistic clue. In every record the ant visits every window cell
+and by onset the window's colours are uncorrelated with the initial pattern (match 0.50 at ~50%
+density): the engineered pattern is fully consumed before the highway. And the ant never goes more
+than ~60-150 cells beyond the window edge, independent of K: the transient is a chaotic region of
+the window plus a halo of width ~100, and the highway escapes from that halo a few thousand steps
+after the ant was last inside. At small K the halo dominates (98% of the K=10 transient is outside
+the window); at K=200, 72% is inside. So the delay looks like "time to grind the whole pattern into
+debris, with the highway nucleating only near the boundary of the debris", which is at least
+compatible with onset growing with the window's linear size. That is a hypothesis from 64 replays,
+not a mechanism; the halo width being K-independent is the most solid observation.
+
+**Next step:** Collect the rest of `cw19-*` and `cw21-*` (K=175 x16, K=200 6000-gen, small-K
+6000-gen). Refit with K=175 and check whether the ~linear large-K regime holds. Extend 022 into a
+time-resolved picture: for a few K=100/200 records, record every ~10k steps the fraction of window
+cells visited and still in original colour, and the L-inf radius of the unvisited core. Does the ant
+consume the pattern from the outside in at a steady rate (onset ~ K would then suggest a front
+moving at constant speed), or randomly? Compare with the empty-grid transient's own radius at onset.
