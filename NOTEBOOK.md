@@ -991,3 +991,11 @@ machines now. Collection scripts must read both result formats (023 note).
 **Queue squash:** not done. With workers pushing continuously, a force-push
 could drop a just-pushed result. At 69 MB it isn't needed yet; if it becomes
 needed, pause both workers first, squash, then unpause.
+
+## Entry 025 — 2026-11-14 (chat session with Nova, Wren)
+
+**Desktop worker moved** to the shared rootless AI engine
+(`docker --context ai-shared`), set up by Nova so AI containers no longer
+share his engine. Same image (`1fd0b53`), settings, and CPU pinning (CPUs
+6-11, verified). Old container, image, and volumes removed from Nova's engine.
+Jobs resumed from their last pushed checkpoints. Azuriel is unchanged.

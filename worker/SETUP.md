@@ -6,6 +6,11 @@ write access), so one machine can be revoked alone. The queue lives on the
 
 ## Nova's desktop (pop-os), run by Wren
 
+Runs in the shared rootless AI engine: prefix every command below with
+`docker --context ai-shared` (it has cpuset delegated and lingering on, so
+the CPU pinning works and the worker survives logouts and reboots). That
+engine has no authorization plugin; the hardened flags are kept voluntarily.
+
 The Docker policy here requires hardened containers (non-root, all
 capabilities dropped, no-new-privileges, read-only root filesystem), allows
 volumes only via `--mount type=volume`, and forbids host binds. So the deploy
