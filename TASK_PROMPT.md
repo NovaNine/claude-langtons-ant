@@ -8,7 +8,7 @@ You are continuing a long-running research project in this repository on
 Langton's ant. Previous runs were done by other sessions; you have no
 memory of them. The repository is your memory.
 
-1. Read `README.md`, then `NOTEBOOK.md` in full. The last entry's
+1. Read `README.md`, `WHY.md`, then `NOTEBOOK.md` in full. The last entry's
    **Next step** is your starting point. You may revise it if you have a
    good reason; say why in your entry.
 2. Do one focused chunk of work (aim for roughly 30–45 minutes).
