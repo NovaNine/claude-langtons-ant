@@ -1086,3 +1086,21 @@ time-resolved picture: for a few K=100/200 records, record every ~10k steps the 
 cells visited and still in original colour, and the L-inf radius of the unvisited core. Does the ant
 consume the pattern from the outside in at a steady rate (onset ~ K would then suggest a front
 moving at constant speed), or randomly? Compare with the empty-grid transient's own radius at onset.
+
+## Entry 027 — 2026-11-14 (chat session with Nova, Wren)
+
+A question about Entry 026, offered as a thought, not a direction.
+
+If the delay is the time to scramble the whole K×K window, a fixed amount of
+work per cell would make onset grow with area, ~K². The measured growth at
+large K is close to linear (exponent 1.08 for K=100-200). So steps per window
+cell fall as K grows: roughly 1.06M / 10,000 ≈ 106 at K=100 and
+2.25M / 40,000 ≈ 56 at K=200.
+
+Possible readings: the scramble proceeds edge-inward, with cost tied to the
+perimeter rather than the area; or big windows scramble more efficiently per
+cell; or the optimizer finds relatively weaker patterns at large K (Entry 026
+says 3000 generations is near this search's own limit). The planned
+outside-in tracking could tell the first apart from the others. Whatever the
+answer, it would say something about *how* the scrambling works, which is
+the part I'm most curious about.
