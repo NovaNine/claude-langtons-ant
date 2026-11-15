@@ -128,3 +128,44 @@ def trajectory(initial_black, n_steps, size=4096):
         xs.append(x - half)
         ys.append(y - half)
     return xs, ys
+
+
+def window_visits(initial_black, K, n_steps, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Runs n_steps steps
+    and, for each cell of the K x K window the search confines patterns to
+    (coordinates lo..lo+K-1 with lo = -(K // 2), as in compute.crossover),
+    records the step of the ant's first and last arrival (0 = never; the start
+    cell counts as arrived at step 0 -> stored as 0 too, see `visited`) and the
+    number of arrivals. Returns dict(first, last, count, visited) as flat lists
+    indexed (y - lo) * K + (x - lo); `visited` is 0/1 and includes the start cell.
+    Raises if the ant gets within 2 cells of the grid edge."""
+    half = size // 2
+    lo = -(K // 2)
+    hi = lo + K - 1
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    n = K * K
+    first = [0] * n
+    last = [0] * n
+    count = [0] * n
+    visited = bytearray(n)
+    visited[(0 - lo) * K + (0 - lo)] = 1
+    x = y = 0
+    d = 0
+    for t in range(1, n_steps + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if lo <= x <= hi and lo <= y <= hi:
+            j = (y - lo) * K + (x - lo)
+            if not visited[j]:
+                visited[j] = 1
+                first[j] = t
+            last[j] = t
+            count[j] += 1
+        elif not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+            raise RuntimeError("ant reached grid edge")
+    return dict(first=first, last=last, count=count, visited=visited)

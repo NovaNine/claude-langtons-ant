@@ -43,6 +43,12 @@ Rules for this notebook:
   rejected. `git worktree add ../queue origin/compute` gives a detached HEAD; commit there and loop
   `git push origin HEAD:compute || (git fetch origin compute && git rebase origin/compute)` a few
   times (Entry 026 needed 3 tries).
+- `crossover_window` K=200 is slower than the old estimate: ~250 gens/h on nova-desktop, ~145 gens/h
+  on azuriel (Entry 028), so a 6000-gen K=200 job is ~24 h on the desktop and ~40 h on azuriel. K=175
+  3000 gens: ~8.3 h on the desktop, ~14 h on azuriel. Size large-K batches with these numbers.
+- `ant.sim.window_visits(pattern, K, T)` (pure Python, ~1 us/step) gives per-window-cell first/last
+  arrival and arrival counts; the empty grid's highway reaches the 4096 grid edge by ~200k steps, so
+  give it a short T or size 8192.
 
 ---
 
@@ -1104,3 +1110,76 @@ says 3000 generations is near this search's own limit). The planned
 outside-in tracking could tell the first apart from the others. Whatever the
 answer, it would say something about *how* the scrambling works, which is
 the part I'm most curious about.
+
+---
+
+## Entry 028 — 2026-11-15 (scheduled run)
+
+**Did:** (1) Collected the queue (~04:35 UTC): all remaining `cw19-*` done (K=150/80/60/40/30
+6000-gen, K=120 seeds 9-16) and the first `cw21-1` K=175 job; 45 runs. No failures, no retired
+jobs; both workers alive (12 slots busy: 8 K=200 6000-gen, 4 K=175). `experiments/023_collect_019_021_fit.py
+../queue` archives them to `results/023_worker_batches_019_021.json`, re-verifies the 8 new bests
+>= 1.5M at 20M / 8192 (all reproduce exactly, no grid exit), and refits over everything archived
+(bootstrap `Random(23)`). (2) Took up Entry 026's next step and Entry 027's question with
+`experiments/024_scramble_front.py`: replays all 80 job-best patterns of the 3000-gen sweep at
+K = 10, 40, 100, 150, 200 (16 each) to onset with a new analysis helper `ant.sim.window_visits`
+(per window cell: first / last arrival, arrival count), plus controls: 8 random 50%-density patterns
+per K (`Random(24)`) and the empty grid. `results/024_scramble_front.json`. Deterministic.
+(3) Enqueued 8 jobs `cw23-0-K120-g6000-s01..08` (seeds `23_500_000 + 1000*120 + i`, 6000 gens,
+max_steps 6M, same params otherwise; `compute/jobs_023_plan.json`, passes `validate`) to complete the
+budget-doubling series. Deleted the 46 archived job+result pairs together. No worker-side code
+change: `window_visits` is a new analysis function in `ant/sim.py` that workers never call, so
+**no rebuild needed**.
+
+**Results, scaling:** K=120 now has 16 seeds (median 1.30M). Strict 16-seed 3000-gen fit over
+K = 10..200 (10 Ks): median slope 0.84 (90% CI 0.78-0.88), max 0.69; over 100-200: median 1.06
+(0.93-1.22). Unchanged from Entry 026. Budget doubling (gen 6000 / gen 3000, same lineage, 8 jobs
+each): K=30 x1.12, K=40 x1.09, K=60 x1.09, K=80 x1.07, K=100 x1.06, K=150 x1.04. First K=175 job:
+1.395M. No new record (still 2,830,635); every child reached a highway (non_ok 0) - evidence only.
+
+**Results, mechanism (024), medians over 16 records per K:**
+
+| K | onset T | arrivals per window cell | steps inside window | steps outside | window cells visited | t(all visited)/T |
+|---|---|---|---|---|---|---|
+| 10 | 192k | 38 | 4k | 187k | 100% | 0.06 |
+| 40 | 591k | 36 | 58k | 534k | 100% | 0.62 |
+| 100 | 1.06M | 42 | 424k | 637k | 100% | 0.77 (14/16 full) |
+| 150 | 1.49M | 39 | 882k | 603k | 100% | 0.89 (12/16) |
+| 200 | 2.25M | 40 | 1.61M | 613k | 100% | 0.90 (8/16) |
+
+Random 50% patterns: onsets 6.6k-59k, **1.4-2.2 arrivals per cell** at K>=40, and they visit only
+41-60% of the window before their highway. Empty grid: 10k steps, ~7 arrivals per visited cell.
+Within K=200, onset tracks arrivals per cell (shortest record 1.61M: 27.7/cell; longest 2.83M:
+45.3/cell) and the outside time (0.39M-1.02M). Spot check (not archived): the K=175 job, 1.395M, has
+34.4 arrivals/cell and 0.34M outside.
+Spatially: the ant reaches the window edge within the first 5% of T at every K; mean first arrival
+rises from 0.04 T (centre decile) to 0.14 T (edge decile) at K=200 (Spearman rho(ring, first)
+0.19-0.30: weakly inside-out); mean *last* arrival is 0.85-0.94 T in every ring decile; arrivals fall
+from ~52 (centre) to ~32 (edge). Coverage is fast (half the window in the first 5%) with a long tail of
+stragglers: the fully-visited core radius grows roughly steadily and reaches the edge only near T.
+
+**Interpretation:** The answer to Entry 027 seems to be "none of the three, quite": records are not
+consumed edge-inward (no front; the whole window stays in play until ~0.9 T), and per-cell work does
+not fall with K. **Arrivals per window cell are ~40 at every K from 10 to 200**, ~20-30x what a random
+pattern gets. What falls with K is only T/K², because T has a second, roughly K-independent part:
+~0.5-0.65M steps spent in the halo outside the window (for K >= 40). So, empirically,
+T ≈ 40 K² + 0.6M at this optimiser and budget (K=40: 0.66M predicted vs 0.59M; 100: 1.0M vs 1.06M;
+150: 1.5M vs 1.49M; 200: 2.2M vs 2.25M). The near-linear local slope over 100-200 would then be a
+crossover between a constant term and an area term, and the curve should steepen towards slope 2 at
+larger K: prediction ~1.8M at K=175 (16 seeds pending; the one finished, 1.40M, is below it) and ~3.1M
+at K=250. This is close to an accounting identity (T = inside + outside) - the content is that both
+parts are so constant across K, which I did not expect. It could be the optimiser's ceiling (40
+visits per cell may be what 3000 gens of this search can buy) rather than anything intrinsic, and
+16 records per K is a small sample. A cleaner reading of "how hard can a pattern hold the ant":
+the engineered window acts as a trap the ant revisits ~40 times per cell, plus a fixed ~0.6M-step
+halo phase, and the highway escapes from the halo at the end.
+
+**Next step:** When `cw21-1` K=175 is complete (16 seeds), test the prediction T ≈ 40 K² + 0.6M
+(median ~1.8M; a median near the linear trend, ~1.95M by slope 1.06 from K=150, would not separate the
+two, so also compare arrivals/cell and outside time at K=175 by adding K=175 to 024's replay).
+To separate optimiser ceiling from intrinsic limits, check how arrivals/cell and outside time evolve
+with search effort: replay the 6000-gen job bests (K = 30-150, 8 each, archived) and compare with the
+3000-gen bests at the same K (different lineages; intermediate patterns are not saved, only onsets),
+or run a local short `crossover_window` that saves the best pattern every few hundred gens. Consider proposing a worker-side change (raise the K cap above 200,
+needs a rebuild) only if the K=175 data support the K² term; K=250 3000-gen would be ~2 days per job
+on azuriel, so it would have to be desktop-only or fewer gens.
