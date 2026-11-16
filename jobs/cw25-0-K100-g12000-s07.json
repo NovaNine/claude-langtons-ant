@@ -1,0 +1,16 @@
+{
+  "id": "cw25-0-K100-g12000-s07",
+  "kind": "crossover_window",
+  "params": {
+    "K": 100,
+    "seed": 25100007,
+    "gens": 12000,
+    "lam": 400,
+    "mu": 40,
+    "niche": 5,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10
+  },
+  "created": "2026-11-16T04:38:33.082658+00:00"
+}
