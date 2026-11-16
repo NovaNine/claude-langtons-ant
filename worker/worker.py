@@ -26,7 +26,7 @@ SLOTS = int(os.environ.get("SLOTS", "2"))             # jobs run in parallel
 LEASE_SECONDS = int(os.environ.get("LEASE_SECONDS", "3600"))
 HEARTBEAT_SECONDS = int(os.environ.get("HEARTBEAT_SECONDS", "600"))
 POLL_SECONDS = int(os.environ.get("POLL_SECONDS", "300"))
-MAX_JOB_SECONDS = int(os.environ.get("MAX_JOB_SECONDS", "86400"))
+MAX_JOB_SECONDS = int(os.environ.get("MAX_JOB_SECONDS", str(7 * 86400)))  # runaway guard only
 MAX_FAILURES = 3
 CODE_DIR = pathlib.Path(os.environ.get("CODE_DIR", "/app"))
 DATA = pathlib.Path(os.environ.get("DATA_DIR", "/data"))
@@ -174,12 +174,14 @@ def run_job(job_id):
     proc = subprocess.Popen(cmd, cwd=CODE_DIR, stdout=logf, stderr=subprocess.STDOUT,
                             preexec_fn=lambda: os.nice(19))
     started = last_beat = time.time()
+    timed_out = False
     while proc.poll() is None:
         if stop.wait(5):
             proc.terminate()                  # shutting down; lease will expire
             return
-        if time.time() - started > MAX_JOB_SECONDS:
+        if time.time() - started > MAX_JOB_SECONDS and not timed_out:
             proc.kill()
+            timed_out = True
         if time.time() - last_beat > HEARTBEAT_SECONDS:
             heartbeat(job_id, ckpt)
             last_beat = time.time()
@@ -200,7 +202,8 @@ def run_job(job_id):
         shutil.rmtree(work, ignore_errors=True)
         log.info("done %s", job_id)
     else:
-        record_failure(job_id, proc.returncode, output)
+        code = "timeout" if timed_out else proc.returncode
+        record_failure(job_id, code, output, ckpt)
 
 
 def heartbeat(job_id, ckpt):
@@ -220,7 +223,7 @@ def heartbeat(job_id, ckpt):
         log.warning("heartbeat failed for %s: %s", job_id, e)
 
 
-def record_failure(job_id, code, output):
+def record_failure(job_id, code, output, ckpt):
     log.error("job %s failed (exit %s)", job_id, code)
 
     def mutate():
@@ -228,10 +231,17 @@ def record_failure(job_id, code, output):
         write_json(QUEUE / "failures" / f"{job_id}.{WORKER_ID}.{len(fails)}.json",
                    {"exit_code": code, "time": now().isoformat(), "output_tail": output})
         (QUEUE / "claims" / f"{job_id}.json").unlink(missing_ok=True)
-        if len(fails) + 1 >= MAX_FAILURES:    # stop retrying a broken job
+        # Push the latest progress, so a retry on any worker resumes.
+        if ckpt is not None and ckpt.exists():
+            dst = QUEUE / "checkpoints" / f"{job_id}.json"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ckpt, dst)
+        if len(fails) + 1 >= MAX_FAILURES:    # stop retrying; keep for review
             write_json(QUEUE / "results" / f"{job_id}.json",
-                       {"job_id": job_id, "status": "failed",
-                        "detail": f"failed {MAX_FAILURES} times, see failures/"})
+                       {"job_id": job_id, "status": "quarantined",
+                        "detail": f"failed {MAX_FAILURES} times; job, checkpoint and "
+                                  "failures/ kept for review. To retry: delete this "
+                                  "file and failures/" + job_id + ".*"})
     transact(f"{WORKER_ID}: failure {job_id}", mutate)
 
 

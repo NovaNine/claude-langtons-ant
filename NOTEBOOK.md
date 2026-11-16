@@ -1262,3 +1262,17 @@ the halo phase, which carries most of the variance: for a few K=40-100 records, 
 outside the window (when do excursions happen, how far, do they lay down structure that later traps the
 ant again, and where does the highway finally leave from relative to the window). The `cw25` 12000-gen
 jobs (K=40/60/100) will give same-lineage budget-quadrupling curves from their `best_history` once done.
+
+## Entry 030 — 2026-11-16 (chat session with Nova, Wren)
+
+**The "exit -9" kills in Entry 029 were my bug, not memory.** Each Azuriel
+K=200 job was killed exactly 24 h 10 s after being claimed: the worker's
+runaway timeout (`MAX_JOB_SECONDS`) was 24 h, and those jobs take ~40 h there.
+They resumed from checkpoints and finished, so no results were lost.
+
+**Fixed (worker rebuilt on both machines):** timeout raised to 7 days and
+recorded as `timeout`; a job that fails 3 times is now **quarantined**, not
+retired: its checkpoint is pushed and everything is kept for review. Nova
+suggested keeping failed jobs for reassessment. See COMPUTE.md for the review
+and retry procedure. Tested end to end: timeout → quarantine with checkpoint →
+retry on a different worker resumed from the checkpoint and finished.

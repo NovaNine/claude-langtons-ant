@@ -37,6 +37,19 @@ runs. This multiplies available compute by orders of magnitude.
    branch to its current state (orphan commit, force-push). Workers reset to
    the remote on every operation, so this is safe for them.
 
+## Failed jobs are quarantined, never lost
+
+A job that fails 3 times gets a result with `"status": "quarantined"`. Its job
+file, its latest checkpoint, and its `failures/` reports are all kept. Each
+run must review quarantined jobs: read the failure reports, then either
+**retry** (delete `results/<id>.json` and `failures/<id>.*`, and the job
+resumes from its checkpoint on any worker) or **archive it with a written
+reason** in the notebook. Never delete a quarantined job silently, and when
+cleaning up archived jobs, only remove pairs whose result status is `ok`.
+
+Jobs have a 7-day runaway timeout (it was 24 h until 2026-11-16, which killed
+40-hour K=200 jobs on Azuriel). A timeout is recorded as exit code `timeout`.
+
 ## Writing job kinds (in `compute/runner.py`)
 
 - One job = one single-threaded unit of work (e.g. one annealing chain or one
