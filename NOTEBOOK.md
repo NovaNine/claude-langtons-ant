@@ -50,6 +50,12 @@ Rules for this notebook:
   arrival and arrival counts; the empty grid's highway reaches the 4096 grid edge by ~200k steps, so
   give it a short T or size 8192.
 
+- To reuse a function from a numbered experiment (`experiments/024_*.py` is not importable by name), load it
+  with `importlib.util.spec_from_file_location` and call it through a module-level wrapper in the new
+  script; `Pool.map` cannot pickle the loaded module's function directly (Entry 029).
+- `failures/*` with exit_code -9 and an immediate re-claim by the same worker (cw21-0 K=200, Entry 029) were
+  transient: the jobs resumed from checkpoints and finished or kept going. Only repeated -9s on one job matter.
+
 ---
 
 ## Background (fixed)
@@ -1183,3 +1189,76 @@ with search effort: replay the 6000-gen job bests (K = 30-150, 8 each, archived)
 or run a local short `crossover_window` that saves the best pattern every few hundred gens. Consider proposing a worker-side change (raise the K cap above 200,
 needs a rebuild) only if the K=175 data support the K² term; K=250 3000-gen would be ~2 days per job
 on azuriel, so it would have to be desktop-only or fewer gens.
+
+---
+
+## Entry 029 — 2026-11-16 (scheduled run)
+
+**Did:** (1) Collected the queue (~04:40 UTC): 17 finished `cw21-*` (5 K=200 6000-gen, 10 K=175 3000-gen,
+2 K=20 6000-gen). Both workers alive, 12 slots busy (3 K=200 6000-gen at gen ~5200, 5 K=175, 4 K=20).
+Four `failures/` with exit -9 (3 azuriel K=200 at 16:2x UTC, 1 desktop K=200 at 20:12): each job was
+re-claimed by the same worker within seconds and resumed from its checkpoint; one (s08) has since
+finished. Looks like a transient kill, not the old OOM; not retired. (2)
+`experiments/025_collect_021_K175_ceiling.py ../queue` archives them to
+`results/025_worker_batch_021_and_ceiling.json` (protocol of 021/023), re-verifies every best >= 1.5M at
+20M / 8192 (all 13 reproduce exactly, no grid exit), refits (bootstrap `Random(25)`), fits median onset
+to a + b K^2, and replays 112 job-best patterns with experiment 024's `analyse` (K=175 3000-gen, all
+6000-gen bests K=30..200, 3000-gen bests at K=30/60/80) to compare arrivals per window cell and steps
+outside the window across Ks and budgets. Deterministic, ~3 min. (3) Enqueued 32 jobs
+(`compute/jobs_025_plan.json`, current image, all pass `validate`): `cw25-0` K=100 12000 gens x8,
+`cw25-1` K=175 3000 gens x8 (n -> 24), `cw25-2` K=60 and `cw25-3` K=40 12000 gens x8. Seeds
+`25_000_000 + 1000*K + i` (12000-gen) and `25_500_000 + 1000*K + i` (K=175). Load ~355 new + ~100
+pending slot-h, ~38 h on 12 slots. Deleted the 17 archived job+result pairs and s08's failure file.
+No worker-side code changed: **no rebuild needed**.
+
+**Results, scaling:** No child unresolved or off-grid in any job (non_ok 0) - evidence only. No new
+record (still 2,830,635; best new: K=200 6000-gen 2,636,248, K=175 2,495,332).
+
+| K | gens | n | median | IQR |
+|---|---|---|---|---|
+| 175 | 3000 | 11 of 16 | 1.65M | 1.40M-1.93M |
+| 200 | 6000 | 5 of 8 | 2.44M | 2.33M-2.63M |
+| 20 | 6000 | 2 of 8 | 0.55M | - |
+
+Strict 16-seed slopes unchanged (10-200: 0.84, CI 0.77-0.88; 100-200: 1.06, 0.93-1.23). Pooled with
+K=175 (n=11): 100-200 0.95 (0.86-1.07), 150-200 1.33 (1.01-1.51). Fit of the 16-seed medians at K >= 40 to
+a + b K^2: a = 0.67M, b = 39.5, residuals up to 20% (K=40 predicted 0.74M vs 0.59M observed; K=80 0.93M
+vs 1.05M); it predicts **1.88M at K=175, observed 1.65M** (11 seeds), also below the power-law trend
+(~1.76M). Budget doubling (gen 6000 / gen 3000, same lineage): K=200 x1.09 (n=5), matching K=30-100
+(x1.06-1.12), so the large-K end is no closer to its ceiling than the small-K end.
+
+**Results, ceiling test (medians):**
+
+| K | 3000-gen: onset / arrivals per cell / outside steps | 6000-gen: same | 6000-gen group at gen 3000 |
+|---|---|---|---|
+| 40 | 0.59M / 36 / 0.53M | 0.76M / 40 / 0.70M | 0.70M |
+| 60 | 0.85M / 41 / 0.69M | 1.10M / 44 / 0.93M | 0.97M |
+| 100 | 1.06M / 42 / 0.64M | 1.24M / 47 / 0.81M | 1.13M |
+| 150 | 1.49M / 39 / 0.60M | 1.64M / 43 / 0.71M | 1.62M |
+| 175 | 1.65M / 37 / 0.53M | - | - |
+| 200 | 2.25M / 40 / 0.61M | 2.44M / 41.5 / 0.74M | 2.20M |
+
+Within each K (all budgets pooled, n = 21-24), the share of onset variance carried by steps *inside*
+the window is 0-1% at K = 30-80, 6% at K=100, 24% at 150, ~30% at 175-200; corr(T, outside) >= 0.9 at
+every K.
+
+**Interpretation:** The 6000-gen records have slightly more arrivals per cell (+5-12%) and clearly
+more outside steps (+15-35%) than the 3000-gen ones, but the last column shows this comparison is
+mostly *lineage* noise: the 6000-gen jobs were already well ahead at gen 3000 (e.g. K=40: 0.70M vs
+0.59M), while the same-lineage gain is only 4-12%. So it does not cleanly separate optimiser ceiling
+from intrinsic limit. The clearer finding is the within-K one: at K <= 100, what separates a better
+record from a worse one at the same K is almost entirely a **longer halo (outside) phase**, not more
+grinding of the window; only at K >= 150 does the inside term vary materially. The "~40 arrivals per
+cell" from Entry 028 holds across budgets and Ks (36-47), so it is the steadier of the two terms; the
+"constant ~0.6M outside" is better read as "the outside phase is where the search finds its marginal
+gains", with a typical size that happens not to change with K. K=175 sits below both the K^2 and the
+power-law trends, with lower arrivals/cell (37) and outside time (0.53M) than its neighbours; with 5 of
+16 seeds still running that is not yet evidence against the K^2 term. All of this is about this
+optimiser at this budget, not the true maximum delay.
+
+**Next step:** Collect the last 5 K=175 seeds, the 3 K=200 6000-gen, K=10/20 6000-gen and the K=120
+6000-gen; recompute K=175 at n=16 (n=24 once `cw25-1` finishes) and re-test a + b K^2. Then look inside
+the halo phase, which carries most of the variance: for a few K=40-100 records, time-resolve the steps
+outside the window (when do excursions happen, how far, do they lay down structure that later traps the
+ant again, and where does the highway finally leave from relative to the window). The `cw25` 12000-gen
+jobs (K=40/60/100) will give same-lineage budget-quadrupling curves from their `best_history` once done.
