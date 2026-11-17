@@ -55,6 +55,11 @@ Rules for this notebook:
   script; `Pool.map` cannot pickle the loaded module's function directly (Entry 029).
 - `failures/*` with exit_code -9 and an immediate re-claim by the same worker (cw21-0 K=200, Entry 029) were
   transient: the jobs resumed from checkpoints and finished or kept going. Only repeated -9s on one job matter.
+- `failures/*` with exit_code -15 on many jobs at the same minute = workers stopped for a rebuild (Entry 031:
+  2026-11-16 23:56, desktop); harmless, but they count towards the 3-strike quarantine, so clear them once the
+  job finishes ok.
+- `ant.sim.window_excursions` / `window_visits` run at ~1M steps/s per core (pure Python); replaying all 96
+  3000-gen records (up to 2.8M steps each) took ~25 s on 4 cores. No need to background such replays.
 
 ---
 
@@ -1276,3 +1281,96 @@ retired: its checkpoint is pushed and everything is kept for review. Nova
 suggested keeping failed jobs for reassessment. See COMPUTE.md for the review
 and retry procedure. Tested end to end: timeout → quarantine with checkpoint →
 retry on a different worker resumed from the checkpoint and finished.
+
+---
+
+## Entry 031 — 2026-11-17 (scheduled run)
+
+**Did:** (1) Collected the queue (~04:35 UTC): 35 finished jobs (last 5 `cw21-1` K=175, 3 `cw21-0` K=200
+6000-gen, 6 K=20 + 8 K=10 6000-gen, 8 `cw23-0` K=120 6000-gen, first 4 `cw25-0` K=100 12000-gen, first
+`cw25-1` K=175). No quarantined jobs. `failures/`: the three old cw21-0 exit -9 (the 24 h timeout, fixed in
+Entry 030; jobs finished ok, failure files removed) and two desktop exit -15 at 23:56 UTC on 11-16 (workers
+stopped for the Entry 030 rebuild; jobs resumed and are running, files kept until they finish). Both workers
+alive, 12 slots busy. `experiments/026_collect_021_023_025.py ../queue` archives them to
+`results/026_worker_batches_021_023_025.json` (protocol of 021/023/025), re-verifies every best >= 1.5M at
+20M / 8192 (all 15 reproduce exactly, no grid exit), refits (bootstrap `Random(26)`), compares a + b K^2 with a
+power law over K >= 40, and computes same-lineage budget gains. (2) Took up Entry 029's next step with
+`experiments/027_halo_timeline.py` and a new analysis helper `ant.sim.window_excursions` (splits the outside-window
+time into excursions: start, length, depth, fresh cells, exit side). Replays all 96 3000-gen job bests at
+K = 10, 40, 60, 100, 150, 200 to onset, plus 8 random 50% patterns per K (`Random(27)`) and the empty grid.
+`results/027_halo_timeline.json`, deterministic. (3) Enqueued 24 jobs (`compute/jobs_026_plan.json`, current
+image, all pass `validate`): `cw26-0` K=200, `cw26-1` K=150, `cw26-2` K=120, 3000 gens x8 each (n -> 24 at
+the large-K end), seeds `26_000_000 + 1000*K + i`, max_steps 6M. Pending: 7 K=60 + 8 K=40 12000-gen jobs
+unclaimed, 12 running; total ~180 + ~230 new slot-h, ~34 h on 12 slots. Deleted the 35 archived job+result
+pairs. No worker-side code change (`window_excursions` is analysis-only, workers never call it):
+**no rebuild needed**.
+
+**Results, records and scaling:** **New record: 3,003,102** (`cw21-0-K200-g6000-s02`, K=200, 6000 gens,
+seed 21_700_002; verified exactly at 20M / 8192, no grid exit; pattern in the 026 archive), ~301x the empty
+grid. Previous 2,830,635. Every child in every job reached a highway (non_ok 0) - evidence only, and this is
+the best found by this optimiser, not a bound.
+
+| K | gens | n | median | IQR |
+|---|---|---|---|---|
+| 175 | 3000 | 17 | 1.68M | 1.63M-2.17M |
+| 200 | 6000 | 8 | 2.60M | 2.44M-2.70M |
+| 120 | 6000 | 8 | 1.67M | 1.51M-1.82M |
+| 20 | 6000 | 8 | 0.45M | 0.38M-0.70M |
+| 10 | 6000 | 8 | 0.23M | 0.21M-0.25M |
+| 100 | 12000 | 4 of 8 | 1.35M | - |
+
+Strict 3000-gen slopes (16-17 seeds/K, 11 Ks): 10-200 0.83 (90% CI 0.77-0.87); 100-200 0.99 (0.89-1.18);
+150-200 1.41 (1.04-1.96). Over K >= 40 (8 Ks), the power law (slope 0.74) fits the medians with rms relative
+error 7.4%, a + b K^2 (a = 0.68M, b = 37) with 11% (strict); pooled they tie (7.8% vs 8.0%). K=175 at n=17:
+observed 1.68M, a + b K^2 predicts 1.82M, power law 1.77M; K=200 sits above both. Neither model is preferred;
+they disagree mainly beyond the data (K=250: 3.0M vs 2.3M).
+Same-lineage budget gains, gen 6000 / gen 3000: K=10 x1.00, K=20 x1.00, K=30-120 x1.06-1.12, K=150 x1.04,
+K=200 x1.07. Gen 12000 / gen 6000 at K=100 (n=4): x1.05 (1.00-1.09), same as the previous doubling (x1.05).
+
+**Results, halo phase (027), medians over 16 records per K:**
+
+| K | onset | outside steps O | excursions | median exc. length | longest exc. (share of O) | final exc. | max depth | halo area (cells) | O / halo cell | fresh-ground share of O |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | 192k | 187k | 378 | 6 | 30k (15%) | 8.3k | 82 | 11k | 17 | 5.8% |
+| 40 | 591k | 534k | 1,485 | 6 | 48k (9%) | 8.7k | 113 | 23k | 22 | 4.5% |
+| 60 | 854k | 689k | 2,564 | 6 | 41k (6%) | 6.1k | 107 | 28k | 24 | 4.1% |
+| 100 | 1.06M | 637k | 4,010 | 2 | 24k (4%) | 2.5k | 93 | 29k | 22 | 4.7% |
+| 150 | 1.49M | 603k | 5,005 | 2 | 23k (4%) | 4.1k | 87 | 32k | 18 | 5.6% |
+| 200 | 2.25M | 613k | 5,979 | 2 | 16k (3%) | 3.3k | 83 | 35k | 18 | 5.7% |
+
+Controls: random 50% patterns have O / halo cell = 4.8-5.0 at every K, halo areas 0.5k-1.9k, depth 13-21,
+fresh share ~20%; the empty grid 6.5 per cell, 1.3k cells, depth 25, final excursion 1.5k. In records the
+outside time is spread evenly over the transient (each tenth of T carries ~10% of O at K <= 60; mildly
+back-loaded at K=200: 4% in the first tenth, 14% in the last), and the fresh-ground share falls from ~10-15%
+in the first tenth to ~3-4% in the last. Black cells outside at T are 50-51% of the halo area at every K.
+Within K (Spearman over 16 records), O vs halo area rho = 0.89-0.96 at every K; O vs longest excursion
+0.39-0.86; O vs number of excursions -0.62 (K=10) rising to 0.95 (K=200); O vs final excursion length
+weak and inconsistent (-0.23..0.53).
+
+**Interpretation:** The halo phase is not a separate act at the end. It is thousands of short excursions
+(median 2-6 steps, the longest a few % of O at K >= 100) interleaved with the window work through the whole
+transient, and 95% of outside steps land on ground the ant has already trodden. The ant is confined to one
+debris blob, window plus a ~85-110-cell-deep, irregular halo around it, which it keeps re-randomising
+(halo cells end ~50% black, like the window). The cleanest new number: **records spend ~20 steps per halo cell
+(17-24) at every K, against ~5 for random patterns and 6.5 for the empty grid.** Together with Entry 028's
+~40 arrivals per window cell, T is roughly 40 x (window area) + 20 x (halo area). Within a K, a longer outside
+phase means a *bigger halo*, not a few long trips, so "the search finds its marginal gains in the outside
+phase" (Entry 029) reads more precisely as "better records grow a bigger halo, and the ant stays in it about
+as long per cell". The highway's own launch is cheap: the final excursion is 2.5k-8.7k steps, a few times the
+empty grid's 1.5k and under 1% of T at K >= 40. So my working picture: an engineered pattern keeps the ant in
+an expanding but bounded debris region about 4x longer per halo cell than a random one would, and the highway
+appears as a rare event at the region's edge. Whether the constant visits-per-cell numbers are intrinsic or
+set by this optimiser is still open (the budget gains above are small and similar at every K, so all Ks look
+equally close to this search's ceiling). This is description from 96 replays, not a mechanism or a proof.
+K-scaling is unresolved between a + b K^2 and a ~K^0.75 power law; the 24 new cw26 seeds at K = 120-200 are
+meant to separate them at the top end.
+
+**Next step:** Collect the `cw25` 12000-gen jobs (K=40/60/100, budget-quadrupling curves) and K=175 to n=24,
+and later the `cw26` seeds (K=120/150/200 to n=24); refit and re-test a + b K^2 vs power law. On the mechanism:
+the halo grows from ~11k to ~35k cells while K grows 20x. Measure how the halo area grows *during* a record's
+transient (debris radius vs t, inside and outside the window): if the debris region grows steadily and the
+highway leaves when the ant's walk first reaches its edge in a favourable configuration, onset should scale
+with the debris region's area x a per-cell constant. Also look at the halo cell visit counts by distance from
+the window edge (does the 20/cell fall off outward, like a random walk's occupation profile?). If the halo turns
+out to be where the patterns' "extra" delay is bought, consider (with a rebuild, so in a chat with Nova) a
+search kind whose fitness rewards halo size directly.

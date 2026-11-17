@@ -169,3 +169,65 @@ def window_visits(initial_black, K, n_steps, size=8192):
         elif not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
             raise RuntimeError("ant reached grid edge")
     return dict(first=first, last=last, count=count, visited=visited)
+
+
+def window_excursions(initial_black, K, n_steps, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Splits the first
+    n_steps steps into maximal runs outside the K x K search window (same window
+    as window_visits: lo = -(K // 2) .. lo + K - 1). An excursion starts on the
+    step the ant leaves the window and ends on the step it re-enters (or at
+    n_steps if it never does). For each excursion returns a tuple
+        (t_start, length, depth, new_cells, side)
+    where depth is the max L-inf distance beyond the window edge, new_cells the
+    number of outside cells the ant visits for the first time during it (so
+    length - new_cells counts steps on previously trodden ground), and side the
+    window side it left through (0:+x 1:+y 2:-x 3:-y; corner exits count for x).
+    Also returns the ant position (x, y) after n_steps and the number of black
+    cells outside the window at the end. Raises if the ant nears the grid edge."""
+    half = size // 2
+    lo = -(K // 2)
+    hi = lo + K - 1
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    seen = bytearray(size * size)  # outside cells ever visited
+    exc = []
+    x = y = 0
+    d = 0
+    inside = True
+    t0 = depth = new = side = 0
+    for t in range(1, n_steps + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if lo <= x <= hi and lo <= y <= hi:
+            if not inside:
+                exc.append((t0, t - t0, depth, new, side))
+                inside = True
+            continue
+        if inside:
+            inside = False
+            t0, depth, new = t, 0, 0
+            side = 0 if x > hi else 2 if x < lo else 1 if y > hi else 3
+        dd = max(x - hi, lo - x, y - hi, lo - y)
+        if dd > depth:
+            depth = dd
+        j = (y + half) * size + (x + half)
+        if not seen[j]:
+            seen[j] = 1
+            new += 1
+        if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+            raise RuntimeError("ant reached grid edge")
+    if not inside:
+        exc.append((t0, n_steps + 1 - t0, depth, new, side))
+    black_out = 0
+    for yy in range(size):
+        row = grid[yy * size:(yy + 1) * size]
+        if row.count(1):
+            gy = yy - half
+            for xx in range(size):
+                if row[xx] and not (lo <= xx - half <= hi and lo <= gy <= hi):
+                    black_out += 1
+    return dict(excursions=exc, end=(x, y), black_outside=black_out)
