@@ -1,0 +1,2406 @@
+{
+ "note": "periodic_runs: maximal runs of turn[t]==turn[t-104] lasting >= 3*104 matched steps in the first T+2000 steps; runs = (t_start, matched_steps, depth_at_break).",
+ "summary": {
+  "record_K10": {
+   "n": 16,
+   "median_onset": 192041.0,
+   "median_n_aborted_3": 0.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 5.73,
+   "median_steps_in_aborted": 0.0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 2,
+   "breaks_inside": 0,
+   "break_depth_quartiles": [
+    16,
+    53,
+    53
+   ],
+   "abort_time_share_by_half": [
+    1,
+    1
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "record_K40": {
+   "n": 16,
+   "median_onset": 590667.5,
+   "median_n_aborted_3": 0.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 22.45,
+   "median_steps_in_aborted": 0.0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 10,
+   "breaks_inside": 0,
+   "break_depth_quartiles": [
+    24,
+    49,
+    75
+   ],
+   "abort_time_share_by_half": [
+    2,
+    8
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "record_K100": {
+   "n": 16,
+   "median_onset": 1055552.0,
+   "median_n_aborted_3": 1.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 11.69,
+   "median_steps_in_aborted": 512.5,
+   "median_aborted_per_100k_steps": 0.09,
+   "all_breaks": 13,
+   "breaks_inside": 0,
+   "break_depth_quartiles": [
+    34,
+    45,
+    53
+   ],
+   "abort_time_share_by_half": [
+    7,
+    6
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "record_K200": {
+   "n": 16,
+   "median_onset": 2254082.5,
+   "median_n_aborted_3": 0.5,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 19.7,
+   "median_steps_in_aborted": 239.0,
+   "median_aborted_per_100k_steps": 0.02,
+   "all_breaks": 17,
+   "breaks_inside": 0,
+   "break_depth_quartiles": [
+    31,
+    39,
+    53
+   ],
+   "abort_time_share_by_half": [
+    2,
+    15
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "random_K10": {
+   "n": 8,
+   "median_onset": 4754.0,
+   "median_n_aborted_3": 0.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 0,
+   "median_steps_in_aborted": 0.0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 0,
+   "breaks_inside": 0,
+   "break_depth_quartiles": null,
+   "abort_time_share_by_half": [
+    0,
+    0
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "random_K40": {
+   "n": 8,
+   "median_onset": 12966.5,
+   "median_n_aborted_3": 0.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 0,
+   "median_steps_in_aborted": 0.0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 0,
+   "breaks_inside": 0,
+   "break_depth_quartiles": null,
+   "abort_time_share_by_half": [
+    0,
+    0
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "random_K100": {
+   "n": 8,
+   "median_onset": 33933.5,
+   "median_n_aborted_3": 0.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 0,
+   "median_steps_in_aborted": 0.0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 0,
+   "breaks_inside": 0,
+   "break_depth_quartiles": null,
+   "abort_time_share_by_half": [
+    0,
+    0
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "random_K200": {
+   "n": 8,
+   "median_onset": 86388.0,
+   "median_n_aborted_3": 0.0,
+   "median_n_aborted_5": 0.0,
+   "median_n_aborted_10": 0.0,
+   "max_longest_periods": 0,
+   "median_steps_in_aborted": 0.0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 0,
+   "breaks_inside": 0,
+   "break_depth_quartiles": null,
+   "abort_time_share_by_half": [
+    0,
+    0
+   ],
+   "open_run_start_minus_T": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "empty_K10": {
+   "n": 1,
+   "median_onset": 9976,
+   "median_n_aborted_3": 0,
+   "median_n_aborted_5": 0,
+   "median_n_aborted_10": 0,
+   "max_longest_periods": 0,
+   "median_steps_in_aborted": 0,
+   "median_aborted_per_100k_steps": 0.0,
+   "all_breaks": 0,
+   "breaks_inside": 0,
+   "break_depth_quartiles": null,
+   "abort_time_share_by_half": [
+    0,
+    0
+   ],
+   "open_run_start_minus_T": [
+    2
+   ]
+  }
+ },
+ "cases": [
+  {
+   "label": "record:cw18-0-K200-s06",
+   "K": 200,
+   "onset": 2830635,
+   "open_run": [
+    2830637,
+    1895,
+    116
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 4.59,
+   "steps_in_aborted": 954,
+   "t_over_T": [
+    0.5479,
+    0.8248
+   ],
+   "break_depths": [
+    37,
+    56
+   ],
+   "runs": [
+    [
+     1550913,
+     373,
+     37
+    ],
+    [
+     2334651,
+     373,
+     56
+    ]
+   ]
+  },
+  {
+   "label": "record:cw18-0-K200-s05",
+   "K": 200,
+   "onset": 2711861,
+   "open_run": [
+    2711863,
+    1895,
+    95
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 1,
+   "n_aborted_10": 1,
+   "longest_periods": 11.16,
+   "steps_in_aborted": 1633,
+   "t_over_T": [
+    0.5274,
+    0.7203
+   ],
+   "break_depths": [
+    13,
+    14
+   ],
+   "runs": [
+    [
+     1430160,
+     368,
+     13
+    ],
+    [
+     1953345,
+     1057,
+     14
+    ]
+   ]
+  },
+  {
+   "label": "record:cw18-0-K200-s15",
+   "K": 200,
+   "onset": 2684782,
+   "open_run": [
+    2684784,
+    1895,
+    112
+   ],
+   "n_aborted_3": 6,
+   "n_aborted_5": 4,
+   "n_aborted_10": 1,
+   "longest_periods": 13.7,
+   "steps_in_aborted": 5230,
+   "t_over_T": [
+    0.6729,
+    0.6832,
+    0.7718,
+    0.9175,
+    0.9622,
+    0.9973
+   ],
+   "break_depths": [
+    24,
+    62,
+    39,
+    48,
+    74,
+    53
+   ],
+   "runs": [
+    [
+     1806492,
+     492,
+     24
+    ],
+    [
+     1834149,
+     731,
+     62
+    ],
+    [
+     2072158,
+     892,
+     39
+    ],
+    [
+     2463256,
+     370,
+     48
+    ],
+    [
+     2583366,
+     1321,
+     74
+    ],
+    [
+     2677460,
+     800,
+     53
+    ]
+   ]
+  },
+  {
+   "label": "record:cw18-0-K200-s16",
+   "K": 200,
+   "onset": 2522740,
+   "open_run": [
+    2522742,
+    1895,
+    68
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 8.54,
+   "steps_in_aborted": 888,
+   "t_over_T": [
+    0.3028
+   ],
+   "break_depths": [
+    36
+   ],
+   "runs": [
+    [
+     763884,
+     784,
+     36
+    ]
+   ]
+  },
+  {
+   "label": "record:cw19-1-K200-retry-s14",
+   "K": 200,
+   "onset": 2346422,
+   "open_run": [
+    2346424,
+    1895,
+    90
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw19-1-K200-retry-s09",
+   "K": 200,
+   "onset": 2285664,
+   "open_run": [
+    2285666,
+    1895,
+    130
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw18-0-K200-s04",
+   "K": 200,
+   "onset": 2276994,
+   "open_run": [
+    2276996,
+    1895,
+    83
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 4.6,
+   "steps_in_aborted": 478,
+   "t_over_T": [
+    0.8027
+   ],
+   "break_depths": [
+    54
+   ],
+   "runs": [
+    [
+     1827667,
+     374,
+     54
+    ]
+   ]
+  },
+  {
+   "label": "record:cw18-0-K200-s03",
+   "K": 200,
+   "onset": 2269043,
+   "open_run": [
+    2269045,
+    1895,
+    50
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw19-1-K200-retry-s13",
+   "K": 200,
+   "onset": 2239122,
+   "open_run": [
+    2239124,
+    1895,
+    74
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw19-1-K200-retry-s10",
+   "K": 200,
+   "onset": 2218170,
+   "open_run": [
+    2218172,
+    1895,
+    81
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw18-0-K200-s02",
+   "K": 200,
+   "onset": 2126133,
+   "open_run": [
+    2126135,
+    1895,
+    61
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 8.44,
+   "steps_in_aborted": 878,
+   "t_over_T": [
+    0.3384
+   ],
+   "break_depths": [
+    12
+   ],
+   "runs": [
+    [
+     719547,
+     774,
+     12
+    ]
+   ]
+  },
+  {
+   "label": "record:cw19-1-K200-retry-s08",
+   "K": 200,
+   "onset": 2021917,
+   "open_run": [
+    2021919,
+    1895,
+    71
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw19-1-K200-retry-s11",
+   "K": 200,
+   "onset": 1903800,
+   "open_run": [
+    1903802,
+    1895,
+    96
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw18-0-K200-s01",
+   "K": 200,
+   "onset": 1836457,
+   "open_run": [
+    1836459,
+    1895,
+    91
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 2,
+   "n_aborted_10": 1,
+   "longest_periods": 19.7,
+   "steps_in_aborted": 3031,
+   "t_over_T": [
+    0.5963,
+    0.8561
+   ],
+   "break_depths": [
+    44,
+    52
+   ],
+   "runs": [
+    [
+     1095146,
+     878,
+     44
+    ],
+    [
+     1572201,
+     1945,
+     52
+    ]
+   ]
+  },
+  {
+   "label": "record:cw18-0-K200-s07",
+   "K": 200,
+   "onset": 1711023,
+   "open_run": [
+    1711025,
+    1895,
+    54
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 2,
+   "n_aborted_10": 1,
+   "longest_periods": 11.35,
+   "steps_in_aborted": 1876,
+   "t_over_T": [
+    0.5164,
+    0.6841
+   ],
+   "break_depths": [
+    31,
+    35
+   ],
+   "runs": [
+    [
+     883577,
+     592,
+     31
+    ],
+    [
+     1170514,
+     1076,
+     35
+    ]
+   ]
+  },
+  {
+   "label": "record:cw18-0-K200-s12",
+   "K": 200,
+   "onset": 1614308,
+   "open_run": [
+    1614310,
+    1895,
+    89
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s05",
+   "K": 100,
+   "onset": 1591930,
+   "open_run": [
+    1591932,
+    1895,
+    130
+   ],
+   "n_aborted_3": 3,
+   "n_aborted_5": 2,
+   "n_aborted_10": 1,
+   "longest_periods": 11.69,
+   "steps_in_aborted": 2728,
+   "t_over_T": [
+    0.3781,
+    0.9098,
+    0.9974
+   ],
+   "break_depths": [
+    49,
+    34,
+    77
+   ],
+   "runs": [
+    [
+     601928,
+     799,
+     49
+    ],
+    [
+     1448394,
+     1112,
+     34
+    ],
+    [
+     1587714,
+     505,
+     77
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s09",
+   "K": 100,
+   "onset": 1207901,
+   "open_run": [
+    1207903,
+    1895,
+    101
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 4.28,
+   "steps_in_aborted": 445,
+   "t_over_T": [
+    0.2296
+   ],
+   "break_depths": [
+    35
+   ],
+   "runs": [
+    [
+     277342,
+     341,
+     35
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s16",
+   "K": 100,
+   "onset": 1175198,
+   "open_run": [
+    1175200,
+    1895,
+    115
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s11",
+   "K": 100,
+   "onset": 1151210,
+   "open_run": [
+    1151212,
+    1895,
+    83
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s15",
+   "K": 100,
+   "onset": 1111450,
+   "open_run": [
+    1111452,
+    1895,
+    83
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s13",
+   "K": 100,
+   "onset": 1106465,
+   "open_run": [
+    1106467,
+    1895,
+    97
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 5.59,
+   "steps_in_aborted": 581,
+   "t_over_T": [
+    0.3149
+   ],
+   "break_depths": [
+    53
+   ],
+   "runs": [
+    [
+     348436,
+     477,
+     53
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s03",
+   "K": 100,
+   "onset": 1089359,
+   "open_run": [
+    1089361,
+    1895,
+    77
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s02",
+   "K": 100,
+   "onset": 1058510,
+   "open_run": [
+    1058512,
+    1895,
+    66
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s01",
+   "K": 100,
+   "onset": 1052594,
+   "open_run": [
+    1052596,
+    1895,
+    139
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 5.58,
+   "steps_in_aborted": 580,
+   "t_over_T": [
+    0.4347
+   ],
+   "break_depths": [
+    7
+   ],
+   "runs": [
+    [
+     457607,
+     476,
+     7
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s08",
+   "K": 100,
+   "onset": 1008914,
+   "open_run": [
+    1008916,
+    1895,
+    64
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 7.63,
+   "steps_in_aborted": 1286,
+   "t_over_T": [
+    0.2144,
+    0.5061
+   ],
+   "break_depths": [
+    15,
+    57
+   ],
+   "runs": [
+    [
+     216353,
+     388,
+     15
+    ],
+    [
+     510626,
+     690,
+     57
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s12",
+   "K": 100,
+   "onset": 948817,
+   "open_run": [
+    948819,
+    1895,
+    63
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-1-K100-s04",
+   "K": 100,
+   "onset": 920025,
+   "open_run": [
+    920027,
+    1895,
+    74
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 8.62,
+   "steps_in_aborted": 897,
+   "t_over_T": [
+    0.9951
+   ],
+   "break_depths": [
+    45
+   ],
+   "runs": [
+    [
+     915491,
+     793,
+     45
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s10",
+   "K": 100,
+   "onset": 880004,
+   "open_run": [
+    880006,
+    1895,
+    100
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 7.72,
+   "steps_in_aborted": 803,
+   "t_over_T": [
+    0.4997
+   ],
+   "break_depths": [
+    59
+   ],
+   "runs": [
+    [
+     439754,
+     699,
+     59
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s06",
+   "K": 100,
+   "onset": 856709,
+   "open_run": [
+    856711,
+    1895,
+    110
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 8.27,
+   "steps_in_aborted": 860,
+   "t_over_T": [
+    0.3429
+   ],
+   "break_depths": [
+    50
+   ],
+   "runs": [
+    [
+     293777,
+     756,
+     50
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s14",
+   "K": 100,
+   "onset": 849634,
+   "open_run": [
+    849636,
+    1895,
+    81
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 2,
+   "n_aborted_10": 0,
+   "longest_periods": 10.71,
+   "steps_in_aborted": 2018,
+   "t_over_T": [
+    0.7714,
+    0.8658
+   ],
+   "break_depths": [
+    17,
+    44
+   ],
+   "runs": [
+    [
+     655387,
+     800,
+     17
+    ],
+    [
+     735609,
+     1010,
+     44
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-1-K100-s07",
+   "K": 100,
+   "onset": 825141,
+   "open_run": [
+    825143,
+    1895,
+    100
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s05",
+   "K": 40,
+   "onset": 818386,
+   "open_run": [
+    818388,
+    1895,
+    82
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 7.59,
+   "steps_in_aborted": 789,
+   "t_over_T": [
+    0.5282
+   ],
+   "break_depths": [
+    7
+   ],
+   "runs": [
+    [
+     432279,
+     685,
+     7
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-4-K40-s07",
+   "K": 40,
+   "onset": 816943,
+   "open_run": [
+    816945,
+    1895,
+    89
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s09",
+   "K": 40,
+   "onset": 739456,
+   "open_run": [
+    739458,
+    1895,
+    84
+   ],
+   "n_aborted_3": 3,
+   "n_aborted_5": 2,
+   "n_aborted_10": 0,
+   "longest_periods": 9.68,
+   "steps_in_aborted": 2295,
+   "t_over_T": [
+    0.2522,
+    0.8292,
+    0.8793
+   ],
+   "break_depths": [
+    76,
+    24,
+    27
+   ],
+   "runs": [
+    [
+     186506,
+     696,
+     76
+    ],
+    [
+     613139,
+     384,
+     24
+    ],
+    [
+     650185,
+     903,
+     27
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-4-K40-s10",
+   "K": 40,
+   "onset": 707516,
+   "open_run": [
+    707518,
+    1895,
+    100
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 6.28,
+   "steps_in_aborted": 1135,
+   "t_over_T": [
+    0.3693,
+    0.8697
+   ],
+   "break_depths": [
+    21,
+    49
+   ],
+   "runs": [
+    [
+     261255,
+     378,
+     21
+    ],
+    [
+     615305,
+     549,
+     49
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-4-K40-s14",
+   "K": 40,
+   "onset": 663924,
+   "open_run": [
+    663926,
+    1895,
+    111
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s11",
+   "K": 40,
+   "onset": 641806,
+   "open_run": [
+    641808,
+    1895,
+    67
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 7.72,
+   "steps_in_aborted": 803,
+   "t_over_T": [
+    0.9759
+   ],
+   "break_depths": [
+    42
+   ],
+   "runs": [
+    [
+     626344,
+     699,
+     42
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-4-K40-s04",
+   "K": 40,
+   "onset": 625769,
+   "open_run": [
+    625771,
+    1895,
+    63
+   ],
+   "n_aborted_3": 2,
+   "n_aborted_5": 1,
+   "n_aborted_10": 1,
+   "longest_periods": 22.45,
+   "steps_in_aborted": 2825,
+   "t_over_T": [
+    0.8837,
+    0.9078
+   ],
+   "break_depths": [
+    70,
+    75
+   ],
+   "runs": [
+    [
+     552997,
+     386,
+     70
+    ],
+    [
+     568080,
+     2231,
+     75
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-4-K40-s01",
+   "K": 40,
+   "onset": 594578,
+   "open_run": [
+    594580,
+    1895,
+    74
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 1,
+   "n_aborted_10": 0,
+   "longest_periods": 6.49,
+   "steps_in_aborted": 675,
+   "t_over_T": [
+    0.7363
+   ],
+   "break_depths": [
+    77
+   ],
+   "runs": [
+    [
+     437811,
+     571,
+     77
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-4-K40-s03",
+   "K": 40,
+   "onset": 586757,
+   "open_run": [
+    586759,
+    1895,
+    98
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s15",
+   "K": 40,
+   "onset": 577274,
+   "open_run": [
+    577276,
+    1895,
+    101
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s06",
+   "K": 40,
+   "onset": 563978,
+   "open_run": [
+    563980,
+    1895,
+    90
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s02",
+   "K": 40,
+   "onset": 553408,
+   "open_run": [
+    553410,
+    1895,
+    100
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s08",
+   "K": 40,
+   "onset": 543149,
+   "open_run": [
+    543151,
+    1895,
+    125
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s16",
+   "K": 40,
+   "onset": 508124,
+   "open_run": [
+    508126,
+    1895,
+    84
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s13",
+   "K": 40,
+   "onset": 473396,
+   "open_run": [
+    473398,
+    1895,
+    112
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-4-K40-s12",
+   "K": 40,
+   "onset": 409363,
+   "open_run": [
+    409365,
+    1895,
+    128
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s15",
+   "K": 10,
+   "onset": 312041,
+   "open_run": [
+    312043,
+    1895,
+    152
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s07",
+   "K": 10,
+   "onset": 273729,
+   "open_run": [
+    273731,
+    1895,
+    141
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s02",
+   "K": 10,
+   "onset": 228077,
+   "open_run": [
+    228079,
+    1895,
+    88
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 5.73,
+   "steps_in_aborted": 596,
+   "t_over_T": [
+    0.3606
+   ],
+   "break_depths": [
+    16
+   ],
+   "runs": [
+    [
+     82237,
+     492,
+     16
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-7-K10-s12",
+   "K": 10,
+   "onset": 223484,
+   "open_run": [
+    223486,
+    1895,
+    122
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s04",
+   "K": 10,
+   "onset": 216783,
+   "open_run": [
+    216785,
+    1895,
+    88
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s01",
+   "K": 10,
+   "onset": 197443,
+   "open_run": [
+    197445,
+    1895,
+    95
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s09",
+   "K": 10,
+   "onset": 196240,
+   "open_run": [
+    196242,
+    1895,
+    110
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s06",
+   "K": 10,
+   "onset": 193376,
+   "open_run": [
+    193378,
+    1895,
+    155
+   ],
+   "n_aborted_3": 1,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 5.69,
+   "steps_in_aborted": 592,
+   "t_over_T": [
+    0.6103
+   ],
+   "break_depths": [
+    53
+   ],
+   "runs": [
+    [
+     118025,
+     488,
+     53
+    ]
+   ]
+  },
+  {
+   "label": "record:cw17-7-K10-s13",
+   "K": 10,
+   "onset": 190706,
+   "open_run": [
+    190708,
+    1895,
+    87
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s10",
+   "K": 10,
+   "onset": 178777,
+   "open_run": [
+    178779,
+    1895,
+    87
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s05",
+   "K": 10,
+   "onset": 177789,
+   "open_run": [
+    177791,
+    1895,
+    86
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s16",
+   "K": 10,
+   "onset": 171480,
+   "open_run": [
+    171482,
+    1895,
+    95
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s08",
+   "K": 10,
+   "onset": 166227,
+   "open_run": [
+    166229,
+    1895,
+    77
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s03",
+   "K": 10,
+   "onset": 165294,
+   "open_run": [
+    165296,
+    1895,
+    73
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s14",
+   "K": 10,
+   "onset": 150559,
+   "open_run": [
+    150561,
+    1895,
+    83
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "record:cw17-7-K10-s11",
+   "K": 10,
+   "onset": 148552,
+   "open_run": [
+    148554,
+    1895,
+    76
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:0",
+   "K": 10,
+   "onset": 27028,
+   "open_run": [
+    27030,
+    1895,
+    71
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:1",
+   "K": 10,
+   "onset": 4148,
+   "open_run": [
+    4150,
+    1895,
+    51
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:2",
+   "K": 10,
+   "onset": 20377,
+   "open_run": [
+    20379,
+    1895,
+    64
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:3",
+   "K": 10,
+   "onset": 1144,
+   "open_run": [
+    1146,
+    1895,
+    46
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:4",
+   "K": 10,
+   "onset": 5360,
+   "open_run": [
+    5362,
+    1895,
+    52
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:5",
+   "K": 10,
+   "onset": 8311,
+   "open_run": [
+    8313,
+    1895,
+    54
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:6",
+   "K": 10,
+   "onset": 755,
+   "open_run": [
+    757,
+    1895,
+    42
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K10:7",
+   "K": 10,
+   "onset": 1749,
+   "open_run": [
+    1751,
+    1895,
+    48
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:0",
+   "K": 40,
+   "onset": 13333,
+   "open_run": [
+    13335,
+    1895,
+    45
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:1",
+   "K": 40,
+   "onset": 3334,
+   "open_run": [
+    3336,
+    1895,
+    51
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:2",
+   "K": 40,
+   "onset": 2155,
+   "open_run": [
+    2157,
+    1895,
+    44
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:3",
+   "K": 40,
+   "onset": 19837,
+   "open_run": [
+    19839,
+    1895,
+    44
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:4",
+   "K": 40,
+   "onset": 17844,
+   "open_run": [
+    17846,
+    1895,
+    59
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:5",
+   "K": 40,
+   "onset": 12600,
+   "open_run": [
+    12602,
+    1895,
+    47
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:6",
+   "K": 40,
+   "onset": 2918,
+   "open_run": [
+    2920,
+    1895,
+    43
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K40:7",
+   "K": 40,
+   "onset": 14269,
+   "open_run": [
+    14271,
+    1895,
+    48
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:0",
+   "K": 100,
+   "onset": 71345,
+   "open_run": [
+    71347,
+    1895,
+    56
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:1",
+   "K": 100,
+   "onset": 19384,
+   "open_run": [
+    19386,
+    1895,
+    45
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:2",
+   "K": 100,
+   "onset": 60948,
+   "open_run": [
+    60950,
+    1895,
+    43
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:3",
+   "K": 100,
+   "onset": 9956,
+   "open_run": [
+    9958,
+    1895,
+    45
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:4",
+   "K": 100,
+   "onset": 48483,
+   "open_run": [
+    48485,
+    1895,
+    49
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:5",
+   "K": 100,
+   "onset": 8948,
+   "open_run": [
+    8950,
+    1895,
+    45
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:6",
+   "K": 100,
+   "onset": 71677,
+   "open_run": [
+    71679,
+    1895,
+    51
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K100:7",
+   "K": 100,
+   "onset": 13271,
+   "open_run": [
+    13273,
+    1895,
+    42
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:0",
+   "K": 200,
+   "onset": 135768,
+   "open_run": [
+    135770,
+    1895,
+    57
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:1",
+   "K": 200,
+   "onset": 103272,
+   "open_run": [
+    103274,
+    1895,
+    42
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:2",
+   "K": 200,
+   "onset": 12058,
+   "open_run": [
+    12060,
+    1895,
+    42
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:3",
+   "K": 200,
+   "onset": 81552,
+   "open_run": [
+    81554,
+    1895,
+    48
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:4",
+   "K": 200,
+   "onset": 39698,
+   "open_run": [
+    39700,
+    1895,
+    46
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:5",
+   "K": 200,
+   "onset": 59338,
+   "open_run": [
+    59340,
+    1895,
+    55
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:6",
+   "K": 200,
+   "onset": 108137,
+   "open_run": [
+    108139,
+    1895,
+    43
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "random:K200:7",
+   "K": 200,
+   "onset": 91224,
+   "open_run": [
+    91226,
+    1895,
+    48
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  },
+  {
+   "label": "empty",
+   "K": 10,
+   "onset": 9976,
+   "open_run": [
+    9978,
+    1895,
+    49
+   ],
+   "n_aborted_3": 0,
+   "n_aborted_5": 0,
+   "n_aborted_10": 0,
+   "longest_periods": 0,
+   "steps_in_aborted": 0,
+   "t_over_T": [],
+   "break_depths": [],
+   "runs": []
+  }
+ ]
+}

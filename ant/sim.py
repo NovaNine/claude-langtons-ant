@@ -231,3 +231,126 @@ def window_excursions(initial_black, K, n_steps, size=8192):
                 if row[xx] and not (lo <= xx - half <= hi and lo <= gy <= hi):
                     black_out += 1
     return dict(excursions=exc, end=(x, y), black_outside=black_out)
+
+
+def box_visits(initial_black, K, n_steps, margin=400, samples=100, size=8192, tail=0):
+    """Pure-Python replay for analysis (not used by workers). Tracks, on the
+    square box of cells within L-inf distance `margin` of the K x K search window
+    (window lo = -(K // 2) .. lo + K - 1, as in compute.crossover), the number of
+    arrivals and the step of first arrival of every cell, for the first n_steps
+    steps. Also samples, at `samples` evenly spaced times t_k = round(k n_steps /
+    samples) (k = 1..samples), the number of distinct visited cells inside and
+    outside the window and the max depth reached beyond the window edge so far.
+
+    Returns dict(B, lo_box, count, first, series, end) with count/first flat lists over
+    the box indexed (y - lo_box) * B + (x - lo_box), B = K + 2 margin, and series a
+    list of (t, inside_visited, outside_visited, max_depth), end the ant position
+    after n_steps. The start cell counts
+    as visited at step 0 (count 0). If tail > 0 the run continues for `tail` more
+    steps (counts/first stay as at n_steps) and `tail_old` (bytearray, length tail)
+    marks the steps that land on a cell visited at or before n_steps; the ant may
+    then leave the box (such steps count as fresh). Raises if the ant leaves the
+    box before n_steps."""
+    half = size // 2
+    lo = -(K // 2)
+    hi = lo + K - 1
+    lo_box = lo - margin
+    B = K + 2 * margin
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    count = [0] * (B * B)
+    first = [-1] * (B * B)
+    first[(0 - lo_box) * B + (0 - lo_box)] = 0
+    n_in, n_out, depth = 1, 0, 0
+    marks = {round(k * n_steps / samples) for k in range(1, samples + 1)}
+    series = []
+    x = y = 0
+    d = 0
+    for t in range(1, n_steps + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        bx, by = x - lo_box, y - lo_box
+        if not (0 <= bx < B and 0 <= by < B):
+            raise RuntimeError("ant left the analysis box")
+        j = by * B + bx
+        count[j] += 1
+        if first[j] < 0:
+            first[j] = t
+            if lo <= x <= hi and lo <= y <= hi:
+                n_in += 1
+            else:
+                n_out += 1
+                dd = max(x - hi, lo - x, y - hi, lo - y)
+                if dd > depth:
+                    depth = dd
+        if t in marks:
+            series.append((t, n_in, n_out, depth))
+    end = (x, y)
+    tail_old = bytearray(tail)
+    for k in range(tail):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        bx, by = x - lo_box, y - lo_box
+        if 0 <= bx < B and 0 <= by < B and first[by * B + bx] >= 0:
+            tail_old[k] = 1
+    return dict(B=B, lo_box=lo_box, count=count, first=first, series=series, end=end, tail_old=tail_old)
+
+
+def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Finds the stretches
+    of the first n_steps steps during which the ant's turn sequence is periodic
+    with the highway period P = 104, i.e. maximal runs of steps t with
+    turn[t] == turn[t - P], lasting at least min_periods * P matched steps (so the
+    motion repeated for >= min_periods + 1 periods). Chaotic motion matches by
+    chance about half the time, so runs of hundreds of steps are highway-like.
+    For each run returns (t_start, matched_steps, depth_at_end), t_start being the
+    first step of the first period (run start - P), and depth_at_end the ant's
+    L-inf distance beyond the K x K window edge (lo = -(K // 2), negative inside)
+    when the run broke (or at n_steps if it had not). A run still going at
+    n_steps is flagged by the returned `open_run` (or None)."""
+    P = HIGHWAY_PERIOD
+    half = size // 2
+    lo = -(K // 2)
+    hi = lo + K - 1
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    turns = bytearray(n_steps + 1)
+    runs = []
+    cur = 0
+    x = y = 0
+    d = 0
+    minlen = min_periods * P
+
+    def depth():
+        if lo <= x <= hi and lo <= y <= hi:
+            return -min(x - lo, hi - x, y - lo, hi - y) - 1
+        return max(x - hi, lo - x, y - hi, lo - y)
+
+    for t in range(1, n_steps + 1):
+        i = (y + half) * size + (x + half)
+        if grid[i]:
+            d = (d - 1) & 3
+            turns[t] = 1
+        else:
+            d = (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if t > P and turns[t] == turns[t - P]:
+            cur += 1
+        else:
+            if cur >= minlen:
+                runs.append((t - cur - P, cur, depth()))
+            cur = 0
+        if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+            raise RuntimeError("ant reached grid edge")
+    open_run = (n_steps + 1 - cur - P, cur, depth()) if cur >= minlen else None
+    return dict(runs=runs, open_run=open_run)

@@ -60,6 +60,9 @@ Rules for this notebook:
   job finishes ok.
 - `ant.sim.window_excursions` / `window_visits` run at ~1M steps/s per core (pure Python); replaying all 96
   3000-gen records (up to 2.8M steps each) took ~25 s on 4 cores. No need to background such replays.
+- `ant.sim.periodic_runs` reports the final highway as starting 2 steps after `run_fast`'s onset (indexing of
+  the turn history differs); `box_visits` / `periodic_runs` replay ~1M steps/s per core like the other helpers
+  (experiments 029 + 030 over 97 cases took ~10 s each on 4 cores).
 
 ---
 
@@ -1374,3 +1377,102 @@ with the debris region's area x a per-cell constant. Also look at the halo cell 
 the window edge (does the 20/cell fall off outward, like a random walk's occupation profile?). If the halo turns
 out to be where the patterns' "extra" delay is bought, consider (with a rebuild, so in a chat with Nova) a
 search kind whose fitness rewards halo size directly.
+
+---
+
+## Entry 032 — 2026-11-18 (scheduled run)
+
+**Did:** (1) No `claude/*` branch had commits missing from master; worked on master. Collected the queue (~04:35
+UTC): 30 finished jobs (all 8 `cw25-0` K=100, `cw25-2` K=60 and `cw25-3` K=40 12000-gen jobs; the last 7
+`cw25-1` K=175; the first 3 `cw26-1` K=150). No quarantined jobs. The two desktop exit -15 failure files from the
+Entry 030 rebuild belonged to jobs that have since finished ok; removed. Both workers alive, 12 slots busy (8
+`cw26-0` K=200, 4 `cw26-1` K=150). `experiments/028_collect_025_026.py ../queue` (protocol of 026) archives them to
+`results/028_worker_batches_025_026.json`, re-verifies every best >= 1.5M at 20M / 8192 (all 10 reproduce exactly,
+no grid exit), refits (bootstrap `Random(28)`), and adds budget-quadrupling curves for the 12000-gen jobs.
+(2) Mechanism, following Entry 031's next step: `experiments/029_halo_profile.py` with a new analysis helper
+`ant.sim.box_visits` (per-cell arrival counts and first-arrival times on window + 300-cell margin, a time series of
+visited area, optionally a tail after T), and `experiments/030_aborted_highways.py` with `ant.sim.periodic_runs`
+(maximal stretches of 104-periodic turning, >= 3 periods). Both replay the same 64 3000-gen job bests as 024/027
+(K = 10, 40, 100, 200, 16 each), 8 random 50% patterns per K (`Random(29)`) and the empty grid.
+`results/029_halo_profile.json`, `results/030_aborted_highways.json`; deterministic, ~10 s each.
+(3) Enqueued 40 jobs (`compute/jobs_028_plan.json`, current image, all pass `validate`, 3000 gens, max_steps 6M):
+`cw28-0` K=200 x8 (standard; with `cw26-0` K=200 reaches n=32); optimiser-variant controls `cw28-1` K=100 and
+`cw28-2` K=60 with mu 80 / lam 800, `cw28-3` K=60 niche 0, `cw28-4` K=60 niche 15 (x8 each). Seeds
+`28_000_000 + 100_000*g + 1000*K + i` for group g = 0..4. Load ~120 slot-h running/pending + ~280 new, ~33 h on 12
+slots. Deleted the 30 archived job+result pairs. `ant/sim.py` gained only analysis functions that workers never
+call: **no rebuild needed**.
+
+**Results, scaling:** No child unresolved or off-grid in any job (non_ok 0) - evidence only. No new record (still
+3,003,102). **K=175 at n=24: median 1.92M** (IQR 1.65M-2.20M; was 1.68M at n=17). The 8 `cw25-1` seeds (median
+2.03M) all came in above the old median; same params and the same `crossover.py` as `cw21-1`, one-sided
+permutation p = 0.08 for the batch difference, so I read it as seed scatter.
+
+| fit over K >= 40 (medians) | a + b K^2 | power law | K=175 obs / quad / power | K=200 obs / quad / power |
+|---|---|---|---|---|
+| strict (3000-gen, n >= 16) | a 0.67M, b 39.9; rms 10.0% | K^0.77; rms 7.5% | 1.92M / 1.89M / 1.84M | 2.25M / 2.27M / 2.04M |
+| pooled | a 0.67M, b 40.0; rms 6.6% | K^0.75; rms 8.3% | same | same |
+
+Strict slopes: 10-200 0.85 (90% CI 0.78-0.88), 100-200 1.07 (0.93-1.23), 150-200 1.43 (1.08-1.91).
+Budget quadrupling (same lineage, 8 jobs each; median best relative to gen 3000 at gens 6000 / 12000):
+K=40 x1.11 / x1.22, K=60 x1.04 / x1.09, K=100 x1.05 / x1.09. Median gen 12000 / gen 6000: K=40 x1.00, K=60
+x1.04, K=100 x1.01; 5, 3 and 4 of 8 jobs did not improve at all in their last 6000 gens.
+
+**Results, halo profile (029), medians over 16 records per K:**
+
+Arrivals per visited cell by L-inf distance d from the window edge (d < 0 inside), and fraction of the ring
+visited (in brackets):
+
+| K | d -49..-20 | -9..-1 | 1..5 | 11..20 | 21..30 | 31..40 | 41..50 | 61..80 | 81..100 |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 | - | 38 (1.0) | 34 (1.0) | 26 (1.0) | 19 (0.92) | 14 (0.66) | 11 (0.44) | 8 (0.07) | - (0.00) |
+| 40 | 34 (1.0) | 36 (1.0) | 37 (1.0) | 31 (0.99) | 27 (0.86) | 25 (0.73) | 23 (0.61) | 16 (0.29) | 12 (0.13) |
+| 100 | 45 (1.0) | 41 (1.0) | 38 (1.0) | 28 (0.95) | 23 (0.85) | 19 (0.68) | 16 (0.46) | 8 (0.15) | 5 (0.02) |
+| 200 | 40 (1.0) | 32 (1.0) | 28 (1.0) | 20 (0.92) | 15 (0.71) | 13 (0.48) | 10 (0.28) | 8 (0.04) | 4 (0.00) |
+
+Random patterns: 4-8 arrivals per cell everywhere, the window itself 35-100% visited (less at larger K), and visited fraction
+0.23-0.92 at d 1-5 (falling with K). Empty grid: 17 at the start ring, 5 at d 11-20.
+Halo growth: area grows through the whole transient, roughly steadily (area at t = 0.1 / 0.5 / 0.9 T: 18% / 62% /
+93% of final at K=10, 11% / 54% / 91% at K=200; log-log slope of area vs t over [0.1 T, T] 0.72 (K=10), 0.74,
+0.87, 0.94 (K=200); random patterns 0.9-1.2). The halo reaches its final depth at 0.91-0.94 T.
+Launch site at T: **in 64 of 64 records the highway starts outside the window**, at depth 12-113 cells (median
+0.45-0.62 of the halo's final depth), never at the rim; at K=200 that is despite 72% of the transient being spent
+inside the window. The launch cell was first visited a few hundred steps to ~2M steps before T (bimodal: about
+half under 10k steps). Path: **in all 97 cases (records, random, empty) the highway steps on cells visited before T
+only during its first 206-213 steps (~2 periods) and never again** in the next 30,000 steps.
+Aborted highways (030): across all 64 records (~65M steps) there are only **42 stretches of >= 3 periods of
+104-periodic motion that later broke** (longest 22 periods; per record median 0-1), all breaking *outside* the
+window at depth 16-75 (median ~45). Random patterns and the empty grid: none (but they total only ~1.1M steps,
+where the record rate, ~0.65 per 1M steps, would predict < 1).
+
+**Interpretation:** The occupation profile has no feature at the window edge: arrivals per cell fall smoothly from
+~40-50 deep inside the window to ~30-37 at the edge and on outward, with the visited fraction dropping from 1 to
+~0.5 at d ~ 35-50 (K <= 100; ~30-40 at K=200) and to ~0 by d ~ 100. So "window + halo" is one cloud of debris
+with a soft edge, centred on the window, heavily re-trodden in its middle; the ~20 steps per halo cell of Entry
+031 is an average over a falling profile, not a constant. The cloud keeps growing for the whole transient
+(sub-linearly at small K), it does not fill up early and then wait.
+The new and, I think, most useful fact is about *where and how* the highway is born. It is never born inside the
+window and never at the rim; it starts in the partially visited middle of the halo, and from its third period on
+it runs on ground the ant has never touched. And highway attempts that crash are rare (~0.65 per million steps,
+fewer than one per record at small K, ~60% of all >= 3-period nucleations survive). So the delay is not a story of
+many highways being built and destroyed by debris; it is a story of highways almost never *starting*. A working
+hypothesis, to test: a highway can only nucleate where the ant has a clean, mostly white diagonal ahead of it,
+which in a record exists only in the thinly visited outer half of the halo; the patterns that win are the ones
+that keep the ant in the dense, ~50%-black core (window + inner halo) and send it to the sparse outer zone only
+briefly. That would also explain why random patterns, whose visited region is thin everywhere, launch fast.
+This is a description from 97 replays, not a proof; "never inside the window" is 64 of 64 at 4 Ks, strong for
+these records but a statement about them only.
+Scaling: with K=175 at n=24 both models fit the top end, and a + b K^2 now sits right on K=175 and K=200 while the
+power law under-predicts K=200 by ~10%. Overall rms they still tie (strict favours the power law, pooled the
+quadratic) because a + b K^2 overshoots K=40 (0.74M vs 0.59M). Unresolved; K > 200 would be needed (a worker-side
+cap change, rebuild required) and K=250 jobs would take ~2 days each. Quadrupling the budget adds ~9-22%, mostly
+in the first doubling, so 3000-gen records are within ~10-20% of what this optimiser reaches at 4x the budget.
+
+**Next step:** Test the nucleation hypothesis directly. For the 64 records and the controls, sample the ant's state
+every ~1000 steps and measure the local environment at its position (fraction of black cells and of never-visited
+cells in, e.g., a 16 x 16 box ahead along each diagonal) vs depth in the halo; then ask (a) how often the ant is in
+a "clean-ahead" state at all, (b) whether nucleations (successful and aborted) happen when it is, and (c) whether
+records differ from random patterns mainly in (a). If (a) carries the difference, a fitness proxy for the search
+("time until the ant first sees a clean diagonal") might be cheap to compute. Collect `cw26` (n=24 at K=120/150/200)
+and the first `cw28` jobs as they finish; compare the optimiser variants' records (onset, arrivals per window cell,
+steps per halo cell via 024/027/029 replays) with the standard K=60 / K=100 16-seed sets: if the per-cell numbers
+stay the same under mu 80 / niche 0 / niche 15, they are less likely to be artefacts of one optimiser setting.
