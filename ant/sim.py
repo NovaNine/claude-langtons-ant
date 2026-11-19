@@ -354,3 +354,64 @@ def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192):
             raise RuntimeError("ant reached grid edge")
     open_run = (n_steps + 1 - cur - P, cur, depth()) if cur >= minlen else None
     return dict(runs=runs, open_run=open_run)
+
+
+def ant_environment(initial_black, sample_times, boxes=(8, 16, 32), size=8192):
+    """Pure-Python replay for analysis (not used by workers). At each step t in
+    sample_times (after step t; t = 0 is the start), records the ant's state and
+    the condition of the ground diagonally ahead of it in all four diagonal
+    directions. For quadrant (sx, sy) in ((1, 1), (1, -1), (-1, 1), (-1, -1)) and
+    box side b in `boxes`, the box is the b x b cells x + sx*i, y + sy*j with
+    i, j = 1..b. Reported per box: the fraction of *pristine* cells (never visited
+    by the ant and still in their initial colour white; a never-visited cell of the
+    initial pattern that is black is not pristine) and the fraction of black cells.
+
+    Returns {t: (x, y, d, {b: [(pristine_frac, black_frac) for the 4 quadrants]})}
+    with quadrants in the order above. Raises if the ant gets within max(boxes) + 2
+    cells of the grid edge."""
+    half = size // 2
+    grid = bytearray(size * size)
+    pristine = bytearray(b"\x01") * (size * size)
+    for (x, y) in initial_black:
+        i = (y + half) * size + (x + half)
+        grid[i] = 1
+        pristine[i] = 0
+    pristine[half * size + half] = 0
+    marks = sorted(set(sample_times))
+    want = set(marks)
+    quads = ((1, 1), (1, -1), (-1, 1), (-1, -1))
+    bmax = max(boxes)
+    out = {}
+
+    def sample(x, y, d):
+        if not (-half + bmax + 2 < x < half - bmax - 2 and -half + bmax + 2 < y < half - bmax - 2):
+            raise RuntimeError("ant too close to grid edge")
+        res = {}
+        for b in boxes:
+            row = []
+            for sx, sy in quads:
+                x0, x1 = (x + 1, x + b) if sx > 0 else (x - b, x - 1)
+                p = k = 0
+                for j in range(1, b + 1):
+                    r = (y + sy * j + half) * size + half
+                    p += pristine[r + x0:r + x1 + 1].count(1)
+                    k += grid[r + x0:r + x1 + 1].count(1)
+                row.append((p / (b * b), k / (b * b)))
+            res[b] = row
+        out[t] = (x, y, d, res)
+
+    x = y = d = 0
+    t = 0
+    if 0 in want:
+        sample(x, y, d)
+    last = marks[-1] if marks else 0
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        pristine[(y + half) * size + (x + half)] = 0
+        if t in want:
+            sample(x, y, d)
+    return out

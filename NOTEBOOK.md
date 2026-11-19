@@ -63,6 +63,9 @@ Rules for this notebook:
 - `ant.sim.periodic_runs` reports the final highway as starting 2 steps after `run_fast`'s onset (indexing of
   the turn history differs); `box_visits` / `periodic_runs` replay ~1M steps/s per core like the other helpers
   (experiments 029 + 030 over 97 cases took ~10 s each on 4 cores).
+- From `cw28` on, batches mix optimiser variants (mu/lam/niche) at the same K and gens: collectors must group by
+  (K, gens, mu, lam, niche) or variant runs leak into the standard fits (experiment 031 does this). Older archived
+  entries have no `hours_last_segment`; use `.get`.
 
 ---
 
@@ -1476,3 +1479,96 @@ records differ from random patterns mainly in (a). If (a) carries the difference
 and the first `cw28` jobs as they finish; compare the optimiser variants' records (onset, arrivals per window cell,
 steps per halo cell via 024/027/029 replays) with the standard K=60 / K=100 16-seed sets: if the per-cell numbers
 stay the same under mu 80 / niche 0 / niche 15, they are less likely to be artefacts of one optimiser setting.
+
+---
+
+## Entry 033 — 2026-11-19 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:36 UTC): 29 finished jobs (all 8 `cw26-0` K=200, the last 5 `cw26-1` K=150, all 8
+`cw26-2` K=120, 2 `cw28-0` K=200, 6 `cw28-1` K=100 mu 80 / lam 800). No quarantined jobs, no `failures/`. Both
+workers alive, 12 slots busy (6 `cw28-0` K=200, 2 `cw28-1`, 4 `cw28-2` K=60 mu 80). `experiments/031_collect_026_028.py
+../queue` archives them to `results/031_worker_batches_026_028.json`, re-verifies every best >= 1.5M at 20M / 8192
+(all 19 reproduce exactly, no grid exit), refits (bootstrap `Random(31)`) and compares optimiser variants with the
+standard runs; it groups by variant (new practical lesson). (2) Mechanism, Entry 032's next step:
+`experiments/032_nucleation_environment.py` with a new analysis helper `ant.sim.ant_environment` (at given times:
+the ant's state and, for each of the four diagonal quadrants ahead of it, the fraction of *pristine* cells, i.e.
+never visited and white, and of black cells, in boxes of side 8 / 16 / 32). Same 97 cases as 029/030 (64 records at
+K = 10/40/100/200, 32 random 50% patterns, `Random(29)`, the empty grid), sampled every 500 steps over [0, T) and
+at every nucleation found by 030 (42 aborted >= 3-period runs and every final highway; the highway's own quadrant
+from its displacement over 3 periods). "Clean state": best quadrant's box-16 pristine fraction >= 0.75.
+`results/032_nucleation_environment.json`, deterministic, ~12 s. (3) `experiments/033_variant_anatomy.py`: replays
+the K=100 mu-80 records and the standard K=100 3000- and 6000-gen records with `window_visits` (arrivals per window
+cell, steps outside). `results/033_variant_anatomy.json`. (4) Enqueued 32 jobs (`compute/jobs_031_plan.json`, all
+pass `validate`, 3000 gens, max_steps 6M): `cw31-0` K=200 mu 80 / lam 800 x4 (expect ~25-30 h on the desktop, ~45 h on
+azuriel; within the 7-day timeout), `cw31-1` K=150 mu80 x8, `cw31-2` K=30 mu80 x8, `cw31-3` K=10 mu80 x8, `cw31-4`
+K=100 mu 160 / lam 1600 x4. Seeds `31_000_000 + 100_000*g + 1000*K + i`. Load ~360 new + ~150 running/pending
+slot-h (20 `cw28` K=60 jobs still unclaimed), ~1.5-2 days on 12 slots. Deleted the 29 archived job+result pairs.
+`ant/sim.py` gained only an analysis function that workers never call: **no rebuild needed**.
+
+**Results, scaling:** No child unresolved or off-grid in any job (non_ok 0) - evidence only. No new record (still
+3,003,102; best new K=200 3000-gen 2,563,319). Standard 3000-gen medians: K=120 1.27M (n=24), K=150 1.51M (n=24),
+K=200 2.23M (n=26). Strict slopes: 10-200 0.84 (90% CI 0.78-0.88), 100-200 1.07 (0.94-1.22), 150-200 1.37
+(1.07-1.58). Over K >= 40, a + b K^2 (a 0.67M, b 39.5) vs power law K^0.77: rms 9.9% vs 7.5% strict, 6.5% vs 8.1%
+pooled. Unchanged: still a tie; they differ beyond the data (K=250: 3.1M vs 2.4M).
+
+**Results, optimiser variant (first data):** K=100, mu 80 / lam 800 (2x evals per generation), 3000 gens, n=6 of 8:
+**median 1.40M** (1.19M-1.76M) vs **1.06M** for the 16 standard runs (P(variant > standard) = 0.90 by pair
+counting) and **1.24M** for the 8 standard 6000-gen runs, which use the same number of evals. So at equal evals a
+twice-larger population beat twice the generations (x1.13 at the median), and against the standard 3000-gen budget
+it gave x1.33 where doubling the generations gave x1.05-1.06. Anatomy (033, medians): standard 3000-gen 42.4 arrivals
+per window cell, 0.64M outside; 6000-gen 47.3 / 0.81M; mu 80 49.7 / 0.96M. ~6.8 h per mu-80 K=100 job (desktop).
+
+**Results, nucleation environment (032):** pooled per kind and K (records: 16 per K; random: 8 per K).
+
+| case | clean share of time | nucleations (final + aborted) | in clean state | per 1M clean steps | per clean episode | own-quadrant b16 pristine at final nucl. (median, min) | its percentile among the case's samples |
+|---|---|---|---|---|---|---|---|
+| record K=10 | 0.40 | 16 + 2 | 18 | 13.9 | 0.015 | 0.95, 0.91 | 0.79 |
+| record K=40 | 0.28 | 16 + 10 | 26 | 9.5 | 0.009 | 0.94, 0.91 | 0.86 |
+| record K=100 | 0.20 | 16 + 13 | 29 | 8.8 | 0.008 | 0.93, 0.89 | 0.89 |
+| record K=200 | 0.11 | 16 + 17 | 33 | 8.1 | 0.007 | 0.93, 0.79 | 0.93 |
+| random K=10 | 0.81 | 8 + 0 | 8 | 143 | 0.31 | 0.95, 0.93 | 0.45 |
+| random K=40 | 0.68 | 8 + 0 | 8 | 136 | 0.20 | 0.97, 0.91 | 0.72 |
+| random K=100 | 0.34 | 8 + 0 | 8 | 78 | 0.07 | 0.98, 0.91 | 0.85 |
+| random K=200 | 0.15 | 8 + 0 | 8 | 83 | 0.07 | 0.94, 0.93 | 0.92 |
+| empty grid | 0.95 | 1 + 0 | 1 | 105 | 0.5 | 0.96 | 0.30 |
+
+Aborted nucleations: own-quadrant b16 pristine median 0.90-0.93 (min 0.58, one K=100 case; its best quadrant was
+still >= 0.75). With box 32 the aborted runs look clearly dirtier than the final ones (own-quadrant pristine median
+0.67-0.75 vs 0.98), i.e. debris 16-32 cells down the diagonal is what kills them. Mean pristine over all four box-32
+quadrants at clean samples: records 0.52-0.61, random 0.64-0.90; at the nucleations themselves about the same as at
+each kind's ordinary clean samples. Records' clean samples sit in the halo (median depth 18-40 beyond the window
+edge), random patterns' at the window edge (-0.5..3.5).
+
+**Interpretation:** Part (b) of Entry 032's hypothesis holds strongly: **all 139 nucleations, successful and aborted,
+in records, random patterns and the empty grid, happened with clean diagonal ground ahead** (none in the ~55M
+non-clean steps), and the final highways leave along a quadrant that is at least 79% (median 93-98%) pristine in the nearest 16 x 16
+cells; aborted ones are the attempts whose diagonal had debris 16-32 cells out. But part (c) is wrong as stated:
+records do not mainly *withhold* clean ground. At K=200 records are in a clean state 11% of the time against 15% for
+random patterns; the difference is that a record's clean time is **~10x less productive** (8-14 nucleations per 1M
+clean steps against 78-143 for random patterns and ~105 for the empty grid). Writing the nucleation rate as
+(clean share) x (rate per clean step), the second factor carries ~10x and the first 1.3-2x. A useful benchmark: on
+clean ground the empty-grid and random-pattern ant nucleates about once per ~10k clean steps, which is the empty
+grid's own transient; records push that to ~1 per 100k. So the records' trick is not hiding the fresh ground but
+spoiling the clean episodes: the ant reaches clean ground, but those episodes are short and, I'd guess, it is
+pulled back into debris before its local motion organises into a highway (clean episodes are 1-2 samples, i.e.
+<~1000 steps, at the 500-step resolution here; finer timing is needed to say this properly). The "surroundings"
+measure differs only modestly (0.52 vs 0.64 at K=200) and does not single out the nucleation moments, so it is not
+the explanation either. Caveats: random-pattern rates rest on 8 events per K (Poisson ~ +-35%), though a 10x gap is
+well outside that; "clean" is one coarse definition with 500-step sampling; 97 replays, description not proof.
+On the optimiser: the first variant data undercut Entry 032's "3000-gen records are within ~10-20% of this
+optimiser's ceiling": that held for more generations, but a larger population lifts K=100 by a third at equal
+evals to the 6000-gen runs. The per-cell anatomy shifts the same way as in Entries 029/031: the extra delay goes
+mostly into the outside phase (+50%), arrivals per window cell rise 17% (42 -> 50). So "~40 arrivals per cell" is
+softer than it looked (n=6, one variant), and the delay-vs-K curve is a property of the mu 40 setting. If mu 80 helps
+large K more than small K, the slope steepens; the `cw28-2` (K=60) and `cw31` (K=10/30/150/200 mu 80, K=100 mu 160)
+jobs are queued to test this.
+
+**Next step:** (1) Collect `cw28` (K=200 standard to n=32; K=60 mu 80 / niche 0 / niche 15) and the first `cw31`.
+Build a mu-80 delay-vs-K curve at K = 10/30/60/100/150/(200) and compare its slope and its ratio to standard per K
+with the mu-40 curve; check whether mu 160 at K=100 keeps paying. (2) Mechanism: time-resolve the clean episodes
+step by step (not every 500 steps) for the same 97 cases: episode length distribution, what ends an episode (the ant
+turning back into visited ground: after how many steps, from which side), and the nucleation probability as a
+function of episode length. If records' episodes are cut short at a characteristic length below the ~10^3-10^4 steps
+a highway needs to organise, that is a mechanism; if episodes are as long as random ones but still barren, look at
+what differs inside them (e.g. the ant's motion during the episode, or the debris boundary behind it).

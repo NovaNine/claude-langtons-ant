@@ -1,0 +1,237 @@
+{
+ "summary": {
+  "K100_mu40_lam400_niche5_g3000": {
+   "n": 16,
+   "median_onset": 1055552.0,
+   "median_arrivals_per_cell": 42.36,
+   "median_outside": 636843.0,
+   "median_inside": 423599.5
+  },
+  "K100_mu40_lam400_niche5_g6000": {
+   "n": 8,
+   "median_onset": 1241185.0,
+   "median_arrivals_per_cell": 47.334999999999994,
+   "median_outside": 805864.5,
+   "median_inside": 473369.0
+  },
+  "K100_mu80_lam800_niche5_g3000": {
+   "n": 6,
+   "median_onset": 1400474.5,
+   "median_arrivals_per_cell": 49.7,
+   "median_outside": 955204.5,
+   "median_inside": 497010.0
+  }
+ },
+ "cases": [
+  {
+   "job_id": "cw28-1-K100-mu80-s03",
+   "K": 100,
+   "onset": 1756356,
+   "arrivals_per_cell": 53.12,
+   "outside": 1225194
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s08",
+   "K": 100,
+   "onset": 1741237,
+   "arrivals_per_cell": 54.19,
+   "outside": 1199372
+  },
+  {
+   "job_id": "cw28-1-K100-mu80-s06",
+   "K": 100,
+   "onset": 1607660,
+   "arrivals_per_cell": 53.74,
+   "outside": 1070275
+  },
+  {
+   "job_id": "cw17-1-K100-s05",
+   "K": 100,
+   "onset": 1591930,
+   "arrivals_per_cell": 57.11,
+   "outside": 1020878
+  },
+  {
+   "job_id": "cw28-1-K100-mu80-s01",
+   "K": 100,
+   "onset": 1562047,
+   "arrivals_per_cell": 49.68,
+   "outside": 1065210
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s04",
+   "K": 100,
+   "onset": 1455243,
+   "arrivals_per_cell": 48.23,
+   "outside": 972893
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s05",
+   "K": 100,
+   "onset": 1402508,
+   "arrivals_per_cell": 46.44,
+   "outside": 938120
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s06",
+   "K": 100,
+   "onset": 1340159,
+   "arrivals_per_cell": 43.64,
+   "outside": 903750
+  },
+  {
+   "job_id": "cw28-1-K100-mu80-s02",
+   "K": 100,
+   "onset": 1238902,
+   "arrivals_per_cell": 39.37,
+   "outside": 845199
+  },
+  {
+   "job_id": "cw17-1-K100-s09",
+   "K": 100,
+   "onset": 1207901,
+   "arrivals_per_cell": 45.89,
+   "outside": 748976
+  },
+  {
+   "job_id": "cw28-1-K100-mu80-s05",
+   "K": 100,
+   "onset": 1189763,
+   "arrivals_per_cell": 41.46,
+   "outside": 775121
+  },
+  {
+   "job_id": "cw17-1-K100-s16",
+   "K": 100,
+   "onset": 1175198,
+   "arrivals_per_cell": 42.02,
+   "outside": 754949
+  },
+  {
+   "job_id": "cw17-1-K100-s11",
+   "K": 100,
+   "onset": 1151210,
+   "arrivals_per_cell": 50.08,
+   "outside": 650437
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s01",
+   "K": 100,
+   "onset": 1142211,
+   "arrivals_per_cell": 51.32,
+   "outside": 629045
+  },
+  {
+   "job_id": "cw17-1-K100-s15",
+   "K": 100,
+   "onset": 1111450,
+   "arrivals_per_cell": 42.35,
+   "outside": 687986
+  },
+  {
+   "job_id": "cw17-1-K100-s13",
+   "K": 100,
+   "onset": 1106465,
+   "arrivals_per_cell": 44.37,
+   "outside": 662783
+  },
+  {
+   "job_id": "cw28-1-K100-mu80-s04",
+   "K": 100,
+   "onset": 1098749,
+   "arrivals_per_cell": 49.72,
+   "outside": 601566
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s03",
+   "K": 100,
+   "onset": 1094593,
+   "arrivals_per_cell": 48.26,
+   "outside": 612019
+  },
+  {
+   "job_id": "cw17-1-K100-s03",
+   "K": 100,
+   "onset": 1089359,
+   "arrivals_per_cell": 45.04,
+   "outside": 638911
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s02",
+   "K": 100,
+   "onset": 1078384,
+   "arrivals_per_cell": 37.04,
+   "outside": 707979
+  },
+  {
+   "job_id": "cw18-1-K100-g6000-s07",
+   "K": 100,
+   "onset": 1073593,
+   "arrivals_per_cell": 40.2,
+   "outside": 671568
+  },
+  {
+   "job_id": "cw17-1-K100-s02",
+   "K": 100,
+   "onset": 1058510,
+   "arrivals_per_cell": 42.37,
+   "outside": 634775
+  },
+  {
+   "job_id": "cw17-1-K100-s01",
+   "K": 100,
+   "onset": 1052594,
+   "arrivals_per_cell": 38.11,
+   "outside": 671522
+  },
+  {
+   "job_id": "cw17-1-K100-s08",
+   "K": 100,
+   "onset": 1008914,
+   "arrivals_per_cell": 42.99,
+   "outside": 578988
+  },
+  {
+   "job_id": "cw17-1-K100-s12",
+   "K": 100,
+   "onset": 948817,
+   "arrivals_per_cell": 37.71,
+   "outside": 571749
+  },
+  {
+   "job_id": "cw17-1-K100-s04",
+   "K": 100,
+   "onset": 920025,
+   "arrivals_per_cell": 44.63,
+   "outside": 473748
+  },
+  {
+   "job_id": "cw17-1-K100-s10",
+   "K": 100,
+   "onset": 880004,
+   "arrivals_per_cell": 39.77,
+   "outside": 482304
+  },
+  {
+   "job_id": "cw17-1-K100-s06",
+   "K": 100,
+   "onset": 856709,
+   "arrivals_per_cell": 36.25,
+   "outside": 494237
+  },
+  {
+   "job_id": "cw17-1-K100-s14",
+   "K": 100,
+   "onset": 849634,
+   "arrivals_per_cell": 37.14,
+   "outside": 478272
+  },
+  {
+   "job_id": "cw17-1-K100-s07",
+   "K": 100,
+   "onset": 825141,
+   "arrivals_per_cell": 41.56,
+   "outside": 409520
+  }
+ ]
+}
