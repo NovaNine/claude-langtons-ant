@@ -415,3 +415,66 @@ def ant_environment(initial_black, sample_times, boxes=(8, 16, 32), size=8192):
         if t in want:
             sample(x, y, d)
     return out
+
+
+def clean_timeline(initial_black, n_steps, every=10, box=16, size=2048):
+    """Pure-Python replay for analysis (not used by workers). Every `every` steps
+    (after step t, for t = 0, every, 2*every, ... <= n_steps) records the ant's
+    position, the *cleanest diagonal* ahead of it and the age of the ground it
+    stands on:
+
+      - best: the largest number of pristine cells (never visited and white, as in
+        `ant_environment`) among the four diagonal quadrant boxes of side `box`
+        ahead of the ant (0 .. box*box), and q: that quadrant's index in
+        ((1, 1), (1, -1), (-1, 1), (-1, -1));
+      - fv: the step at which the ant first stood on its current cell (0 for the
+        origin), so the cell predates time t0 iff fv < t0.
+
+    Returns dict(every, box, x, y, best, q, fv) with array('i') / bytes columns,
+    one entry per sample. Raises if the ant gets within box + 2 cells of the edge."""
+    from array import array
+    half = size // 2
+    grid = bytearray(size * size)
+    pristine = bytearray(b"\x01") * (size * size)
+    first = array("i", [-1]) * (size * size)
+    for (x, y) in initial_black:
+        i = (y + half) * size + (x + half)
+        grid[i] = 1
+        pristine[i] = 0
+    c = half * size + half
+    pristine[c] = 0
+    first[c] = 0
+    xs, ys, best, qs, fvs = array("i"), array("i"), array("i"), bytearray(), array("i")
+    lim = half - box - 3
+
+    def sample(x, y, i):
+        if not (-lim < x < lim and -lim < y < lim):
+            raise RuntimeError("ant too close to grid edge")
+        bq, bv = 0, -1
+        for qi, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+            a = x + half + 1 if sx > 0 else x + half - box
+            p = 0
+            for j in range(1, box + 1):
+                r = (y + sy * j + half) * size + a
+                p += pristine[r:r + box].count(1)
+            if p > bv:
+                bq, bv = qi, p
+        xs.append(x); ys.append(y); best.append(bv); qs.append(bq); fvs.append(first[i])
+
+    x = y = d = 0
+    sample(0, 0, c)
+    nxt = every
+    for t in range(1, n_steps + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        i = (y + half) * size + (x + half)
+        if first[i] < 0:
+            first[i] = t
+            pristine[i] = 0
+        if t == nxt:
+            sample(x, y, i)
+            nxt += every
+    return dict(every=every, box=box, x=xs, y=ys, best=best, q=bytes(qs), fv=fvs)

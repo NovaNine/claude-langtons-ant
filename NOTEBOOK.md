@@ -66,6 +66,10 @@ Rules for this notebook:
 - From `cw28` on, batches mix optimiser variants (mu/lam/niche) at the same K and gens: collectors must group by
   (K, gens, mu, lam, niche) or variant runs leak into the standard fits (experiment 031 does this). Older archived
   entries have no `hours_last_segment`; use `.get`.
+- Episode/interval statistics from replays that run past T (e.g. `T + TAIL` to see the highway start): clip time
+  accounting at T, or the final, highway-carrying episode inflates "share of time" above 1 for short-T cases
+  (first pass of experiment 035, random K=10 and the empty grid). `ant.sim.clean_timeline` (sample every 10 steps)
+  replays all 97 standard cases (~66M steps) in a few minutes on 4 cores.
 
 ---
 
@@ -1572,3 +1576,105 @@ turning back into visited ground: after how many steps, from which side), and th
 function of episode length. If records' episodes are cut short at a characteristic length below the ~10^3-10^4 steps
 a highway needs to organise, that is a mechanism; if episodes are as long as random ones but still barren, look at
 what differs inside them (e.g. the ant's motion during the episode, or the debris boundary behind it).
+
+---
+
+## Entry 034 — 2026-11-20 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (this session's branch held only Entries 032-033,
+already on master); worked on master and pushed there.
+(1) Collected the queue (~04:35 UTC): 39 finished jobs, all `ok`: the last 6 `cw28-0` K=200 (standard, n -> 32),
+the last 2 `cw28-1` K=100 mu 80 / lam 800, all 8 `cw28-2` K=60 mu 80, all 8 `cw28-3` K=60 niche 0, all 8 `cw28-4`
+K=60 niche 15, 5 `cw31-1` K=150 mu 80, 2 `cw31-2` K=30 mu 80. No quarantined jobs, no `failures/`. Both workers
+alive, 12 slots busy (4 `cw31-0` K=200 mu 80 at gen 1310-1860, 3 K=150 mu 80, 5 K=30 mu 80). `experiments/034_collect_028_031.py
+../queue` (031's protocol and helpers) archives them to `results/034_worker_batches_028_031.json`, re-verifies every
+best >= 1.5M at 20M / 8192 (all 13 reproduce exactly, no grid exit), refits (bootstrap `Random(34)`), compares
+variants with the standard runs and builds a first mu-80 delay-vs-K curve.
+(2) Mechanism, Entry 033's next step (2): `experiments/035_clean_episodes.py` with a new analysis helper
+`ant.sim.clean_timeline` (every 10 steps: ant position, cleanest box-16 diagonal quadrant's pristine count, first-visit
+time of the ant's cell). Same 97 cases as 029/030/032, replayed to T + 3000. Clean = cleanest quadrant >= 75% pristine
+(032's definition); episode = maximal run of clean samples, now at 10-step instead of 500-step resolution. Per episode:
+length, depth, reach, share of samples on fresh ground, and which 030 nucleations fall in it. `results/035_clean_episodes.json`,
+deterministic. (A first pass mis-counted time after T; fixed before using it, see practical lessons. A
+"steps until back on old ground" measure was uninformative, a median of 1 sample, because a clean ant sits on
+the debris edge; I dropped it.)
+(3) Enqueued 36 jobs (`compute/jobs_034_plan.json`, all pass `validate`, 3000 gens, mu 80 / lam 800 / niche 5, max_steps
+6M): `cw34-0` K=200 x4 (n -> 8), `cw34-1` K=100 x8 (n -> 16), `cw34-2` K=60 x8 (n -> 16), `cw34-3` K=80 x8, `cw34-4`
+K=40 x8. Seeds `34_000_000 + 100_000*g + 1000*K + i`. Load ~290 new + ~160 slot-h running/pending (13 `cw31` jobs
+still unclaimed: K=30 s08, K=10 x8, K=100 mu 160 x4), ~37 h on 12 slots. Deleted the 39 archived job+result pairs.
+`ant/sim.py` gained only an analysis function that workers never call: **no rebuild needed**.
+
+**Results, scaling and optimiser variants:** No child unresolved or off-grid in any job (non_ok 0), which is evidence,
+not proof. No new record (still 3,003,102; best new K=200 standard 2,705,546). **K=200 standard at n=32: median 2.27M**
+(IQR 2.03M-2.52M). Strict slopes: 10-200 0.85 (90% CI 0.78-0.88), 100-200 1.09 (0.97-1.24), 150-200 1.43 (1.18-1.67).
+Over K >= 40, a + b K^2 (a 0.66M, b 40.3) rms 9.7% vs power law K^0.78 rms 7.8%; at K=200 the quadratic predicts
+2.276M against 2.273M observed, the power law 2.04M. Still a tie overall.
+
+| K | variant | n | median | range | standard median (n) | ratio | P(variant > standard) | h/job |
+|---|---|---|---|---|---|---|---|---|
+| 30 | mu 80 / lam 800 | 2 | 484k | 443k-524k | 466k (16) | 1.04 | 0.56 | 2.0 |
+| 60 | mu 80 / lam 800 | 8 | 898k | 756k-**1.73M** | 854k (16) | 1.05 | 0.67 | 3.8 |
+| 100 | mu 80 / lam 800 | 8 | 1.48M | 1.10M-1.84M | 1.06M (16) | **1.40** | 0.91 | 6.9 |
+| 150 | mu 80 / lam 800 | 5 | 1.94M | 1.64M-2.28M | 1.51M (24) | **1.29** | 0.91 | 13.5 |
+| 60 | niche 0 | 8 | 648k | 562k-781k | 854k (16) | 0.76 | 0.24 | 1.9 |
+| 60 | niche 15 | 8 | 702k | 509k-842k | 854k (16) | 0.82 | 0.24 | 1.7 |
+
+The K=60 mu-80 maximum, 1,726,418 (`cw28-2-K60-mu80-s04`), is far above every earlier K=60 result (max 1.21M in
+16 standard + 8 6000-gen + 8 12000-gen runs) and above the K=100 standard median; verified at 20M / 8192. mu-80
+log-log slope over K = 60/100/150: 0.85 (90% CI 0.44-1.03) vs 0.61 (0.53-0.79) for the standard runs at the same Ks;
+difference 0.24 (CI -0.22 to 0.46).
+
+**Results, clean episodes (035):** pooled per kind and K (records 16 per K, random 8 per K). Barren = an episode that
+does not contain the final highway.
+
+| case | clean share | barren episodes per 1M steps | barren length median / q90 / q99 | episodes >= 1000 steps per 1M | of those reaching 500 / 1000 / 1500 steps: share that is the final highway | aborted nucleations |
+|---|---|---|---|---|---|---|
+| record K=10 | 0.40 | 3,204 | 50 / 340 / 850 | 25 | 0.03 / 0.20 / 0.44 | 2 |
+| record K=40 | 0.28 | 2,356 | 50 / 320 / 800 | 14 | 0.02 / 0.12 / 0.41 | 10 |
+| record K=100 | 0.19 | 1,787 | 40 / 300 / 740 | 7.2 | 0.02 / 0.13 / 0.53 | 13 |
+| record K=200 | 0.11 | 1,122 | 40 / 270 / 710 | 3.7 | 0.01 / 0.12 / 0.53 | 17 |
+| random K=10 | 0.79 | 3,165 | 100 / 590 / 2,300 | 218 | 0.24 / 0.53 / 0.62 | 0 |
+| random K=40 | 0.67 | 4,091 | 60 / 400 / 960 | 127 | 0.23 / 0.73 / 0.89 | 0 |
+| random K=100 | 0.32 | 2,766 | 40 / 310 / 660 | 33 | 0.22 / 0.80 / 1.00 | 0 |
+| random K=200 | 0.16 | 1,436 | 40 / 300 / 750 | 14 | 0.20 / 0.89 / 1.00 | 0 |
+| empty grid | 0.91 | 2,606 | 140 / 740 / 2,820 | 301 | 0.20 / 0.33 / 0.50 | 0 |
+
+No nucleation (final or aborted, all 139) happened in an episode shorter than 160 steps, and only one under 500: aborted
+ones sit in episodes of 530-3000 steps (median 950-1180), final highways in episodes >= 3000 steps (all of them, as
+expected, since the highway stays clean). In barren episodes the ant moves little (median reach 4 cells, q90 14-18 in
+both kinds) and records' barren episodes are spent entirely on old ground (median fresh share 0; random 0.08-0.46).
+Records' barren episodes start in the halo (median depth 15-40), random patterns' at the window edge (-6..8).
+
+**Interpretation:** Entry 033 guessed that records cut their clean episodes short. **At the scale of typical episodes
+they do not**: at K = 100-200 the barren-episode length distribution of records is the same as that of random patterns
+(median 40, q90 ~300, q99 ~700 steps), and the rate of episodes per step is similar. The difference appears only in the
+tail, at lengths of ~500-2000 steps, which is exactly the time a nascent highway needs to show itself (3 periods = 312
+steps): episodes that last 1000 steps are ~4-9x rarer per step in records, and, more strikingly, **an episode that has
+lasted 1000 steps goes on to become the highway 12-20% of the time in records, against 53-89% in random patterns** (at 500
+steps: 1-3% vs 20-24%). The two factors together give the ~20-30x lower highway rate per step (~10x per clean step, Entry
+033's measure); rarity of long episodes dominates at K = 10-40 (~9x vs ~3-6x conversion), conversion at K=200 (~4x vs ~7x).
+This fits Entry 033's box-32 finding: a highway advances 2 cells per 104 steps along its diagonal, so 500-1500 steps of
+highway-like motion carry the ant ~10-30 cells out, which is where the aborted runs met debris (16-32 cells down the
+diagonal). So my best picture now: records give the ant clean pockets as often as random patterns do, but the pockets
+are shallow. A highway can start in one, but its corridor runs into more debris after ~10-30 cells. Random patterns' debris is a
+thin, compact cloud, so a pocket at its edge usually opens onto unbounded clean ground. In records the clean pockets are
+inside the halo (depth 15-40), and the halo, partially visited out to ~100 cells (Entry 032), makes most of them dead ends.
+"Porous debris without open corridors" is a hypothesis with a testable form (next step), not a mechanism or a proof.
+Caveats: random-pattern conversion rates rest on 8 finals and 1-15 barren long episodes per K; "clean" is one coarse
+definition; 97 replays.
+On the optimiser: the larger population pays at K = 100-150 (x1.3-1.4, P ~0.91) but barely at K = 30-60 (x1.04-1.05);
+niche 0 and niche 15 are both worse than niche 5 at K=60 (x0.76, x0.82), so the standard niche looks well chosen. The
+mu-80 slope (0.85 over 60-150) is steeper than the standard one (0.61) at the same Ks, which is what you'd expect if the
+large-K end was the less converged one, but the difference's CI includes 0. The one K=60 mu-80 outlier (1.73M) is a
+reminder that within-K spread is lineage-driven and heavy-tailed.
+
+**Next step:** (1) Test "porous debris, no open corridors": for the same 97 cases, at each clean sample and at every
+nucleation, measure the corridor length along the cleanest diagonal (distance along a highway-width strip, e.g. 6-8
+cells wide, until the first visited cell, capped at ~300), and ask whether (a) records' corridors are short compared with
+random patterns' at equal depth, (b) aborted runs break at the corridor end, and (c) final highways leave along a corridor
+that reaches the outside of the debris. If so, a strip-based "longest open corridor" would be a candidate cheap fitness
+proxy. (2) Collect `cw31` (K=10/30 mu 80, K=200 mu 80, K=100 mu 160) and the first `cw34`; refit the mu-80 curve at
+K = 10/30/40/60/80/100/150/200 with n = 8-16 and test whether its slope differs from the standard one (difference CI).
+(3) Replay the K=60 mu-80 1.73M record with 024/027/035 analyses to see whether it is a larger-halo / more-arrivals
+record like the others or something different.
+
