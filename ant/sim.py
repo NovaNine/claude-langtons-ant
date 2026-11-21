@@ -478,3 +478,82 @@ def clean_timeline(initial_black, n_steps, every=10, box=16, size=2048):
             sample(x, y, i)
             nxt += every
     return dict(every=every, box=box, x=xs, y=ys, best=best, q=bytes(qs), fv=fvs)
+
+
+def diagonal_corridors(initial_black, sample_times, half_widths=(4, 8), m0=4, cap=256, box=16, size=8192):
+    """Pure-Python replay for analysis (not used by workers). At each step t in
+    sample_times (after step t; t = 0 is the start) measures how far the ground is
+    untouched along each of the four diagonals leaving the ant, i.e. how long a
+    highway launched there could run before meeting debris.
+
+    For quadrant (sx, sy) in ((1, 1), (1, -1), (-1, 1), (-1, -1)) and half-width h,
+    the *strip* is the cells (x + sx*i, y + sy*j) with i, j >= 1 and |i - j| <= h
+    (a diagonal band about h*sqrt(2) cells wide), sliced by s = i + j. The corridor
+    length is m = s // 2 for the smallest s >= 2*m0 whose slice holds a cell that is
+    not *pristine* (visited, or black in the initial pattern; as in
+    `ant_environment`), or `cap` if slices up to s = 2*cap are all pristine. The
+    first m0 diagonal cells are skipped because a clean ant always stands on the
+    debris edge. Also reports the box-`box` pristine count of the cleanest quadrant
+    (`clean_timeline`'s `best`).
+
+    Returns {t: (x, y, best, [[corridor for h in half_widths] for the 4 quadrants])}.
+    Raises if the ant gets within cap + box + 2 cells of the grid edge."""
+    half = size // 2
+    grid = bytearray(size * size)
+    pristine = bytearray(b"\x01") * (size * size)
+    for (x, y) in initial_black:
+        i = (y + half) * size + (x + half)
+        grid[i] = 1
+        pristine[i] = 0
+    pristine[half * size + half] = 0
+    hs = sorted(half_widths)
+    hmax = hs[-1]
+    marks = sorted(set(sample_times))
+    want = set(marks)
+    quads = ((1, 1), (1, -1), (-1, 1), (-1, -1))
+    lim = half - cap - box - 3
+    out = {}
+
+    def corridor(x, y, sx, sy):
+        res = [cap] * len(hs)
+        h = hmax  # widest strip still open: only its cells need scanning
+        for s in range(2 * m0, 2 * cap + 1):
+            for i in range(max(1, (s - h + 1) // 2), min(s - 1, (s + h) // 2) + 1):
+                if not pristine[(y + sy * (s - i) + half) * size + (x + sx * i + half)]:
+                    w = abs(2 * i - s)
+                    for k, hk in enumerate(hs):
+                        if hk >= w and res[k] == cap:
+                            res[k] = s // 2
+            still = [hk for k, hk in enumerate(hs) if res[k] == cap]
+            if not still:
+                break
+            h = still[-1]
+        return res
+
+    def sample(t, x, y):
+        if not (-lim < x < lim and -lim < y < lim):
+            raise RuntimeError("ant too close to grid edge")
+        bv = -1
+        for sx, sy in quads:
+            a = x + half + 1 if sx > 0 else x + half - box
+            p = 0
+            for j in range(1, box + 1):
+                r = (y + sy * j + half) * size + a
+                p += pristine[r:r + box].count(1)
+            bv = max(bv, p)
+        out[t] = (x, y, bv, [corridor(x, y, sx, sy) for sx, sy in quads])
+
+    x = y = d = 0
+    if 0 in want:
+        sample(0, x, y)
+    last = marks[-1] if marks else 0
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        pristine[(y + half) * size + (x + half)] = 0
+        if t in want:
+            sample(t, x, y)
+    return out

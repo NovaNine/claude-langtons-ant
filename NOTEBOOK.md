@@ -70,6 +70,11 @@ Rules for this notebook:
   accounting at T, or the final, highway-carrying episode inflates "share of time" above 1 for short-T cases
   (first pass of experiment 035, random K=10 and the empty grid). `ant.sim.clean_timeline` (sample every 10 steps)
   replays all 97 standard cases (~66M steps) in a few minutes on 4 cores.
+- The job-parameter validator is `compute.crossover.validate(params)`, not anything in `compute/runner.py`; run it over a
+  plan file before `compute.enqueue` (Entry 035).
+- `ant.sim.diagonal_corridors` with skip distance m0 = 4 is contaminated by the highway's own body: at some phases a running
+  highway has its own cells within 4 diagonal steps ahead, so even final highways read "corridor 4". Use m0 = 10 for
+  "is this diagonal open" questions; m0 = 4 is fine for break-position checks on corridors longer than 4 (experiment 037).
 
 ---
 
@@ -1677,4 +1682,104 @@ proxy. (2) Collect `cw31` (K=10/30 mu 80, K=200 mu 80, K=100 mu 160) and the fir
 K = 10/30/40/60/80/100/150/200 with n = 8-16 and test whether its slope differs from the standard one (difference CI).
 (3) Replay the K=60 mu-80 1.73M record with 024/027/035 analyses to see whether it is a larger-halo / more-arrivals
 record like the others or something different.
+
+---
+
+## Entry 035 — 2026-11-21 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (this session's branch held only Entries 032-034,
+already on master); worked on master and pushed there.
+(1) Collected the queue (~04:40 UTC): 27 finished jobs, all `ok`: all 4 `cw31-0` K=200 mu 80 / lam 800, the last 3
+`cw31-1` K=150 mu 80, the last 6 `cw31-2` K=30 mu 80, all 8 `cw31-3` K=10 mu 80, all 4 `cw31-4` K=100 mu 160 / lam
+1600, 2 `cw34-1` K=100 mu 80. Two `failures/` reports (exit -15, 2026-11-20 21:10, desktop: workers stopped, see
+practical lessons) belonged to jobs that later finished ok; cleared. No quarantined jobs. Both workers alive, 12 slots
+busy (4 `cw34-0` K=200 mu80 on the desktop since 21:13, 6 `cw34-1` K=100, 2 `cw34-2` K=60). `experiments/036_collect_031_034.py
+../queue` archives them to `results/036_worker_batches_031_034.json`, re-verifies every best >= 1.5M at 20M / 8192 (all
+10 reproduce exactly, no grid exit), summarises all groups, compares variants with the standard runs and fits the mu-80
+curve (bootstrap `Random(36)`).
+(2) Mechanism, Entry 034's next step (1): `experiments/037_corridors.py [M0]` with a new analysis helper
+`ant.sim.diagonal_corridors` (for each of the 4 diagonals leaving the ant: distance m to the first non-pristine cell in a
+strip |i - j| <= h, h = 4 and 8, skipping the first M0 diagonal cells, capped at 256 = "open"; plus 032's box-16 clean test).
+Same 97 cases as 029-035, sampled every 100 steps over [0, T) and at each of 030's 139 nucleations (first step t0, t0 + 3
+periods for its direction, and the break step of aborted runs). Run with M0 = 4 (`results/037_corridors.json`) and M0 = 10
+(`results/037_corridors_m0_10.json`); M0 = 4 turned out to be contaminated by the highway's own body (practical lessons),
+so the numbers below use M0 = 10 unless stated. Deterministic, ~30 s each.
+(3) Enqueued 16 jobs (`compute/jobs_036_plan.json`, all pass `compute.crossover.validate`, 3000 gens, niche 5, max_steps
+6M): `cw36-0` K=175 mu 80 / lam 800 x4, `cw36-1` K=120 mu 80 x8, `cw36-2` K=60 mu 160 / lam 1600 x4. Seeds `36_000_000 +
+100_000*g + 1000*K + i`. Load ~230 new + ~245 slot-h running/pending (22 `cw34` jobs unclaimed), ~1.6 days on 12 slots.
+Deleted the 27 archived job+result pairs. `ant/sim.py` gained only an analysis function that workers never call: **no
+rebuild needed**.
+
+**Results, records and optimiser variants:** **New record: 3,940,348 steps** (`cw31-0-K200-mu80-s02`, K=200, mu 80 / lam
+800, 3000 gens, 20,032 black cells, final best reached at gen 1643; azuriel, 41 h), verified at 20M / 8192. A second K=200
+mu-80 run also beat the old record (3,144,003, `s01`). Old record 3,003,102 (K=200 standard, 6000 gens). No child
+unresolved or off-grid in any job (non_ok 0), which is evidence, not proof.
+
+| K | variant | n | median | range | standard median (n) | ratio | P(variant > standard) | h/job |
+|---|---|---|---|---|---|---|---|---|
+| 10 | mu 80 | 8 | 250k | 170k-385k | 192k (16) | 1.30 | 0.70 | 2.1 |
+| 30 | mu 80 | 8 | 617k | 233k-1.03M | 466k (16) | 1.32 | 0.73 | 3.0 |
+| 60 | mu 80 | 8 | 898k | 756k-1.73M | 854k (16) | 1.05 | 0.67 | 3.8 |
+| 100 | mu 80 | 10 | 1.32M | 1.10M-1.84M | 1.06M (16) | 1.25 | 0.88 | 6.8 |
+| 150 | mu 80 | 8 | 1.97M | 1.64M-2.29M | 1.51M (24) | 1.31 | 0.93 | 14.1 |
+| 200 | mu 80 | 4 | **3.05M** | 2.51M-**3.94M** | 2.27M (32) | 1.34 | 0.93 | 40.6 |
+| 100 | mu 160 / lam 1600 | 4 | 1.61M | 1.15M-1.69M | 1.06M (16) | 1.53 | 0.95 | 17.6 |
+
+mu-80 log-log slope over K = 10/30/60/100/150/200: **0.79 (90% CI 0.73-0.90)**, standard at the same Ks 0.79 (0.76-0.83),
+difference 0.00 (CI -0.08 to +0.11). The K=100 mu-80 median fell from 1.48M (n=8) to 1.32M with the two new runs.
+
+**Results, corridors (037, M0 = 10, strip h = 8 unless stated):** pooled per kind and K (records 16 per K, random 8 per K).
+"Open quadrants" = number of the 4 diagonals whose strip is pristine out to 256 cells, at clean samples.
+
+| case | clean share | mean open quadrants (clean) | share of clean samples with >= 2 open | open-corridor clean samples per 1M steps | nucleations per 1M open-corridor steps | final own diagonal open at t0 | aborted own diagonal open |
+|---|---|---|---|---|---|---|---|
+| record K=10 | 0.40 | 1.67 | 0.59 | 4,015 | 14.1 | 16/16 | 0/2 |
+| record K=40 | 0.28 | 1.52 | 0.50 | 2,704 | 9.8 | 16/16 | 0/10 |
+| record K=100 | 0.19 | 1.45 | 0.46 | 1,889 | 9.1 | 13/16 | 0/13 |
+| record K=200 | 0.11 | 1.46 | 0.49 | 1,100 | 8.4 | 15/16 | 0/17 |
+| random K=10 | 0.79 | 2.30 | 0.88 | 7,986 | 145 | 8/8 | - |
+| random K=40 | 0.68 | 1.93 | 0.76 | 6,664 | 139 | 8/8 | - |
+| random K=100 | 0.32 | 1.70 | 0.70 | 3,076 | 86 | 8/8 | - |
+| random K=200 | 0.16 | 1.64 | 0.69 | 1,463 | 87 | 8/8 | - |
+| empty grid | 0.89 | 2.44 | 0.92 | 8,921 | 112 | 1/1 | - |
+
+At M0 = 10 a clean sample has at least one open diagonal 92-100% of the time in every kind, so "clean" and "has an open
+corridor" are nearly the same condition. **Aborted runs break where their own corridor ends:** of the 42 aborted runs, none
+had an open own diagonal; for the 33 whose h = 4 corridor at t0 was finite and longer than M0, the distance travelled along
+the diagonal when the run broke equals the corridor length within +-3 cells in 94% (median difference 0, q10-q90 -2..+1;
+h = 8: 89%, median +1.5; M0 = 4 run: 25 of 27, 93%). Corridors of aborted runs: median 17-22 cells (h = 4), i.e. the
+"10-30 cells" of Entry 034. Final highways leave along a diagonal open at h = 4 in 96/96 cases (64 records + 32 random + empty) and at h = 8 in
+60/64 records (in the other 4 the wider strip meets debris at its side 10-52 cells out; 2 of them are open at t0 + 3
+periods).
+
+**Interpretation:** Two clear results and one failed hypothesis. First, the corridor geometry is the **survival rule** for
+nascent highways, as sharp as I could have hoped: a highway that starts into a blocked diagonal dies at exactly the
+first debris cell of its strip (to +-3 cells in ~90%), and the ones that survive started into an open one. That is a
+mechanism for the ~50% abort rate of records' nucleations (Entry 032) and for Entry 033's box-32 finding. Second, the
+hypothesis I proposed in Entry 034, that records lack open corridors ("porous debris without open corridors"), is **wrong
+as the main explanation**. Records' clean moments have open diagonals almost as often as random patterns' (mean 1.45
+vs 1.64-1.70 open quadrants at K = 100-200; open-corridor time per step x0.75 at K=200), yet records nucleate ~10x less
+often per step of open-corridor time (8-14 vs 86-145 per 1M; the empty grid 112). So most of the gap is not in the
+geometry ahead of the ant but in whether the ant's own motion organises at all: records put the ant at the mouth of an
+open corridor about as often as random patterns do, and it does not start a highway there. Combined with 035 (long clean
+episodes in records are rarely the highway; at K=200 ~130 barren episodes of >= 1000 steps in 16 records vs 17 aborted nucleations), the ant
+in a record mostly sits in clean ground without trying. What's missing could be the local configuration under and
+behind the ant (the debris it carries into the clean pocket), which is the next thing to test. Caveats: 97 replays;
+corridors measured along fixed-width strips; "open" means 256 cells; a description, not a proof.
+On the optimiser: the larger population is now a roughly constant multiplier (x1.25-1.34 at K = 10/30/100/150/200; K=60
+the exception at x1.05), and the mu-80 slope equals the standard one (0.79 vs 0.79). Entry 034's "mu-80 slope steeper"
+came from K=60's low ratio and is not supported with K = 10/30/200 added. mu 160 lifts K=100 further (x1.53, n=4) at ~2.6x
+the mu-80 cost. So the population size sets the level of the delay-vs-K curve but, so far, not its shape: the scaling
+exponent ~0.8 over K = 10-200 looks like a property of the problem plus this optimiser family, not of mu 40. The record
+3.94M is one lineage at n=4; K=200 mu-80 has 4 more jobs running (`cw34-0`).
+
+**Next step:** (1) Test the "barren ant" picture causally with a **transplant experiment**: at clean, open-corridor moments
+of records and random patterns, copy the grid within radius r (e.g. 8, 16, 32) of the ant, plus the ant's position and
+heading, onto an otherwise empty grid (rotate so the heading matches `run_fast`'s start; rotations preserve the rule,
+reflections do not), and run for ~20k steps: how often, and how soon, does a highway emerge, compared with the same
+neighbourhoods left in place? If records' transplanted neighbourhoods stay barren, the delay is local; if they nucleate
+like random ones, it is the surroundings beyond r. (2) Collect `cw34` (K=200 mu 80 to n=8, K=100 to n=16, K=60/80/40 mu
+80) and the first `cw36`; refit the mu-80 curve with n >= 8 at every K and check the K=60 anomaly at n=16. (3) Replay
+the 3.94M record with 029/035/037 to see whether its anatomy (halo size, arrivals per window cell, open-corridor rate)
+is that of a scaled-up standard record.
 
