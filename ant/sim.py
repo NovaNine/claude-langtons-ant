@@ -557,3 +557,73 @@ def diagonal_corridors(initial_black, sample_times, half_widths=(4, 8), m0=4, ca
         if t in want:
             sample(t, x, y)
     return out
+
+
+def rotate_to_up(cells, d):
+    """Rotate cell offsets (relative to the ant) by d quarter turns counter-clockwise
+    (screen coordinates, y down), so that an ant whose last move was in direction d
+    ends up facing up, as `run`/`run_fast` start. Rotations commute with the rule
+    (turn right on white, left on black); reflections would swap left and right."""
+    out = []
+    for (x, y) in cells:
+        for _ in range(d):
+            x, y = y, -x  # CCW quarter turn: right (1, 0) -> up (0, -1)
+        out.append((x, y))
+    return out
+
+
+def local_snapshots(initial_black, sample_times, radius, size=8192):
+    """Pure-Python replay for analysis (not used by workers). After each step t in
+    sample_times (t = 0 is the start) records the ant's position (x, y), its heading
+    d (direction of the last move, 0 = up as at the start), and the black cells of
+    the current grid within Euclidean distance `radius` of the ant (all black cells
+    if radius is None), as offsets from the ant rotated by `rotate_to_up`. Running
+    `run_fast(snapshot)` therefore continues the ant exactly from step t if no cell
+    was dropped (the transplant experiment's identity check).
+
+    Returns {t: (x, y, d, [(dx, dy), ...])}. Visited-but-white cells are not kept:
+    for the dynamics they are the same as untouched white ones."""
+    half = size // 2
+    grid = bytearray(size * size)
+    black = set()
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+        black.add((x, y))
+    want = set(sample_times)
+    last = max(want) if want else 0
+    out = {}
+
+    def sample(t, x, y, d):
+        if radius is None:
+            rel = [(cx - x, cy - y) for (cx, cy) in black]
+        else:
+            r2, rel = radius * radius, []
+            for j in range(-radius, radius + 1):
+                row = (y + j + half) * size + half + x
+                lim = int((r2 - j * j) ** 0.5)
+                seg = grid[row - lim: row + lim + 1]
+                k = seg.find(1)
+                while k >= 0:
+                    rel.append((k - lim, j))
+                    k = seg.find(1, k + 1)
+        out[t] = (x, y, d, rotate_to_up(rel, d))
+
+    x = y = d = 0
+    if 0 in want:
+        sample(0, x, y, d)
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        if grid[i]:
+            d = (d - 1) & 3
+            black.discard((x, y))
+        else:
+            d = (d + 1) & 3
+            black.add((x, y))
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+            raise RuntimeError("ant reached grid edge")
+        if t in want:
+            sample(t, x, y, d)
+    return out

@@ -75,6 +75,12 @@ Rules for this notebook:
 - `ant.sim.diagonal_corridors` with skip distance m0 = 4 is contaminated by the highway's own body: at some phases a running
   highway has its own cells within 4 diagonal steps ahead, so even final highways read "corridor 4". Use m0 = 10 for
   "is this diagonal open" questions; m0 = 4 is fine for break-position checks on corridors longer than 4 (experiment 037).
+- `compute.crossover.validate` caps K <= 200, mu <= 200, lam <= 2000: K = 250 or mu 320 jobs need a validator change and
+  an image rebuild. The old seed formula `NN_000_000 + 100_000*g + 1000*K + i` collides at K = 200 (g=0, K=200 equals g=1,
+  K=100); from Entry 036 on, seeds are `NN0_000_000 + 1_000_000*g + 1000*K + i`.
+- `ant.sim.local_snapshots(pat, times, radius)` + `run_fast(snapshot)` continues a run exactly (291/291 identity checks in
+  experiment 039, all four headings), so transplants of sub-neighbourhoods are trustworthy; 97 cases x 400 samples x 4 radii
+  took ~2 min on 4 cores.
 
 ---
 
@@ -1783,3 +1789,86 @@ like random ones, it is the surroundings beyond r. (2) Collect `cw34` (K=200 mu 
 the 3.94M record with 029/035/037 to see whether its anatomy (halo size, arrivals per window cell, open-corridor rate)
 is that of a scaled-up standard record.
 
+
+---
+
+## Entry 036 — 2026-11-22 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~05:00 UTC): 36 finished jobs, all `ok`: the last 4 `cw34-0` K=200 mu 80 / lam 800 (n -> 8), the
+last 6 `cw34-1` K=100 (n -> 16), all 8 `cw34-2` K=60 (n -> 16), all 8 `cw34-3` K=80, all 8 `cw34-4` K=40, 2 `cw36-1` K=120.
+No quarantined jobs. Two `failures/` reports (exit -15, 2026-11-21 23:45, desktop: workers stopped) belong to `cw36-0` K=175
+s01/s04, which resumed and are still running (gen ~1900/3000); left in place, to clear when they finish ok. Both workers alive,
+12 slots busy. `experiments/038_collect_034_036.py ../queue` (036's protocol, bootstrap `Random(38)`) archives them to
+`results/038_worker_batches_034_036.json`; all 11 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 035's next step (1), the **transplant experiment**: new helpers `ant.sim.local_snapshots` (black cells
+within radius r of the ant, rotated so the ant faces up) and `ant.sim.rotate_to_up`. `experiments/039_transplant.py`: same 97
+cases as 029-037, 400 sample times per case (uniform on [1, t_final), `random.Random("039:" + label)`), each labelled clean /
+open-corridor with 037's measures (M0 = 10, h = 8). At each sample the disc of radius r = 8 / 16 / 32 / 64 around the ant is
+transplanted onto an empty grid; measured: does a >= 3-period 104-periodic run (030's detector, aborted or final) start within
+H = 500 / 1000 / 2000 steps, compared with the same question in place (from 030), and the transplant's eventual onset
+(`run_fast`, cap 2M). Identity check: transplanting the full grid reproduces onset T - t and 030's in-place nucleations in
+291/291 checks (16 with a nucleation inside the window). `results/039_transplant.json`.
+(3) Follow-up control, `experiments/040_transplant_shuffle.py`: radius-64 transplants with the inner disc rho <= R0 (16, 32)
+exact and the annulus R0..64 *shell-shuffled* (black cells redrawn uniformly within width-4 shells, count kept;
+`random.Random("040:label:t:R0")`), i.e. radial density profile kept, arrangement destroyed. `results/040_transplant_shuffle.json`.
+(4) Enqueued 36 jobs (`compute/jobs_038_plan.json`, all pass `validate`, 3000 gens, niche 5, max_steps 6M): `cw38-0` K=200
+mu 160 / lam 1600 x4 (sorts first; expect ~3-4 days each), a **population-size series** `cw38-1` K=30 mu 160 x8, `cw38-2` K=30
+mu 200 / lam 2000 x8, `cw38-3` K=10 mu 160 x8, `cw38-4` K=10 mu 200 x8. New seed formula `380_000_000 + 1_000_000*g + 1000*K + i`
+(the old one collides at K=200; practical lessons). Load ~500 new + ~110 slot-h pending, ~2 days on 12 slots. Deleted the 36
+archived job+result pairs. `ant/sim.py` gained only analysis functions that workers never call: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=200 mu 80 at n=8: median 3.03M (2.10M-3.94M); all four new runs
+reached their final best at gen 2577-2874 of 3000, so they were still improving. mu-80 / standard ratio of medians per K:
+10 1.30, 30 1.32, 40 1.25, 60 **1.15** (n=16; was 1.05 at n=8), 80 1.11, 100 1.30 (n=16), 150 1.31, 200 1.33. mu-80 slope over
+K = 10-200 (8 Ks) 0.786 (90% CI 0.715-0.876), standard 0.788 (0.756-0.831), difference -0.002 (-0.088 to +0.097). mu-80 over
+K >= 40: a + b K^2 rms 6.3% vs power law K^0.84 rms 7.5%; still no way to choose between them.
+
+**Results, transplants (039, 040):** share of samples with a nucleation starting within H = 2000 steps (pooled; clean-open
+samples, n = 471-2889 per row; records 16 cases per K, random 8, empty 1). In place = the real run.
+
+| case | in place | r = 8 | r = 16 | r = 32 | r = 64 | 64, inner 16 exact + shuffled shells | 64, inner 32 exact + shuffled shells | black cells r=16 / 32 / 64 |
+|---|---|---|---|---|---|---|---|---|
+| record K=10 | 0.009 | 0.35 | 0.20 | 0.065 | 0.011 | 0.009 | 0.015 | 215 / 676 / 1822 |
+| record K=40 | 0.008 | 0.36 | 0.22 | 0.072 | 0.014 | 0.010 | 0.015 | 221 / 747 / 2383 |
+| record K=100 | 0.009 | 0.39 | 0.20 | 0.081 | 0.022 | 0.008 | 0.012 | 223 / 784 / 2738 |
+| record K=200 | 0.010 | 0.39 | 0.18 | 0.078 | 0.017 | 0.016 | 0.016 | 227 / 806 / 2949 |
+| random K=10 | 0.566 | 0.46 | 0.52 | 0.566 | 0.566 | 0.37 | 0.56 | 142 / 242 / 288 |
+| random K=40 | 0.450 | 0.43 | 0.38 | 0.36 | 0.449 | 0.038 | 0.25 | 198 / 586 / 1002 |
+| random K=100 | 0.167 | 0.40 | 0.25 | 0.16 | 0.164 | 0.017 | 0.096 | 226 / 758 / 2427 |
+| random K=200 | 0.134 | 0.41 | 0.28 | 0.14 | 0.136 | 0.019 | 0.091 | 231 / 814 / 2883 |
+| empty grid | 0.193 | 0.33 | 0.22 | 0.17 | 0.193 | 0.056 | 0.14 | 170 / 332 / 364 |
+
+Over all samples (not only clean-open) the picture is the same (records r=8 0.32-0.34, r=64 0.010-0.012, in place 0.002-0.009).
+Per case at K=200 (clean-open, r=64): records 0-0.083 (11 of 16 at 0), random 0.06-0.15 plus one outlier at 0.74. Eventual
+onsets of the transplants are short in both kinds: r=64 medians 18-29k steps for records, 13-20k for random K=100-200, against
+~1-2M steps remaining in place for records. No transplant was unresolved at 2M steps.
+
+**Interpretation:** Three findings. (a) **The radius-64 neighbourhood carries the short-term barrenness completely**: in both
+kinds the r=64 transplant reproduces the in-place nucleation rate (records ~0.01-0.02 vs 0.009; random within 0.003), so what
+stops a record's ant from starting a highway in the next 2000 steps lies within 64 cells of it. (b) **Within 8-16 cells there is
+no record-specific barrier**: at r=8 records nucleate as often as random patterns (0.35-0.39 vs 0.40-0.46) and as an 8-cell
+disc of the empty grid's own debris (0.33); at r=16 they are at x0.65-0.8 of random K=100-200. The gap opens between 16 and 64
+cells (x0.55 at r=32, x0.1 at r=64), with the **same number of black cells** at every radius at K=100-200. So it is not density
+and not the debris under the ant: it is how the debris 16-64 cells away is arranged. That kills the guess at the end of Entry 035
+("the local configuration under and behind the ant") in its narrow form. (c) The shuffle control cuts both ways: uniformly
+re-spread debris at the same radial profile is barren for *everyone* (random K=200 drops from 0.136 to 0.019 with shells from 16
+out shuffled, to 0.091 from 32 out), so random patterns' fertility depends on the angular structure of their ring (open sectors:
+their debris is a compact cloud and a clean-open ant sits on its outside edge). Records' rings are already as barren as
+shuffled ones (0.016 vs 0.016-0.019). My reading, as a hypothesis: in records the ant at a clean moment is in a clean pocket
+*surrounded* on most sides within 16-64 cells, so its chaotic wandering (which needs ~1000-2000 steps to organise, and moves the
+ant tens of cells) re-enters debris before a highway forms; a random pattern's clean ant has a half-plane of nothing. This is
+compatible with 035/037 (an open diagonal ahead exists, but the ant does not stay on it) and the next step tests it directly.
+(d) Separately: the long delay is **not** stored in the 64-cell disc. A record's r=64 transplant finds its highway within ~20-30k
+steps, so the millions of steps come from the halo beyond 64 cells repeatedly supplying such pockets. Caveats: 97 replays;
+"nucleation within 2000 steps" includes runs that would abort; one shuffle scheme; descriptive evidence, not proof.
+On the optimiser: the larger population is a ~x1.3 multiplier everywhere except K=60-80 (x1.1-1.15), and the slope is unchanged.
+
+**Next step:** (1) Test the "surrounded pocket" hypothesis and find where the long delay is stored: (a) for clean-open samples,
+measure the angular coverage of debris in the 16-64 ring (share of 16-32 angular sectors containing any non-pristine cell,
+from the grid's visited mask) and ask whether it predicts nucleation within 2000 steps in both kinds; (b) extend 039's eventual-onset
+measure to r = 96, 128, 192, 256 (and full) for records at K=100/200, to see at what radius the transplant recovers the
+remaining in-place delay. (2) Collect `cw36` (K=175/120 mu 80, K=60 mu 160) and the first `cw38`; clear the two `cw36-0` -15
+failure reports once those jobs are ok. The population series (mu 40/80/160/200 at K=10 and K=30) says whether delay keeps rising
+with optimiser effort at fixed K, i.e. how far the measured curve is from the true maximum. (3) Replay the 3.94M record with
+029/035/037/039 (still pending since Entry 035).
