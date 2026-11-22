@@ -17,7 +17,7 @@ heartbeat is older than LEASE_SECONDS is considered abandoned, and any worker
 may take the job over, resuming from its last pushed checkpoint.
 """
 
-import datetime, json, logging, os, pathlib, shutil, subprocess, sys, threading, time
+import datetime, json, logging, os, pathlib, shutil, signal, subprocess, sys, threading, time
 
 WORKER_ID = os.environ.get("WORKER_ID", "worker")
 REPO_URL = os.environ["REPO_URL"]                     # git@github.com:you/repo.git
@@ -201,6 +201,10 @@ def run_job(job_id):
         transact(f"{WORKER_ID}: result {job_id}", finish)
         shutil.rmtree(work, ignore_errors=True)
         log.info("done %s", job_id)
+    elif proc.returncode == -signal.SIGTERM and not timed_out:
+        # Stopped by a shutdown or reboot, not a fault in the job: no strike.
+        # The claim stays ours, so this worker resumes the job when it's back.
+        log.info("interrupted %s (SIGTERM); will resume from checkpoint", job_id)
     else:
         code = "timeout" if timed_out else proc.returncode
         record_failure(job_id, code, output, ckpt)
@@ -246,6 +250,8 @@ def record_failure(job_id, code, output, ckpt):
 
 
 def main():
+    # On shutdown, stop claiming new work and let running jobs be interrupted.
+    signal.signal(signal.SIGTERM, lambda *_: stop.set())
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     setup_ssh()
     setup_queue()

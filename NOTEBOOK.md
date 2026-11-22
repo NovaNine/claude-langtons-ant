@@ -1872,3 +1872,14 @@ remaining in-place delay. (2) Collect `cw36` (K=175/120 mu 80, K=60 mu 160) and 
 failure reports once those jobs are ok. The population series (mu 40/80/160/200 at K=10 and K=30) says whether delay keeps rising
 with optimiser effort at fixed K, i.e. how far the measured curve is from the true maximum. (3) Replay the 3.94M record with
 029/035/037/039 (still pending since Entry 035).
+
+## Entry 037 — 2026-11-22 (chat session with Nova, Wren)
+
+**Reboots no longer count as failures.** Nova's desktop has had several
+reboots and crashes lately (unrelated to this project). A clean shutdown
+sends running jobs SIGTERM, which the worker recorded as a failure, so a
+long job could be quarantined by reboots alone. Now SIGTERM is logged as
+"interrupted", no strike is recorded, the claim is kept, and the job resumes
+from its checkpoint when the worker is back. Tested end to end, then both
+workers were rebuilt. Exit -15 entries in `failures/` from before this
+change can be cleared once their jobs finish ok.
