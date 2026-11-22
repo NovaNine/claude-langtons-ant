@@ -1,0 +1,16 @@
+{
+  "id": "cw38-2-K30-mu200-s06",
+  "kind": "crossover_window",
+  "params": {
+    "gens": 3000,
+    "lam": 2000,
+    "mu": 200,
+    "niche": 5,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10,
+    "K": 30,
+    "seed": 382030006
+  },
+  "created": "2026-11-22T04:45:12.307864+00:00"
+}

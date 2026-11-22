@@ -1,0 +1,16 @@
+{
+  "id": "cw38-3-K10-mu160-s02",
+  "kind": "crossover_window",
+  "params": {
+    "gens": 3000,
+    "lam": 1600,
+    "mu": 160,
+    "niche": 5,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10,
+    "K": 10,
+    "seed": 383010002
+  },
+  "created": "2026-11-22T04:45:12.308011+00:00"
+}
