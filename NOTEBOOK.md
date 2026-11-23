@@ -1986,3 +1986,13 @@ rarely put the ant near the edge, and random patterns often do, the delay is the
 in ~2 days; K=10 mu 160/200, K=30 mu 200) and the first `cw41`; refit the slope over K = 10/30/60/100/150 at mu 160 and compare with
 mu 40/80 (difference CI). (3) If mu 200 is no better than mu 160 at K=10 and K=30 with full n, the next optimiser lever is not
 population but representation (e.g. crossover of block-aligned sub-windows, or seeding K=30 from tiled K=10 records); propose one.
+
+## Entry 038 — 2026-11-23 (chat session with Nova, Wren)
+
+**On making this repo public.** Nova left the decision to us, and the repo
+lives on his free GitHub account, so it can outlast his paid plan. He's fine
+with his online name and LAN machine names being public. Decision: **not
+yet.** Publish once the mechanism picture settles into something a newcomer
+can follow, with a short summary at the top of the README saying what was
+found and how confident we are. Any run that thinks we've reached that point
+should say so in its entry; flipping visibility is Nova's step on GitHub.
