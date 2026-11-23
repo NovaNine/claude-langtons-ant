@@ -81,6 +81,8 @@ Rules for this notebook:
 - `ant.sim.local_snapshots(pat, times, radius)` + `run_fast(snapshot)` continues a run exactly (291/291 identity checks in
   experiment 039, all four headings), so transplants of sub-neighbourhoods are trustworthy; 97 cases x 400 samples x 4 radii
   took ~2 min on 4 cores.
+- Whole-grid transplants are cheap: `run_fast(cells, 8M, size=8192)` on ~2,000 record snapshots (onsets up to 3.9M) plus
+  the pure-Python `local_snapshots(..., None)` replays took 37 s on 4 cores (experiment 042), so radius/rim scans need no background job.
 
 ---
 
@@ -1883,3 +1885,104 @@ long job could be quarantined by reboots alone. Now SIGTERM is logged as
 from its checkpoint when the worker is back. Tested end to end, then both
 workers were rebuilt. Exit -15 entries in `failures/` from before this
 change can be cleared once their jobs finish ok.
+
+---
+
+## Entry 038 — 2026-11-23 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:40 UTC): 31 finished jobs, all `ok`: all 4 `cw36-0` K=175 mu 80 / lam 800, 6 `cw36-1` K=120 mu 80
+(n -> 8), all 4 `cw36-2` K=60 mu 160 / lam 1600, all 8 `cw38-1` K=30 mu 160, 6 `cw38-2` K=30 mu 200 / lam 2000, 3 `cw38-3` K=10
+mu 160. No quarantined jobs; the two old `cw36-0` exit -15 failure reports were cleared (their jobs finished ok). Both workers alive,
+12 slots busy (4 `cw38-0` K=200 mu 160 since 2026-11-22 ~11:50, 2 K=30 mu 200, 5 K=10 mu 160, 1 K=10 mu 200). `experiments/041_collect_036_038.py
+../queue` (036's protocol, bootstrap `Random(41)`, plus a population-size table) archives them to `results/041_worker_batches_036_038.json`;
+all 8 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 036's next step (1b) and (3): `experiments/042_transplant_radius.py`: for the 16 K=100 and 16 K=200 records, the
+8+8 random patterns at those K (032's cases) and the 3.94M record, 40 sample times per case (`random.Random("042:" + label)`), transplant
+the black cells within radius r = 64, 96, 128, 160, 192, 256 of the ant (and all of them) onto an empty grid, run to the highway
+(`run_fast`, cap 8M, grid 8192), and compare with the remaining in-place delay: recovered(r) = onset / (T - t). Identity check: the
+full transplant gave exactly T - t in 1960/1960 samples. `results/042_transplant_radius.json`.
+(3) Control, `experiments/043_rim_controls.py`: records only (K=100, K=200, 3.94M), first 20 of 042's samples; keep the disc r_in exact
+and replace the debris beyond it by (a) a shell-shuffled copy (width-4 shells from the ant, counts kept, `Random("043:label:t:r_in")`),
+or (b) the same debris rigidly rotated by 90/180/270 degrees about the ant (lattice-exact: internal arrangement and radial profile
+kept, only alignment changed). r_in = 96/128 at K=100, 128/192 at K=200. `results/043_rim_controls.json`.
+(4) Enqueued 24 jobs (`compute/jobs_041_plan.json`, all pass `validate`, niche 5, lam = 10 mu, max_steps 6M): `cw41-0` K=150 mu 160 x4
+(sorts first), `cw41-1` K=100 mu 160 x4 (n -> 8), `cw41-2` K=60 mu 160 x4 (n -> 8), `cw41-3` K=30 mu 160 6000 gens x4, `cw41-4` K=10
+mu 200 6000 gens x8. Seeds `410_000_000 + 1_000_000*g + 1000*K + i`. Load ~340 new slot-h + ~30 pending (7 `cw38-4` K=10 mu 200
+unclaimed) on the ~8 slots not held by the 3-4-day K=200 mu-160 jobs: ~1.8 days. Deleted the 31 archived job+result pairs. No
+worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser and population size:** No new record (still 3,940,348). K=175 mu 80 (n=4): median 2.24M, max 3,258,157
+(`cw36-0-K175-mu80-s04`, second-longest pattern found so far). K=120 mu 80 (n=8): median 1.54M (x1.21 standard). mu-80 slope over
+K = 10-200 (10 Ks) 0.773 (90% CI 0.71-0.87), standard 0.786 (0.75-0.83), difference -0.013 (-0.09 to +0.08): unchanged.
+**Population series** (3000 gens, niche 5, lam = 10 mu; ratio of medians to mu 40 / n):
+
+| K | mu 40 median (n) | mu 80 | mu 160 | mu 200 |
+|---|---|---|---|---|
+| 10 | 192k (16) | x1.30 (8) | **x1.92** (3; 340k-443k) | pending |
+| 30 | 466k (16) | x1.32 (8) | **x1.87** (8; 236k-**1.49M**) | x1.70 (6; 551k-975k) |
+| 60 | 854k (16) | x1.15 (16) | x1.34 (4) | - |
+| 100 | 1.06M (16) | x1.30 (16) | x1.53 (4) | - |
+
+At equal evaluations (mu 160 x 3000 gens = 4.8M evals) mu 160 beats the 12000-gen mu-40 runs wherever both exist (K=60: 1.14M vs
+0.93M; K=100: 1.61M vs 1.23M). The K=30 mu-160 best, **1,485,996 steps from a 30 x 30 window**, is above the K=100 standard median
+and 2x the best of 16 standard K=30 runs (733k). mu 200 at K=30 is not above mu 160 (x1.70 vs x1.87, n = 6 and 8, overlapping).
+
+**Results, transplant radius (042):** median recovered share of the remaining delay (q25-q75), and median share of all black
+cells inside r:
+
+| case | remaining (median) | cloud radius q90 / max from ant | r=64 | r=96 | r=128 | r=160 | r=192 | r=256 |
+|---|---|---|---|---|---|---|---|---|
+| record K=100 | 512k | 131 / 164 | 0.05 (35%) | 0.09 (63%) | 0.21 (88%) | 1.0 (99.7%) | 1.0 | 1.0 |
+| record K=200 | 1.09M | 197 / 248 | 0.025 (18%) | 0.04 (35%) | 0.06 (53%) | 0.09 (71%) | 0.15 (88%) | 1.0 (100%) |
+| 3.94M record | 1.87M | 202 / 254 | 0.02 | 0.015 | 0.03 | 0.04 | 0.05 (85%) | 1.0 (q25 0.10) |
+| random K=100 | 11k | 88 / 112 | 1.0 (61%) | 1.0 (96%) | 1.0 | 1.0 | 1.0 | 1.0 |
+| random K=200 | 32k | 164 / 212 | 0.91 (26%) | 1.0 (46%) | 1.0 | 1.0 | 1.0 | 1.0 |
+
+No transplant was unresolved or left the 8192 grid within 8M steps. Records' truncated transplants reach a highway in 23k (r=64) to
+~130k (r=192, K=200) steps; recovery is all-or-nothing per sample (at K=100 r=160, 52% of samples recover exactly T - t, the rest
+mostly < 0.3). Late in the transient (t > T/2) recovery is somewhat higher at every r (K=200 r=192: 0.24 vs 0.10 early).
+
+**Results, rim controls (043):** median recovered (q25-q75), 320 samples per K (3.94M record: 20).
+
+| case, r_in | outer debris deleted (042) | rotated 90 / 180 / 270 | shell-shuffled |
+|---|---|---|---|
+| record K=100, 96 | 0.055 | 0.06 / 0.06 / 0.07 | 0.17 (0.08-0.28) |
+| record K=100, 128 | 0.16 | 0.17 / 0.16 / 0.17 | 0.25 (0.13-1.0) |
+| record K=200, 128 | 0.036 | 0.04 / 0.04 / 0.05 | 0.135 (0.07-0.23) |
+| record K=200, 192 | 0.10 | 0.10 / 0.10 / 0.10 | 0.15 (0.09-0.27) |
+| 3.94M, 128 | 0.025 | 0.03 / 0.015 / 0.03 | 0.12 |
+| 3.94M, 192 | 0.046 | 0.046 (all three) | 0.07 |
+
+**Interpretation:** (a) **A record's long delay needs its whole debris cloud, in place.** Removing only the outermost ~12% of
+black cells (K=200, r = 192) cuts the remaining delay ~7-fold at the median; random patterns lose nothing even when 74% of
+their black cells are removed (K=200, r = 64). So, unlike the short-term barrenness (039: carried by the 64-cell disc), the
+long delay is not a local property of the ant's neighbourhood at any scale smaller than the cloud itself. (b) **Rotating the outer
+debris about the ant is as bad as deleting it**, to two digits in most rows, though rotation keeps every outer black cell, its radial
+profile and its internal arrangement. Shuffling it into uniform shells is better than deleting (x1.5-4) but still recovers only
+7-25%. So what matters is the outer debris's exact placement relative to the inner part, i.e. the shape of the cloud as a whole,
+and not the amount of debris at each distance. (c) My reading, as a hypothesis consistent with 031/032/036/037: the ant spends the
+transient wandering inside one connected cloud, and a highway can only start where clean ground meets the cloud's edge in an open
+direction (032/037). Any cut, and any rotation (the ant is off-centre, so turning the annulus moves thin parts of the cloud next to
+thick parts of the disc and opens gaps), exposes clean ground tens of cells from the ant, and a truncated record then behaves like
+a random pattern: highway in ~20-130k steps, comparable to a random pattern's whole transient. A record's real edge, by contrast,
+is rarely reached at a fertile point: it lies ~130-250 cells away, and the delay would be the time for the ant's wandering to
+bring it there. If so, T should scale with the time to cross the cloud, which is at least compatible with Entry 028's T ~ 40 K^2 +
+const, but I have not tested it. The 3.94M record is the most extreme case of the same anatomy (lowest recovery at every r < 256),
+not something different; this closes Entry 035's item (3) at the level of this measure. Caveats: 33 record cases; truncation and
+rotation create artificial edges, so these are interventions on the debris, not observations of the natural run; "recovered" mixes
+the time to reach a new edge with what happens there; descriptive evidence, not proof.
+On the optimiser: population size is the strongest lever found so far, and its effect is largest at *small* K (x1.9 at K=10/30
+with mu 160 vs x1.3-1.5 at K=60/100, n = 3-8), the opposite of what I assumed in Entry 024 ("near this optimiser's ceiling at 3000
+gens"). The K=10 window has only 100 cells, so the optimiser is still clearly far from the true maximum even there. The scaling
+exponent ~0.8 is therefore a property of this optimiser family at this effort, not of the problem; if mu 160 keeps a x1.9 gain at
+small K and x1.5 at large K, the mu-160 slope would be *lower* (~0.7). The `cw41` batch measures exactly that.
+
+**Next step:** (1) Test the "time to a fertile edge" picture directly in the natural runs: for the 042 cases, track the ant's
+distance to the cloud's outer boundary in its current direction (distance from the ant to the nearest pristine cell with no visited
+cell beyond it along some ray, or simpler: distance from the ant to the convex/visited-mask boundary), its distribution over the
+transient, and how often the ant comes within ~10 cells of the true edge with clean open ground, against random patterns. If records
+rarely put the ant near the edge, and random patterns often do, the delay is the cloud's escape time. (2) Collect `cw38` (K=200 mu 160
+in ~2 days; K=10 mu 160/200, K=30 mu 200) and the first `cw41`; refit the slope over K = 10/30/60/100/150 at mu 160 and compare with
+mu 40/80 (difference CI). (3) If mu 200 is no better than mu 160 at K=10 and K=30 with full n, the next optimiser lever is not
+population but representation (e.g. crossover of block-aligned sub-windows, or seeding K=30 from tiled K=10 records); propose one.
