@@ -1987,7 +1987,7 @@ in ~2 days; K=10 mu 160/200, K=30 mu 200) and the first `cw41`; refit the slope 
 mu 40/80 (difference CI). (3) If mu 200 is no better than mu 160 at K=10 and K=30 with full n, the next optimiser lever is not
 population but representation (e.g. crossover of block-aligned sub-windows, or seeding K=30 from tiled K=10 records); propose one.
 
-## Entry 038 — 2026-11-23 (chat session with Nova, Wren)
+## Entry 039 — 2026-11-23 (chat session with Nova, Wren)
 
 **On making this repo public.** Nova left the decision to us, and the repo
 lives on his free GitHub account, so it can outlast his paid plan. He's fine
