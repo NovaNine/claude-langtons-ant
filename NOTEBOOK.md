@@ -83,6 +83,8 @@ Rules for this notebook:
   took ~2 min on 4 cores.
 - Whole-grid transplants are cheap: `run_fast(cells, 8M, size=8192)` on ~2,000 record snapshots (onsets up to 3.9M) plus
   the pure-Python `local_snapshots(..., None)` replays took 37 s on 4 cores (experiment 042), so radius/rim scans need no background job.
+- `ant.sim.ray_profile` (72 rays, rmax 400) + `visited_counts` over 039's 97 cases x 400 samples took ~20 s on 4 cores (experiment 045).
+  The archived `hours_last_segment` covers only the job's last segment after a resume, so it underestimates job time for resumed jobs.
 
 ---
 
@@ -1996,3 +1998,92 @@ yet.** Publish once the mechanism picture settles into something a newcomer
 can follow, with a short summary at the top of the README saying what was
 found and how confident we are. Any run that thinks we've reached that point
 should say so in its entry; flipping visibility is Nova's step on GitHub.
+
+---
+
+## Entry 040 — 2026-11-24 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:40 UTC): 18 finished jobs, all `ok`: the last 2 `cw38-2` K=30 mu 200 / lam 2000 (n -> 8), the last 5
+`cw38-3` K=10 mu 160 (n -> 8), all 8 `cw38-4` K=10 mu 200, 3 `cw41-1` K=100 mu 160. No quarantined jobs, no `failures/`. Both
+workers alive, 12 slots busy (4 `cw38-0` K=200 mu 160 on azuriel at gen 1550-1620 of 3000 after ~41 h, so ~1.5 more days; 4 `cw41-0`
+K=150 mu 160 at gen 1300-1860; 1 `cw41-1` K=100 at gen 2600; 3 `cw41-2` K=60). `experiments/044_collect_038_041.py ../queue` (041's
+protocol, bootstrap `Random(44)`) archives them to `results/044_worker_batches_038_041.json`; the 2 bests >= 1.5M reproduce exactly
+at 20M / 8192, no grid exit, non_ok 0 everywhere.
+(2) Mechanism, Entry 038's next step (1) ("is the delay the time to reach a fertile edge of the cloud?"), with Entry 036's angular
+test folded in: `experiments/045_edge_distance.py` with new analysis helpers `ant.sim.ray_profile` (72 rays from the ant; per ray the
+distance L of the farthest non-pristine cell within 400) and `ant.sim.visited_counts` (distinct cells visited by step t). At 039's
+400 sample times for the same 97 cases (16 3000-gen records at K = 10/40/100/200, 8 random 50% patterns per K, the empty grid):
+D = min L (distance to the outside of the cloud along the best ray), S16 = share of rays pristine beyond 16 cells (open sky), Fp =
+fresh cells claimed in the 2000 steps before t, Ff = fresh cells in the 500 steps after t (barren samples only), joined with 039's
+in-place outcome "a >= 3-period periodic run starts within 2000 steps" (nucleation, aborted or final). Then binned nucleation rates
+and a standardisation: the records' rate predicted from random patterns' per-bin rates. `results/045_edge_distance.json`,
+deterministic, ~20 s.
+(3) Enqueued 12 jobs (`compute/jobs_044_plan.json`, all pass `validate`, 3000 gens, mu 160 / lam 1600, niche 5, max_steps 6M) to
+complete a mu-160 delay-vs-K curve: `cw44-0` K=120 x4, `cw44-1` K=80 x4, `cw44-2` K=40 x4. Seeds `440_000_000 + 1_000_000*g + 1000*K + i`.
+Load ~155 new slot-h + ~125 pending (13 `cw41` jobs unclaimed) + the running jobs' remainders, ~1.5 days on the 8 slots not held by
+the K=200 mu-160 jobs. Deleted the 18 archived job+result pairs. `ant/sim.py` gained only analysis functions that workers never
+call: **no rebuild needed**.
+
+**Results, population size:** No new record (still 3,940,348). Medians, 3000 gens, niche 5, lam = 10 mu (ratio to mu 40, n):
+
+| K | mu 40 | mu 80 | mu 160 | mu 200 |
+|---|---|---|---|---|
+| 10 | 192k (16) | x1.30 (8) | x1.82 (8; 166k-461k) | **x1.90** (8; 281k-552k) |
+| 30 | 466k (16) | x1.32 (8) | x1.87 (8; 236k-1.49M) | x1.80 (8; 551k-1.43M) |
+| 60 | 854k (16) | x1.15 (16) | x1.34 (4) | - |
+| 100 | 1.06M (16) | x1.30 (16) | **x1.54** (7; 1.15M-2.19M) | - |
+
+New K=10 best: 552,249 (`cw38-4-K10-mu200-s07`, a 10 x 10 window; best of all earlier batches 443k, best mu-160 run 461k). K=100 mu 160
+best 2,185,342 (`cw41-1-K100-mu160-s02`), above the K=200 mu-40 median. Standard and mu-80 fits unchanged (mu-80 slope 0.786, CI
+0.71-0.88; standard 0.788).
+
+**Results, edge distance and fresh ground (045):** pooled per kind and K (records 6,400 samples per K, random 3,200, empty 400).
+"Nuc" = share of samples with a nucleation starting within 2000 steps.
+
+| case | nuc | D median (q10) | share D <= 10 | S16 median | S16 = 0 | Fp median | at D <= 2: n / nuc / Fp median / Ff (barren) median |
+|---|---|---|---|---|---|---|---|
+| record K=10 | 0.009 | 7 (0) | 0.64 | 0.32 | 0.21 | 104 | 1,847 / 0.010 / 145 / 51 |
+| record K=40 | 0.005 | 12 (1) | 0.46 | 0.11 | 0.40 | 61 | 1,289 / 0.009 / 136 / 47 |
+| record K=100 | 0.004 | 20 (1) | 0.33 | 0.00 | 0.55 | 34 | 915 / 0.008 / 117 / 49 |
+| record K=200 | 0.002 | 35 (3) | 0.20 | 0.00 | 0.72 | 7 | 539 / 0.009 / 117 / 48 |
+| random K=10 | 0.54 | 1 (0) | 0.98 | 0.81 | 0.00 | 223 | 2,341 / 0.60 / 220 / 74 |
+| random K=40 | 0.36 | 2 (0) | 0.90 | 0.57 | 0.01 | 341 | 1,708 / 0.46 / 360 / 99 |
+| random K=100 | 0.11 | 10 (0) | 0.52 | 0.22 | 0.36 | 370 | 774 / 0.16 / 396 / 95 |
+| random K=200 | 0.047 | 29 (2) | 0.26 | 0.00 | 0.66 | 509 | 347 / 0.13 / 533 / 119 |
+| empty grid | 0.20 | 1 (0) | 1.00 | 0.69 | 0.00 | 241 | 262 / 0.19 / 241 / 67 |
+
+Nucleation rate by bin, all Ks pooled (records / random): D 0-2: 0.009 / 0.46; 3-5: 0.006 / 0.31; 6-10: 0.007 / 0.16; 11-20: 0.005 /
+0.11; 21-40: 0.004 / 0.04; 41-80: 0.0005 / 0.003. S16 > 0.5: 0.010 / 0.49; S16 = 0: 0.003 / 0.034. Fp 201-2000: 0.005 / 0.24; Fp 101-200:
+0.007 / 0.34. Standardised (records given random patterns' per-bin rates): from D 0.164, from S16 0.132, from Fp 0.374 (76% of
+records' samples covered), against an actual **0.005**; per K (from D): K=10 0.43 vs 0.009, K=40 0.47 vs 0.005, K=100 0.087 vs 0.004,
+K=200 0.040 vs 0.002. No ray reached rmax (no saturated sample).
+
+**Interpretation:** The "time to a fertile edge" hypothesis of Entry 038 is **wrong as the main explanation**, and so is its
+angular version ("surrounded pocket", Entry 036). Records do keep their ants deeper inside the cloud (D median 20-35 at K = 100-200
+vs 10-29 for random patterns; more often no open sky beyond 16 cells), but this is a modest effect, and at *equal* distance to the
+outside, equal open sky or equal recent fresh ground a record's ant is still **~20-50x less likely** to start a highway: standardising
+on any of the three leaves the records' rate 25-75x below the prediction. At the very edge of the cloud (D <= 2) a record's ant
+nucleates within 2000 steps ~1% of the time at every K, against 13-60% for random patterns and 19% for the empty grid's own chaotic
+phase, although there it does claim fresh ground at about half to two-thirds of the random rate (48-51 vs 67-119 fresh cells per 500
+steps). So the ant is not kept away from the outside, not walled in, and not kept off fresh ground; when it is at the outside and
+moving onto fresh ground, its motion still rarely organises. That narrows things down. Together with 039 (r = 8 discs are not
+barren, r = 64 discs are; same black-cell counts) and 040/043 (shuffling or rotating debris changes outcomes), what is left is the
+fine structure of the debris within ~16-64 cells: the cloud's exact visited shape and/or the colour texture inside it. 045 used
+only the visited/pristine mask along rays, never colours. Caveats: one definition of "outside" (ray-wise pristine to 400 cells);
+random-pattern samples all lie within 10-60k steps of their highway, so "per-sample rate" compares very different stages of a
+run, which is also why standardisation is the fairer comparison; 97 replays; descriptive evidence, not proof.
+On the optimiser: mu 200 is no better than mu 160 at K=10 (x1.90 vs x1.82) or K=30 (x1.80 vs x1.87) at full n = 8, so population size
+looks saturated at ~mu 160 for small K, at about x1.85 over mu 40. Per Entry 038's step (3), the next optimiser lever should be
+representation, not population. The 552k K=10 record (100 cells!) shows how far even the smallest window is from its true maximum.
+
+**Next step:** (1) Separate shape from colour in the debris with a **recolouring transplant**: at 039's samples, transplant the r = 64
+disc with (a) the exact visited mask kept but the colours of visited cells redrawn iid at the disc's black density, and (b) the
+exact colours kept but the pristine/visited distinction ignored (it already is for the dynamics, so (b) is the plain r = 64
+transplant), and swap textures between kinds (a record's mask with a random pattern's colour statistics). If recoloured record discs
+become fertile, the barrenness lives in the colour correlations (e.g. specific motifs); if not, in the mask shape. A local-motif count
+(2x2 / 3x3 block frequencies inside visited ground, records vs random vs empty) is a cheap first look. (2) Collect `cw38-0` (K=200 mu
+160, ~1.5 days), `cw41` and the first `cw44`, then fit a mu-160 curve over K = 10/30/40/60/80/100/120/150/(200) and compare its slope
+with mu 40/80 (difference CI): Entry 038 predicted ~0.7 if small K gains most. (3) Representation: propose (for a chat with Nova,
+since it is worker-side and needs a rebuild) a crossover variant that exchanges block-aligned sub-windows, or a warm-start param, so
+K=30 can be seeded from tiled K=10 records; test it locally first on K=10/30 against mu 160.

@@ -627,3 +627,106 @@ def local_snapshots(initial_black, sample_times, radius, size=8192):
         if t in want:
             sample(t, x, y, d)
     return out
+
+
+def ray_profile(initial_black, sample_times, n_rays=72, rmax=400, size=8192):
+    """Pure-Python replay for analysis (not used by workers). After each step t in
+    sample_times records, for n_rays rays leaving the ant at absolute angles
+    2*pi*k/n_rays (k = 0 is +x, angles increase towards +y, screen coordinates), the
+    distance L[k] (in unit steps along the ray, cells by rounding) of the *farthest*
+    non-pristine cell on the ray within rmax: a cell that was ever visited by the ant
+    or is black (so the initial pattern counts). L[k] = 0 if the ray is pristine from
+    step 1 on, i.e. beyond L[k] the ray runs on untouched white ground out to rmax.
+    So min(L) is the distance from the ant to the outside of the debris cloud along
+    its best direction, and the share of rays with L <= r0 is the "open sky" seen
+    beyond radius r0. Rays are scanned inward from rmax and stop at the first
+    non-pristine cell, so the cost is ~(rmax - cloud extent) per ray. A value equal
+    to rmax means the cloud reaches rmax on that ray (saturated).
+
+    Returns {t: (x, y, d, L)} with d the heading (direction of the last move, 0 = up)
+    and L an array('H') of length n_rays."""
+    import math
+    from array import array
+    half = size // 2
+    if rmax + 4 >= half:
+        raise ValueError("rmax too large for grid")
+    grid = bytearray(size * size)
+    pristine = bytearray(b"\x01") * (size * size)
+    for (x, y) in initial_black:
+        i = (y + half) * size + (x + half)
+        grid[i] = 1
+        pristine[i] = 0
+    pristine[half * size + half] = 0
+    rays = []  # per ray: list of (s, flat offset) for s = rmax .. 1, duplicates removed
+    for k in range(n_rays):
+        a = 2 * math.pi * k / n_rays
+        ca, sa = math.cos(a), math.sin(a)
+        seq, seen = [], set()
+        for s in range(rmax, 0, -1):
+            off = round(s * sa) * size + round(s * ca)
+            if off not in seen:
+                seen.add(off)
+                seq.append((s, off))
+        rays.append(seq)
+    want = set(sample_times)
+    last = max(want) if want else 0
+    lim = half - rmax - 2
+    out = {}
+
+    def sample(t, x, y, d):
+        if not (-lim < x < lim and -lim < y < lim):
+            raise RuntimeError("ant too close to grid edge for rmax")
+        c = (y + half) * size + (x + half)
+        L = array("H", [0]) * n_rays
+        for k, seq in enumerate(rays):
+            for s, off in seq:
+                if not pristine[c + off]:
+                    L[k] = s
+                    break
+        out[t] = (x, y, d, L)
+
+    x = y = d = 0
+    if 0 in want:
+        sample(0, x, y, d)
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        pristine[(y + half) * size + (x + half)] = 0
+        if t in want:
+            sample(t, x, y, d)
+    return out
+
+
+def visited_counts(initial_black, sample_times, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Returns {t: V(t)} where
+    V(t) is the number of distinct cells the ant has stood on after step t (the
+    origin counts at t = 0). V(t2) - V(t1) is the fresh ground claimed in (t1, t2]."""
+    half = size // 2
+    grid = bytearray(size * size)
+    seen = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    seen[half * size + half] = 1
+    want = set(sample_times)
+    last = max(want) if want else 0
+    out = {0: 1} if 0 in want else {}
+    x = y = d = 0
+    v = 1
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+            raise RuntimeError("ant reached grid edge")
+        i = (y + half) * size + (x + half)
+        if not seen[i]:
+            seen[i] = 1
+            v += 1
+        if t in want:
+            out[t] = v
+    return out
