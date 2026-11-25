@@ -85,6 +85,9 @@ Rules for this notebook:
   the pure-Python `local_snapshots(..., None)` replays took 37 s on 4 cores (experiment 042), so radius/rim scans need no background job.
 - `ant.sim.ray_profile` (72 rays, rmax 400) + `visited_counts` over 039's 97 cases x 400 samples took ~20 s on 4 cores (experiment 045).
   The archived `hours_last_segment` covers only the job's last segment after a resume, so it underestimates job time for resumed jobs.
+- Two meanings of "debris": `ray_profile` counts black cells of the untouched initial pattern as non-pristine; `local_mask_snapshots`
+  returns only cells the ant has *stood on*. For colour tests use the latter, or recolouring also repaints the untouched pattern
+  (random K=100 discs looked 96% black under the first definition). 047 (97 cases x 400 samples x 4 r=64 transplants) took ~7 min on 4 cores.
 
 ---
 
@@ -2087,3 +2090,84 @@ become fertile, the barrenness lives in the colour correlations (e.g. specific m
 with mu 40/80 (difference CI): Entry 038 predicted ~0.7 if small K gains most. (3) Representation: propose (for a chat with Nova,
 since it is worker-side and needs a rebuild) a crossover variant that exchanges block-aligned sub-windows, or a warm-start param, so
 K=30 can be seeded from tiled K=10 records; test it locally first on K=10/30 against mu 160.
+
+---
+
+## Entry 041 — 2026-11-25 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:35 UTC): 13 finished jobs, all `ok`: 3 `cw41-0` K=150 mu 160 / lam 1600, 1 `cw41-1` K=100 mu 160
+(n -> 8), all 4 `cw41-2` K=60 mu 160 (n -> 8), all 4 `cw41-3` K=30 mu 160 at 6000 gens, 1 `cw41-4` K=10 mu 200 at 6000 gens. No
+quarantined jobs, no `failures/`. Both workers alive, 12 slots busy (4 `cw38-0` K=200 mu 160 on azuriel since 2026-11-22, 1 `cw41-0`
+K=150, 7 `cw41-4` K=10 6000-gen); the 12 `cw44` jobs are still unclaimed. `experiments/046_collect_041_044.py ../queue` (036's protocol,
+bootstrap `Random(46)`, 044's population table, plus a **mu-160 curve** vs mu 40 / mu 80 at the same Ks) archives them to
+`results/046_worker_batches_041_044.json`; the 4 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 040's next step (1), **shape or colour?** New analysis helper `ant.sim.local_mask_snapshots` (like
+`local_snapshots`, plus the rotated *visited mask*: cells the ant has stood on). `experiments/047_recolour_transplant.py`: at 039's
+400 sample times for the same 97 cases, transplant the r = 64 disc onto an empty grid (a) exactly, (b) **recoloured**: the visited mask
+kept exactly, the colours of visited cells redrawn iid at the disc's black share among visited cells (never-visited initial-pattern
+cells untouched), (c)/(d) the same with the inner disc rho <= 16 / 32 kept exact. `random.Random(f"047:{label}:{t}:{cond}")`. Outcome
+as in 039 (a >= 3-period periodic run starting within 2000 steps), plus texture statistics of the visited cells (black share p,
+nearest-neighbour correlation P(bb)/p^2, 2x2-block histogram). `results/047_recolour_transplant.json`. Consistency: the exact
+transplant reproduces 039's r = 64 outcome in 100% of samples.
+(3) Enqueued 16 jobs (`compute/jobs_046_plan.json`, all pass `validate`, 3000 gens, mu 160 / lam 1600, niche 5, max_steps 6M) to
+complete the mu-160 curve: `cw46-0` K=150 x4 (s05-s08, n -> 8), `cw46-1` K=20 x8 (new K on the curve), `cw46-2` K=40 x4 (s05-s08, with
+`cw44-2` n -> 8). Seeds `460_000_000 + 1_000_000*g + 1000*K + i`. Load ~170 new slot-h + ~150 pending `cw44` + running remainders,
+~1.5 days on 12 slots. Deleted the 13 archived job+result pairs. `ant/sim.py` gained only an analysis function that workers never
+call: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=150 mu 160 (n=3): 1.52M / 2.17M / **2.60M** (median x1.44 standard).
+K=100 mu 160 n=8: median 1.66M (x1.57). K=60 mu 160 n=8: median 1.07M (x1.25). K=30 mu 160 at 6000 gens (n=4): median 959k
+(612k-1.18M), vs 869k at 3000 gens: doubling generations at mu 160 adds ~10% at K=30, and 2 of 4 runs reached their final best
+before gen 2800. **mu-160 curve** so far (K = 10/30/60/100, n = 8 each): medians 349k / 869k / 1.07M / 1.66M, log-log slope **0.65**
+(90% CI 0.57-0.79), against mu 40 at the same Ks 0.76 (0.70-0.82) and mu 80 0.74 (0.65-0.90); difference mu160 - mu40 **-0.11
+(-0.21 to +0.03)**. Ratio to mu 40 per K: 1.82 / 1.87 / 1.25 / 1.57 (K=150, n=3: 1.44).
+
+**Results, recolouring (047):** share of clean-open samples with a nucleation starting within 2000 steps (n = samples; records 16
+cases per K, random 8, empty 1). Texture = median over samples, visited cells in the r = 64 disc.
+
+| case | n | in place | exact | recoloured | inner 16 exact | inner 32 exact | p | corr | 2x2 share 0000 / 1111 |
+|---|---|---|---|---|---|---|---|---|---|
+| record K=10 | 2558 | 0.009 | 0.011 | **0.131** | 0.082 | 0.034 | 0.507 | 0.980 | 0.071 / 0.061 |
+| record K=40 | 1762 | 0.008 | 0.014 | **0.089** | 0.072 | 0.029 | 0.506 | 0.985 | 0.069 / 0.061 |
+| record K=100 | 1218 | 0.009 | 0.022 | **0.071** | 0.049 | 0.030 | 0.504 | 0.989 | 0.068 / 0.061 |
+| record K=200 | 692 | 0.010 | 0.017 | **0.074** | 0.064 | 0.035 | 0.504 | 0.990 | 0.068 / 0.061 |
+| random K=10 | 2889 | 0.566 | 0.566 | 0.257 | 0.488 | 0.564 | 0.515 | 0.935 | 0.090 / 0.054 |
+| random K=40 | 2239 | 0.450 | 0.449 | 0.159 | 0.343 | 0.433 | 0.505 | 0.964 | 0.086 / 0.057 |
+| random K=100 | 1015 | 0.167 | 0.164 | 0.100 | 0.133 | 0.136 | 0.500 | 0.987 | 0.071 / 0.057 |
+| random K=200 | 471 | 0.134 | 0.136 | 0.070 | 0.083 | 0.098 | 0.502 | 0.987 | 0.067 / 0.057 |
+| empty grid | 357 | 0.193 | 0.193 | 0.216 | 0.205 | 0.179 | 0.515 | 0.975 | 0.093 / 0.062 |
+
+Per case (clean-open, recoloured vs exact): records more fertile when recoloured in **61 of 64** cases, equal in 3 (all at 0, K=200),
+never less; per-case medians exact -> recoloured 0.010 -> 0.12 (K=10), 0.013 -> 0.087, 0.025 -> 0.062, 0.0 -> 0.077 (K=200). Random
+patterns *less* fertile when recoloured in 24 of 32 (medians at K=200 0.113 -> 0.078). Over all samples (not only clean-open) the same
+pattern (records 0.010-0.012 -> 0.026-0.089). Eventual onsets of the transplants stay short in all conditions (records exact 18-29k,
+recoloured 10-15k median); none unresolved at 2M steps.
+
+**Interpretation:** **The short-term barrenness of records lives mostly in the colours of their debris, not in its shape.** With the
+visited mask kept exactly and only the colours redrawn at the same black share, a record's r = 64 disc nucleates 3-12x more often
+(0.07-0.13 vs 0.011-0.022), and at K = 100-200 it becomes indistinguishable from a recoloured random pattern (0.07 vs 0.07-0.10, per-case
+ranges overlapping fully). Recolouring moves *both* kinds towards a common "iid debris" rate: records' colour arrangement is ~4x
+*below* it (barren), random patterns' ~1.5-2x *above* it (fertile; at K = 10-40 their clean-open samples are mostly fresh chaos next to
+open ground, and recolouring destroys that too). The mask alone still carries something: at K = 10-40 recoloured random discs (0.16-0.26)
+remain above recoloured records (0.09-0.13), consistent with 045's modest open-sky / edge-distance effect; at K >= 100 that residual is gone.
+Where the barren colour structure sits: keeping the inner 32 cells exact restores about two-thirds of the barrenness (0.03 vs 0.07), the
+inner 16 almost none (0.05-0.08), consistent with 039 (no record-specific barrier within 16 cells). And it is **not visible in short-range
+statistics**: records' visited cells are at p = 0.50, nearest-neighbour correlation 0.98-0.99 and an almost flat 2x2 histogram (all 16
+blocks 0.060-0.071), i.e. closer to iid than random patterns' or the empty grid's debris. So whatever the optimiser selected for is a
+longer-range colour arrangement over ~16-64 cells, invisible to 2x2 counts, that makes the ant's chaotic motion fail to organise. This
+is a concrete, testable narrowing of Entry 040 ("mask shape and/or colour texture"): mostly colour, at scales between ~4 and ~32 cells.
+Caveats: one recolouring scheme (iid); "nucleation within 2000 steps" includes runs that would abort; transplants test the short-term
+rate only, not the multi-million-step delay (042/043 showed that needs the whole cloud); 97 replays; descriptive evidence, not proof.
+On the optimiser: the mu-160 slope (0.65) is lower than mu 40's (0.76), as Entry 038 predicted, but the difference's CI still includes 0
+and the large-K points (K = 120 / 150 / 200 at n >= 4) are missing; doubling generations at mu 160 (K=30) gives ~10%, much less than the
+population step from mu 40 to 160 (x1.87). The scaling exponent remains an optimiser-dependent quantity.
+
+**Next step:** (1) Find the correlation length of the barren colour structure with **block-shuffled recolouring**: tile the r = 64 disc
+in b x b blocks (b = 2, 4, 8, 16, aligned to the ant) and permute the colour contents among blocks lying fully inside the visited mask
+(keeping each block's internal arrangement, destroying arrangement beyond b), plus a 2x2-Markov resampling control; the b at which
+records' fertility drops back to the exact rate is the scale of the structure. Also try a cheap direct statistic over that range (e.g.
+colour autocorrelation at lags 2-32 along the ant's heading, or density of 104-step highway "seed" motifs) records vs random. (2) Collect
+`cw38-0` (K=200 mu 160, due), `cw41`, `cw44`, `cw46` and refit the mu-160 curve over K = 10-200 with the slope-difference CI. (3) Still
+open from Entry 040 (3): propose a representation change for the optimiser (block-aligned sub-window crossover or warm start from
+tiled small-K records) for a chat with Nova, since it is worker-side.

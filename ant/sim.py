@@ -629,6 +629,58 @@ def local_snapshots(initial_black, sample_times, radius, size=8192):
     return out
 
 
+def local_mask_snapshots(initial_black, sample_times, radius, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Like `local_snapshots`
+    (same position, heading and rotated black offsets within Euclidean `radius` of
+    the ant after each step t in sample_times), but also returns the *visited mask*:
+    the offsets of every cell within the disc that the ant has stood on by step t
+    (origin included), rotated the same way. Unvisited cells keep their initial
+    colour, so black cells outside the mask are untouched cells of the initial pattern.
+
+    Returns {t: (x, y, d, black_offsets, visited_offsets)}."""
+    half = size // 2
+    grid = bytearray(size * size)
+    nonpristine = bytearray(size * size)  # here: visited by the ant
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    nonpristine[half * size + half] = 1
+    want = set(sample_times)
+    last = max(want) if want else 0
+    r2 = radius * radius
+    out = {}
+
+    def scan(buf, x, y):
+        rel = []
+        for j in range(-radius, radius + 1):
+            row = (y + j + half) * size + half + x
+            lim = int((r2 - j * j) ** 0.5)
+            seg = buf[row - lim: row + lim + 1]
+            k = seg.find(1)
+            while k >= 0:
+                rel.append((k - lim, j))
+                k = seg.find(1, k + 1)
+        return rel
+
+    def sample(t, x, y, d):
+        out[t] = (x, y, d, rotate_to_up(scan(grid, x, y), d), rotate_to_up(scan(nonpristine, x, y), d))
+
+    x = y = d = 0
+    if 0 in want:
+        sample(0, x, y, d)
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if not (-half + radius + 2 < x < half - radius - 2 and -half + radius + 2 < y < half - radius - 2):
+            raise RuntimeError("ant too close to grid edge for radius")
+        nonpristine[(y + half) * size + (x + half)] = 1
+        if t in want:
+            sample(t, x, y, d)
+    return out
+
+
 def ray_profile(initial_black, sample_times, n_rays=72, rmax=400, size=8192):
     """Pure-Python replay for analysis (not used by workers). After each step t in
     sample_times records, for n_rays rays leaving the ant at absolute angles
