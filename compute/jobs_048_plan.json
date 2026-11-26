@@ -1,0 +1,182 @@
+[
+ {
+  "id": "cw48-0-K200-mu160-s05",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 200,
+   "seed": 480200005
+  }
+ },
+ {
+  "id": "cw48-0-K200-mu160-s06",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 200,
+   "seed": 480200006
+  }
+ },
+ {
+  "id": "cw48-0-K200-mu160-s07",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 200,
+   "seed": 480200007
+  }
+ },
+ {
+  "id": "cw48-0-K200-mu160-s08",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 200,
+   "seed": 480200008
+  }
+ },
+ {
+  "id": "cw48-1-K120-mu160-s05",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 120,
+   "seed": 481120005
+  }
+ },
+ {
+  "id": "cw48-1-K120-mu160-s06",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 120,
+   "seed": 481120006
+  }
+ },
+ {
+  "id": "cw48-1-K120-mu160-s07",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 120,
+   "seed": 481120007
+  }
+ },
+ {
+  "id": "cw48-1-K120-mu160-s08",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 120,
+   "seed": 481120008
+  }
+ },
+ {
+  "id": "cw48-2-K80-mu160-s05",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 80,
+   "seed": 482080005
+  }
+ },
+ {
+  "id": "cw48-2-K80-mu160-s06",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 80,
+   "seed": 482080006
+  }
+ },
+ {
+  "id": "cw48-2-K80-mu160-s07",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 80,
+   "seed": 482080007
+  }
+ },
+ {
+  "id": "cw48-2-K80-mu160-s08",
+  "kind": "crossover_window",
+  "params": {
+   "gens": 3000,
+   "lam": 1600,
+   "mu": 160,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "K": 80,
+   "seed": 482080008
+  }
+ }
+]

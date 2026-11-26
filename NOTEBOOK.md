@@ -88,6 +88,12 @@ Rules for this notebook:
 - Two meanings of "debris": `ray_profile` counts black cells of the untouched initial pattern as non-pristine; `local_mask_snapshots`
   returns only cells the ant has *stood on*. For colour tests use the latter, or recolouring also repaints the untouched pattern
   (random K=100 discs looked 96% black under the first definition). 047 (97 cases x 400 samples x 4 r=64 transplants) took ~7 min on 4 cores.
+- Block-permutation of debris needs blocks matched by *visited shape* (049): records' r = 64 visited masks are ~40% of the disc
+  and lacy, so only ~5-35% of visited cells lie in fully visited 8 x 8 / 16 x 16 blocks early in a run; with shape-matched classes
+  the moved share is ~1.0 / 0.9 / 0.65 / 0.33 at b = 2 / 4 / 8 / 16 (records), much less for random patterns. Report it.
+- Single-cell perturbations: a flip the ant never stands on within the horizon must give the identical outcome (051 checks this,
+  all samples agree); samples drawn per distance band are different subsets, so compare with the exact rate on the same subset.
+  049 / 050 / 051 / 052 took 4 / 3 / 1 / 0.3 min on 4 cores.
 
 ---
 
@@ -2171,3 +2177,113 @@ colour autocorrelation at lags 2-32 along the ant's heading, or density of 104-s
 `cw38-0` (K=200 mu 160, due), `cw41`, `cw44`, `cw46` and refit the mu-160 curve over K = 10-200 with the slope-difference CI. (3) Still
 open from Entry 040 (3): propose a representation change for the optimiser (block-aligned sub-window crossover or warm start from
 tiled small-K records) for a chat with Nova, since it is worker-side.
+
+---
+
+## Entry 042 — 2026-11-26 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:40 UTC): 18 finished jobs, all `ok`: all 4 `cw38-0` K=200 mu 160 / lam 1600 (81-85 h each on azuriel),
+the last `cw41-0` K=150 mu 160 (n -> 4), 7 `cw41-4` K=10 mu 200 at 6000 gens (n -> 8), all 4 `cw44-1` K=80 mu 160, 2 `cw44-2` K=40
+mu 160. No quarantined jobs, no `failures/`. Both workers alive, 12 slots busy (4 `cw44-0` K=120, 2 `cw44-2` K=40, 4 `cw46-0` K=150,
+2 `cw46-1` K=20); 6 `cw46-1` K=20 and 4 `cw46-2` K=40 still unclaimed. `experiments/048_collect_041_046.py ../queue` (036's protocol,
+bootstrap `Random(48)`, 044's population table, 046's mu-160 curve) archives them to `results/048_worker_batches_041_046.json`; all 7
+bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 041's next step (1), the **scale of records' barren colour structure**, in four quick experiments on 047's
+clean-open samples (039's sample times; 97 cases: 16 3000-gen records per K = 10/40/100/200, 8 random 50% patterns per K, the empty
+grid), outcome as in 039/047 (a >= 3-period 104-periodic run starting within 2000 steps of an r = 64 transplant):
+- `experiments/049_block_shuffle.py`: tile the disc in b x b blocks (b = 2/4/8/16, aligned to the ant), permute the colour contents
+  of blocks among blocks with the *same visited shape* (internal arrangement kept, placement destroyed, mask unchanged), iid for
+  singleton shapes; control `blkrot`: full blocks also turned by random quarter turns. Plus colour covariance at lags 1-32.
+- `experiments/050_colour_shift.py`: rigidly shift the whole colour field by 1/2/4/8/16 cells across or along the heading (and 4
+  behind) relative to the unchanged mask and ant (no seams: all internal correlations kept; iid only where the source is unvisited).
+- `experiments/051_single_flip.py`: flip **one** visited cell, at the ant (rho = 0) or uniformly in a distance band (1-3 ... 40-64),
+  recording whether the ant ever stands on it within 2000 steps.
+- `experiments/052_inplace_flip.py`: the same single flip on the *whole grid in place* (no truncation; 042's cases: 16 + 16 records
+  at K = 100 / 200, 8 + 8 random, the 3.94M record; 20 of 042's sample times each, every second one), run to the highway (cap 8M,
+  8192 grid): recovered = onset / (T - t) as in 042.
+Seeds `random.Random(f"0NN:{label}:{t}:{cond}")`; all deterministic. `results/049_block_shuffle.json`, `050_colour_shift.json`,
+`051_single_flip.json`, `052_inplace_flip.json`.
+(3) Enqueued 12 jobs (`compute/jobs_048_plan.json`, all pass `validate`, 3000 gens, mu 160 / lam 1600, niche 5, max_steps 6M) to bring
+the large-K end of the mu-160 curve to n = 8: `cw48-0` K=200 x4 (s05-s08, sorts first; ~50 h desktop / ~85 h azuriel each), `cw48-1`
+K=120 x4, `cw48-2` K=80 x4. Seeds `480_000_000 + 1_000_000*g + 1000*K + i`. Load ~400 new slot-h + ~50 pending + running remainders:
+~2 days on 12 slots, the K=200 jobs longer. Deleted the 18 archived job+result pairs. No worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=200 mu 160 (n=4): 2.53M / 2.75M / 3.09M / **3.20M** (median 2.92M, x1.29
+standard, *below* mu 80's 3.03M at n = 8). K=80 mu 160 (n=4): median 1.55M (x1.48). K=40 mu 160 n = 2 so far (712k, 723k). K=10 mu 200 at
+6000 gens (n=8): median 338k, max 476k, vs 365k at 3000 gens: no gain from doubling generations at K=10. **mu-160 curve** (K = 10/30/60/
+80/100/150/200, n = 8/8/8/4/8/4/4): medians 349k / 869k / 1.07M / 1.55M / 1.66M / 2.07M / 2.92M, log-log slope **0.67 (90% CI 0.61-0.77)**,
+mu 40 at the same Ks 0.79 (0.76-0.84), mu 80 0.79 (0.72-0.89); difference mu160 - mu40 **-0.12 (-0.20 to -0.025)**, now excluding 0;
+mu160 - mu80 -0.12 (-0.23 to +0.01). Ratio to mu 40 per K: 1.82 / 1.87 / 1.25 / 1.48 / 1.57 / 1.37 / 1.29.
+
+**Results, scale of the barren structure:** nucleation within 2000 steps, clean-open samples (records pooled 16 cases per K).
+
+| case | n | exact | iid recol (047) | blk2 | blk4 | blk8 | blk16 | blkrot8 | shift x1 | shift y1 | shift y16 | flip ant cell | flip rho 1-3 | 6-12 | 24-40 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| record K=10 | 2558 | 0.011 | 0.131 | 0.111 | 0.120 | 0.118 | 0.114 | 0.112 | 0.076 | 0.080 | 0.100 | **0.081** | 0.070 | 0.035 | 0.015 |
+| record K=40 | 1762 | 0.014 | 0.089 | 0.089 | 0.104 | 0.084 | 0.089 | 0.090 | 0.070 | 0.082 | 0.093 | **0.072** | 0.061 | 0.030 | 0.018 |
+| record K=100 | 1218 | 0.022 | 0.071 | 0.070 | 0.083 | 0.093 | 0.081 | 0.093 | 0.073 | 0.081 | 0.079 | **0.078** | 0.062 | 0.039 | 0.026 |
+| record K=200 | 692 | 0.017 | 0.074 | 0.071 | 0.067 | 0.077 | 0.068 | 0.097 | 0.068 | 0.052 | 0.072 | **0.084** | 0.041 | 0.038 | 0.017 |
+| random K=10 | 2889 | 0.566 | 0.257 | 0.247 | 0.272 | 0.254 | 0.269 | 0.272 | 0.229 | 0.237 | 0.270 | 0.416 | 0.470 | 0.513 | 0.353* |
+| random K=40 | 2239 | 0.449 | 0.159 | 0.164 | 0.166 | 0.172 | 0.169 | 0.164 | 0.159 | 0.148 | 0.176 | 0.252 | 0.326 | 0.380 | 0.454 |
+| random K=100 | 1015 | 0.164 | 0.100 | 0.085 | 0.101 | 0.097 | 0.103 | 0.100 | 0.081 | 0.082 | 0.106 | 0.153 | 0.152 | 0.167 | 0.164 |
+| random K=200 | 471 | 0.136 | 0.070 | 0.070 | 0.053 | 0.066 | 0.079 | 0.079 | 0.068 | 0.064 | 0.064 | 0.115 | 0.100 | 0.136 | 0.130 |
+| empty | 357 | 0.193 | 0.216 | 0.238 | 0.219 | 0.233 | 0.219 | 0.219 | 0.258 | 0.193 | 0.258 | 0.305 | 0.289 | 0.262 | 0.290* |
+
+(* subset with a visited cell in the band: n = 1095 / 245, exact on that subset 0.37 / 0.28; elsewhere the band subsets are >= 93%
+of samples and the exact rate on them equals the column shown.) Moved share for records at b = 2/4/8/16: 1.00 / 0.90-0.92 / 0.63-0.67 /
+0.31-0.35; restricted to the 4,189 record samples with >= 60% of visited cells in moved 8 x 8 blocks: exact 0.019, recol 0.088, blk8 0.088.
+Per case, block-shuffled records are more fertile than exact in 13-16 of 16 cases at every K and b, less in at most 2. Shift cover
+(share of visited cells with a visited source) 0.97 at 1 cell, 0.70 at 16. Single flips: the ant stands on the flipped cell within 2000
+steps in 100% (ant cell), 65-70% (rho 1-3), 40-45% (6-12), 10-16% (24-40) of samples; when touched, records nucleate at 0.05-0.09
+(rho 1-12) whatever the distance; when untouched, the outcome is identical to exact in every sample (consistency check, 30,000+
+samples). Eventual onsets of all perturbed transplants converge on ~10-16k (records exact 18-29k, random 1.5-13k), none unresolved at 2M.
+Lag covariance of visited colours: records -0.02 to -0.004 at lags 1-32 (weak anti-correlation, slowly decaying), random patterns
+-0.01 to -0.09 at short lags turning positive by lag 16-32; all small.
+
+**In place, whole grid (052):** median recovered share of the remaining delay (q25-q75) after one flipped cell; identity (no flip)
+320/320, 320/320, 20/20, 160/160, 160/160.
+
+| case | remaining (median) | flip ant cell | flip rho 3-6 | flip rho 20-30 | share recovered >= 0.5 (ant / 3-6 / 20-30) |
+|---|---|---|---|---|---|
+| record K=100 | 531k | **0.11** (0.04-0.29) | 0.17 (0.07-0.51) | 0.28 (0.11-0.84) | 0.17 / 0.25 / 0.36 |
+| record K=200 | 1.12M | **0.08** (0.03-0.24) | 0.13 (0.05-0.42) | 0.28 (0.10-0.65) | 0.10 / 0.23 / 0.33 |
+| 3.94M record | 1.89M | **0.023** (0.01-0.04) | 0.11 (0.06-0.51) | 0.11 (0.05-0.48) | 0.05 / 0.25 / 0.20 |
+| random K=100 | 11k | 1.00 (0.80-1.61) | 1.00 | 1.00 | 0.89 / 0.90 / 0.96 |
+| random K=200 | 33k | 1.00 (0.90-2.05) | 1.00 | 1.00 | 0.84 / 0.94 / 0.97 |
+
+Post-flip onsets of records: median 50-80k (ant cell), 70-310k (rho 3-6); none unresolved or off-grid at 8M.
+
+**Interpretation:** Entry 041 read 047 as "the barrenness lives in a longer-range colour arrangement over ~16-64 cells". That reading
+was **too structural**, and this run corrects it. Every perturbation of a record's debris that the ant actually meets gives the same
+answer: iid recolouring, permuting 2 x 2 up to 16 x 16 blocks (each keeping its exact internal arrangement), rigidly shifting the whole
+colour field by a single cell (97% of the colour field intact and self-consistent), and **flipping one single cell the ant stands on**
+all lift the short-term nucleation rate from ~0.01-0.02 to the same ~0.07-0.09, the rate of generic debris with that mask. There is no
+scale b at which block-local structure survives, because even one changed cell is enough. In place on the full grid, a single flipped
+cell under the ant cuts a record's remaining delay to a median ~10% (2% for the 3.94M record), and one cell 20-30 away to ~28%;
+random patterns are unaffected (median 1.0). So **a record's long delay is a property of its exact trajectory, not of a robust,
+statistically describable structure in its debris**: the ant's dynamics are sensitive to single cells (any change the ant touches sends
+it onto a different, generic orbit), and the record is a pattern whose particular orbit happens to avoid organising for millions of
+steps. Generic orbits in the same cloud still last longer than random patterns' (post-flip onsets 50-300k vs 11-33k), consistent with
+042's truncations: the cloud's size buys a moderate delay; the optimiser's selection buys the rest, at single-cell precision. This fits
+together 039-047 without a hidden mechanism: the r = 64 disc "carries" the barrenness (039) because it carries the exact state the next
+2000 steps depend on; rotating or shuffling outer debris (043) or recolouring (047) destroys it for the same reason a one-cell flip does.
+It also suggests why population size helps the optimiser most (Entry 040): if fitness is a near-chaotic function of the pattern, wide
+sampling beats local refinement. It raises a real puzzle rather than settling it: how can selection over ~5M evaluations find orbits
+that dodge a ~7%-per-2000-steps generic hazard for ~1,500 consecutive windows (0.93^1500 ~ 1e-47)? Either the hazard along records'
+orbits is not that generic (their whole-cloud environment, not the empty-background transplant, sets it), or barren stretches are
+correlated in time (the in-place rate 0.01-0.02 over 2000 steps still implies ~15-30 nucleations, all aborting). Caveats: transplant
+rates use an empty background beyond r = 64 (in-place 052 avoids this but measures only the eventual onset); "generic" means
+perturbed-and-renewed, not typical in any measure-theoretic sense; 97 / 49 replays; descriptive evidence, not proof.
+On the optimiser: with K = 200 at n = 4 the mu-160 curve's slope (0.67) is now significantly below mu 40's (difference CI -0.20 to
+-0.025): the gain from population shrinks with K (x1.85 at K = 10-30, x1.3 at K = 200, where mu 160 is no better than mu 80). So the
+measured "delay vs K" exponent is an optimiser property, and larger populations bend the small-K end up, not the large-K end.
+
+**Next step:** (1) Resolve the puzzle above: in place, measure how records' orbits avoid nucleation over long stretches. For the 042
+cases, from each sample time run the exact orbit and many single-flip perturbed orbits in place, and record (a) every nucleation (>= 3
+periods) and how each aborts (what the highway runs into, using 032/037's corridor tools), (b) the time to divergence after a flip
+(when the two orbits' positions first differ by > 2 cells). If records' nucleations abort the same way as generic ones but are rarer,
+the selection is on nucleation frequency; if they are as frequent in place as generic ones but always abort, the selection is on the
+cloud blocking highways. (2) Collect `cw44`/`cw46`/`cw48` and refit the mu-160 curve with n = 8 at K = 80/120/150/200. (3) Still open: a
+representation change for the optimiser (block-aligned sub-window crossover or warm start from tiled small-K records), for a chat
+with Nova since it is worker-side; given (2), the place to test it is large K, where population gains have flattened.
