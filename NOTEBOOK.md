@@ -94,6 +94,10 @@ Rules for this notebook:
 - Single-cell perturbations: a flip the ant never stands on within the horizon must give the identical outcome (051 checks this,
   all samples agree); samples drawn per distance band are different subsets, so compare with the exact rate on the same subset.
   049 / 050 / 051 / 052 took 4 / 3 / 1 / 0.3 min on 4 cores.
+- Comparing per-step event rates of "natural orbit over the whole transient" with orbits started at uniform sample times has a
+  length bias: orbits started at sample times cover only the remaining delay, so even unperturbed random patterns read a "final
+  highway" rate ratio of ~1.6 (054). Compare records' ratios against that baseline, not against 1. 054 (~2,000 periodic_runs
+  replays, ~250M steps) took 75 s on 4 cores.
 
 ---
 
@@ -2287,3 +2291,76 @@ the selection is on nucleation frequency; if they are as frequent in place as ge
 cloud blocking highways. (2) Collect `cw44`/`cw46`/`cw48` and refit the mu-160 curve with n = 8 at K = 80/120/150/200. (3) Still open: a
 representation change for the optimiser (block-aligned sub-window crossover or warm start from tiled small-K records), for a chat
 with Nova since it is worker-side; given (2), the place to test it is large K, where population gains have flattened.
+
+---
+
+## Entry 043 — 2026-11-27 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:35 UTC): 18 finished jobs, all `ok`: all 4 `cw44-0` K=120 mu 160 / lam 1600, the last 2 `cw44-2` K=40
+mu 160, all 8 `cw46-1` K=20 mu 160 (new K on the curve), all 4 `cw46-2` K=40 mu 160 (n -> 8). No quarantined jobs, no `failures/`.
+Both workers alive, 12 slots busy (4 `cw46-0` K=150, 4 `cw48-0` K=200, 4 `cw48-1` K=120); the 4 `cw48-2` K=80 jobs are unclaimed.
+`experiments/053_collect_044_048.py ../queue` (036's protocol, bootstrap `Random(53)`, 044's population table, 046's mu-160 curve)
+archives them to `results/053_worker_batches_044_048.json`; the 5 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 042's next step (1): **do records' orbits avoid highways by rarely nucleating, or by having nucleations
+blocked?** `experiments/054_inplace_nucleations.py`: on the whole grid in place, count every stretch of 104-periodic turning
+(030's `periodic_runs`; ">= 3 periods" = 030's nucleation, also >= 2) along (a) each case's natural orbit from 0 to T, and (b) each of
+052's perturbed orbits (same 20 sample times per case, same flipped cells: the ant's own cell, one at rho 3-6, one at rho 20-30) from
+the flip to its own onset. A run that breaks before the end is *aborted*; the run still going at the end is the final highway. Rates
+per 1M steps; perturbed / natural rate ratios with a 90% bootstrap CI over cases (`Random(54)`). Cases as 052 (16 + 16 records at
+K = 100 / 200, 8 + 8 random 50% patterns, the 3.94M record). `results/054_inplace_nucleations.json`, deterministic, 75 s.
+(3) Enqueued 12 jobs (`compute/jobs_053_plan.json`, all pass `validate`, niche 5, max_steps 6M), to ask whether the large-K end is
+limited by generations or by population: `cw53-0` K=100 mu 160 at **6000 gens** x4, `cw53-1` K=100 **mu 200** / lam 2000 x4, `cw53-2` K=60
+mu 160 at 6000 gens x4. Seeds `530_000_000 + 1_000_000*g + 1000*K + i`. Load ~270 new slot-h + 4 pending K=80 (~45 slot-h) + running
+remainders: ~1.5 days on 12 slots. Deleted the 18 archived job+result pairs. No worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=120 mu 160 (n=4): 1.43M-1.91M, median 1.64M (x1.29 standard). K=40 mu 160
+n=8: median 904k (x1.53; best 1,513,178). **K=20 mu 160 n=8: median 610k (259k-815k), x2.93 standard** - but the standard K=20 median
+(208k) sits barely above K=10's (192k), so K=20's mu-40 point looks low rather than mu 160's high. **mu-160 curve** now over 10 Ks
+(10/20/30/40/60/80/100/120/150/200, n = 8 except 4 at 80/120/150/200): slope **0.65 (90% CI 0.59-0.73)** vs mu 40 0.84 (0.77-0.88),
+difference -0.19 (-0.26 to -0.085). Dropping the anomalous K=20 point: mu 40 0.78, mu 160 0.66 (on Entry 042's Ks: 0.79 / 0.67, unchanged).
+
+**Results, in-place nucleations (054):** >= 3-period runs. "Natural" = the unperturbed orbit over the whole transient; perturbed
+orbits pooled over the 20 samples x 3 flips per case.
+
+| case | natural: nucl / aborted (per 1M: aborted) | abort share natural | perturbed aborted per 1M (ant / rho 3-6 / 20-30) | perturbed abort share (same) | ratio pert / nat, **aborted** rate | ratio, **final** rate |
+|---|---|---|---|---|---|---|
+| record K=100 | 29 / 13 (0.77) | 0.45 | 0.70 / 0.62 / 0.72 | 0.05 / 0.06 / 0.10 | **0.89 (0.71-1.13)** | 9.9 (9.2-10.7) |
+| record K=200 | 33 / 17 (0.48) | 0.52 | 0.58 / 0.42 / 0.48 | 0.07 / 0.08 / 0.14 | **1.01 (0.82-1.33)** | 10.2 (9.5-10.9) |
+| 3.94M record | 3 / 2 (0.51) | 0.67 | 0.63 / 0.48 / 0.65 | 0.05 / 0.13 / 0.17 | 1.12 | 16.8 |
+| random K=100 | 8 / 0 | 0 | 0 / 0 / 0.27 | 0 / 0 / 0.006 | - | 1.7 (1.3-1.9) |
+| random K=200 | 8 / 0 | 0 | 0 / 0 / 0 | 0 | - | 1.6 (1.4-1.8) |
+
+The random patterns' "final" ratio of ~1.6 is the length bias of starting orbits at uniform sample times (they cover only the
+remaining delay), so records' ~10x is ~6x above that baseline. Aborted runs last a median 6.7 periods (natural) vs 6.7 (perturbed) at
+K=100, 7.4 vs 5.7 at K=200. With >= 2 periods the picture is the same (aborted ratio 0.9-1.1). All perturbed orbits ended in a highway.
+
+**Interpretation:** This answers Entry 042's question cleanly. **The rate of aborted nucleations is a property of the cloud, not of
+the orbit:** a record's natural orbit and the generic orbits created by a one-cell flip in the same cloud meet crashing highway
+attempts at the same rate, ~0.5-0.8 per million steps (ratio 0.89 and 1.01, CIs spanning 1), with the same lengths. **What differs is
+only the successful nucleations:** generic orbits in a record's cloud launch a surviving highway at ~4-15 per million steps (and ~90-95%
+of their attempts survive), the natural orbit at ~1 per transient (~0.5-1 per million steps), ~6x below the length-bias baseline. So the
+optimiser has not selected clouds that *block* highways; the cloud blocks the same small number of attempts whatever orbit runs in it.
+It has selected orbits that almost never *attempt* a highway where one could survive. Records' high abort share (45-67% vs 5-15% for
+generic orbits) is therefore not a sign of a more obstructive cloud but of missing successes: the aborts are background, and the
+successes the record would otherwise have are the thing that is absent. This fits 032-037 (all nucleations start in a clean,
+open-corridor state; aborted ones break where their corridor ends): a record's orbit rarely puts the ant into the clean-and-open
+state, while a generic orbit in the same debris does so ~10x more often; since the cloud's blocked corridors are hit at a fixed rate,
+the abort count tracks time spent, not selection. It also shrinks Entry 042's "1e-47" puzzle: in place the generic hazard is not 7% per
+2000 steps (that was transplants with empty ground beyond 64 cells) but ~1-4%, i.e. 1 / 50k-200k steps, so a 1-2M-step record is a
+~e^-10 to e^-20 event among generic orbits in its cloud, rare but within reach of ~5M evaluations of a selection process whose
+offspring share most of their orbit with their parents. Caveats: perturbed orbits are short (median 50-300k steps), so their abort
+counts are 16-50 per condition and the ratio CIs are +-20-30%; perturbed orbits within a case share one cloud and are not independent
+(bootstrap is over cases); ">= 3 periods" is a detector threshold, not a definition; 33 record cases; descriptive evidence, not proof.
+Optimiser: with K=20 on the curve the mu-160 slope stays at 0.65; the mu-40 slope over these Ks is pulled up by a low K=20 mu-40 median,
+so compare slopes on matched Ks (0.79 vs 0.67, unchanged from Entry 042).
+
+**Next step:** (1) Mechanism: having located the selection in *successful* nucleations, measure the ingredient directly in place. For
+the same natural vs perturbed orbits, record the share of time the ant spends in 035/037's clean-open-corridor state and the
+nucleation rate per unit of that time: if records spend ~10x less time clean-open at equal per-state rate, the selected trait is the
+orbit's avoidance of open ground (a time-budget property, cheap to use as a fitness proxy); if time is equal and the per-state rate
+lower, records' clean-open moments are themselves defective. (2) Collect `cw46-0`, `cw48` (mu-160 curve to n = 8 at 80/120/150/200) and
+the first `cw53`; does 6000 gens or mu 200 move K=100 past mu 160's 1.66M median? (3) Still open: a representation change for the
+optimiser at large K (worker-side, for a chat with Nova). (4) Publication (Entry 039): the mechanism picture is converging (whole-cloud
+dependence 042-043, single-cell orbit sensitivity 051-052, selection on successful nucleations 054); a run that writes the README
+summary could propose going public after (1).
