@@ -98,6 +98,10 @@ Rules for this notebook:
   length bias: orbits started at sample times cover only the remaining delay, so even unperturbed random patterns read a "final
   highway" rate ratio of ~1.6 (054). Compare records' ratios against that baseline, not against 1. 054 (~2,000 periodic_runs
   replays, ~250M steps) took 75 s on 4 cores.
+- `ant.sim.state_snapshots` (whole-grid black + visited offsets) lets a perturbed orbit be replayed with the original run's
+  pristine/visited distinction (`clean_open_timeline(..., visited=...)`; 98/98 continuation checks in 056). Without the visited
+  mask, a snapshot restart counts every visited-white cell as pristine and inflates "clean". 056 (~400M steps, clean/corridor
+  sampled every 100 steps) took ~4 min on 4 cores. Bash's `time` inside `( ... ) > file 2>&1 &` is not captured; use `/usr/bin/time` or `date`.
 
 ---
 
@@ -2364,3 +2368,84 @@ the first `cw53`; does 6000 gens or mu 200 move K=100 past mu 160's 1.66M median
 optimiser at large K (worker-side, for a chat with Nova). (4) Publication (Entry 039): the mechanism picture is converging (whole-cloud
 dependence 042-043, single-cell orbit sensitivity 051-052, selection on successful nucleations 054); a run that writes the README
 summary could propose going public after (1).
+
+---
+
+## Entry 044 — 2026-11-28 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Collected the queue (~04:35 UTC): 12 finished jobs, all `ok`: the last 4 `cw46-0` K=150 mu 160 / lam 1600 (n -> 8), all 4 `cw48-1`
+K=120 mu 160 (n -> 8), all 4 `cw48-2` K=80 mu 160 (n -> 8). No quarantined jobs, no `failures/`. Both workers alive, 12 slots busy (4
+`cw48-0` K=200 mu 160, claimed 2026-11-26, ~42 h in; 4 `cw53-0` K=100 mu 160 6000 gens; 4 `cw53-1` K=100 mu 200); the 4 `cw53-2` K=60
+6000-gen jobs are unclaimed. `experiments/055_collect_046_053.py ../queue` (036's protocol, bootstrap `Random(55)`, 044's population
+table, 046's mu-160 curve) archives them to `results/055_worker_batches_046_053.json`; all bests >= 1.5M reproduce exactly at 20M / 8192,
+no grid exit, non_ok 0.
+(2) Mechanism, Entry 043's next step (1): **time budget or defective moments?** Two new analysis helpers in `ant/sim.py` (workers never
+call them): `state_snapshots` (whole-grid black cells *and* visited mask, rotated like `local_snapshots`) and `clean_open_timeline`
+(every 100 steps and at chosen extra steps: clean = cleanest box-16 diagonal quadrant >= 75% pristine as in 035-037; at clean samples the
+longest diagonal corridor, h = 8, m0 = 10, *open* if >= 128 cells; the visited mask can be passed in so a restarted orbit keeps the
+original pristine/visited distinction). `experiments/056_clean_open_budget.py`: for exactly 054's orbits (each case's natural orbit over
+[0, T); 052's perturbed orbits, 20 sample times x 3 flipped cells, from the flip to their onset), the share of time clean-open, the number
+and mean length of clean-open episodes, and nucleations (054's >= 3-period runs) whose first step is clean-open, per 1M steps *of
+clean-open time*, split into final (successful) and aborted. Ratios perturbed / natural with a 90% bootstrap CI over cases
+(`Random(56)`). Consistency: the unperturbed continuation from each snapshot (with the mask) reproduces the whole run's clean/corridor
+readings in 98/98 checks. Deterministic, ~4 min on 4 cores. `results/056_clean_open_budget.json`.
+(3) Enqueued 16 jobs (`compute/jobs_055_plan.json`, all pass `validate`, 3000 gens, niche 5, max_steps 6M): `cw55-0` K=175 mu 160 /
+lam 1600 x4 (fills the mu-160 curve between 150 and 200), `cw55-1` K=150 **mu 200** / lam 2000 x4 (is the large-K end population-limited?),
+`cw55-2` K=20 mu 40 x8 (re-check the anomalously low standard K=20 median, Entry 043; cheap). Seeds `550_000_000 + 1_000_000*g + 1000*K + i`.
+Load ~330 new slot-h + 4 pending `cw53-2` (~60 slot-h) + running remainders (~250 slot-h): ~2 days on 12 slots. Deleted the 12 archived
+job+result pairs. No worker-side code changed (`ant/sim.py` gained analysis functions only): **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). mu 160 at n = 8: K=80 median 1.54M (1.18M-1.83M, x1.47 standard), K=120 1.81M
+(1.43M-2.03M, x1.43), K=150 2.15M (1.52M-2.69M, x1.43). **mu-160 curve** (10 Ks, n = 8 except K=200 n = 4): slope **0.66 (90% CI
+0.61-0.74)** vs mu 40 0.84 (0.78-0.88), difference -0.18 (-0.235 to -0.07); without the anomalous K=20 point 0.67 vs 0.78. Ratio to mu 40
+per K: 1.82 / 2.93 / 1.87 / 1.53 / 1.25 / 1.47 / 1.57 / 1.43 / 1.43 / 1.29 (K = 10 ... 200): the population gain shrinks from ~x1.85 at
+K <= 30 to ~x1.3-1.5 at K >= 80.
+
+**Results, time budget (056):** perturbed = pooled over the 3 flip conditions (each condition alone gives the same open share to +-3%).
+
+| case | orbit | open share of time | open episodes per 1M steps | mean episode (steps) | final nucl. per 1M open steps | aborted per 1M open steps |
+|---|---|---|---|---|---|---|
+| record K=100 (16) | natural | 0.189 | 616 | 307 | 5.0 | 3.2 |
+| | perturbed | 0.181 | 594 | 305 | 51.8 | 3.4 |
+| record K=200 (16) | natural | 0.110 | 376 | 292 | 4.1 | 4.1 |
+| | perturbed | 0.109 | 372 | 292 | 42.2 | 4.3 |
+| 3.94M record | natural | 0.101 | 347 | 290 | 2.5 | 5.0 |
+| | perturbed | 0.092 | 319 | 288 | 46.4 | 5.4 |
+| random K=100 (8) | natural | 0.307 | 923 | 333 | 85.6 | 0 |
+| | perturbed | 0.307 | 934 | 329 | 144.9 | 0.3 |
+| random K=200 (8) | natural | 0.146 | 469 | 312 | 86.7 | 0 |
+| | perturbed | 0.162 | 528 | 307 | 126.1 | 0 |
+
+Ratios perturbed / natural (90% CI over cases): open share records K=100 **0.96 (0.93-0.99)**, K=200 **0.99 (0.96-1.01)**, 3.94M 0.92;
+random 1.00 (0.95-1.05) / 1.11 (1.03-1.21). Successful nucleations per open step: records **10.3 (9.5-11.1)** at both K, 3.94M 18.4,
+against the length-bias baseline of random patterns 1.69 (1.37-1.97) / 1.46 (1.26-1.66). Every final highway in records' orbits, natural or
+perturbed, starts in a clean-open sample (2,013 of 2,013; random patterns 974 of 976); so do 92% of aborted runs (196 of 212; 77-100% per group).
+
+**Interpretation:** **Records do not ration their clean-open time; their clean-open moments are defective.** In the same cloud, the
+record's own orbit and the generic orbits made by one flipped cell spend the same share of time clean with an open 128-cell diagonal
+ahead (ratio 0.96-0.99, CIs within +-4%), entering such states equally often (~370-620 times per million steps) and staying equally long
+(~290-305 steps per visit). Aborted attempts per unit of clean-open time are also equal (3-5 per million open steps). Only successful
+launches differ: ~10x fewer per open step in the natural orbit, ~6-7x beyond the length bias. So the "time-budget" alternative of Entry
+043's next step is ruled out for these cases, and with it the cheap fitness proxy it would have offered (open time per step does not
+distinguish records from generic orbits in their cloud at all). The cloud fixes *how often and how long* the ant stands at an open
+corridor (that is how open share falls with K: 0.19 at K=100, 0.11 at K=200, for records and their perturbed orbits alike); the selected
+orbit decides *whether anything happens there*. A record's ant visits an open corridor ~650 (K=100) to ~840 (K=200) times over its
+transient and launches a surviving highway only on the last visit, while a generic orbit in the same cloud succeeds on about 1 visit in
+63 (K=100: 51.8 per 1M open steps x 305 steps per visit) to 1 in 81 (K=200). Combined with 051-052 (single-cell sensitivity) this sharpens the picture: what the optimiser has selected is the exact state the
+ant *carries into* each clean-open visit (the trail of its last few hundred steps, the cells directly behind and beside it), tuned so that
+over a thousand visits in a row the motion fails to lock into the period-104 cycle. That is a statement about ~1,000 specific entry
+states, not about any statistic of the debris. Caveats: "final per open step" for the natural orbit counts one highway per case by
+construction, so its value is 1 / (open time) and the 10x ratio is 054's final-rate ratio divided by an open share that turned out equal
+(the new information is the equal open share and episode structure, not the ratio itself); open = 128 cells at h = 8 (037 used 256; 128 is
+long enough that aborted runs, which break at a median 17-22 cells, almost never see it end, but some runs abort beyond it); episode
+counts are at 100-step resolution; 33 record cases, perturbed orbits within a case share a cloud; descriptive evidence, not proof.
+
+**Next step:** (1) Look inside the defective moments: for natural vs perturbed orbits in the same 054 cases, at every entry into a
+clean-open episode record (a) the longest 104-periodic match run reached within the episode (near misses of 1-2 periods vs nothing), and
+(b) the ant's local state at entry (heading relative to the open diagonal, colours of the r <= 4 cells around it, the last ~100 turns'
+match with the highway's turn sequence at any phase). If records' visits reach partial runs as often but break them, the defect is in the
+building phase; if they never start, it is in the entry state; either way compare against the per-visit success curve of generic orbits.
+(2) Collect `cw48-0` (K=200 mu 160 to n = 8, due ~tonight on the desktop), `cw53` (6000 gens / mu 200 at K=100) and the first `cw55`.
+(3) Still open: optimiser representation change at large K (worker-side; for a chat with Nova). (4) Publication (Entry 039/043): the
+mechanism chain 042-056 is now coherent enough for a README summary draft.

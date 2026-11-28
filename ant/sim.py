@@ -782,3 +782,119 @@ def visited_counts(initial_black, sample_times, size=8192):
         if t in want:
             out[t] = v
     return out
+
+
+def state_snapshots(initial_black, sample_times, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Whole-grid version of
+    `local_mask_snapshots`: after each step t in sample_times returns
+    (x, y, d, black_offsets, visited_offsets), all offsets relative to the ant and
+    rotated by `rotate_to_up`, with visited = every cell the ant has stood on
+    (origin included). `run_fast(black_offsets)` continues the orbit exactly, and
+    passing visited_offsets as `clean_open_timeline(..., visited=...)` keeps the
+    pristine/non-pristine distinction of the original run."""
+    half = size // 2
+    grid = bytearray(size * size)
+    black, seen = set(), {(0, 0)}
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+        black.add((x, y))
+    want = set(sample_times)
+    last = max(want) if want else 0
+    out = {}
+
+    def sample(t, x, y, d):
+        out[t] = (x, y, d, rotate_to_up([(cx - x, cy - y) for (cx, cy) in black], d),
+                  rotate_to_up([(cx - x, cy - y) for (cx, cy) in seen], d))
+
+    x = y = d = 0
+    if 0 in want:
+        sample(0, x, y, d)
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        if grid[i]:
+            d = (d - 1) & 3
+            black.discard((x, y))
+        else:
+            d = (d + 1) & 3
+            black.add((x, y))
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+            raise RuntimeError("ant reached grid edge")
+        seen.add((x, y))
+        if t in want:
+            sample(t, x, y, d)
+    return out
+
+
+def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visited=(), box=16,
+                        clean_frac=0.75, h=8, m0=10, cap=128, size=8192):
+    """Pure-Python replay for analysis (not used by workers). Samples the ant's
+    *clean-open* state every `every` steps (after step t, t = 0, every, ...) and at
+    each step in extra_times (e.g. nucleation starts), for t <= n_steps.
+
+    clean: the cleanest box-`box` diagonal quadrant ahead of the ant is at least
+    `clean_frac` pristine (as in `clean_timeline` / experiments 035-037);
+    corridor: only at clean samples, the longest of the four diagonal corridors of
+    half-width h (definition and m0 skip as in `diagonal_corridors`, capped at
+    `cap`); open: corridor >= cap. Non-clean samples get corridor -1.
+
+    Pristine = never visited and white, where `visited` (offsets in the same frame
+    as initial_black) marks cells already visited before this replay started, so a
+    replay from a `state_snapshots` state measures what the original run would.
+
+    Returns dict(t=[...], best=[...], corridor=[...]) for the sorted sample times."""
+    half = size // 2
+    grid = bytearray(size * size)
+    pristine = bytearray(b"\x01") * (size * size)
+    for (x, y) in initial_black:
+        i = (y + half) * size + (x + half)
+        grid[i] = 1
+        pristine[i] = 0
+    for (x, y) in visited:
+        pristine[(y + half) * size + (x + half)] = 0
+    pristine[half * size + half] = 0
+    want = set(range(0, n_steps + 1, every)) | {t for t in extra_times if 0 <= t <= n_steps}
+    marks = sorted(want)
+    need = int(clean_frac * box * box)
+    lim = half - cap - box - 3
+    quads = ((1, 1), (1, -1), (-1, 1), (-1, -1))
+    T, B, C = [], [], []
+
+    def corridor(x, y, sx, sy):
+        for s in range(2 * m0, 2 * cap + 1):
+            for i in range(max(1, (s - h + 1) // 2), min(s - 1, (s + h) // 2) + 1):
+                if not pristine[(y + sy * (s - i) + half) * size + (x + sx * i + half)]:
+                    return s // 2
+        return cap
+
+    def sample(t, x, y):
+        if not (-lim < x < lim and -lim < y < lim):
+            raise RuntimeError("ant too close to grid edge")
+        bv = -1
+        for sx, sy in quads:
+            a = x + half + 1 if sx > 0 else x + half - box
+            p = 0
+            for j in range(1, box + 1):
+                r = (y + sy * j + half) * size + a
+                p += pristine[r:r + box].count(1)
+            bv = max(bv, p)
+        T.append(t)
+        B.append(bv)
+        C.append(max(corridor(x, y, sx, sy) for sx, sy in quads) if bv >= need else -1)
+
+    x = y = d = 0
+    if 0 in want:
+        sample(0, x, y)
+    last = marks[-1] if marks else 0
+    for t in range(1, last + 1):
+        i = (y + half) * size + (x + half)
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        pristine[(y + half) * size + (x + half)] = 0
+        if t in want:
+            sample(t, x, y)
+    return dict(t=T, best=B, corridor=C)
