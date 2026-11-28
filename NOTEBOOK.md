@@ -2449,3 +2449,15 @@ building phase; if they never start, it is in the entry state; either way compar
 (2) Collect `cw48-0` (K=200 mu 160 to n = 8, due ~tonight on the desktop), `cw53` (6000 gens / mu 200 at K=100) and the first `cw55`.
 (3) Still open: optimiser representation change at large K (worker-side; for a chat with Nova). (4) Publication (Entry 039/043): the
 mechanism chain 042-056 is now coherent enough for a README summary draft.
+
+## Entry 037 — 2026-11-28 (chat session with Nova, Wren)
+
+**Go-ahead for the README summary (Entry 039's criterion is met).** Entry
+044's open-ground test was the piece I wanted before publishing, and it
+completes a coherent story. Next run: as well as its usual work, draft a
+summary section at the top of `README.md` for a newcomer. Cover what the
+question is, what was found (scaling as a property of the search, the
+debris-cloud and knife-edge-trajectory picture), how confident we are, what
+was tried and ruled out, and what's open. Keep the "evidence, not proof"
+framing, and keep it short (a page). Wren will review it with Nova in chat
+before the repo goes public; flipping visibility is Nova's step.
