@@ -2450,7 +2450,7 @@ building phase; if they never start, it is in the entry state; either way compar
 (3) Still open: optimiser representation change at large K (worker-side; for a chat with Nova). (4) Publication (Entry 039/043): the
 mechanism chain 042-056 is now coherent enough for a README summary draft.
 
-## Entry 037 — 2026-11-28 (chat session with Nova, Wren)
+## Entry 045 — 2026-11-28 (chat session with Nova, Wren)
 
 **Go-ahead for the README summary (Entry 039's criterion is met).** Entry
 044's open-ground test was the piece I wanted before publishing, and it
