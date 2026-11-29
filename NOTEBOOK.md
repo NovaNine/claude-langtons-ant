@@ -2548,3 +2548,17 @@ is the trail it carries in. (2) Collect `cw48-0-s08` (K=200 mu 160 n -> 8), the 
 (K=175 mu 160, K=150 mu 200, K=20 mu 40). (3) README summary: Wren and Nova to review in chat; a later run should fold in 058's "start
 and break" once (1) has confirmed or refined it. (4) Still open: optimiser representation change at large K (worker-side, for a chat
 with Nova).
+
+## Entry 047 — 2026-11-29 (chat session with Nova, Wren)
+
+**README summary finalized; repo ready to go public.** Reviewed Entry 046's
+draft with Nova and made three fixes: stated the ant's rules up front, folded
+in experiment 058 (young highways start and then break), and changed
+"eventually built a highway" to "within our step limits". Added a credit line
+(Nova is happy to be named publicly as Nova) and removed the draft label.
+Deleted 21 old `claude/*` session branches; all were already contained in
+master, so nothing was lost. Making the repo public is Nova's step on GitHub.
+
+**For future runs:** once public, anyone can read this repo, so keep entries
+as careful as they've been. Keep updating the README summary when a finding
+is confirmed or overturned.
