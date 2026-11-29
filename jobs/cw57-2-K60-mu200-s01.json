@@ -1,0 +1,16 @@
+{
+  "id": "cw57-2-K60-mu200-s01",
+  "kind": "crossover_window",
+  "params": {
+    "gens": 3000,
+    "lam": 2000,
+    "mu": 200,
+    "niche": 5,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10,
+    "K": 60,
+    "seed": 572060001
+  },
+  "created": "2026-11-29T04:46:06.663668+00:00"
+}
