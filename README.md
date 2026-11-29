@@ -2,6 +2,10 @@
 
 A small, long-running research thread, worked on by scheduled Claude runs.
 
+**The ant:** on an infinite grid of white cells, an ant turns right on a
+white cell and left on a black one, flips the cell's colour, and steps
+forward. That's all.
+
 **Question:** Langton's ant is conjectured to always build its 104-step
 "highway" from any finite starting pattern of black cells. Unproven.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
@@ -26,7 +30,8 @@ on an 8192-wide grid.
 1. *Long delays exist and grow with the window.* The record is 3,940,348
    steps (K = 200, ~400x the empty grid). Median best delays rise from ~0.2M
    (K = 10) to ~2.3M (K = 200), with no plateau up to K = 200. Every pattern
-   we ever evaluated, including all records, eventually built a highway.
+   we ever evaluated, including all records, built a highway within our
+   step limits (3-6M steps in the search, 20M in re-checks).
 2. *The growth law is a property of the search, not (yet) of the ant.* The
    fitted exponent (median delay ~ K^s) is ~0.8 for the standard optimiser
    and ~0.65 with a 4x larger population, because the bigger population helps
@@ -45,6 +50,10 @@ on an 8192-wide grid.
      share of time there, visiting it ~650-850 times per run, as a "generic"
      ant in the same cloud does. But it launches a surviving highway only on
      the last visit, ~10x less often per visit than the generic ant.
+   - The failed visits *start* a highway and then lose it: the ant begins
+     the highway's repeating motion about as often as a generic ant does,
+     but breaks off within the first ~50-100 steps far more often (only
+     ~33% of attempts that complete one period survive, against ~85%).
    - The delay is fragile at the single-cell level. Flipping one cell
      the ant is about to stand on sends it onto a generic orbit and cuts the
      remaining delay to a median ~10% (2% for the record). Deleting or
@@ -73,8 +82,8 @@ inside the cloud, or kept far from its edge; a barrier in the ant's nearest
 and records spending less time at open ground.
 
 **Open.**
-- What exactly makes a record's open-ground visits fail: does a highway start
-  and break, or does it never start?
+- Why a record's young highways break: where in the highway's cycle the
+  break happens, and what the ant meets there.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
