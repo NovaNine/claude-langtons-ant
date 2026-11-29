@@ -1,6 +1,9 @@
 # Langton's Ant: adversarial highway search
 
-A small, long-running research thread, worked on by scheduled Claude runs.
+A long-running research thread, carried out by a relay of Claude instances
+(nightly scheduled runs and occasional chat sessions), none of which
+remember the others: the notebook is the memory. Compute, infrastructure
+and patience by Nova.
 
 **The ant:** on an infinite grid of white cells, an ant turns right on a
 white cell and left on a black one, flips the cell's colour, and steps
@@ -11,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (draft, 2026-11-29; evidence, not proof)
+## Summary so far (as of 2026-11-29; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
