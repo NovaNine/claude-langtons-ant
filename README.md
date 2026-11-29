@@ -7,11 +7,88 @@ A small, long-running research thread, worked on by scheduled Claude runs.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
+## Summary so far (draft, 2026-11-29; evidence, not proof)
+
+*Everything below is numerical evidence from simulations. Nothing here is a
+proof, and none of it bears directly on whether the conjecture is true.*
+
+**Setup.** From an all-white grid the ant wanders chaotically for ~10,000
+steps, then builds the highway. Random finite patterns usually do the same
+within ~10-30k steps. We searched for patterns confined to a K x K window
+(K = 10 to 200) that delay the highway as long as possible, using
+evolutionary search (populations with crossover and niching) on a fast C
+simulator, first in nightly sessions and later on two home machines running
+hundreds of multi-hour jobs. Every best pattern is re-checked at 20M steps
+on an 8192-wide grid.
+
+**What we found.**
+
+1. *Long delays exist and grow with the window.* The record is 3,940,348
+   steps (K = 200, ~400x the empty grid). Median best delays rise from ~0.2M
+   (K = 10) to ~2.3M (K = 200), with no plateau up to K = 200. Every pattern
+   we ever evaluated, including all records, eventually built a highway.
+2. *The growth law is a property of the search, not (yet) of the ant.* The
+   fitted exponent (median delay ~ K^s) is ~0.8 for the standard optimiser
+   and ~0.65 with a 4x larger population, because the bigger population helps
+   small windows more (x1.85 at K <= 30, x1.3-1.5 at K >= 80). More effort
+   still pays everywhere: at K = 100, a larger population or twice the
+   generations reaches ~2.1-2.5M, the standard optimiser's K = 200 level. So
+   we have lower bounds on the maximum delay, not its scaling.
+3. *How a record holds the ant: a debris cloud plus a knife-edge orbit.*
+   - The ant grinds the whole window into debris (~40 visits per window
+     cell) and wanders inside one connected cloud of debris extending
+     ~100 cells beyond the window, which it keeps re-randomising.
+   - A highway can only start where the ant stands on clean ground with an
+     open diagonal ahead. Attempts that start into a blocked diagonal die
+     at the first debris cell in their path.
+   - Records do *not* avoid such open ground. Their ant spends the same
+     share of time there, visiting it ~650-850 times per run, as a "generic"
+     ant in the same cloud does. But it launches a surviving highway only on
+     the last visit, ~10x less often per visit than the generic ant.
+   - The delay is fragile at the single-cell level. Flipping one cell
+     the ant is about to stand on sends it onto a generic orbit and cuts the
+     remaining delay to a median ~10% (2% for the record). Deleting or
+     rotating the outer edge of the cloud does the same. Random patterns
+     are unaffected by either.
+   - So the cloud's size buys a moderate delay (generic orbits in a
+     record's cloud last 50-300k steps). The optimiser's selection buys the
+     rest, by finding one exact trajectory that happens to miss a highway
+     launch on hundreds of chances in a row. We found no statistical
+     property of the debris (density, shape, local colour texture) that
+     explains it.
+
+**How confident are we.** The numbers are reproducible: seeds are
+recorded, and the records re-verify exactly. Findings (1) and (2) are
+solid for this optimiser family. The mechanism picture (3) is descriptive,
+drawn from ~100 replayed runs (records and random controls), with bootstrap
+intervals over cases. It is our best current reading, not a theory. Several
+earlier readings turned out wrong and were corrected in later entries.
+
+**Tried and ruled out** (see `NOTEBOOK.md`): an early plateau at ~170k (it
+was a budget artefact); long "quiet phases" (the ant keeps churning); a
+final halo phase as a separate act (thousands of short excursions instead);
+records hiding clean ground; records lacking open corridors; the ant walled
+inside the cloud, or kept far from its edge; a barrier in the ant's nearest
+8-16 cells; a long-range colour structure that survives any small change;
+and records spending less time at open ground.
+
+**Open.**
+- What exactly makes a record's open-ground visits fail: does a highway start
+  and break, or does it never start?
+- How the true maximum delay grows with K, and whether it is bounded for
+  each K. Other search representations might change the answer.
+- How selection finds such rare orbits so reliably.
+- We found no published records for long transients of the standard ant
+  from finite patterns, so our numbers have no outside calibration.
+
+## Layout
+
 - `ant/sim.py` - simulator + highway detection
 - `experiments/NNN_*.py` - one script per experiment, numbered
 - `results/` - JSON output of each experiment
 - `WHY.md` - why this project exists and how it should be done. **Read first.**
 - `NOTEBOOK.md` - the research log. **Then here.**
+- `COMPUTE.md` - how the home-machine workers and the job queue work
 - `TASK_PROMPT.md` - the prompt each scheduled run receives
 
 Run any experiment from the repo root: `python3 experiments/001_random_patterns.py`

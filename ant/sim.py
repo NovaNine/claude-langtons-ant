@@ -829,7 +829,7 @@ def state_snapshots(initial_black, sample_times, size=8192):
 
 
 def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visited=(), box=16,
-                        clean_frac=0.75, h=8, m0=10, cap=128, size=8192):
+                        clean_frac=0.75, h=8, m0=10, cap=128, size=8192, track_match=False):
     """Pure-Python replay for analysis (not used by workers). Samples the ant's
     *clean-open* state every `every` steps (after step t, t = 0, every, ...) and at
     each step in extra_times (e.g. nucleation starts), for t <= n_steps.
@@ -843,6 +843,12 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
     Pristine = never visited and white, where `visited` (offsets in the same frame
     as initial_black) marks cells already visited before this replay started, so a
     replay from a `state_snapshots` state measures what the original run would.
+
+    track_match: also return match=[...], for each sample the longest run of
+    consecutive steps with turn[t] == turn[t - 104] (as in `periodic_runs`; 104
+    matched steps = the motion repeated for two periods) reached at any step in
+    (previous sample, this sample]. Matches are counted from step 105 of this
+    replay, so a run already going when a snapshot replay starts is undercounted.
 
     Returns dict(t=[...], best=[...], corridor=[...]) for the sorted sample times."""
     half = size // 2
@@ -885,16 +891,36 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
         C.append(max(corridor(x, y, sx, sy) for sx, sy in quads) if bv >= need else -1)
 
     x = y = d = 0
+    P = HIGHWAY_PERIOD
+    ring = bytearray(P)
+    cur = mx = 0
+    M = []
     if 0 in want:
         sample(0, x, y)
+        M.append(0)
     last = marks[-1] if marks else 0
     for t in range(1, last + 1):
         i = (y + half) * size + (x + half)
-        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        b = grid[i]
+        d = (d - 1) & 3 if b else (d + 1) & 3
         grid[i] ^= 1
         x += DX[d]
         y += DY[d]
         pristine[(y + half) * size + (x + half)] = 0
+        if track_match:
+            k = t % P
+            if t > P and ring[k] == b:
+                cur += 1
+                if cur > mx:
+                    mx = cur
+            else:
+                cur = 0
+            ring[k] = b
         if t in want:
             sample(t, x, y)
-    return dict(t=T, best=B, corridor=C)
+            M.append(mx)
+            mx = cur
+    out = dict(t=T, best=B, corridor=C)
+    if track_match:
+        out["match"] = M
+    return out

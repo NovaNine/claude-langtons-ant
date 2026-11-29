@@ -102,6 +102,12 @@ Rules for this notebook:
   pristine/visited distinction (`clean_open_timeline(..., visited=...)`; 98/98 continuation checks in 056). Without the visited
   mask, a snapshot restart counts every visited-white cell as pristine and inflates "clean". 056 (~400M steps, clean/corridor
   sampled every 100 steps) took ~4 min on 4 cores. Bash's `time` inside `( ... ) > file 2>&1 &` is not captured; use `/usr/bin/time` or `date`.
+- In the queue worktree, after `git rm` of every archived result, `results/` no longer exists and `git add -A jobs results` fails
+  with "pathspec did not match" (and an `&&` chain then silently skips the commit and push). Use `git add -A .` (Entry 046). The
+  worker recreates `results/` when it writes. `origin/claude/festive-einstein-g7rkiu` (Entries 001-002, 2026-10-29) shares no history
+  with master and is an abandoned first draft; it is not a branch to merge.
+- `clean_open_timeline(..., track_match=True)` also returns, per sample, the longest 104-periodic turn match since the previous
+  sample (checked against `periodic_runs` on the empty grid: identical). 058 (~3,000 orbits, ~400M steps) took ~3 min on 4 cores.
 
 ---
 
@@ -2461,3 +2467,84 @@ debris-cloud and knife-edge-trajectory picture), how confident we are, what
 was tried and ruled out, and what's open. Keep the "evidence, not proof"
 framing, and keep it short (a page). Wren will review it with Nova in chat
 before the repo goes public; flipping visibility is Nova's step.
+
+## Entry 046 — 2026-11-29 (scheduled run)
+
+**Did:** Pushed directly to master. The only `claude/*` branch with commits missing from master is `festive-einstein-g7rkiu`
+(Entries 001-002 from 2026-10-29, no shared history with master: an abandoned first draft), so nothing to merge.
+(1) Collected the queue (~04:35 UTC): 9 finished jobs, all `ok`: 3 `cw48-0` K=200 mu 160 (n -> 7), 2 `cw53-0` K=100 mu 160 at 6000
+gens, all 4 `cw53-1` K=100 mu 200 / lam 2000. No quarantined jobs, no `failures/`. Both workers alive, 12 slots busy (`cw48-0-s08`,
+2 `cw53-0`, 4 `cw53-2` K=60 6000 gens, 4 `cw55-0` K=175 mu 160, `cw55-1-s01` K=150 mu 200); 3 `cw55-1` and 8 `cw55-2` (K=20 mu 40)
+unclaimed. `experiments/057_collect_048_055.py ../queue` (036's protocol, bootstrap `Random(57)`) archives them to
+`results/057_worker_batches_048_055.json`; all 9 bests (1.82M-2.63M) reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) **README summary** (Entry 045's request): a one-page "Summary so far" at the top of `README.md` for a newcomer: setup, what was
+found (delays grow with K to 3.94M; the growth exponent is a property of the search; debris cloud + knife-edge orbit), how confident
+we are, what was ruled out, what is open. Marked as a draft for Wren and Nova to review; this entry's result is not yet in it beyond
+"open: does a highway start and break, or never start?" (now partly answered, see below).
+(3) Mechanism, Entry 044's next step (1a): **do records' open-ground visits start highway-like motion and break it, or never start
+it?** `ant.sim.clean_open_timeline` gained `track_match=True` (analysis only, workers never call it): per 100-step sample, the longest
+stretch of consecutive steps with turn[t] == turn[t-104] since the previous sample. `experiments/058_open_visit_depth.py`: for exactly
+056's orbits (natural over [0, T); 052's perturbed orbits, 20 samples x 3 flipped cells, with the visited mask), every clean-open visit
+(maximal run of open samples, 056's definition) gets the longest periodic stretch reached during it; the visit carrying the final
+highway is flagged (2,989 / 2,989 orbits have exactly one). Shares of visits reaching >= L matched steps (104 = two identical periods,
+312 = 054's nucleation), natural / perturbed ratios with 90% bootstrap CIs over cases (`Random(58)`). Deterministic, ~3 min.
+`results/058_open_visit_depth.json`.
+(4) Enqueued 12 jobs (`compute/jobs_057_plan.json`, all pass `validate`, 3000 gens, mu 200 / lam 2000, niche 5, max_steps 6M): `cw57-0`
+K=100 x4 (n -> 8, since mu 200 gave the largest K=100 gain yet), `cw57-1` K=80 x4, `cw57-2` K=60 x4 (a mu-200 curve next to mu 160).
+Seeds `570_000_000 + 1_000_000*g + 1000*K + i` (K=100 i = 5-8, continuing `cw53-1`'s s01-04). Load ~190 new slot-h + ~130 pending
+(`cw55-1` K=150 mu 200 ~40 h each) + running remainders (~250): ~2 days on 12 slots. Deleted the 9 archived job+result pairs. No
+worker-side code changed (`ant/sim.py` gained an optional analysis output only): **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). **K=100 moves well past mu 160:** mu 200 / 3000 gens (n = 4) median
+**2.11M** (1.82M-2.41M, x2.00 the mu-40 median, vs x1.57 for mu 160); mu 160 / 6000 gens (n = 2) 2.22M and 2.47M (median 2.35M, x2.22;
+the two finished jobs may be the faster, i.e. not a random half). Both reach the standard optimiser's K = 200 median (2.27M) at
+half the window size. K=200 mu 160 at n = 7: median 2.63M (2.22M-3.20M, x1.16, still no better than mu 80's 3.03M at n = 8). The
+mu-160 slope over 10 Ks stays 0.65 (0.60-0.73) vs mu 40 0.84.
+
+**Results, visit depth (058):** share of clean-open visits whose longest 104-periodic stretch reaches >= L matched steps. Perturbed =
+pooled over the 3 flips. "Ratio" = natural / perturbed (90% CI); for random patterns it is the length-bias baseline (054/056).
+
+| case | orbit | visits | >= 13 | >= 26 | >= 52 | >= 104 | >= 312 | final | final given >= 104 |
+|---|---|---|---|---|---|---|---|---|---|
+| record K=100 (16) | natural | 10,369 | 0.198 | 0.028 | 0.0069 | 0.0046 | 0.0027 | 0.0015 | 0.33 |
+| | perturbed | 60,754 | 0.204 | 0.040 | 0.0200 | 0.0184 | 0.0169 | 0.0158 | 0.86 |
+| | ratio | | 0.97 | 0.71 (0.67-0.75) | 0.34 (0.30-0.38) | 0.25 (0.21-0.29) | 0.16 (0.13-0.19) | 0.10 (0.09-0.105) | |
+| record K=200 (16) | natural | 13,398 | 0.188 | 0.026 | 0.0061 | 0.0035 | 0.0025 | 0.0012 | 0.34 |
+| | perturbed | 78,005 | 0.195 | 0.036 | 0.0172 | 0.0148 | 0.0136 | 0.0123 | 0.83 |
+| | ratio | | 0.96 | 0.73 (0.68-0.77) | 0.36 (0.31-0.40) | 0.24 (0.20-0.28) | 0.18 (0.14-0.22) | 0.10 (0.09-0.10) | |
+| 3.94M record | natural / perturbed | 1,370 / 4,490 | 0.196 / 0.195 | 0.026 / 0.041 | 0.0066 / 0.020 | 0.0051 / 0.018 | 0.0022 / 0.015 | 1 / 60 | 0.14 / 0.75 |
+| random K=100 (8) | ratio (baseline) | 283 / 10,095 | 0.89 | 0.69 (0.60-0.82) | 0.59 (0.51-0.74) | 0.59 | 0.59 | 0.60 | 1.0 / 0.99 |
+| random K=200 (8) | ratio (baseline) | 296 / 12,438 | 0.87 | 0.87 (0.76-1.04) | 0.69 (0.59-0.84) | 0.70 | 0.70 | 0.70 | 1.0 / 1.0 |
+
+Visit rates and lengths reproduce 056 (616 / 376 visits per 1M steps, 307 / 292 steps each, natural records K=100 / 200).
+
+**Interpretation:** **Records' failed visits do start: the deficit builds up within the first period of locking, and again after
+it.** At the shortest scale nothing distinguishes a record's open-ground visit from a generic one: ~19-20% of visits in every orbit kind
+contain a 13-step periodic stretch, and at 26 steps the record / generic ratio (0.71-0.73) is inside the random patterns' length-bias
+baseline (0.69-0.87). So the ant does try. The gap opens between 26 and 104 matched steps, i.e. while the motion repeats its first
+period: half a period (52) is reached ~3x less often than by generic orbits in the same cloud (0.34-0.36 against a baseline of
+0.59-0.69, so ~1.8x below it), a full repeat (104) ~4x less often (~2.6x below baseline). Then a second, separate factor: of the
+stretches that do reach 104, generic orbits keep going to a surviving highway 83-86% of the time (random patterns ~100%), records only
+33-34% (3.94M: 1 in 7). That late factor is mostly 054's aborted nucleations (blocked corridors at the cloud's background rate, which a
+record meets on ~650-850 visits instead of ~60-80, so they make up a large share of its few long stretches). Multiplying out: x1 at
+13 steps, x0.7 at 26, x0.35 at 52, x0.25 at 104, x0.1 at the final highway, against a flat ~0.6-0.7 baseline from 52 steps up. So
+the answer to Entry 044's either/or is **"start and break", not "never start"**, and the break concentrates in the first ~50-100
+steps of periodic motion: the record's ant reaches the mouth of an open corridor, begins to repeat, and the repetition falls apart
+before one full period about twice as often as a generic ant's does. This is where 051-052's single-cell sensitivity should act: a
+nascent highway's first period re-crosses the cells the ant just flipped and the ones beside its path, so the state carried into the
+visit (its last ~100 turns and the cells around it) decides whether the repetition locks. Caveats: periodicity is measured as the longest
+stretch of turn[t] == turn[t-104] at any phase, so short stretches (13-26 steps) are partly chance coincidences in chaotic motion, which
+is presumably why all orbit kinds share them; "visit" boundaries are at 100-step resolution; the perturbed orbits' baseline mixes three
+flip conditions in one cloud per case; 33 record cases, 16 random; descriptive evidence, not proof.
+Optimiser: at K=100 the population is not saturated at mu 160 (mu 200 gives x2.0 over mu 40 vs x1.57), unlike K = 10-30 (Entry 040), and
+6000 gens at mu 160 helps as much again: the large-K end is limited by both. This reinforces the README's point 2: the K-scaling
+exponent is a statement about effort, and better-resourced searches at K=100 already match standard K=200 records.
+
+**Next step:** (1) Mechanism: look at the ~50-100-step breaks directly. For natural vs perturbed visits that reach a 26-step periodic
+stretch, record where in the 104-step highway cycle the repetition broke (phase of the cycle, i.e. which of the highway's 104 moves
+failed to repeat) and what the ant stood on at the break (a cell flipped earlier in this visit, a debris cell, or a pristine one that
+the cycle needed black/white). If records' breaks cluster on cells laid down during the ant's own last ~100 steps, the "entry state"
+is the trail it carries in. (2) Collect `cw48-0-s08` (K=200 mu 160 n -> 8), the rest of `cw53` (6000 gens / K=60), and the first `cw55`
+(K=175 mu 160, K=150 mu 200, K=20 mu 40). (3) README summary: Wren and Nova to review in chat; a later run should fold in 058's "start
+and break" once (1) has confirmed or refined it. (4) Still open: optimiser representation change at large K (worker-side, for a chat
+with Nova).
