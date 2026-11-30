@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-11-29; evidence, not proof)
+## Summary so far (as of 2026-11-30; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -53,10 +53,14 @@ on an 8192-wide grid.
      share of time there, visiting it ~650-850 times per run, as a "generic"
      ant in the same cloud does. But it launches a surviving highway only on
      the last visit, ~10x less often per visit than the generic ant.
-   - The failed visits *start* a highway and then lose it: the ant begins
-     the highway's repeating motion about as often as a generic ant does,
-     but breaks off within the first ~50-100 steps far more often (only
-     ~33% of attempts that complete one period survive, against ~85%).
+   - Failed attempts are background, not the selected trait. Young
+     highways that start and then break occur at the same rate, reach the
+     same depth, and break the same way (walking off clean ground onto old
+     debris) in a record's orbit as in a generic one. What a record lacks
+     is the generic ant's *extra* successful visits: at the spots where a
+     generic ant launches a highway that never breaks, a record's ant does
+     not start one at all. (Corrected 2026-11-30, Entry 048: an earlier
+     reading said records' young highways break more often.)
    - The delay is fragile at the single-cell level. Flipping one cell
      the ant is about to stand on sends it onto a generic orbit and cuts the
      remaining delay to a median ~10% (2% for the record). Deleting or
@@ -85,8 +89,9 @@ inside the cloud, or kept far from its edge; a barrier in the ant's nearest
 and records spending less time at open ground.
 
 **Open.**
-- Why a record's young highways break: where in the highway's cycle the
-  break happens, and what the ant meets there.
+- What makes a generic ant's successful visits different (heading, which
+  diagonal is open, how far it stays open), and how a record's orbit
+  avoids exactly those.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

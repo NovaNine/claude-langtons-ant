@@ -2562,3 +2562,88 @@ master, so nothing was lost. Making the repo public is Nova's step on GitHub.
 **For future runs:** once public, anyone can read this repo, so keep entries
 as careful as they've been. Keep updating the README summary when a finding
 is confirmed or overturned.
+
+## Entry 048 — 2026-11-30 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (only this session's branch, at master's old tip); worked on master and
+pushed there.
+(1) Collected the queue (~04:40 UTC): 15 finished jobs, all `ok`: `cw48-0-s08` K=200 mu 160 (n -> 8), `cw53-0-s03/04` K=100 mu 160 at
+6000 gens (n -> 4), all 4 `cw53-2` K=60 mu 160 at 6000 gens, all 8 `cw55-2` K=20 mu 40 (re-check of the low K=20 median). No quarantined
+jobs, no `failures/`. Both workers alive, 12 slots busy (4 `cw55-0` K=175 mu 160, ~31 h in; 4 `cw55-1` K=150 mu 200; 4 `cw57-0` K=100 mu 200);
+8 `cw57-1/2` (K=80 / K=60 mu 200) unclaimed. `experiments/059_collect_048_057.py ../queue` (036's protocol, bootstrap `Random(59)`) archives
+them to `results/059_worker_batches_048_057.json`; the 4 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 046's next step (1): **where do young highways break, and on what?** New analysis helpers in `ant/sim.py` (workers
+never call them): `highway_turns()` (the highway's 104-turn word, canonical phase) and `periodic_breaks(...)`: replays with per-cell
+last-flip times and, for every 104-periodic stretch (turn[t] == turn[t-104]) of >= 13 matched steps that breaks, records the matched length
+L, the class of the cell under the ant at the failed step by time since its last flip (virgin = never flipped, self = flipped during this
+stretch, trail <= 1000 steps, recent <= 10k, old), the same class for the cell one period earlier (what the period "expected"), and the
+failed step's phase in the highway word when the stretch's period word is a rotation of it. It snapshots (black cells, last-flip times) in
+the ant's frame so perturbed orbits keep their cells' ages. `experiments/060_break_anatomy.py`: exactly 054/058's orbits (33 records, 16
+random, natural over [0, T) and 052's 60 perturbed orbits per case); all 2,940 restarts reproduce their stored onsets with `run_fast`.
+Also a **re-read of 058** with the highway-carrying visit removed (`reread_058`), bootstrap `Random(60)`. Deterministic, ~8 min on 4 cores.
+`results/060_break_anatomy.json`.
+(3) Enqueued 8 jobs (`compute/jobs_059_plan.json`, all pass `validate`, 3000 gens, mu 200 / lam 2000, niche 5, max_steps 6M): `cw59-0` K=120
+x4, `cw59-1` K=40 x4, extending the mu-200 curve (with `cw57`: 10 / 30 / 40 / 60 / 80 / 100 / 120 / 150). Seeds `590_000_000 +
+1_000_000*g + 1000*K + i`. Load ~170 new slot-h + ~100 pending (`cw57-1/2`) + running remainders (~300, mostly K=175 / K=150): ~2 days on 12
+slots. Deleted the 15 archived job+result pairs. No worker-side code changed (`ant/sim.py` gained analysis functions only): **no rebuild
+needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=200 mu 160 at n = 8: median 2.67M (2.22M-3.20M), x1.17 the mu-40 median, still
+below mu 80's 3.03M: at K=200 a bigger population does not help within 3000 gens. K=100 mu 160 at 6000 gens, n = 4: median 2.02M
+(1.52M-2.47M; Entry 046's 2.35M from the first two finishers was high, as suspected), x1.92, similar to mu 200 / 3000 gens (2.11M, n = 4).
+K=60 mu 160 at 6000 gens: 1.21M (1.03M-1.52M) vs 1.07M at 3000 gens. **K=20 mu 40 re-check:** the 8 new runs have median 271k (181k-605k);
+pooled n = 24 median 226k, so the standard K=20 point really does sit near K=10's (192k) with a wide, skewed spread (q25-q75 198k-422k):
+not a sampling accident of the first 16. mu-160 slope over 10 Ks 0.65 (0.60-0.73) vs mu 40 0.83 (0.79-0.87).
+
+**Results, re-read of 058 (failed visits only):** share of *non-final* clean-open visits whose longest periodic stretch reaches >= L,
+natural / perturbed (90% CI over cases):
+
+| case | >= 26 | >= 52 | >= 104 | >= 312 | final per visit, natural / perturbed |
+|---|---|---|---|---|---|
+| record K=100 (16) | 0.0268 / 0.0245, **1.09 (1.03-1.16)** | 0.0053 / 0.0043, **1.24 (1.08-1.40)** | 1.16 (1.01-1.33) | 1.03 (0.82-1.26) | 0.0015 / 0.0158 |
+| record K=200 (16) | 0.0247 / 0.0236, **1.05 (0.99-1.10)** | 0.0049 / 0.0049, **1.00 (0.90-1.12)** | 0.93 (0.80-1.06) | 0.99 (0.76-1.21) | 0.0012 / 0.0123 |
+| 3.94M record | 0.026 / 0.028 | 0.0058 / 0.0070 | 0.0044 / 0.0045 | 0.0015 / 0.0018 | 0.0007 / 0.0134 |
+
+**Results, break anatomy (060), records pooled (33 cases):** breaks per 1M steps and their anatomy, natural vs perturbed.
+
+| L at break | per 1M steps nat / pert | highway motion (share) | break cell old+recent / self / trail / virgin | cell one period earlier virgin | top failed phases |
+|---|---|---|---|---|---|
+| 13-25 | 539 / 535 | 0.000 / 0.000 | 0.56 / 0.19 / 0.16 / 0.08 (both) | 0.08 / 0.06 | - |
+| 26-51 | 17.4 / 17.1 | 0.006 / 0.005 | 0.39 / 0.28 / 0.13 / 0.21 (both +-0.03) | 0.24 / 0.21 | - |
+| 52-103 | 1.15 / 1.07 | 0.62 / 0.66 | 0.63 / 0.28 / 0.06 / 0.03 vs 0.67 / 0.27 / 0.04 / 0.02 | 0.68 / 0.71 | 24, 14, 8 (both) |
+| 104-311 | 0.69 / 0.62 | 1 / 1 | 0.90 / 0 / 0.10 / 0 vs 0.94 / 0 / 0.06 / 0 | 1 / 1 | 24, 14, 9, 25, 103, 71 |
+| >= 312 | 0.57 / 0.55 | 1 / 1 | 1.00 / 0 / 0 / 0 (both) | 1 / 1 | 24, 14, 9, 25, 85/86 |
+
+Ratios natural / perturbed of class shares among 26-103 breaks are all within 0.87-1.24 (e.g. trail 0.97 (0.89-1.05), self 1.01
+(0.96-1.06), old 0.93 (0.89-0.97)); at K=100 and K=200 separately, likewise. Random patterns have too few long breaks to compare (0-8 per
+group at L >= 52); their 26-51 breaks fall on virgin cells more often (0.4-0.7), as expected from cleaner surroundings.
+
+**Interpretation:** **This corrects Entry 046.** 058's per-visit shares counted the highway-carrying visit, and in a generic orbit that
+visit is a large part of everything that reaches 52+ matched steps. With it removed, a record's *failed* visits reach every depth exactly
+as often as the failed visits of generic orbits in the same cloud (ratios 0.93-1.24, mostly spanning 1; at K=100 records' failed visits
+even go slightly deeper), and the breaks themselves are indistinguishable: same rate per step at every depth, same phases, same cells.
+The only difference left is 058's success column: ~0.15% vs ~1.5% of visits end in a highway. So "records' young highways break more
+often" (Entry 046, and the README summary) is wrong as a description of what was selected. The failed attempts are a background that
+the cloud produces for any orbit; a generic orbit's successful launches are *extra* visits, on top of that background, that start
+periodic motion and never break. In a record's orbit those extra visits are simply absent: the 058 visits that would have launched a
+highway do not start one at all (at >= 26 matched steps the natural orbit has 2.8% of visits against the perturbed 4.0%, all of the
+difference in finals). In Entry 044's terms: the answer to "start and break, or never start" is *both, separately*: the breaks are common
+to both orbit kinds, and what the record has selected is never-start at the spots where a start would succeed. The anatomy of the breaks
+is also new and clean: stretches of 26-51 matched steps are almost never highway motion (0.5% have the highway's period word; they are
+other period-104 coincidences), from 52 on two thirds are, and from 104 on all are. A young highway breaks almost always on *old debris
+where its previous period stood on virgin ground* (52-103: 49-57% "old > virgin", rising to 75-84% at >= 312), i.e. it walks off its clean
+corridor into the cloud, at a few specific steps of its cycle (phases 24 and 14 dominate, then 9, 25, 103, 71-72, 85-86; presumably the
+steps that touch the highway's leading edge). Breaks on the ant's own recent trail are rare (trail 4-10%) and equally rare in both orbits,
+so Entry 046's trail hypothesis is not supported. Caveats: break classes depend on the arbitrary age bins; "self" mixes the highway's own
+body with the chaotic prelude; phases are pooled over all 4 diagonal directions (the word is rotation invariant); visit-level and break-level
+counts come from different detectors (058's 100-step sampled visits, 060's every break anywhere); 33 record cases; descriptive evidence,
+not proof.
+
+**Next step:** (1) Mechanism: look at the *successful* visits of generic orbits instead of the failures. For 058's perturbed orbits, compare
+the visit that carries the final highway with the same orbit's other clean-open visits and with the natural orbit's visits: at visit entry,
+the ant's heading relative to the open diagonal(s), which diagonal(s) are open (one vs several), how far the open corridor really reaches
+(longer cap, e.g. 512-1024 cells), and the 13-25-step prelude. If the success visits are the ones whose corridor is open far beyond 128 cells
+in the ant's launch direction, records' orbits should visit such spots rarely or arrive at them facing wrong; that is testable with the same
+data. (2) Collect `cw55` (K=175 mu 160, K=150 mu 200) and `cw57` (mu 200 at K=60-100) as they finish. (3) README: corrected this run (the
+"break more often" bullet); keep it in step with (1). (4) Still open: optimiser representation change at large K (worker-side, for a chat
+with Nova).

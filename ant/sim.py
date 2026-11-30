@@ -924,3 +924,111 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
     if track_match:
         out["match"] = M
     return out
+
+
+_HIGHWAY_TURNS = None
+
+
+def highway_turns():
+    """The highway's 104-step turn word (1 = black cell / left turn), read from the
+    empty-grid run well after its onset (~9977). Any rotation of it is the same
+    highway at another phase; this one is the canonical phase 0 for `periodic_breaks`."""
+    global _HIGHWAY_TURNS
+    if _HIGHWAY_TURNS is None:
+        size, half = 1024, 512
+        grid = bytearray(size * size)
+        x = y = d = 0
+        turns = bytearray()
+        for t in range(1, 12001):
+            i = (y + half) * size + (x + half)
+            b = grid[i]
+            d = (d - 1) & 3 if b else (d + 1) & 3
+            grid[i] ^= 1
+            x += DX[d]
+            y += DY[d]
+            turns.append(b)
+        _HIGHWAY_TURNS = bytes(turns[-HIGHWAY_PERIOD:])
+    return _HIGHWAY_TURNS
+
+
+def periodic_breaks(initial_black, n_steps, min_match=26, t0=0, last=None, snap_times=(), size=8192):
+    """Pure-Python replay for analysis (not used by workers). Anatomy of broken
+    104-periodic stretches: whenever a run of consecutive steps with
+    turn[t] == turn[t - 104] (as in `periodic_runs`) that has reached >= min_match
+    matched steps ends at step t (turn[t] != turn[t - 104]), record
+
+      t, L (matched steps reached), colour b of the cell under the ant at t,
+      age = t - (last time that cell was flipped), None if never flipped,
+      age104 = the same age for the cell the ant stood on at t - 104, measured then,
+      init = True if the break cell is an initially black cell never flipped,
+      phase = position in the highway word (`highway_turns`) of the failed step if
+      the 104 turns before t are a rotation of the highway word, else None.
+
+    Times are absolute: the replay's first step is t0 + 1. `last` maps cell offsets
+    (frame of initial_black) to their last flip time (<= t0), so a replay restarted
+    from a snapshot of this function keeps the cells' ages. snap_times (absolute,
+    in (t0, t0 + n_steps]) return, after those steps, (black_offsets, last_dict)
+    relative to the ant and rotated by `rotate_to_up`, ready to pass back in.
+    Matches count from step t0 + 105, so a run already going at t0 is undercounted.
+
+    Returns dict(breaks=[(t, L, b, age, age104, init, phase), ...], snaps={t: ...},
+    end_match=current run length at the end)."""
+    P = HIGHWAY_PERIOD
+    half = size // 2
+    H = highway_turns()
+    HH = H + H
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    lastd = {}
+    if last:
+        for (x, y), tt in last.items():
+            lastd[(y + half) * size + (x + half)] = tt
+    initblack = set((y + half) * size + (x + half) for (x, y) in initial_black) - set(lastd)
+    ring = bytearray(P)
+    ring_age = [None] * P
+    want = set(snap_times)
+    snaps = {}
+    breaks = []
+    cur = 0
+    x = y = d = 0
+    lim = half - 3
+    for s in range(1, n_steps + 1):
+        t = t0 + s
+        i = (y + half) * size + (x + half)
+        b = grid[i]
+        lt = lastd.get(i)
+        age = None if lt is None else t - lt
+        k = t % P
+        if s > P and ring[k] == b:
+            cur += 1
+        else:
+            if cur >= min_match and s > P:
+                word = bytes(ring[(k + j) % P] for j in range(P))  # turns t-104 .. t-1
+                p = HH.find(word)
+                breaks.append((t, cur, b, age, ring_age[k], i in initblack and lt is None,
+                               None if p < 0 else p % P))
+            cur = 0
+        ring[k] = b
+        ring_age[k] = age
+        d = (d - 1) & 3 if b else (d + 1) & 3
+        grid[i] ^= 1
+        lastd[i] = t
+        x += DX[d]
+        y += DY[d]
+        if not (-lim < x < lim and -lim < y < lim):
+            raise RuntimeError("ant reached grid edge")
+        if t in want:
+            blk, lst = [], {}
+            for j, tt in lastd.items():
+                cx, cy = j % size - half - x, j // size - half - y
+                lst[(cx, cy)] = tt
+                if grid[j]:
+                    blk.append((cx, cy))
+            for j in initblack:
+                if j not in lastd:
+                    blk.append((j % size - half - x, j // size - half - y))
+            keys = list(lst)
+            rk = rotate_to_up(keys, d)
+            snaps[t] = (rotate_to_up(blk, d), dict(zip(rk, (lst[q] for q in keys))))
+    return dict(breaks=breaks, snaps=snaps, end_match=cur)
