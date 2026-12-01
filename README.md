@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-11-30; evidence, not proof)
+## Summary so far (as of 2026-12-01; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -61,6 +61,15 @@ on an 8192-wide grid.
      generic ant launches a highway that never breaks, a record's ant does
      not start one at all. (Corrected 2026-11-30, Entry 048: an earlier
      reading said records' young highways break more often.)
+   - Nor is it *where* the record's ant reaches open ground. At the start of
+     each visit, how many diagonals are open and on which side of the ant,
+     how far they stay open, how long the visit lasts and the motion just
+     before it look exactly the same in a record's orbit as in a generic one.
+     In generic orbits these features only shift the success chance between
+     ~1% and ~3.5% per visit, and they predict ~10x more successes for the
+     records' visits than happened (Entry 049). Whatever decides a visit lies
+     in finer detail: the exact debris near the ant and the few hundred steps
+     between reaching open ground and the highway's start.
    - The delay is fragile at the single-cell level. Flipping one cell
      the ant is about to stand on sends it onto a generic orbit and cuts the
      remaining delay to a median ~10% (2% for the record). Deleting or
@@ -89,9 +98,10 @@ inside the cloud, or kept far from its edge; a barrier in the ant's nearest
 and records spending less time at open ground.
 
 **Open.**
-- What makes a generic ant's successful visits different (heading, which
-  diagonal is open, how far it stays open), and how a record's orbit
-  avoids exactly those.
+- What makes a generic ant's successful visits different. Coarse features
+  (heading, which diagonals are open, corridor length, visit length) do not
+  (Entry 049); next is whether a record's failed visits are as close to
+  success, one flipped cell away, as a generic orbit's.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

@@ -829,7 +829,8 @@ def state_snapshots(initial_black, sample_times, size=8192):
 
 
 def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visited=(), box=16,
-                        clean_frac=0.75, h=8, m0=10, cap=128, size=8192, track_match=False):
+                        clean_frac=0.75, h=8, m0=10, cap=128, size=8192, track_match=False,
+                        entry_cap=None, pos_times=()):
     """Pure-Python replay for analysis (not used by workers). Samples the ant's
     *clean-open* state every `every` steps (after step t, t = 0, every, ...) and at
     each step in extra_times (e.g. nucleation starts), for t <= n_steps.
@@ -850,6 +851,15 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
     (previous sample, this sample]. Matches are counted from step 105 of this
     replay, so a run already going when a snapshot replay starts is undercounted.
 
+    entry_cap: if set, at every *visit entry* (an open sample whose previous sample
+    was not open) also measure each of the four corridors separately with the
+    larger cap `entry_cap` (same h, m0), and return entries={t: (x, y, d,
+    [corridor for quadrant in ((1, 1), (1, -1), (-1, 1), (-1, -1))])}, d the ant's
+    heading index into DX/DY after step t, plus end=(x, y, d) after the last step.
+    Only entries cost the long scan, so this adds little to the replay time.
+    pos_times: return pos={t: (x, y, d)} after each step t in pos_times (no sample
+    is taken there, so the sampling grid is unchanged).
+
     Returns dict(t=[...], best=[...], corridor=[...]) for the sorted sample times."""
     half = size // 2
     grid = bytearray(size * size)
@@ -867,15 +877,21 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
     lim = half - cap - box - 3
     quads = ((1, 1), (1, -1), (-1, 1), (-1, -1))
     T, B, C = [], [], []
+    E, POS = {}, {}
+    xtra = set(pos_times)
+    if 0 in xtra:
+        POS[0] = (0, 0, 0)
+    if entry_cap:
+        lim = half - max(cap, entry_cap) - box - 3
 
-    def corridor(x, y, sx, sy):
+    def corridor(x, y, sx, sy, cap=cap):
         for s in range(2 * m0, 2 * cap + 1):
             for i in range(max(1, (s - h + 1) // 2), min(s - 1, (s + h) // 2) + 1):
                 if not pristine[(y + sy * (s - i) + half) * size + (x + sx * i + half)]:
                     return s // 2
         return cap
 
-    def sample(t, x, y):
+    def sample(t, x, y, d=0):
         if not (-lim < x < lim and -lim < y < lim):
             raise RuntimeError("ant too close to grid edge")
         bv = -1
@@ -889,6 +905,8 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
         T.append(t)
         B.append(bv)
         C.append(max(corridor(x, y, sx, sy) for sx, sy in quads) if bv >= need else -1)
+        if entry_cap and C[-1] >= cap and (len(C) == 1 or C[-2] < cap):
+            E[t] = (x, y, d, [corridor(x, y, sx, sy, entry_cap) for sx, sy in quads])
 
     x = y = d = 0
     P = HIGHWAY_PERIOD
@@ -916,13 +934,20 @@ def clean_open_timeline(initial_black, n_steps, every=100, extra_times=(), visit
             else:
                 cur = 0
             ring[k] = b
+        if t in xtra:
+            POS[t] = (x, y, d)
         if t in want:
-            sample(t, x, y)
+            sample(t, x, y, d)
             M.append(mx)
             mx = cur
     out = dict(t=T, best=B, corridor=C)
     if track_match:
         out["match"] = M
+    if entry_cap:
+        out["entries"] = E
+        out["end"] = (x, y, d)
+    if pos_times:
+        out["pos"] = POS
     return out
 
 

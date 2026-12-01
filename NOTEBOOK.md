@@ -108,6 +108,11 @@ Rules for this notebook:
   with master and is an abandoned first draft; it is not a branch to merge.
 - `clean_open_timeline(..., track_match=True)` also returns, per sample, the longest 104-periodic turn match since the previous
   sample (checked against `periodic_runs` on the empty grid: identical). 058 (~3,000 orbits, ~400M steps) took ~3 min on 4 cores.
+- `/usr/bin/time` is not installed in the cloud container (Entry 049); bracket runs with `date`. When patching `ant/sim.py` with a
+  scripted `str.replace`, scope it to the one function's text: several replay helpers share lines like `sample(t, x, y, d)`, and a
+  global replace silently edits them all (caught by a NameError in `state_snapshots`). `clean_open_timeline(..., entry_cap=512,
+  pos_times=...)` (062, ~3,000 orbits) took ~12 min on 4 cores, the last few minutes on one core (the longest cases run first but
+  the 3.94M record's orbits dominate).
 
 ---
 
@@ -2647,3 +2652,71 @@ in the ant's launch direction, records' orbits should visit such spots rarely or
 data. (2) Collect `cw55` (K=175 mu 160, K=150 mu 200) and `cw57` (mu 200 at K=60-100) as they finish. (3) README: corrected this run (the
 "break more often" bullet); keep it in step with (1). (4) Still open: optimiser representation change at large K (worker-side, for a chat
 with Nova).
+
+## Entry 049 — 2026-12-01 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (this session's branch sat at an older master tip); worked on master and
+pushed there.
+(1) Collected the queue (~04:30 UTC): 13 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw55-0-s03/04` K=175 mu 160,
+`cw55-1-s02..04` K=150 mu 200, `cw57-0-s05..08` K=100 mu 200, `cw57-1-s01/02` K=80 mu 200, `cw57-2-s01/02` K=60 mu 200.
+`experiments/061_collect_055_059.py ../queue` (036's protocol, bootstrap `Random(61)`) archives them to
+`results/061_worker_batches_055_059.json`; all 10 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Both workers alive,
+12 slots busy (`cw55-0-s01/02`, `cw55-1-s01`, `cw57-1/2-s03/04`, all 4 `cw59-0` K=120, `cw59-1-s01`), 3 `cw59-1` K=40 unclaimed.
+(2) Mechanism, Entry 048's next step (1): **what is different about the visits that succeed?** `clean_open_timeline` gained two optional
+outputs (analysis only; workers never call it; default output unchanged, checked on the empty grid): `entry_cap` measures, at each visit
+entry (first open sample of a run of open samples), all four diagonal corridors separately up to 512 cells plus the ant's heading;
+`pos_times` records the ant's position at given steps without adding samples. `experiments/062_success_visits.py`: exactly 058's orbits
+and visit definition (33 records + 16 random, natural over [0, T), 052's 60 perturbed orbits per case; 2989/2989 orbits end in exactly one
+final visit). Per visit: which diagonals are open (>= 128) *relative to the ant's heading* (FR/FL/BL/BR), longest corridor at entry
+(128-255 / 256-511 / >= 512), prelude (longest periodic match in the 100 steps before entry), open steps before the onset; for the final
+visit, the highway's diagonal (sign of the displacement over the TAIL = 1000 steps after onset) and how long before the onset the visit
+began. Then a **feature-explained test**: estimate P(success | feature bin) from the perturbed (generic) orbits and count how many
+successes the natural orbits *should* have had given their own visits' bins. Bootstrap `Random(62)` over cases. ~12 min on 4 cores.
+`results/062_success_visits.json` (7.7 MB: keeps every visit tuple for follow-ups).
+(3) Enqueued 12 jobs (`compute/jobs_061_plan.json`, all pass `validate`, 3000 gens, mu 200 / lam 2000, niche 5, max_steps 6M): `cw61-0`
+K=175 x4, `cw61-1` K=20 x8, so the mu-200 curve will cover 10 / 20 / 30 / 40 / 60 / 80 / 100 / 120 / 150 / 175. Seeds `610_000_000 +
+1_000_000*g + 1000*K + i`. New load ~180 (K=175, ~45 h each) + ~40 (K=20) slot-h, plus ~250 slot-h running/pending: ~1.6 days on 12 slots.
+Deleted the 13 archived job+result pairs. No worker-side code changed (`ant/sim.py` gained analysis-only options): **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). mu 200 / 3000 gens, pooled: K=100 n = 8 median 1.90M (x1.80 the mu-40 median; the
+4 new runs alone 1.68M), K=150 n = 3 2.35M (x1.56), K=80 n = 2 1.64M, K=60 n = 2 1.05M. K=175 mu 160 n = 2: 2.32M (x1.21). The pattern of
+Entries 044-048 holds: a 4-5x population gives x1.2-1.9, more at small K, and mu 200 is not clearly better than mu 160.
+
+**Results, success visits (062).** Records pooled (33 cases): 25,137 natural visits (33 final), 143,249 perturbed visits (1,980 final).
+
+| entry feature | natural failed | perturbed failed | perturbed final | P(success) in generic orbits by bin |
+|---|---|---|---|---|
+| 1 / 2 / 3 diagonals open | 0.62 / 0.38 / 0.003 | 0.64 / 0.35 / 0.004 | 0.50 / 0.49 / 0.011 | 1.1% / 1.9% / 3.5% |
+| longest corridor >= 512 | 1.00 | 1.00 | 1.00 | (no contrast) |
+| prelude match < 13 / 13-25 / >= 26 | 0.94 / 0.06 / 0.001 | 0.94 / 0.06 / 0.002 | 0.94 / 0.05 / 0.002 | 1.4% / 1.3% / 1.2% |
+| open steps <= 100 / -300 / -1000 / -3000 | 0.38 / 0.35 / 0.25 / 0.03 | 0.38 / 0.35 / 0.25 / 0.03 | 0.30 / 0.34 / 0.33 / 0.03 | 1.1% / 1.4% / 1.8% / 1.7% |
+
+Feature-explained test: natural successes observed / expected from the generic orbits' P(success | bin): **0.094 (0.089-0.099)** with the
+full feature set (open set relative to heading x longest corridor x prelude), and 0.094-0.095 for every single feature; the expected success
+rate of the records' visits is **1.01-1.02x** the generic rate, i.e. by these features records' visits are if anything slightly *better*
+placed to launch (they have two open diagonals a little more often). K=100 and K=200 separately: 0.097 / 0.095. Random patterns: 0.65
+(0.58-0.75), expected rate 0.99x. Final visits (generic orbits): the highway leaves by a diagonal that was already open at entry in 90% of
+cases (records' own finals 88%); it starts a median 217 steps after the visit began (q25-q75 69-393); relative to the heading at entry it
+leaves forward a little more often (FR + FL 57%) than backward. For two open diagonals the pair is always adjacent (a whole side of the ant
+open: FR+FL, FR+BR, ...), almost never opposite (< 0.01%).
+
+**Interpretation:** The coarse geometry of a visit decides little, even in a generic orbit: across every bin we could form, the success
+chance per visit only ranges ~1-3.5% (two open diagonals double it, longer stays help a bit, the prelude not at all). And a record's visits
+have exactly the generic distribution of these features, so the generic orbits' success rates predict ~350 successes for the records'
+25,000 visits where they had 33 (one each). Entry 048's idea that success visits are the ones with an exceptionally long corridor is wrong
+in a trivial way: outside the cloud, every corridor that clears 128 cells also clears 512. So **the selected trait is not in where, facing
+which way, or for how long the ant reaches open ground**; it must be in the finer microstate: the exact debris near the ant and the exact
+200-odd steps between entering open ground and the highway's start. This fits 051-052 (one flipped cell the ant is about to stand on
+destroys the delay) and makes "knife-edge" more specific: each visit's outcome is decided by small-scale detail, and the record's orbit
+has the right detail at hundreds of visits in a row. Caveats: features at one sample per visit (every 100 steps); 33 natural successes total
+(one per orbit by construction, so the obs/exp CI is narrow only because the numerator is fixed); the generic orbits are 052's one-flip
+orbits, which start from a record's cloud; descriptive evidence, not proof.
+
+**Next step:** (1) Mechanism: test the microstate directly. Pick a sample of visit entries (say 300 per group: natural failed, perturbed
+failed, perturbed final) and, at each, replay the visit from a `state_snapshots` state after flipping one cell at distance 1-3, 4-8 or 9-20
+from the ant (several random cells per band, recorded seeds), recording whether the visit now ends in a highway. If a record's failed
+visits are as "close to success" (same flip-to-success rate) as generic failed visits, then success is a fine-grained lottery at every
+visit and the record has simply drawn hundreds of losing tickets in a row; if a record's visits are *further* from success (lower rate),
+the optimiser has made the debris around open ground robustly unfavourable, which would be a real structural property worth chasing.
+(2) Collect `cw55-0-s01/02`, `cw55-1-s01`, `cw57`, `cw59`, `cw61` as they finish. (3) README: updated this run (Open list and mechanism).
+(4) Still open: optimiser representation change at large K (worker-side, for a chat with Nova).
