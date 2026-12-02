@@ -113,6 +113,12 @@ Rules for this notebook:
   global replace silently edits them all (caught by a NameError in `state_snapshots`). `clean_open_timeline(..., entry_cap=512,
   pos_times=...)` (062, ~3,000 orbits) took ~12 min on 4 cores, the last few minutes on one core (the longest cases run first but
   the 3.94M record's orbits dominate).
+- Flip tests at visit entries (064): a generic (perturbed) orbit is short, so ~4% of its "failed" visits lie within 1000 steps of its
+  final one and every flip that does not touch the ant's path inherits that success. Count only entries with no highway in sight
+  (unflipped run has no onset) when asking whether a flip *creates* a success. `run_fast` on a 1024 grid with cells cropped to 500 of the
+  ant is fine for 6k-step probes (064: ~50k probes in 4 min on 4 cores). A visit's first open sample can fall after the onset (100-step
+  sampling), so its "remaining" time is negative and the unflipped onset is 0.
+- The queue ran dry before Entry 050 (only 7 of 12 slots busy at collection); enqueue ~2 days, counting only *unclaimed* job hours.
 
 ---
 
@@ -2720,3 +2726,75 @@ visit and the record has simply drawn hundreds of losing tickets in a row; if a 
 the optimiser has made the debris around open ground robustly unfavourable, which would be a real structural property worth chasing.
 (2) Collect `cw55-0-s01/02`, `cw55-1-s01`, `cw57`, `cw59`, `cw61` as they finish. (3) README: updated this run (Open list and mechanism).
 (4) Still open: optimiser representation change at large K (worker-side, for a chat with Nova).
+
+## Entry 050 — 2026-12-02 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (only this session's branch, at an older master tip); worked on master and
+pushed there.
+(1) Collected the queue (~04:37 UTC): 20 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw55-0-s01/02` K=175 mu 160 (n -> 4),
+`cw55-1-s01` K=150 mu 200 (n -> 4), `cw57-1-s03/04` K=80 mu 200, `cw57-2-s03/04` K=60 mu 200, `cw59-0-s01` K=120 mu 200, all 4 `cw59-1` K=40
+mu 200, all 8 `cw61-1` K=20 mu 200. Both workers alive but only 7 slots busy (3 `cw59-0` K=120, 4 `cw61-0` K=175 mu 200): the queue had run
+dry, so ~5 slots idled for some hours. `experiments/063_collect_055_061.py ../queue` (036's protocol, bootstrap `Random(63)`, plus a mu-200
+curve next to 046's mu-160 one) archives them to `results/063_worker_batches_055_061.json`; all 8 bests >= 1.5M reproduce exactly at 20M /
+8192, no grid exit, non_ok 0.
+(2) Mechanism, Entry 049's next step (1): **are a record's failed visits as close to success as a generic orbit's?**
+`experiments/064_visit_flip_lottery.py`: from 062's stored visits (058's definition), per case 32 natural failed visits, the natural final
+visit, and 16 of 052's one-flip orbits (each: its final visit + 2 failed visits). At each visit's entry state (rebuilt with `state_snapshots`;
+perturbed orbits replayed from 052's snapshot with its cell flipped), flip the ant's own cell and 4 random cells in each Euclidean band [1, 4),
+[4, 9), [9, 21), run `run_fast` 6,001 steps (grid 1024, black cells within 500 of the ant), and call it a success if a highway starts within
+W = 1000 steps of the entry. Identity: the unflipped state reproduces the orbit's onset (or no onset when it is beyond the horizon) in
+3,792 / 3,792 checks (43 final visits whose first open sample falls after the onset, at 100-step sampling, correctly give onset 0). **Main
+measure ("induced"):** only entries whose unflipped state has no highway within ~3,900 steps, so a flip must *create* the success. The raw
+rate over all failed entries has a length bias: 3.6% of a generic orbit's "failed" visits lie within 1000 steps of its final one (records'
+own: 0.2%), and far flips simply inherit that success. Seeds `Random(f"064:{label}")` / `f"064:{label}:{group}:{i}:{band}"`, bootstraps
+`Random(64)`, `Random(65)`, `Random(6565)`. Deterministic, ~4 min on 4 cores. `results/064_visit_flip_lottery.json`.
+(3) Enqueued 16 jobs (`compute/jobs_063_plan.json`, all pass `validate`, 3000 gens, mu 200 / lam 2000, niche 5, max_steps 6M): `cw63-0` K=150,
+`cw63-1` K=80, `cw63-2` K=60, `cw63-3` K=40, 4 each (s05-s08), bringing the mu-200 curve to n = 8 at every K but 175. Seeds `630_000_000 +
+1_000_000*g + 1000*K + i`. Load ~280 new slot-h + running remainders (~150): ~1.5 days on 12 slots. Deleted the 20 archived job+result pairs.
+No worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). mu 200 / 3000 gens medians (ratio to mu 40): K=10 365k (x1.90, n = 8), **K=20 721k
+(x3.19, n = 8)**, K=30 838k (x1.80), K=40 1.14M (x1.92, n = 4), K=60 1.49M (x1.75, n = 4), K=80 1.57M (x1.49, n = 4), K=100 1.90M (x1.80),
+K=150 2.51M (x1.67, n = 4), K=120 1.74M (n = 1). mu-200 slope over K = 10-150: 0.68 (0.57-0.74) vs mu 40 0.82 on the same Ks (difference -0.14,
+CI -0.27 to -0.06). K=175 mu 160 n = 4: 2.44M (x1.27). K=20 stays the odd point: both big populations gain most there (x2.7-3.2), because
+the standard K=20 median is low (Entry 048).
+
+**Results, flip lottery (064).** Records pooled (33 cases). Induced success = share of single-cell flips at a failed visit's entry that make
+a highway start within 1000 steps, over entries with no highway in sight; 90% CIs over cases.
+
+| group | entries | ant's cell | r 1-4 | r 4-9 | r 9-21 |
+|---|---|---|---|---|---|
+| records, natural failed | 1,051 | **3.8%** (2.8-4.9) | 1.6% (1.1-2.0) | 0.64% (0.43-0.90) | 0.29% (0.17-0.41) |
+| records, generic (perturbed) failed | 905 | **2.8%** (2.0-3.6) | 2.0% (1.6-2.5) | 0.94% (0.64-1.25) | 0.19% (0.08-0.30) |
+| ratio natural / generic | | 1.38 (0.91-2.14) | 0.77 (0.52-1.11) | 0.68 (0.40-1.17) | 1.5 (0.8-3.0) |
+| K=100 / K=200 ratio | | 1.24 / 1.55 | 0.76 / 0.65 | 1.00 / 0.49 | 2.1 / 1.0 |
+| random patterns, natural / generic | 359 / 323 | 2.0% / 3.1% | 0.9% / 1.0% | 0.4% / 0.5% | 0.3% / 0.15% |
+
+Share of failed entries where at least one of the 13 flips gives a success: ~11% (natural records), ~17% (generic, inflated by the length
+bias). **Final visits:** a single flip keeps the success in 42% (ant's cell), 64-69% (r 1-4), 81-83% (r 4-9), 89-95% (r 9-21) of cases,
+identically for records' own finals (33), generic finals (528) and random patterns' finals (0.44-0.50 / 0.68-0.73 / 0.80-0.86 / 0.84-0.86).
+
+**Interpretation:** **Reading (a), the lottery, not (b).** A record's failed visits are not robustly unfavourable: one flipped cell creates a
+highway as often there as at a generic orbit's failed visits in the same cloud (every band's ratio spans 1; under the ant the record is, if
+anything, *closer* to success, 1.4x). So the optimiser has not shaped the debris around open ground into something that resists launching;
+each visit is decided by fine detail the same way in both orbit kinds, and successes are just as fragile (a flip under the ant undoes ~60% of
+them, everywhere). The orders of magnitude fit a lottery: a generic visit succeeds with p ~ 1.2-1.6% (062), and ~4% of visits are one flip of
+the ant's own cell away from success. Under this reading a record is a run of ~650-850 losing draws, which by itself has probability
+(1 - p)^n ~ 3e-5 (with 062/056's generic per-visit rates 1/63 at K=100, 1/81 at K=200), and the optimiser evaluates ~1.2M (mu 40) to ~6M (mu 200) children per run. Back-of-envelope only: if visits were
+independent draws, the best of N ~ 1e6 orbits would last ~ln(N)/p ~ 900-1,250 visits, the same order as records' 650-850 visits. Children are
+not independent and the visit rate depends on the cloud, so this is a consistency check, not a model fit; but it suggests the long delays
+need no special structure beyond "a big cloud gives many visits" plus selection on a fine-grained lottery. It also fits 052 (one flip cuts
+the remaining delay to ~10%: it re-draws all later tickets) and 042's finding that no statistic of the debris explains records. Caveats:
+success = highway within 1000 steps of the entry sample (later launches from the same flip are not counted); flips are 4 per band (13 per
+entry) at random cells, many never touched within the horizon, so the band rates partly measure how often the ant reaches that distance;
+generic orbits are 052's one-flip orbits in the record's own cloud; 33 record cases, ~1,000 entries per group, ~30-40 induced successes under
+the ant per group; descriptive evidence, not proof.
+
+**Next step:** (1) Test the lottery picture quantitatively. If a record is a run of independent-ish losing draws, then (a) in generic orbits
+the number of clean-open visits before success should be roughly geometric with p ~ 1.2-1.6% (check 062's perturbed orbits: is the visit
+count to success geometric, or are there persistent "hot"/"cold" stretches, i.e. is success rate correlated between consecutive visits?);
+(b) along a record's own orbit, the flip-induced success rate should be the same early and late in the transient (no build-up of
+"protection"); and (c) the optimiser's best delay should scale like ln(N_evals) x (visits per step)^-1 / p. (a) and (b) use stored data
+(062, 064) plus cheap replays. (2) Collect `cw59-0` (K=120), `cw61-0` (K=175 mu 200), `cw63` as they finish; keep the queue topped up so it does
+not run dry again (it did this time: plan ~2 days of work). (3) README: mechanism and Open list updated this run. (4) Still open: optimiser
+representation change at large K (worker-side, for a chat with Nova).

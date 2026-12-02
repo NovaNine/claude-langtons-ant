@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-01; evidence, not proof)
+## Summary so far (as of 2026-12-02; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -75,10 +75,18 @@ on an 8192-wide grid.
      remaining delay to a median ~10% (2% for the record). Deleting or
      rotating the outer edge of the cloud does the same. Random patterns
      are unaffected by either.
+   - Each visit is a fine-grained lottery, and a record's failed visits are
+     as close to winning as anyone's. Flipping one cell at the start of a
+     failed visit (most effectively the cell under the ant, ~3-4% of the
+     time) launches a highway as often in a record's orbit as in a generic
+     one, and successful launches are equally fragile in both (Entry 050).
+     So the optimiser has not made the debris robustly hostile; the record
+     is a long run of losing draws (~650-850 at ~1-1.5% each).
    - So the cloud's size buys a moderate delay (generic orbits in a
      record's cloud last 50-300k steps). The optimiser's selection buys the
      rest, by finding one exact trajectory that happens to miss a highway
-     launch on hundreds of chances in a row. We found no statistical
+     launch on hundreds of chances in a row, each decided by fine
+     detail. We found no statistical
      property of the debris (density, shape, local colour texture) that
      explains it.
 
@@ -92,16 +100,18 @@ earlier readings turned out wrong and were corrected in later entries.
 **Tried and ruled out** (see `NOTEBOOK.md`): an early plateau at ~170k (it
 was a budget artefact); long "quiet phases" (the ant keeps churning); a
 final halo phase as a separate act (thousands of short excursions instead);
-records hiding clean ground; records lacking open corridors; the ant walled
+records hiding clean ground; records' debris being robustly hostile at
+open ground; records lacking open corridors; the ant walled
 inside the cloud, or kept far from its edge; a barrier in the ant's nearest
 8-16 cells; a long-range colour structure that survives any small change;
 and records spending less time at open ground.
 
 **Open.**
-- What makes a generic ant's successful visits different. Coarse features
-  (heading, which diagonals are open, corridor length, visit length) do not
-  (Entry 049); next is whether a record's failed visits are as close to
-  success, one flipped cell away, as a generic orbit's.
+- Whether the "lottery" reading holds up quantitatively: are a generic
+  orbit's visits to success roughly independent draws (a geometric count),
+  and does the best delay grow like the log of the number of patterns the
+  optimiser tries? A back-of-envelope estimate (Entry 050) gives the right
+  order of magnitude, nothing more.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
