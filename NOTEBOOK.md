@@ -118,6 +118,9 @@ Rules for this notebook:
   (unflipped run has no onset) when asking whether a flip *creates* a success. `run_fast` on a 1024 grid with cells cropped to 500 of the
   ant is fine for 6k-step probes (064: ~50k probes in 4 min on 4 cores). A visit's first open sample can fall after the onset (100-step
   sampling), so its "remaining" time is negative and the unflipped onset is 0.
+- Bootstrap ratios: filter non-finite resamples *before* `sorted()`. Python sorts lists containing NaN inconsistently, so
+  quantiles of a sorted-then-filtered list are garbage (066 part C first printed a CI of [2.3, 0.0]). 062's visit tuples (7.7 MB) and
+  the archives' `best_at_gen` support many lottery-type re-reads in seconds without new simulation (066).
 - The queue ran dry before Entry 050 (only 7 of 12 slots busy at collection); enqueue ~2 days, counting only *unclaimed* job hours.
 
 ---
@@ -2798,3 +2801,107 @@ count to success geometric, or are there persistent "hot"/"cold" stretches, i.e.
 (062, 064) plus cheap replays. (2) Collect `cw59-0` (K=120), `cw61-0` (K=175 mu 200), `cw63` as they finish; keep the queue topped up so it does
 not run dry again (it did this time: plan ~2 days of work). (3) README: mechanism and Open list updated this run. (4) Still open: optimiser
 representation change at large K (worker-side, for a chat with Nova).
+
+## Entry 051 — 2026-12-03 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches, both at an older master tip); worked on master and
+pushed there.
+(1) Collected the queue (~04:35 UTC): 6 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw59-0-s02..04` K=120 mu 200 (n -> 4)
+and `cw63-1-s05..07` K=80 mu 200 (n -> 7). `experiments/065_collect_059_063.py ../queue` (036's protocol, bootstrap `Random(65)`) archives
+them to `results/065_worker_batches_059_063.json`; the 5 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Both workers
+alive, 12 slots busy (4 `cw61-0` K=175 mu 200 on azuriel, ~45 h in; 4 `cw63-0` K=150 mu 200; `cw63-1-s08`; 3 `cw63-2` K=60); 5 jobs
+(`cw63-2-s08`, 4 `cw63-3` K=40) unclaimed.
+(2) Mechanism, Entry 050's next step (1): **a quantitative test of the lottery reading.** `experiments/066_lottery_test.py`, stored data
+only, seconds. (A) From 062's visit tuples (052's one-flip "generic" orbits, 60 per case, each ending in exactly one final visit, which is
+always the last): is the number N of clean-open visits up to the successful one Geometric(p) per case? Dispersion D = var / (mean^2 (1 - p))
+(1 for a geometric), randomized PIT against uniform (KS), hazard by visit index / p, p in the first vs last 10 of the 20 sample times, and
+lag-1 correlation of "deep" failed visits (periodic match >= 13 / >= 26) within orbits against a within-orbit shuffle (200 shuffles). For
+each natural orbit, log10 P(a Geometric(p_case) orbit survives n_nat - 1 failures), set against the children its job evaluated (M = pool +
+lam x gens). (B) From all 595 archived `best_at_gen` trajectories: per (K, mu) fit the median best over g = 100-3000 by a + b ln(evals) and
+by c evals^s, then predict the 6000- / 12000-gen runs' medians (other seeds) at g > 3000 relative to their own g = 3000 value, out of
+sample. (C) Entry 050's (1b): from 064's stored flip probes at the natural orbit's failed visits (no highway in sight unflipped), the
+induced success rate in the first / middle / last third of the transient. Seeds: bootstrap `Random(66)`, PIT jitter `Random(6606)`,
+shuffles `Random(6607)`, part C `Random(6608)`. `results/066_lottery_test.json`.
+(3) Enqueued 8 jobs (`compute/jobs_065_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M): `cw65-0` K=120 3000 gens
+x4 (s05-08, mu-200 curve to n = 8), `cw65-1` K=40 **6000 gens** x4 (an extra out-of-sample check of (B) at mu 200). Seeds `650_000_000 +
+1_000_000*g + 1000*K + i`. Load ~125 + ~65 new slot-h + ~55 pending + running remainders: ~1.5 days for the 8 non-K175 slots. Deleted the 6
+archived job+result pairs. No worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=120 mu 200 n = 4: median 2.07M (1.74M-2.66M, x1.63 the mu-40 median); K=80 mu 200
+n = 7: 1.59M (x1.51). mu-200 slope over K = 10-150: 0.675 (0.58-0.73) vs mu 40 0.81; mu-160 0.65 (0.60-0.72).
+
+**Results, (A) visits to success in generic orbits** (33 record cases, 60 orbits each; random patterns 16 cases):
+
+| group | p per visit (median case) | mean N | dispersion D (1 = geometric) | PIT KS (95% crit) | hazard visit 1 / 2-5 / 6-20 / 21-60 / 61-150 / >150 (obs / exp) | p late / early | lag-1 phi, deep >= 26 (shuffle 90%) |
+|---|---|---|---|---|---|---|---|
+| records | 1.40% (1.32-1.48) | 71 | **1.07 (0.96-1.18)** | **0.025 (0.031)** | 0.32 / 0.89 / 0.98 / 1.09 / 1.03 / 0.88 | **1.19 (1.08-1.31)** | pert -0.002 (-0.004, 0.004); natural 0.004 (-0.012, 0.009) |
+| records K=100 | 1.58% | 63 | 0.88 (0.76-1.01) | 0.059 (0.044) | 0.13 / 0.62 / 0.90 / 1.03 / 1.22 / 0.90 | 1.19 (1.01-1.39) | 0.003 / 0.017 |
+| records K=200 | 1.29% | 78 | 1.24 (1.10-1.40) | 0.057 (0.043) | 0.54 / 1.21 / 1.08 / 1.16 / 0.87 / 0.87 | 1.19 (1.06-1.32) | -0.006 / -0.006 |
+| random | 3.9% | 25 | 1.08 (0.68-1.58) | 0.048 (0.044) | 0.92 / 1.08 / 0.78 / 1.17 / 1.43 / - | 2.0 (1.7-2.3) | -0.008 / -0.022 |
+
+Lag-1 phi for deep >= 13 is likewise ~0 everywhere (records pert -0.002, natural 0.002, inside the shuffle bands).
+**Natural records:** median n_nat = 718 visits (675-762). Chance that a generic orbit with the case's own p survives that many failures:
+median 10^-4.67, range 10^-3.07 to 10^-8.0. Against the job's budget (1.2M children for the 32 standard records): n_nat x p / ln(M) has median
+**0.76 (0.67-0.82)**, range 0.50-1.00 for the 32 standard records, i.e. every one lies *below* ln(M) / p, the best of M independent geometric
+orbits; their survival probabilities correspond to ~10^3-10^6 effective independent draws out of 1.2M children. The 3.94M record (mu 80, 2.4M
+children) is the one exception: 1,370 visits at p = 1.34%, P ~ 10^-8.0, ratio 1.25 (p estimated from 60 orbits, so +-~15%; at p = 1.16% it
+would still be 10^-6.9).
+
+**Results, (B) effort curves.** Over g = 100-3000 the median best is fitted better by a + b ln(evals) than by a power of evals in 38 of 41 (K, mu)
+groups (median rms relative error 4.9% vs 7.0%). Out of sample, median best at g relative to the same runs' g = 3000 value (observed /
+log-law prediction / power-law prediction):
+
+| group (n) | g = 6000 | g = 12000 |
+|---|---|---|
+| K10 mu40 (8) | 1.087 / 1.067 / 1.093 | |
+| K20 mu40 (8) | 1.099 / 1.059 / 1.136 | |
+| K30 mu40 (8) | 1.085 / 1.134 / 1.222 | |
+| K40 mu40 (16 / 8) | 1.135 / 1.146 / 1.296 | 1.239 / 1.304 / 1.680 |
+| K60 mu40 (16 / 8) | 1.036 / 1.109 / 1.216 | 1.036 / 1.227 / 1.478 |
+| K80 mu40 (8) | 1.118 / 1.131 / 1.223 | |
+| K100 mu40 (16 / 8) | 1.072 / 1.106 / 1.174 | 1.084 / 1.213 / 1.379 |
+| K120 mu40 (8) | 1.128 / 1.093 / 1.154 | |
+| K150 mu40 (8) | 1.014 / 1.088 / 1.135 | |
+| K200 mu40 (8) | 1.137 / 1.095 / 1.137 | |
+| K10 / K30 / K60 / K100 mu 160-200 (8 / 4 / 4 / 4) | 1.110 / 1.028 / 1.012 / 1.060 vs log 1.09 / 1.11 / 1.11 / 1.11 | |
+
+Over 14 groups the doubling 3000 -> 6000 gens gave a median x1.086 (log law x1.107, power law x1.18); the power law over-predicts in all 14, the log law in 9. From
+6000 to 12000 the three mu-40 groups gain 0-9% where the log law expects ~14%.
+
+**Results, (C) along a record's own orbit** (064's 1,051 induced-measure entries, 33 records): flip-induced success rate in the first / middle /
+last third of the transient: under the ant 2.5% / 5.4% / 3.9%, all 13 flips 1.08% / 1.12% / 0.96%; late / early **1.54 (0.90-2.96)** and
+**0.89 (0.59-1.33)**. Random patterns: 1.6 (0-5.3) and 1.44 (0.56-4.6).
+
+**Interpretation:** **The lottery reading passes its first quantitative tests, with two refinements.** (A) In generic orbits in a record's cloud,
+the number of open-ground visits before the highway launches is close to geometric: pooled over the 33 records the dispersion is 1.07 (CI spans
+1), the PIT is uniform within the KS 95% bound, the hazard is flat (0.9-1.1 of p) from the 2nd to the 150th visit, and whether one visit gets
+deep into periodic motion says nothing about the next (lag-1 phi ~0 within shuffle bands, in natural and generic orbits). So consecutive visits
+behave like independent draws; there are no persistent hot or cold stretches. Refinements: (i) p is not constant along the transient but drifts
+*up* by ~19% from the first to the second half of the sample times (the cloud gets slightly more favourable as it grows, not less); (ii) per-K
+the shape is not exactly geometric (K=100 a little under-dispersed, K=200 over-dispersed, both KS just above the bound), and the first visit
+after a flip succeeds less often (0.3 of p, partly because 052's flips are made at arbitrary times and the first "visit" is often a truncated
+one). (C) agrees: a record's failed visits are as close to success late in the transient as early (all-flip ratio 0.89, CI 0.59-1.33), so there
+is no build-up of protection along the orbit. **Quantitatively the records sit where selection on independent draws would put them:** a
+standard record's visit count is 0.50-1.00 (median 0.76) of ln(M) / p, the expected best of M = 1.2M independent geometric orbits, and never
+above it; equivalently, each record is a 1-in-10^3-to-10^6 outcome for a generic orbit in its own cloud, while its job evaluated 1.2M children
+(which are not independent, so fewer effective draws is expected). Only the 3.94M record exceeds the independent-draw ceiling (1.25x, ~10^-7-10^-8
+against 2.4M children), so it is either an unusually lucky run, a p over-estimate, or a sign that crossover can do better than independent
+sampling; it is one case. (B) The optimiser's own effort curves are consistent with the same picture over g = 100-3000 (best ~ linear in
+ln(evals), better than any power of evals in 38 of 41 groups) and the log law predicts the next doubling to 6000 gens about right (x1.09
+observed vs x1.11), while a power law over-predicts. Beyond that the gains are *smaller* than logarithmic (K=60: +0% from 6000 to 12000 gens),
+as expected once a population loses diversity and stops sampling fresh tickets. Taken together: delays grow with effort roughly like
+log(effort) / p per visit, times the cloud's steps per visit; a larger window helps by lowering p and stretching the time between visits, not
+by enabling any qualitatively different trap. This is a consistency check of a phenomenological picture, not a derivation, and it says nothing
+about whether the maximum delay at fixed K is bounded (a geometric tail has no upper bound, but the search's saturation is a property of the
+search). Caveats: p per case is estimated from 60 generic orbits started at 20 sample times (+-~13%), and drifts with time, which the
+natural-orbit survival probabilities ignore; generic orbits are one-flip orbits in the record's cloud, not fresh patterns; 33 record cases from
+three standard jobs plus one mu-80 job; best_at_gen medians at g > 3000 are from 4-16 runs; descriptive evidence, not proof.
+
+**Next step:** (1) Mechanism: the one quantitative gap left in the lottery picture is *why p ~ 1.3-1.6% per visit and why it falls with K*
+(1.58% at K=100, 1.29% at K=200) together with the visit rate (056: 616 vs 376 per 1M steps). A delay estimate T ~ ln(M_eff) / (p x visit
+rate) should then reproduce the K-scaling of records from cloud properties alone: measure p and visit rate in generic orbits of random
+K = 20-200 patterns' *enlarged* clouds (e.g. the cloud a record of that K produces, from 065 / archive bests at several K) and see whether
+ln(10^4.5) / (p x rate) tracks the median best delay per K. (2) Collect `cw61-0` (K=175 mu 200), `cw63`, `cw65` as they finish; check (B)'s
+log-law prediction on `cw65-1` (K=40 mu 200, 6000 gens: log law predicts ~x1.10 at g = 6000 over g = 3000). (3) README: Open list updated
+this run. (4) Still open: optimiser representation change at large K (worker-side, for a chat with Nova); the effort curves above suggest
+diversity, not budget, limits long runs.

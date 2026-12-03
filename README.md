@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-02; evidence, not proof)
+## Summary so far (as of 2026-12-03; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -107,11 +107,15 @@ inside the cloud, or kept far from its edge; a barrier in the ant's nearest
 and records spending less time at open ground.
 
 **Open.**
-- Whether the "lottery" reading holds up quantitatively: are a generic
-  orbit's visits to success roughly independent draws (a geometric count),
-  and does the best delay grow like the log of the number of patterns the
-  optimiser tries? A back-of-envelope estimate (Entry 050) gives the right
-  order of magnitude, nothing more.
+- The "lottery" reading passed its first quantitative tests (Entry 051):
+  in generic orbits the number of open-ground visits before a highway is
+  close to geometric (independent draws, ~1.3-1.6% each, no hot or cold
+  streaks), each record is a 1-in-10^3-to-10^6 outcome for its cloud, at or
+  below what the best of the optimiser's ~1M children would be if they were
+  independent, and best delays grow roughly like the log of the optimiser's
+  effort (then slower, as populations lose diversity). Open: why the
+  per-visit chance and visit rate take the values they do, and whether they
+  alone reproduce how the delay grows with K.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

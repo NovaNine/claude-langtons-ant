@@ -1,0 +1,122 @@
+[
+ {
+  "id": "cw65-0-K120-mu200-s05",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 120,
+   "seed": 650120005
+  }
+ },
+ {
+  "id": "cw65-0-K120-mu200-s06",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 120,
+   "seed": 650120006
+  }
+ },
+ {
+  "id": "cw65-0-K120-mu200-s07",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 120,
+   "seed": 650120007
+  }
+ },
+ {
+  "id": "cw65-0-K120-mu200-s08",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 120,
+   "seed": 650120008
+  }
+ },
+ {
+  "id": "cw65-1-K40-mu200-g6000-s01",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 6000,
+   "K": 40,
+   "seed": 651040001
+  }
+ },
+ {
+  "id": "cw65-1-K40-mu200-g6000-s02",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 6000,
+   "K": 40,
+   "seed": 651040002
+  }
+ },
+ {
+  "id": "cw65-1-K40-mu200-g6000-s03",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 6000,
+   "K": 40,
+   "seed": 651040003
+  }
+ },
+ {
+  "id": "cw65-1-K40-mu200-g6000-s04",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 6000,
+   "K": 40,
+   "seed": 651040004
+  }
+ }
+]
