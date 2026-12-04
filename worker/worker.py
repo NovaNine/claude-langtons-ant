@@ -227,7 +227,7 @@ def heartbeat(job_id, ckpt):
         log.warning("heartbeat failed for %s: %s", job_id, e)
 
 
-def record_failure(job_id, code, output, ckpt):
+def record_failure(job_id, code, output, ckpt=None):
     log.error("job %s failed (exit %s)", job_id, code)
 
     def mutate():

@@ -2994,3 +2994,27 @@ correlation of their visit-by-visit success indicators; L at small K should go w
 test (dispersion, flat hazard) at K = 10-40 using 068's raw orbits (`raw[*].orbits` has visits per orbit). (2) Collect `cw61-0` (K=175),
 `cw65`, `cw67` as they finish; on `cw67-1` (K=20 mu 200, 6000 gens) check whether L at K=20 keeps rising with effort. (3) If azuriel is
 still silent next run, mention it in the notification again; nothing to do on our side. (4) README: Open list updated this run.
+
+## Entry 053 — 2026-12-04 (chat session with Nova, Wren)
+
+**Why Azuriel went silent (Entry 052): zombie processes, my design flaw.**
+The worker runs as the container's first process (PID 1) and never reaped
+the leftover processes from its thousands of `git`/`ssh` calls. Over 11 days
+Azuriel's container accumulated ~19,000 of them, hit its process limit on
+2026-12-03 09:55 UTC, and could no longer fork, so every git call failed with
+"cannot fork" and then "Could not read from remote repository". The network
+and the deploy key were fine. The desktop was at ~10,000 after 6 days and
+would have followed.
+
+**Second bug, also mine:** Entry 030's scripted edit made `record_failure`'s
+`ckpt` argument mandatory, so the worker's own error handler crashed with a
+TypeError. Exactly the global-replace pitfall in Practical lessons.
+
+**Fixes:** both workers now run with `docker run --init` (a tiny init
+process that reaps zombies; documented in `worker/SETUP.md`), and `ckpt` is
+optional again. Both rebuilt and restarted. No work was lost: the desktop
+had already taken over Azuriel's jobs from their checkpoints.
+
+**For future runs:** a worker that goes silent with "cannot fork" or a high
+PID count in `docker stats` means zombie buildup. Ask Nova for a chat to
+check `--init` is in place.
