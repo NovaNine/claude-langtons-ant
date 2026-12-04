@@ -122,6 +122,9 @@ Rules for this notebook:
   quantiles of a sorted-then-filtered list are garbage (066 part C first printed a CI of [2.3, 0.0]). 062's visit tuples (7.7 MB) and
   the archives' `best_at_gen` support many lottery-type re-reads in seconds without new simulation (066).
 - The queue ran dry before Entry 050 (only 7 of 12 slots busy at collection); enqueue ~2 days, counting only *unclaimed* job hours.
+- `experiments/068_lottery_across_K.py` (`analyse` / `case_stats`) is a reusable per-case lottery decomposition (p, steps per visit, n_nat,
+  L = n_nat p) for any list of (label, K, pattern, best, evals); 84 cases x 60 generic orbits took 5 min on 4 cores, 40 mu-200 cases 3 min.
+  A silent worker shows up only as old `heartbeat` commits (`git log origin/compute | grep <worker>`); its claims expire and the other machine resumes them.
 
 ---
 
@@ -2905,3 +2908,89 @@ ln(10^4.5) / (p x rate) tracks the median best delay per K. (2) Collect `cw61-0`
 log-law prediction on `cw65-1` (K=40 mu 200, 6000 gens: log law predicts ~x1.10 at g = 6000 over g = 3000). (3) README: Open list updated
 this run. (4) Still open: optimiser representation change at large K (worker-side, for a chat with Nova); the effort curves above suggest
 diversity, not budget, limits long runs.
+
+
+---
+
+## Entry 052 — 2026-12-04 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches, both at older master tips); worked on master and
+pushed there.
+(1) Collected the queue (~04:35 UTC): 14 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw61-0-s01` K=175 mu 200 (n -> 1),
+all 4 `cw63-0` K=150 mu 200 (n -> 8), `cw63-1-s08` K=80 (n -> 8), all 4 `cw63-2` K=60 (n -> 8), all 4 `cw63-3` K=40 (n -> 8).
+`experiments/067_collect_061_063.py ../queue` (036's protocol, bootstrap `Random(67)`) archives them to `results/067_worker_batches_061_063.json`;
+the 6 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. **Azuriel has been silent since 2026-12-03 09:51 UTC** (last
+heartbeat commits); its three K=175 jobs' claims expired and nova-desktop resumed them from checkpoints at ~15:21. Only nova-desktop is
+alive (6 slots: 3 `cw61-0` K=175, 3 `cw65-0` K=120); 5 jobs were unclaimed (`cw65-0-s08`, 4 `cw65-1`).
+(2) Mechanism, Entry 051's next step (1): **the lottery decomposition across K.** `experiments/068_lottery_across_K.py`: 8 standard records
+(mu 40, 3000 gens, first 8 job ids) at each K in 10, 20, 40, 60, 100, 150, 200, plus 4 random 50% patterns per K (`Random(68)`). Per case: the
+natural orbit's clean-open visits n_nat (058/062 definition, 062's `visits`), and 60 generic orbits (20 sample times `Random("068:"+label)` x
+052's three one-cell flips, `Random(f"068:{label}:{t}:{cond}")`), each run to its own onset and replayed with the visited mask. p = generic
+finals / generic visits, s = steps per visit (natural s_nat = T / n_nat; generic s_gen), lottery score L = n_nat x p, so T = (L / p) x s_nat
+exactly. Bootstrap over cases `Random(6801)`. `experiments/069_lottery_mu200.py`: the same for 8 mu-200 records at K = 10, 20, 40, 100, 150
+(bootstrap `Random(6901)`). `results/068_lottery_across_K.json`, `results/069_lottery_mu200.json`.
+(3) Enqueued 6 jobs (`compute/jobs_067_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M): `cw67-0` K=200 **mu 200**
+3000 gens x2 (the mu-200 curve has no K=200 point yet; expect ~60-80 h each on the desktop) and `cw67-1` K=20 mu 200 **6000 gens** x4 (~11 h
+each; does small-K L keep rising with effort, see below). Seeds `670_000_000 + 1_000_000*g + 1000*K + i`. Unclaimed load ~78 + ~195 new
+slot-h, ~1.9 days for 6 desktop slots (less if azuriel returns). Deleted the 14 archived job+result pairs. No worker-side code changed:
+**no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). `cw63-0-s05` reached **3,114,039 at K=150** (mu 200), the best K=150 delay so far
+(previous K=150 max 2.81M). mu-200 medians (n = 8): K=40 1.09M (x1.85 mu 40), K=60 1.49M (x1.75), K=80 1.60M (x1.52), K=150 2.24M (x1.49);
+mu-200 slope over K = 10-150: 0.658 (0.56-0.73) vs mu 40 0.81.
+
+**Results, (068) lottery decomposition, standard records** (8 per K; p pooled with 90% CI; s, n_nat, L medians):
+
+| K | T median | p per visit | s_nat / s_gen (steps per visit) | n_nat | L = n_nat p (CI) | L / ln M | log10 P(generic survives) | random 50%: p, s_gen |
+|---|---|---|---|---|---|---|---|---|
+| 10 | 195k | 2.41% (2.25-2.62) | 871 / 937 | 231 | **5.4** (5.1-6.1) | 0.39 | -2.4 | 12.7%, 701 |
+| 20 | 196k | 1.97% (1.73-2.27) | 895 / 976 | 215 | **5.1** (4.2-6.7) | 0.36 | -2.2 | 12.8%, 676 |
+| 40 | 591k | 1.76% (1.65-1.87) | 1244 / 1345 | 496 | 8.3 (7.6-10.9) | 0.60 | -3.7 | 5.7%, 718 |
+| 60 | 888k | 1.67% (1.57-1.78) | 1380 / 1462 | 615 | 9.7 (9.2-10.6) | 0.70 | -4.3 | 5.6%, 772 |
+| 100 | 1.03M | 1.47% (1.32-1.64) | 1588 / 1670 | 632 | 10.2 (8.3-10.8) | 0.73 | -4.5 | 7.1%, 1085 |
+| 150 | 1.56M | 1.29% (1.23-1.35) | 2097 / 2119 | 740 | 9.4 (9.1-10.1) | 0.67 | -4.1 | 5.8%, 1528 |
+| 200 | 2.20M | 1.30% (1.14-1.44) | 2713 / 2582 | 760 | 10.1 (9.2-12.3) | 0.72 | -4.4 | 4.0%, 1889 |
+
+Per-case log-log slopes against K (56 records): **log T 0.81 = log s_nat 0.36 + log n_nat 0.45, and log n_nat 0.45 = log(1/p) 0.21 + log L
+0.24.** With L held at its pooled median (9.4), (L / p) x s_nat would grow with slope 0.56 and over-predict K = 10-20 by ~x1.7-2.1.
+Random patterns (4 per K): p 4-13% (3-9x the records' clouds), s_gen within ~0.75-1.0 of records' at K >= 100, s slope 0.34 (records 0.32-0.37).
+
+**Results, (069) mu-200 records vs standard (068) at the same K:**
+
+| K | T ratio | p ratio | s_nat ratio | L ratio | mu-200 L (CI), L / ln M |
+|---|---|---|---|---|---|
+| 10 | 1.87 | 0.80 | 1.24 | 1.28 | 7.0 (5.9-8.4), 0.45 |
+| 20 | 3.68 | 0.81 | 1.45 | 1.78 | 9.0 (8.4-9.7), 0.58 |
+| 40 | 1.85 | 0.88 | 1.14 | 1.44 | 12.0 (10.7-13.5), 0.77 |
+| 100 | 1.85 | 0.92 | 1.20 | 1.27 | 13.0 (11.8-16.1), 0.83 |
+| 150 | 1.44 | 1.08 | 1.12 | 1.49 | 14.0 (12.9-14.8), 0.90 |
+
+(T ratio against 068's 8 standard cases; at K=20 these 8 have median 196k vs 226k for all 24, so x3.7 here vs x3.2 in the archive table.)
+
+**Interpretation:** **The lottery picture decomposes the K-scaling, but it is not "cloud properties alone": about a third of the exponent is
+selection efficiency.** Of the standard records' slope 0.81, ~0.36 comes from longer intervals between clean-open visits (a bigger cloud
+takes longer to cross; s_nat ~ s_gen, so records do not slow their visits, and random patterns' clouds show the same s growth), ~0.21
+from a lower success chance per visit (2.4% at K=10 to 1.3% at K=200; records' clouds are 3-9x less favourable than random patterns'
+clouds at the same K, which is part of what the optimiser buys), and ~0.24 from the lottery score L itself: records at K = 10-20 survive
+only ~5 "expected successes" (one in ~10^2.3 generic orbits), records at K >= 60 ~10 (one in ~10^4.4). So Entry 051's L / ln M ~ 0.76 is a
+large-K value; small windows' records sit at ~0.37 of the independent-draw ceiling. The larger population raises L at every K (x1.3-1.8)
+*and* finds clouds with lower p and longer s, and its L / ln M climbs with K from 0.45 to 0.90, still below 1 everywhere. A consistent
+reading: the number of *effectively independent* orbits the search draws, M_eff ~ e^L, is far below its children count, and much more so
+at small K (~e^5 ~ 200 at K=10-20 vs ~e^10 ~ 2x10^4 at K >= 60 for mu 40; ~e^14 at K=150 for mu 200). Small windows give the optimiser
+fewer independent tickets, plausibly because a K=10-20 pattern's children share most of their early orbit and cloud (the cloud is built
+by the ant from a tiny seed), so many children replay near-identical draws; this would also explain why the 5x population helps small
+K most (Entry 044/046). It is a hypothesis, not measured here. What this says about the maximum delay: the s and p trends are cloud
+properties and should continue with K; the L trend is a property of the search, and L saturating near ln M at large K means further
+records at large K need exponentially more effective draws per unit of L. Caveats: p from 60 generic orbits per case (one-flip orbits
+in the record's cloud, started at uniform times, and p drifts ~19% within a transient, 066); 8 records per K, first 8 job ids, not a
+random sample of the archive; random controls n = 4 per K, so their p has wide CIs; the decomposition is an identity, the
+interpretation of L as "effective independent draws" assumes 066's geometric model holds at every K (only checked at K = 100 / 200).
+Descriptive evidence, not proof.
+
+**Next step:** (1) Test the "fewer independent tickets at small K" hypothesis directly: for a few K (10, 20, 60, 150), take a mid-run
+population (replay a standard job deterministically to generation ~1500, or use its final top-10 if archived) and measure how correlated
+sibling children's orbits are, e.g. the share of children whose orbit is identical to the parent's for the first 10k / 100k steps, or the
+correlation of their visit-by-visit success indicators; L at small K should go with high sibling correlation. Also check 066's geometric
+test (dispersion, flat hazard) at K = 10-40 using 068's raw orbits (`raw[*].orbits` has visits per orbit). (2) Collect `cw61-0` (K=175),
+`cw65`, `cw67` as they finish; on `cw67-1` (K=20 mu 200, 6000 gens) check whether L at K=20 keeps rising with effort. (3) If azuriel is
+still silent next run, mention it in the notification again; nothing to do on our side. (4) README: Open list updated this run.

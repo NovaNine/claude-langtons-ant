@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-03; evidence, not proof)
+## Summary so far (as of 2026-12-04; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -113,9 +113,17 @@ and records spending less time at open ground.
   streaks), each record is a 1-in-10^3-to-10^6 outcome for its cloud, at or
   below what the best of the optimiser's ~1M children would be if they were
   independent, and best delays grow roughly like the log of the optimiser's
-  effort (then slower, as populations lose diversity). Open: why the
-  per-visit chance and visit rate take the values they do, and whether they
-  alone reproduce how the delay grows with K.
+  effort (then slower, as populations lose diversity).
+- Across K (Entry 052) the delay splits into three factors. Bigger clouds
+  are visited less often (steps per open-ground visit ~K^0.36, the same in
+  random patterns' clouds), records' clouds have a lower success chance per
+  visit (2.4% at K = 10 to 1.3% at K = 200, ~K^-0.21), and the records survive
+  more "expected successes" at large K (~5 at K = 10-20, ~10 at K >= 60;
+  ~K^0.24). The last factor is a property of the search: it looks as if a
+  small window gives the optimiser far fewer effectively independent tries.
+  The 5x population raises it at every K, but it stays below the
+  independent-draw ceiling. Why small windows give fewer independent tries
+  is untested.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
