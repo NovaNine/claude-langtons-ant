@@ -1,0 +1,16 @@
+{
+  "id": "cw69-2-K20-mu200-n20-s01",
+  "kind": "crossover_window",
+  "params": {
+    "lam": 2000,
+    "mu": 200,
+    "niche": 20,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10,
+    "gens": 3000,
+    "K": 20,
+    "seed": 692020001
+  },
+  "created": "2026-12-05T04:36:48.108526+00:00"
+}
