@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-04; evidence, not proof)
+## Summary so far (as of 2026-12-05; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -122,8 +122,20 @@ and records spending less time at open ground.
   ~K^0.24). The last factor is a property of the search: it looks as if a
   small window gives the optimiser far fewer effectively independent tries.
   The 5x population raises it at every K, but it stays below the
-  independent-draw ceiling. Why small windows give fewer independent tries
-  is untested.
+  independent-draw ceiling.
+- Entry 054 tested that guess and found it wrong in its literal form. At
+  K = 10-20 the optimiser scores *more* distinct patterns (86-99% of children
+  are new; its population stays nearly as diverse as random patterns), and
+  distinct children never share orbits. What small windows lack is
+  heritability. The ant reaches every window cell in the first ~0.1-0.5% of a
+  record's run, so every child leaves the parent's orbit almost at once. A
+  small-K child must then rebuild its debris cloud from scratch and does barely
+  better than a random pattern: 0 of 160,000 children of K = 10-20 records
+  reach the parent's delay. A large-K child keeps most of the parent's cloud.
+  So at small K, selection is close to sampling fresh patterns, and much of a
+  record's improbability goes on growing a hostile cloud at all, not on the
+  lottery inside it. An independent check confirmed the lottery score itself.
+  The split is not yet quantified.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

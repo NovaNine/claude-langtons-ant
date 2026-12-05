@@ -125,6 +125,11 @@ Rules for this notebook:
 - `experiments/068_lottery_across_K.py` (`analyse` / `case_stats`) is a reusable per-case lottery decomposition (p, steps per visit, n_nat,
   L = n_nat p) for any list of (label, K, pattern, best, evals); 84 cases x 60 generic orbits took 5 min on 4 cores, 40 mu-200 cases 3 min.
   A silent worker shows up only as old `heartbeat` commits (`git log origin/compute | grep <worker>`); its claims expire and the other machine resumes them.
+- Archived `history_every10` is `best_history[9::10]` (gens 10, 20, ...), not `[::10]` (075's first check failed on this alone). Replaying an
+  archived `crossover_window` job with a score cache keyed by bitmask is exact (the cache does not touch the RNG): 4 jobs x 500 gens at
+  K = 10-60 took 6 min on 4 cores.
+- Random flips of a K x K window at small K repeat: at K = 10 there are only 100 single-flip children, so "children with identical onsets"
+  are mostly the same child drawn again. Deduplicate children by flip set before counting shared orbits (074's first pass did not).
 
 ---
 
@@ -3018,3 +3023,114 @@ had already taken over Azuriel's jobs from their checkpoints.
 **For future runs:** a worker that goes silent with "cannot fork" or a high
 PID count in `docker stats` means zombie buildup. Ask Nova for a chat to
 check `--init` is in place.
+
+## Entry 054 — 2026-12-05 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:35 UTC): 9 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw61-0-s02..04` K=175 mu 200 (n -> 4), all 4 `cw65-1`
+K=40 mu 200 6000 gens, `cw67-1-s01..02` K=20 mu 200 6000 gens. `experiments/070_collect_061_067.py ../queue` (036's protocol, bootstrap
+`Random(70)`) archives them to `results/070_worker_batches_061_067.json`; the 4 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit,
+non_ok 0. **Azuriel is back** after Entry 053's `--init` fix (heartbeats on `cw67-0` K=200 since 12-04 07:11). Only 8 of 12 slots were busy
+and nothing was unclaimed, so I enqueued first (below); within minutes azuriel claimed the 4 new K=175 jobs, so all 12 slots are busy.
+(2) Mechanism, Entry 052's next step (1): **does a small window give the optimiser fewer independent tickets?** Five stored-seed
+experiments, all on 068's 8 standard records per K (K = 10-200) unless noted, all under 7 min on 4 cores:
+- `071_child_divergence.py`: each record's first-arrival map over its window (when the ant first stands on each cell), and 300 children
+  (record + 1-3 flipped window cells, flip counts as `make_child`, `Random("071:"+label)`). A child follows the parent exactly until the ant
+  first stands on a flipped cell (t_div). Compared the share of children beating the parent with q_pred = mean exp(-p (T - t_div) / s_nat),
+  i.e. if a child were a fresh lottery draw at the parent cloud's p from t_div on. Bootstrap `Random(7101)`.
+- `072_integrated_hazard.py`: an independent estimate of L that counts no visits: at 28 times from 0 to T (dense near 0) take the parent's exact
+  state, flip one cell (42 flips per time, 068's three bands, `Random("072:label:i:j")`), run for the slice to the next time. L_int = sum of
+  -ln(share with no highway in the slice). Bootstrap `Random(7201)`.
+- `073_child_tail.py`: 20,000 children per record at K = 10, 20 and 5,000 at K = 40 (`Random("073:label:i")`), run to 1.05 T, plus
+  100,000 random 50% patterns per K (`Random("073:random:K:i")`).
+- `074_child_collapse.py`: 2,000 children per record (073's seeds), deduplicated by flip set, at all K: do distinct children share orbits
+  (identical onsets)? Bootstrap `Random(7401)`. (Its first pass skipped the dedup and was wrong, see Practical lessons.)
+- `075_distinct_children.py`: exact replays of the first 500 generations of 4 archived standard jobs (cw17-7-K10-s01, cw17-6-K20-s01,
+  cw17-4-K40-s01, cw17-3-K60-s01) through a score cache (best history matches the archive). Per generation: share of children never scored
+  before, share that copy a current parent, and the population's mean pairwise Hamming distance.
+(3) Enqueued 20 jobs (`compute/jobs_069_plan.json`, all pass `validate`, mu 200 / lam 2000, max_steps 6M, 3000 gens): `cw69-0` K=175 x4
+(s05-08), `cw69-1` K=100 x4 (s09-12), `cw69-2` K=20 **niche 20** x4, `cw69-3` K=20 **niche 40** x4, `cw69-4` K=10 **niche 20** x4. Seeds
+`690_000_000 + 1_000_000*g + 1000*K + i`. Load ~4 x 60 h (K=175 on azuriel) + ~115 slot-h for the desktop's 6 slots (~1.3 days after its
+current jobs). Deleted the 9 archived job+result pairs. No worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser:** No new record overall (still 3,940,348). `cw61-0-s03` reached **3,430,546 at K=175** (mu 200), the best K=175 delay so
+far. K=175 mu 200 n = 4: median 2.85M (x1.49 mu 40). K=40 mu 200 6000 gens n = 4: median 1.23M, x1.13 the 3000-gen mu-200 median (1.09M; Entry
+051's log law predicted ~x1.10). K=20 mu 200 6000 gens n = 2: 603k / 636k, *below* the 3000-gen median 721k (other seeds); K=10 mu 200 6000
+gens n = 8 is also below its 3000-gen median (338k vs 365k). At mu 200, doubling the generations buys nothing at K = 10-20.
+
+**Results, (071) where children diverge, and how they do** (medians over 8 records; t_cover = last first-arrival in the window):
+
+| K | first-arrival median / T | t_cover / T | t_div median / T | child onset median / T | child remaining median (generic, 068) | children > T: obs / pred |
+|---|---|---|---|---|---|---|
+| 10 | 0.002 | 0.11 | 0.0014 | 0.029 | 4.7k (29k) | 0 / 0.53% |
+| 20 | 0.005 | 0.29 | 0.0029 | 0.039 | 7.0k (36k) | 0 / 1.1% |
+| 40 | 0.015 | 0.59 | 0.0098 | 0.042 | 17k (56k) | 0 / 0.05% |
+| 60 | 0.020 | 0.74 | 0.0081 | 0.043 | 23k (62k) | 0 / 0.03% |
+| 100 | 0.032 | 0.77 | 0.013 | 0.064 | 38k (75k) | 0.04% / 0.06% |
+| 150 | 0.043 | 0.82 | 0.024 | 0.078 | 62k (111k) | 0.04% / 0.07% |
+| 200 | 0.050 | 0.93 | 0.029 | 0.087 | 90k (120k) | 0 / 0.11% |
+
+Children's survival tail (between their 80th and 95th percentile onsets) falls 3.8x (K=10) and 3.1x (K=20) faster than the parent cloud's
+rate p / s_nat, but 1.0-1.4x at K >= 40. Random controls: children of random patterns land at 0.45-1.05 T, beating the parent 32-53% of the time.
+
+**Results, (072) L integrated along the parent's timeline** (median, 90% CI) vs 068's visit-based L:
+
+| K | 10 | 20 | 40 | 60 | 100 | 150 | 200 |
+|---|---|---|---|---|---|---|---|
+| L_int | 4.2 (3.6-5.7) | 5.8 (4.2-7.2) | 8.2 (7.2-9.9) | 9.9 (7.8-12.2) | 10.3 (10.0-12.1) | 11.1 (10.3-13.2) | 15.2 (12.5-16.9) |
+| L (068) | 5.4 | 5.1 | 8.3 | 9.7 | 10.2 | 9.4 | 10.1 |
+| part before 0.05 T | 0.55 | 0.50 | 0.67 | 0.78 | 0.61 | 0.50 | 0.43 |
+
+Random patterns: L_int 0.7-2.0, matching 068's 0.8-1.7. No slice had zero survivors.
+
+**Results, (073) children's tail at small K:** **0 of 160,000 children reach T at K = 10 and K = 20, 0 of 40,000 at K = 40** (every record
+0), so P(child >= T) < ~2e-5 (L_child > ~10.9; > ~9.5 at K=40). Pooled children's survival at 0.1 / 0.25 / 0.5 / 0.75 T: K=10 14% / 3.8% /
+0.46% / 0.068%; K=20 21% / 4.9% / 0.85% / 0.29%; K=40 18% / 4.7% / 0.93% / 0.09%. Random 50% patterns at the same absolute times: K=10 4.3% /
+0.24% / 0.009% / 0; K=20 7.6% / 0.47% / 0.01% / 0; K=40 0.8% / 0.005% / 0 / 0 (0 of 100,000 reach the median record T at any K).
+
+**Results, (074) shared orbits among distinct children:** among distinct children with onset >= 0.1 T, the effective number of distinct
+orbits (inverse Simpson over identical-onset clusters) / count is 0.99 (K=10), 0.92 (K=20), 0.96, 0.96, 0.99, 0.98, 0.99 (K=200); >= 0.25 T it is
+0.98-1.0 everywhere. No child returns to the parent orbit (share with onset exactly T: 0 at every K). Distinct children per 2,000 drawn: 1,058
+(K=10), 1,364 (K=20), 1,743 (K=40), ~1,990 (K=200).
+
+**Results, (075) the optimiser's own children** (first 500 generations, one job per K):
+
+| K | new (never-scored) children, gens 1-50 / 51-200 / 201-500 | copies of a parent, gens 201-500 | population mean Hamming / K^2 at gen 50 / 150 / 500 |
+|---|---|---|---|
+| 10 | 98% / 93% / 86% | 2.6% | 0.46 / 0.41 / 0.36 |
+| 20 | 99% / 96% / 94% | 1.4% | 0.44 / 0.41 / 0.37 |
+| 40 | 95% / 80% / 73% | 16% | 0.066 / 0.014 / 0.014 |
+| 60 | 96% / 81% / 74% | 21% | 0.19 / 0.014 / 0.010 |
+
+About 98-99% of new children have distinct onsets at every K.
+
+**Interpretation:** **The "fewer independent tickets" hypothesis (Entry 052) is refuted in its literal form, and the small-K deficit in L looks
+like a loss of heritability instead.** (a) Small windows give the optimiser *more* distinct tickets, not fewer: at K = 10-20, 86-99% of children
+are patterns never scored before and the population never converges (mean Hamming distance stays at ~0.4 of the window, near random). At
+K = 40-60 the population collapses to near-clones (~1% of the window) within ~150 generations and a quarter of the children are repeats.
+Distinct children of a record do not merge onto shared orbits at any K (074). (b) What differs is what a child inherits. The ant reaches
+every window cell in the first ~0.1-0.5% (K = 10-20) to ~3-5% (K = 200) of a record's transient, so every child leaves the parent's orbit almost
+at once. After that, a large-K child stays in a cloud built mostly from the window pattern it shares with the parent: its tail dies at the
+parent cloud's rate. A small-K child has to build its cloud again from a 100-400-cell seed and dies 3-4x faster: its delay is only a few times
+a random pattern's (K=10: children's median 0.03 T, ~6k steps, vs ~7k for random patterns, though with a fatter tail). So at K = 10-20 the
+optimiser is close to sampling fresh patterns. The record must be improbable in the whole fresh-pattern distribution (< 2e-5 of its own
+children reach T), and only part of that improbability shows up as L, the lottery inside the record's own grown cloud. The rest goes on
+having grown such a cloud at all. At large K the cloud is inherited, so selection can tune it and its lottery separately, and L approaches
+ln M. (c) L itself is a sound measure: an independent slice-survival estimate that counts no visits agrees with 068 at K = 10-100 (within
+~1), and the first 5% of the transient adds only ~0.5 at every K. The young-cloud phase does not hide extra hazard on the parent's own
+timeline. At K = 150-200, L_int is larger than L (11.1 vs 9.4, 15.2 vs 10.1), which would put the K=200 records at ~ln M. Why the two estimates
+part there is unexplained (one candidate: one-flip orbits at large K stay near the parent's orbit longer than a slice, which would bias L_int
+*down*, not up). (d) The 6000-gen mu-200 runs fit this: at K = 10-20 more generations of a diverse, non-heritable search add nothing (new
+seeds came out lower), while at K=40 they add ~13%. Prediction for the queued niche-20 / niche-40 jobs at K = 10-20: no gain, since the
+populations are already far more diverse than any niche threshold enforces. Caveats: one job per K in 075 and only its first 500 of 3000
+generations; children here are mutants of the final record, while the optimiser crosses two population members; "identical onset" is used as
+the signature of a shared orbit without a cell-by-cell check; 072's product-limit chain assumes the hazard depends only on the state at
+each slice start. Descriptive evidence, not proof.
+
+**Next step:** (1) Make (b) quantitative: decompose a small-K record's improbability among fresh patterns into "grow a cloud with low p and
+long s" and "win its lottery" (L). For example, measure p and s in the clouds of children at K = 10-20 that survive to 0.25 T vs those of
+random patterns, and check -ln P(child >= T) ~ -ln P(cloud like the record's) + L. A cheaper first look is heritability by K: the
+correlation of parent and child log-delays among the top-40 of a replayed population (075's replay machinery, G ~ 1500). (2) Explain why
+L_int > L at K = 150-200: check slice length against how long a one-flip orbit stays near the parent's orbit at large K. (3) Collect `cw65-0`
+(K=120), `cw67` (K=200 mu 200, K=20 6000 gens), `cw69` as they finish; test (d)'s niche prediction on `cw69-2..4`. (4) README Open list updated
+this run.
