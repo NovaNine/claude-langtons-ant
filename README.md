@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-05; evidence, not proof)
+## Summary so far (as of 2026-12-06; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -136,6 +136,14 @@ and records spending less time at open ground.
   record's improbability goes on growing a hostile cloud at all, not on the
   lottery inside it. An independent check confirmed the lottery score itself.
   The split is not yet quantified.
+- Entry 055 measured heritability inside the optimiser directly. At K = 10-20 a
+  child's delay is unrelated to its parents' delays (parent-offspring slope ~0,
+  CI within +-0.17): the search there is effectively "sample fresh patterns, keep
+  the best", which is why more generations or stronger niching add nothing at
+  small K. At K >= 40, while the population still holds distinct lineages, the
+  slope is 0.5-1.1: which parts of the window a child inherits predicts its
+  delay. Whether small-K patterns have a heritable quality hidden by single-run
+  noise is untested.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

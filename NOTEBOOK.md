@@ -128,6 +128,9 @@ Rules for this notebook:
 - Archived `history_every10` is `best_history[9::10]` (gens 10, 20, ...), not `[::10]` (075's first check failed on this alone). Replaying an
   archived `crossover_window` job with a score cache keyed by bitmask is exact (the cache does not touch the RNG): 4 jobs x 500 gens at
   K = 10-60 took 6 min on 4 cores.
+- Replays of archived jobs scale with onset: 077 (200 generations of one mu-40 job per K, 7 jobs on 4 cores) took 58 min, all but ~15 min
+  waiting on the K=200 job alone (K=150 ~40 min). `Pool.map` returns nothing until the slowest job ends, so write each job's output as it
+  finishes (`imap_unordered` + per-job file) for anything with a K >= 150 replay.
 - Random flips of a K x K window at small K repeat: at K = 10 there are only 100 single-flip children, so "children with identical onsets"
   are mostly the same child drawn again. Deduplicate children by flip set before counting shared orbits (074's first pass did not).
 
@@ -3133,4 +3136,72 @@ random patterns, and check -ln P(child >= T) ~ -ln P(cloud like the record's) + 
 correlation of parent and child log-delays among the top-40 of a replayed population (075's replay machinery, G ~ 1500). (2) Explain why
 L_int > L at K = 150-200: check slice length against how long a one-flip orbit stays near the parent's orbit at large K. (3) Collect `cw65-0`
 (K=120), `cw67` (K=200 mu 200, K=20 6000 gens), `cw69` as they finish; test (d)'s niche prediction on `cw69-2..4`. (4) README Open list updated
+this run.
+
+## Entry 055 — 2026-12-06 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:35 UTC): 13 finished jobs, all `ok`, no `failures/`, nothing quarantined: all 4 `cw65-0` K=120 mu 200 (n -> 8), `cw67-1-s03..04`
+K=20 mu 200 6000 gens (n -> 4), all 4 `cw69-2` K=20 mu 200 **niche 20**, `cw69-3-s01..03` K=20 mu 200 **niche 40**.
+`experiments/076_collect_065_069.py ../queue` (036's protocol, bootstrap `Random(76)`, plus a small-K niche table) archives them to
+`results/076_worker_batches_065_069.json`; the 4 bests >= 1.5M (all K=120) reproduce exactly at 20M / 8192, no grid exit, non_ok 0. **Both workers
+alive** (azuriel: 2 `cw67-0` K=200, 4 `cw69-0` K=175; desktop: 4 `cw69-1` K=100, `cw69-3-s04`, `cw69-4-s01`); 3 jobs were unclaimed.
+(2) Mechanism, Entry 054's next step (1), its "cheaper first look": **is the delay heritable inside the optimiser, by K?**
+`experiments/077_heritability.py` replays exactly (score cache keyed by bitmask; all 7 best histories match the archive) the first 200 generations
+of one standard job per K (mu 40, lam 400, niche 5; `cw17-7-K10-s01`, `cw17-6-K20-s01`, `cw17-4-K40-s01`, `cw17-3-K60-s01`, `cw17-1-K100-s01`,
+`cw17-0-K150-s01`, `cw18-0-K200-s01`) and logs every distinct non-parent child in gens 1-50 ("early") and 101-200 ("late"): both parents' onsets,
+the child's onset, its Hamming distance to each parent. Parent-offspring regression of log(child) on mid-parent log onset (slope b estimates
+narrow-sense heritability; truncation selection of parents does not bias it), split into "near" children (<= 3 cells from a parent, mutant-like)
+and "far" (mosaics). Block bootstrap over 10-generation blocks, `Random(7701)`. 17-39k children per K and window. `results/077_heritability.json`.
+(3) Enqueued 8 jobs (`compute/jobs_076_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, **6000 gens**): `cw76-0` K=100 x4
+and `cw76-1` K=60 x4: Entry 051's effort (log) law at mu 200 has only been tested at K=40 (x1.13) and fails at K=10-20, where heritability is nil
+(below); does it hold where heritability is high? Seeds `760_000_000 + 1_000_000*g + 1000*K + i`. Load ~4 x 50 + 4 x 21 slot-h + 3 unclaimed
+(~18 h), ~2 days for the desktop's 6 slots; azuriel joins when its K=175 jobs end (~12-07/08). Deleted the 13 archived job+result pairs. No
+worker-side code changed: **no rebuild needed**.
+
+**Results, optimiser:** No new record (still 3,940,348). K=120 mu 200 n = 8: median 2.17M (x1.71 mu 40), max 2.29M. mu-200 slope over K = 10-175
+(n >= 4 per K): 0.669 (0.585-0.723) vs mu 40 0.822. K=20 mu 200 6000 gens n = 4: median 620k (510-737k), still below the 3000-gen median 721k
+(n = 8). **Niche at K=20, mu 200, 3000 gens:** niche 5 median 721k (n = 8), niche 20 614k (n = 4, 213-738k), niche 40 467k (n = 3, 243-503k).
+Entry 054 predicted no gain; there is none, if anything a loss (small n, overlapping ranges).
+
+**Results, (077) parent-offspring regression in the optimiser's own children** (b with 90% CI, r; sd = SD of mid-parent log onset; "pd" =
+median child-parent Hamming / K^2; "c / best" = median child onset / better parent's):
+
+| K | early: pd, sd | early b (CI), r | early near / far b | late: pd, sd | late b (CI), r | near c / best (early, late) | beat better parent (early, late) |
+|---|---|---|---|---|---|---|---|
+| 10 | 0.25, 0.27 | 0.03 (-0.06-0.17), 0.01 | -0.05 / 0.04 | 0.23, 0.12 | -0.31 (-0.39 to -0.21), -0.03 | 0.07, 0.07 | 0.3%, 0.0% |
+| 20 | 0.24, 0.22 | 0.02 (-0.10-0.08), 0.01 | 0.20 / 0.01 | 0.23, 0.12 | -0.05 (-0.11-0.03), -0.01 | 0.10, 0.07 | 0.2%, 0.0% |
+| 40 | 0.12, 0.30 | **0.73** (0.54-0.82), 0.22 | 0.46 / 0.64 | 0.008, 0.10 | -0.26 (-0.37 to -0.10), -0.02 | 0.22, 0.12 | 0.6%, 0.1% |
+| 60 | 0.24, 0.22 | **0.47** (0.23-0.65), 0.11 | 0.13 / 0.32 | 0.006, 0.15 | 0.08 (-0.06-0.17), 0.01 | 0.29, 0.14 | 0.4%, 0.4% |
+| 100 | 0.24, 0.20 | 0.19 (0.08-0.22), 0.05 | 0.02 / 0.15 | 0.001, 0.19 | **1.39** (0.60-1.67), 0.30 | 0.31, 0.22 | 0.4%, 0.4% |
+| 150 | 0.019, 0.37 | **1.10** (0.22-1.29), 0.42 | 0.22 / 1.18 | 0.002, 0.04 | -0.48 (-0.73 to -0.20), -0.02 | 0.28, 0.14 | 1.4%, 0.2% |
+| 200 | 0.019, 0.40 | **1.05** (0.30-1.10), 0.42 | 0.34 / 1.14 | 0.0003, 0.05 | 0.07 (-0.43-0.40), 0.00 | 0.33, 0.23 | 1.9%, 1.2% |
+
+No child had onset 0. Children's log-onset SD is ~0.8-1.2 at every K (about 3-10x the mid-parent SD).
+
+**Interpretation:** **At K = 10-20 the optimiser's children carry no measurable information about their parents' delays; at K >= 40 they do,
+whenever the population still holds real differences between lineages.** (a) At K = 10-20, with a diverse population (mid-parent SD 0.22-0.27,
+parents ~0.25 of the window apart), b is 0.02-0.03 with CIs inside +-0.17 and r ~0.01, for mosaics and near-mutants alike; a child's delay is
+a fresh draw, ~0.07-0.10 of the better parent's, and it beats that parent 0.2-0.3% of the time. So at small K the search is in effect "sample
+many fresh patterns and keep the best", which fits Entry 054 (no inheritance of the cloud) and explains why more generations, a 6000-gen run
+or a stronger niche buy nothing at K = 10-20 while a bigger population (more samples per generation, kept longer) does. (b) At K = 40-200 early
+on, b is 0.5-1.1 with r 0.2-0.4, carried mostly by mosaics between different lineages (far b 0.3-1.2 vs near 0.1-0.5): which parts of the
+window a child inherits predicts its delay. Near-mutants keep a larger share of the better parent's delay as K grows (0.07 at K=10 to ~0.3 at
+K >= 100), the same trend as 071's record mutants. (c) Late windows are mostly uninformative: once the population has collapsed to near-clones
+(pd 0.0003-0.008 at K >= 40) the mid-parent SD shrinks to 0.04-0.15 and differences between members are mostly lottery noise, so b swings
+(-0.5 to 1.4) with wide CIs. Small negative slopes at r ~-0.02 to -0.03 in several late windows (K = 10, 40, 150) are significant in the block
+bootstrap but explain < 0.1% of variance; unexplained, possibly old high-scoring parents whose lineages are exhausted. The late K=100 b 1.39
+(r 0.30) is the one case where the collapsed population still had spread (sd 0.19). Together with Entries 052-054: the small-K lottery deficit
+(L ~5 vs ~10) is not a lack of tickets but a lack of heredity: at K = 10-20 selection cannot accumulate anything, so the record is the best of
+~10^6 near-independent fresh patterns, while at K >= 40 selection first tunes a heritable cloud and then draws its lottery. Caveats: one job per
+K and only its first 200 of 3000 generations (heritability may change later in a run); mid-parent ignores how many cells come from each parent;
+log onset of a child is itself a single lottery outcome, so b measures heritability of one noisy draw, not of an underlying "cloud quality";
+the regression assumes a linear relation. Descriptive evidence, not proof.
+
+**Next step:** (1) Separate heritable "cloud quality" from lottery noise: for ~50 parents per K drawn from 077's early populations (exact patterns
+can be rebuilt from the replay), score each parent's repeatability, e.g. the mean log onset of 20 single-flip mutants of the *same* parent, and
+regress the mean of a crossover child's own mutants on that. If small-K b stays ~0 even for these averaged scores, the small-K search really has
+no heritable target; if it rises, heritable quality exists but single draws hide it, which would suggest re-scoring (averaging) as an optimiser
+variant. Write per-job outputs (Practical lessons). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw67-0` (K=200 mu 200),
+`cw69` (K=175, K=100, K=10/20 niche), `cw76` (6000-gen mu 200 at K=60/100: effort law where heritability is high). (4) README Open list updated
 this run.
