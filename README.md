@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-06; evidence, not proof)
+## Summary so far (as of 2026-12-07; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -142,8 +142,16 @@ and records spending less time at open ground.
   the best", which is why more generations or stronger niching add nothing at
   small K. At K >= 40, while the population still holds distinct lineages, the
   slope is 0.5-1.1: which parts of the window a child inherits predicts its
-  delay. Whether small-K patterns have a heritable quality hidden by single-run
-  noise is untested.
+  delay.
+- Entry 056 found that small-K patterns *do* have a heritable quality, hidden by
+  single-run noise. Averaged over 24 one-cell mutants, a pattern's delay is
+  repeatable (split-half r 0.7-0.8 at K = 10-20, ~0.9 at larger K), and one-cell
+  mutants keep ~60% of it at K = 10-20. The optimiser's wide crossover passes on
+  little of it, and a single run measures it poorly. So at K = 10 the standard
+  optimiser does no better than sampling the same number of random patterns, while
+  the 5x population beats random sampling by ~1.3x (K = 10) to ~2.5x (K = 20). The
+  small-K records are therefore the weakest lower bounds we have. A mutation-based
+  search that selects on averaged scores is untested.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

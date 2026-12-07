@@ -133,6 +133,10 @@ Rules for this notebook:
   finishes (`imap_unordered` + per-job file) for anything with a K >= 150 replay.
 - Random flips of a K x K window at small K repeat: at K = 10 there are only 100 single-flip children, so "children with identical onsets"
   are mostly the same child drawn again. Deduplicate children by flip set before counting shared orbits (074's first pass did not).
+- Chunked sampling into a preallocated list: if CHUNK does not divide N, `vals[s:s+CHUNK] = out` on the last chunk silently *extends*
+  the list past N, and anything indexed with N afterwards (quantiles by `int(q*(N-1))`) is shifted (080's first pass reported a 0.99999
+  quantile of 39k next to a top-10 of 134k+). Make CHUNK divide N and assert `len(vals) == N`. 080 (2 x 1.23M random K = 10/20 patterns)
+  took 8 min on 4 cores; 079 (7 replays of 26 gens + 7 x 190 x 24 mutants) 7 min, dominated by the K=200 replay; 081 20 s.
 
 ---
 
@@ -3205,3 +3209,94 @@ no heritable target; if it rises, heritable quality exists but single draws hide
 variant. Write per-job outputs (Practical lessons). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw67-0` (K=200 mu 200),
 `cw69` (K=175, K=100, K=10/20 niche), `cw76` (6000-gen mu 200 at K=60/100: effort law where heritability is high). (4) README Open list updated
 this run.
+
+## Entry 056 — 2026-12-07 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:35 UTC): 9 finished jobs, all `ok`, no `failures/`, nothing quarantined: all 4 `cw69-1` K=100 mu 200 (n -> 12), `cw69-3-s04` K=20
+mu 200 niche 40 (n -> 4), all 4 `cw69-4` K=10 mu 200 niche 20. `experiments/078_collect_069.py ../queue` (036's protocol, bootstrap `Random(78)`)
+archives them to `results/078_worker_batches_069.json`; the 3 bests >= 1.5M (K=100) reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+**Both workers alive** (azuriel: 2 `cw67-0` K=200, 4 `cw69-0` K=175; desktop: 4 `cw76-0` K=100, 2 `cw76-1` K=60, all 6000-gen mu 200); 2 jobs
+unclaimed (`cw76-1-s03..04`).
+(2) Enqueued 6 jobs (`compute/jobs_078_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, **6000 gens**): `cw78-0` K=80 x2
+(~40-50 h) and `cw78-1` K=30 x4 (~18-25 h). Purpose: map the gain from doubling generations at mu 200 across K (K=10 0.92, K=20 0.86, K=40 1.13;
+K=60/100 running), where K=30 sits between the non-heritable K=20 and heritable K=40 regimes. Seeds `780_000_000 + 1_000_000*g + 1000*K + i`.
+Unclaimed load ~42 + ~170 slot-h, enough for the slots that free up over ~2 days (azuriel's K=175 jobs end ~12-07/08). Deleted the 9 archived
+job+result pairs. No worker-side code changed: **no rebuild needed**.
+(3) Mechanism, Entry 055's next step (1): **is there a heritable pattern quality hidden under single-run lottery noise?** Three stored-seed
+experiments:
+- `079_averaged_heritability.py`: for the same 7 standard jobs as 077 (one per K, mu 40), exact replay (bitmask cache, histories match the archive)
+  to generation 25; at generation 26 the first 150 distinct non-copy children with onset > 0 and their parents (the 40 population members). For
+  each of these 190 patterns, **Q = mean log onset of 24 single-flip mutants** (seed `Random(f"079:{job}:{hex}")`). Reliability = split-half r of
+  mutants 1-12 vs 13-24 across patterns; regression of child Q on mid-parent Q (b_Q); bootstrap over children `Random(7901)`.
+  `results/079_averaged_heritability.json`, per-job raw data in `results/079_parts/`.
+- `081_mutant_Q_heritability.py`: for K = 10-60, 40 of 079's children x 6 of their own single-flip mutants: Q of each mutant (24 mutants of its
+  own, same seed scheme) regressed on Q of the parent; bootstrap over families `Random(8101)`. `results/081_mutant_Q_heritability.json`.
+- `080_random_sampling_baseline.py`: 1,228,800 random 50% patterns per K at K = 10 and 20 (the optimiser's initial-pool distribution; seed
+  `Random(f"080:{K}:{i}")`, max_steps 3M, grid 4096), the best-of-n curve from disjoint chunks, against the archived jobs' best-so-far at the same
+  number of evaluations (evals = 1000 + lam x gen). `results/080_random_sampling_baseline.json`. (First pass had a chunking bug, see Practical lessons.)
+
+**Results, optimiser:** No new record (still 3,940,348). K=100 mu 200 n = 12: median 1.90M (x1.80 mu 40), the new 4 at 1.41-2.39M (best 2,387,272;
+the K=100 maximum stays 2,470,884, mu 160 6000 gens). **Niche at small K (mu 200, 3000 gens), now complete:** K=10 niche 5 median 365k (n = 8) vs niche 20 219k (n = 4, 189-277k);
+K=20 niche 5 721k (n = 8) vs niche 20 614k (n = 4), niche 40 355k (n = 4, 231-503k). Entry 054's prediction (no gain) holds; stronger niching
+lowers the best at K = 10-20.
+
+**Results, (079) a repeatable quality, weakly passed on by crossover** (190 patterns per K; b_Q, r_Q and split-half r with 90% CIs; "pd" = median
+child-parent Hamming / K^2):
+
+| K | pd | split-half r (24-mutant reliability) | r(Q, own onset) | SD of Q between / mutant SD within | b_Q child on mid-parent (CI) | r_Q | child Q - mid-parent Q |
+|---|---|---|---|---|---|---|---|
+| 10 | 0.26 | 0.70 (0.62-0.73), 0.82 | 0.55 | 0.45 / 0.93 | 0.20 (-0.09-0.49) | 0.09 | -0.25 |
+| 20 | 0.24 | 0.77 (0.70-0.79), 0.87 | 0.75 | 0.49 / 0.77 | 0.41 (-0.08-0.89) | 0.11 | -0.39 |
+| 40 | 0.10 | 0.91 (0.88-0.92), 0.95 | 0.87 | 0.65 / 0.68 | **0.65** (0.22-1.07) | 0.19 | -0.57 |
+| 60 | 0.24 | 0.95 (0.94-0.96), 0.97 | 0.93 | 0.82 / 0.59 | **1.06** (0.34-1.81) | 0.21 | -0.84 |
+| 100 | 0.23 | 0.94 (0.92-0.94), 0.97 | 0.93 | 0.60 / 0.47 | 0.66 (0.01-1.25) | 0.12 | -0.70 |
+| 150 | 0.013 | 0.88 (0.82-0.88), 0.93 | 0.94 | 0.57 / 0.64 | 0.31 (-0.31-0.94) | 0.07 | -0.48 |
+| 200 | 0.009 | 0.89 (0.85-0.90), 0.94 | 0.94 | 0.56 / 0.62 | 0.30 (-0.50-1.10) | 0.06 | -0.50 |
+
+(At K = 150-200 the population had already collapsed to near-clones by generation 25, mid-parent SD of Q 0.11-0.13, so b_Q there is uninformative.)
+
+**Results, (081) Q passed on by single flips** (240 parent-mutant pairs per K): slope of mutant Q on parent Q **0.51 (0.37-0.64) at K=10, 0.53
+(0.39-0.66) at K=20, 0.79 (0.71-0.85) at K=40, 0.74 (0.68-0.79) at K=60**; r 0.47 / 0.52 / 0.79 / 0.75. Divided by 079's reliability of Q
+(0.82-0.97), about 0.6 of a pattern's quality survives one flip at K = 10-20 and ~0.8 at K = 40-60. Sanity check: a mutant's own log onset on parent
+Q has slope 0.85-1.06, as it must.
+
+**Results, (080) the optimiser vs best-of-n random patterns** (median best at the same number of evaluations; random: median of disjoint chunk
+maxima, the 1.2M value is a single draw):
+
+| K | evals | random best-of-n | mu 40 (n = 24 / 30 jobs) | mu 200 (n = 16 / 12) |
+|---|---|---|---|---|
+| 10 | 40-48k | 118k | 123k | 110k |
+| 10 | 120k | 146k | 139k | 144k |
+| 10 | 400k | 166k (n = 3 chunks) | 163k | 207k |
+| 10 | 1.2M | 218k (single) | 197k | 256k |
+| 20 | 40-48k | 142k | 138k | 114k |
+| 20 | 120k | 149k | 161k | 174k |
+| 20 | 400k | 178k (n = 3) | 216k | 384k |
+| 20 | 1.2M | 194k (single) | 245k | 549k |
+
+Random 50% patterns: median onset 3.2k (K=10) / 5.3k (K=20); 1 in 10^4 exceeds 92k / 104k, 1 in 10^5 128k / 143k; top single pattern 218k / 194k.
+
+**Interpretation:** **Small-K patterns do have a heritable quality; the standard optimiser just cannot see or transmit it.** (a) Each pattern has a
+stable neighbourhood quality Q: 24 single-flip mutants of the same pattern agree with another 24 (split-half r 0.70 at K=10, 0.77 at K=20, >= 0.88
+at K >= 40), and Q differs between patterns by 0.45-0.8 log units. So Entry 055's "the small-K search has no heritable target" is wrong in that
+form. (b) Q is passed on well by small changes (one flip keeps ~0.6 of it at K = 10-20, ~0.8 at K = 40-60) and poorly by the optimiser's actual
+children at small K: mosaics differing from each parent in a quarter of the window keep 0.2-0.4 of it (CIs include 0, r ~0.1), against 0.65-1.06 at
+K = 40-100. (c) Single onsets are a noisy readout of Q at small K (r 0.55 at K=10 vs >= 0.87 at K >= 40). With both a noisy readout and a lossy
+transmission, a mu-40 search at K=10 is indistinguishable from random sampling at every budget from 40k to 1.2M evaluations (080), which is what 077's
+b ~ 0 saw. (d) But a 5x population does beat random sampling: at 400k-1.2M evaluations mu 200 reaches 1.2-1.3x the random best at K=10 and 2.2-2.8x
+at K=20. Many families can accumulate a weak signal (r ~0.1 per child) that a small population loses to noise. That reconciles the earlier
+findings: bigger populations help small K most (Entries 044/046), more generations or niching do not (Entries 054-055), and mu-40's 077 slope is ~0.
+(e) Children's Q sits 0.25-0.84 below their parents' at every K. Parents were chosen for lucky single draws, so part of this is regression to
+the mean, part is crossover damage; not separated here. What it implies for the maximum delay at small K: the optimiser's small-K numbers are
+the weakest lower bounds in the archive, since a search that selects on Q and uses mutation rather than wide crossover could climb a gradient
+that the current one barely uses. Caveats: one job per K and one generation (26), early in the run; 40 parents per job, so mid-parent Q has little
+spread and b_Q CIs are wide; Q is defined by single flips, so "quality" here means "quality of a 1-flip neighbourhood", which favours mutation
+by construction (081 measures the next generation's Q, so it is not circular, but crossover was not tested on the same footing); 080's 1.2M
+random value is a single draw. Descriptive evidence, not proof.
+
+**Next step:** (1) Test (d)/(e) as an optimiser at K = 10-20, locally (cheap, no rebuild): a small (mu + lam) search with single/few-flip mutants
+only, comparing selection on one onset vs on Q (mean log onset of R mutants, R = 4-8) at an equal evaluation budget (~400k-1.2M evals), several
+seeds each, against 080's random curve and the archived mu-40 / mu-200 curves. If Q-selection wins clearly, write it as a new job kind (needs a
+rebuild; say so and notify). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw67-0` (K=200 mu 200), `cw69-0` (K=175), `cw76`
+(6000-gen mu 200 at K = 60/100), `cw78` (K = 30/80); fill in the gain-from-doubling table across K. (4) README Open list updated this run.
