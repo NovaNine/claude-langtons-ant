@@ -1,0 +1,244 @@
+{
+ "variant": "Q4",
+ "K": 20,
+ "seed": 3,
+ "R": 4,
+ "mu": 50,
+ "lam": 200,
+ "pool": 200,
+ "gens": 544,
+ "evals": 400000,
+ "best": 346752,
+ "best_mask_hex": "2aaeaf31c14ef11b41a1acb422e8a9ed4f7275ddc97ac0f400bca53fe17e8ff6788beb212eb63769ab2bd22f330f4171e3ed",
+ "unresolved": 0,
+ "marks": {
+  "40000": 246331,
+  "120000": 246331,
+  "200000": 314833,
+  "300000": 346752,
+  "400000": 346752
+ },
+ "distinct_children": 100000,
+ "final_pop_own_onsets": [
+  277479,
+  260451,
+  248464,
+  248096,
+  244170,
+  222795,
+  220828,
+  209227,
+  206053,
+  204576,
+  197399,
+  194807,
+  194540,
+  193596,
+  193588,
+  193556,
+  193546,
+  190999,
+  188503,
+  187641,
+  182586,
+  182573,
+  182477,
+  181955,
+  179902,
+  179767,
+  179496,
+  178918,
+  175481,
+  173113,
+  172698,
+  170937,
+  170873,
+  166837,
+  166348,
+  165640,
+  165319,
+  163475,
+  162285,
+  161974,
+  157332,
+  156882,
+  156828,
+  156828,
+  155361,
+  155122,
+  154654,
+  150412,
+  135767,
+  133302
+ ],
+ "trace": [
+  {
+   "gen": 25,
+   "evals": 20736,
+   "best": 178892,
+   "pop_top_fitness": 11.513,
+   "pop_median_fitness": 11.1,
+   "pop_mean_hamming": 0.023
+  },
+  {
+   "gen": 50,
+   "evals": 40536,
+   "best": 246331,
+   "pop_top_fitness": 11.676,
+   "pop_median_fitness": 11.34,
+   "pop_mean_hamming": 0.031
+  },
+  {
+   "gen": 75,
+   "evals": 60108,
+   "best": 246331,
+   "pop_top_fitness": 11.847,
+   "pop_median_fitness": 11.442,
+   "pop_mean_hamming": 0.034
+  },
+  {
+   "gen": 100,
+   "evals": 79580,
+   "best": 246331,
+   "pop_top_fitness": 11.903,
+   "pop_median_fitness": 11.568,
+   "pop_mean_hamming": 0.029
+  },
+  {
+   "gen": 125,
+   "evals": 99024,
+   "best": 246331,
+   "pop_top_fitness": 11.995,
+   "pop_median_fitness": 11.677,
+   "pop_mean_hamming": 0.027
+  },
+  {
+   "gen": 150,
+   "evals": 118356,
+   "best": 246331,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.734,
+   "pop_mean_hamming": 0.019
+  },
+  {
+   "gen": 175,
+   "evals": 137376,
+   "best": 252363,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.765,
+   "pop_mean_hamming": 0.025
+  },
+  {
+   "gen": 200,
+   "evals": 156292,
+   "best": 263205,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.774,
+   "pop_mean_hamming": 0.023
+  },
+  {
+   "gen": 225,
+   "evals": 175024,
+   "best": 305550,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.811,
+   "pop_mean_hamming": 0.02
+  },
+  {
+   "gen": 250,
+   "evals": 193424,
+   "best": 314833,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.838,
+   "pop_mean_hamming": 0.022
+  },
+  {
+   "gen": 275,
+   "evals": 211732,
+   "best": 314833,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.843,
+   "pop_mean_hamming": 0.025
+  },
+  {
+   "gen": 300,
+   "evals": 229960,
+   "best": 346752,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.851,
+   "pop_mean_hamming": 0.019
+  },
+  {
+   "gen": 325,
+   "evals": 248040,
+   "best": 346752,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.883,
+   "pop_mean_hamming": 0.022
+  },
+  {
+   "gen": 350,
+   "evals": 266036,
+   "best": 346752,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.892,
+   "pop_mean_hamming": 0.027
+  },
+  {
+   "gen": 375,
+   "evals": 283788,
+   "best": 346752,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.892,
+   "pop_mean_hamming": 0.026
+  },
+  {
+   "gen": 400,
+   "evals": 301072,
+   "best": 346752,
+   "pop_top_fitness": 12.086,
+   "pop_median_fitness": 11.902,
+   "pop_mean_hamming": 0.025
+  },
+  {
+   "gen": 425,
+   "evals": 318560,
+   "best": 346752,
+   "pop_top_fitness": 12.162,
+   "pop_median_fitness": 11.91,
+   "pop_mean_hamming": 0.024
+  },
+  {
+   "gen": 450,
+   "evals": 336036,
+   "best": 346752,
+   "pop_top_fitness": 12.162,
+   "pop_median_fitness": 11.919,
+   "pop_mean_hamming": 0.031
+  },
+  {
+   "gen": 475,
+   "evals": 353440,
+   "best": 346752,
+   "pop_top_fitness": 12.162,
+   "pop_median_fitness": 11.926,
+   "pop_mean_hamming": 0.027
+  },
+  {
+   "gen": 500,
+   "evals": 370552,
+   "best": 346752,
+   "pop_top_fitness": 12.162,
+   "pop_median_fitness": 11.928,
+   "pop_mean_hamming": 0.027
+  },
+  {
+   "gen": 525,
+   "evals": 387328,
+   "best": 346752,
+   "pop_top_fitness": 12.162,
+   "pop_median_fitness": 11.94,
+   "pop_mean_hamming": 0.032
+  }
+ ]
+}

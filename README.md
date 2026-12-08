@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-07; evidence, not proof)
+## Summary so far (as of 2026-12-08; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -150,8 +150,15 @@ and records spending less time at open ground.
   little of it, and a single run measures it poorly. So at K = 10 the standard
   optimiser does no better than sampling the same number of random patterns, while
   the 5x population beats random sampling by ~1.3x (K = 10) to ~2.5x (K = 20). The
-  small-K records are therefore the weakest lower bounds we have. A mutation-based
-  search that selects on averaged scores is untested.
+  small-K records are therefore the weakest lower bounds we have.
+- Entry 057 tested such a search at K = 10-20 (mutation only, equal budget of 400k
+  evaluations, 6 seeds each). Selecting on the averaged score does find patterns with
+  better neighbourhoods (typical mutant delay ~1.5-2.3x higher), but not longer best
+  delays: ~10% ahead of single-score selection at K = 10 (not significant), behind it at
+  K = 20, and no variant beat the 5x-population crossover optimiser. A record is a
+  far-tail draw, and a pattern's average does not predict its tail well. Also, measured
+  within the same run, doubling the generations of a 5x-population run adds only ~1-2%:
+  more independent runs beat longer ones.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

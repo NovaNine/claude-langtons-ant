@@ -137,6 +137,9 @@ Rules for this notebook:
   the list past N, and anything indexed with N afterwards (quantiles by `int(q*(N-1))`) is shifted (080's first pass reported a 0.99999
   quantile of 39k next to a top-10 of 134k+). Make CHUNK divide N and assert `len(vals) == N`. 080 (2 x 1.23M random K = 10/20 patterns)
   took 8 min on 4 cores; 079 (7 replays of 26 gens + 7 x 190 x 24 mutants) 7 min, dominated by the K=200 replay; 081 20 s.
+- Doubling-generation gains: compare a 6000-gen run's final best with *its own* `best_at_gen["3000"]` (084), not with other seeds'
+  3000-gen runs; the across-seed comparison mixes in seed spread (K=40 mu 200 read x1.13 across seeds, x1.02 within runs). A local
+  (mu + lam) search at K = 10-20 runs ~1 ms/eval: 083's 36 runs x 400k evals took ~60 min on 4 cores (K=20 runs ~2x the K=10 ones).
 
 ---
 
@@ -3300,3 +3303,74 @@ only, comparing selection on one onset vs on Q (mean log onset of R mutants, R =
 seeds each, against 080's random curve and the archived mu-40 / mu-200 curves. If Q-selection wins clearly, write it as a new job kind (needs a
 rebuild; say so and notify). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw67-0` (K=200 mu 200), `cw69-0` (K=175), `cw76`
 (6000-gen mu 200 at K = 60/100), `cw78` (K = 30/80); fill in the gain-from-doubling table across K. (4) README Open list updated this run.
+
+## Entry 057 — 2026-12-08 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:36 UTC): 8 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw69-0-s05..08` K=175 mu 200 (n -> 8), `cw76-0-s01` K=100
+mu 200 6000 gens, `cw76-1-s01..03` K=60 mu 200 6000 gens. `experiments/082_collect_069_076.py ../queue` (036's protocol, bootstrap `Random(82)`)
+archives them to `results/082_worker_batches_069_076.json`; all 4 bests >= 1.5M (the K=175 ones) reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+**Both workers alive** (azuriel: 2 `cw67-0` K=200, 2 `cw78-0` K=80, 2 `cw78-1` K=30; desktop: 3 `cw76-0` K=100, `cw76-1-s04`, 2 `cw78-1` K=30);
+nothing was unclaimed.
+(2) `experiments/084_doubling_gain.py` (no simulation, bootstrap `Random(84)`): the gain from doubling generations measured *within* each 6000-gen
+run (final best / its own best at gen 3000), by K and mu. `results/084_doubling_gain.json`.
+(3) Enqueued 6 jobs (`compute/jobs_082_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens): `cw82-0` K=200 mu 200
+s03-s08, seeds `820_000_000 + 1000*K + i`, to give the mu-200 curve its K=200 point (only `cw67-0` s01-02 so far). I first also queued 2 K=150
+mu-200 6000-gen jobs (`cw82-1`) and withdrew them before any worker claimed them, after (2) showed that doubling generations at mu 200 buys ~1-2%.
+Load ~6 x 60-100 slot-h, enough for ~2 days as the running jobs finish. Deleted the 8 archived job+result pairs. No worker-side code changed:
+**no rebuild needed**.
+(4) Mechanism / search, Entry 056's next step (1): **does selecting on averaged quality Q beat selecting on a single onset at small K?**
+`experiments/083_q_selection.py`: a plain (mu + lam) mutation-only search (mu 50, lam 200, initial pool 200 random 50% patterns, children = a random
+parent with 1-3 cells flipped, already-scored children skipped, no crossover, no niching), at an equal budget of 400k evaluations, max_steps 3M,
+grid 4096 (080's settings). Variant S: fitness = own onset. Q4 / Q8: fitness = mean log onset of the child and 3 / 7 single-flip mutants of it (4 / 8
+evaluations). The reported best is the largest onset of *any* evaluated pattern, including Q's mutants. K = 10 and 20, 6 seeds each, all
+randomness from `Random(f"083:{variant}:{K}:{seed}")`. Then `--qbest`: Q24 (079's 24-mutant quality) of each run's best pattern
+(`Random(f"083q:...")`). `results/083_q_selection.json`, per-run `results/083_parts/`, `results/083_qbest.json`. ~60 min on 4 cores.
+
+**Results, optimiser:** No new record (still 3,940,348). K=175 mu 200 n = 8: median 2.77M (x1.45 mu 40), the new 4 at 2.24-2.91M. mu-200 slope over
+K = 10-175: 0.666 (0.578-0.713). K=60 mu 200 6000 gens n = 3: 1.21-1.44M; K=100 n = 1: 1.18M.
+
+**Results, (084) within-run gain from doubling generations** (median final / gen-3000 best, 90% CI, share of runs that improved at all):
+
+| mu | K = 10 | 20 | 30 | 40 | 60 | 80 | 100 | 120 | 150 | 200 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 40 | 1.00 (n 8) | 1.00 (6) | 1.12 (8) | 1.09 (8) | 1.09 (8) | 1.07 (8) | 1.06 (8) | 1.08 (8, all) | 1.04 (8) | 1.02 (3) |
+| 160 | | | 1.00 (4) | | 1.01 (4) | | 1.01 (4) | | | |
+| 200 | 1.01 (8) | 1.02 (4) | | 1.02 (4) | 1.02 (3) | | 1.09 (1) | | | |
+
+(CIs: mu 40 K = 30-150 all exclude 1, e.g. K=40 1.07-1.16; mu 160/200 all within 1.00-1.09.)
+
+**Results, (083) Q-selection vs single-onset selection** (median best-so-far over 6 seeds at 40k / 120k / 200k / 400k evaluations; P = share of
+seed pairs where the first variant's 400k best is higher):
+
+| K | S | Q4 | Q8 | P(Q4 > S), P(Q8 > S) | random best-of-n at 400k (080) | archived mu 40 / mu 200 at ~400k (080) |
+|---|---|---|---|---|---|---|
+| 10 | 159k / 181k / 189k / **190k** | 158k / 204k / 205k / **212k** | 134k / 141k / 172k / **196k** | 0.69, 0.58 | 166k | 163k / 207k |
+| 20 | 209k / 283k / 295k / **315k** | 161k / 192k / 259k / **275k** | 142k / 199k / 226k / **239k** | 0.42, 0.33 | 178k | 216k / 384k |
+
+400k values: K=10 S 162-235k, Q4 177-265k, Q8 167-259k; K=20 S 195-442k, Q4 202-347k, Q8 206-281k. No evaluation was unresolved at 3M.
+Q24 of each run's best pattern (median, as a typical mutant onset exp(Q24)): K=10 S 9.08 (~8.8k), Q4 9.55 (~14k), Q8 9.38 (~12k); K=20 S 9.47
+(~13k), Q4 9.97 (~21k), Q8 10.31 (~30k). The Q populations' own fitness kept rising through the run (K=20 Q4 mean-Q of the best member 10.7 ->
+11.5), while S at K=10 often stalled early (3 of 6 runs had their final best by 120k evaluations).
+
+**Interpretation:** **Selecting on averaged quality does what it says, but it does not find longer delays.** (a) Q-selection climbs the
+heritable quality Entry 056 found: the best patterns of Q4/Q8 runs have single-flip neighbourhoods ~1.5-2.3x better (in typical mutant onset)
+than those of single-onset runs. (b) The best single onset, which is what a record is, does not follow: at K=10 Q4 is ahead of S by ~10% in
+the median (P = 0.69, n = 6 each, not significant), at K=20 S is ahead of both Q variants (P = 0.33-0.42). A record is a far-tail draw, and
+the tail of a pattern's neighbourhood is not well predicted by its mean: ~R-fold fewer distinct candidates per budget costs more than the
+better neighbourhoods gain. (c) Against the baselines: every mutation-only variant beats random sampling (K=10 x1.1-1.3, K=20 x1.3-1.8) and,
+at K=20, the standard mu-40 crossover optimiser (x1.1-1.5); none beats the mu-200 crossover optimiser at K=20 (384k), and at K=10 all sit at
+its level (207k). So Entry 056's suggestion that a mutation search selecting on Q would climb a gradient the current optimiser misses is not
+supported in this form, and there is no case for a new job kind: **no rebuild**. (d) (084) Doubling the generations of a 6000-gen run,
+measured within the same run, gains nothing at K = 10-20 for any mu, 4-12% at mu 40 for K = 30-150, and only 0-2% at mu 160-200 (n 3-8 per cell).
+The larger "x1.13" for K=40 mu 200 in Entry 054 was mostly seed-to-seed spread. A mu-200 run has used most of what it will find by gen
+3000; at fixed compute, more seeds beat longer runs, which is why the withdrawn `cw82-1` became more K=200 seeds. Caveats: 6 seeds per
+variant (wide spread: K=20 S ranges 195-442k), one population size (mu 50) and one budget; the mutation-only S is itself a different
+optimiser from the archived crossover jobs (no niching, plus-selection), so "S vs crossover" mixes several differences; Q24 uses the same
+single-flip neighbourhood that Q4/Q8 select on, so (a) is partly by construction. Descriptive evidence, not proof.
+
+**Next step:** (1) Separate population size from crossover at K=20: run 083's S variant with mu 200 / lam 2000 (the crossover optimiser's sizes)
+at 400k-1.2M evaluations, 6 seeds, against the archived mu-200 crossover curve. If mutation-only matches it, the mu-200 gain at small K is
+"many families" rather than recombination. (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw67-0` (K=200 mu 200),
+`cw76` (K=60/100 6000 gens), `cw78` (K=30/80 6000 gens), `cw82` (K=200 mu 200); add the within-run doubling gains to 084's table (rerun
+`084_doubling_gain.py`). (4) README Open list updated this run.
