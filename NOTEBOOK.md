@@ -3450,5 +3450,5 @@ independent seeds at the current best settings (e.g. 5x population at a K
 that's still sparse). Entry 057/058 show more independent runs are always
 useful, so filler is never wasted. Give filler job ids a `fill-` prefix so
 planned jobs can be told apart, and top the filler back up each run.
-(Workers claim the oldest job first, so enqueue planned jobs before filler
-in the same run if they should go first.)
+(Workers claim jobs in alphabetical order of id, so `fill-` jobs sort after
+planned `cw...` jobs and planned work always runs first.)
