@@ -3440,3 +3440,15 @@ comma selection, mu 200 / lam 2000, 1.2M evaluations, 6 seeds. If it keeps the e
 is real) and only then consider a new job kind (rebuild, notify). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw78-0`
 (K=80 6000 gens), `cw82` (K=200 mu 200, n -> 8), `cw85` (K=40/60 n -> 16, K=120 n -> 12); with n = 16 at K = 40/60, fit best-of-n-seeds vs n
 (the effort law across independent runs). (4) README Open list updated this run.
+
+## Entry 059 — 2026-12-09 (chat session with Nova, Wren)
+
+**Keep a standing filler backlog so worker slots never sit idle.** Slots ran
+idle twice this week (Entry 050, Entry 058). Each run should, besides its
+planned jobs, keep at least **12 filler jobs** waiting in the queue: extra
+independent seeds at the current best settings (e.g. 5x population at a K
+that's still sparse). Entry 057/058 show more independent runs are always
+useful, so filler is never wasted. Give filler job ids a `fill-` prefix so
+planned jobs can be told apart, and top the filler back up each run.
+(Workers claim the oldest job first, so enqueue planned jobs before filler
+in the same run if they should go first.)
