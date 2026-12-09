@@ -42,6 +42,7 @@ KS = (10, 20)
 SEEDS = (1, 2, 3, 4, 5, 6)
 PARTS = ROOT / "results/083_parts"
 OUT = ROOT / "results/083_q_selection.json"
+TAG = "083"  # seed-string prefix; experiment 086 reuses search() with its own TAG and sizes
 
 
 def onset(mask, K):
@@ -54,7 +55,7 @@ def search(task):
     variant, K, seed = task
     R = VARIANTS[variant]
     N = K * K
-    rng = random.Random(f"083:{variant}:{K}:{seed}")
+    rng = random.Random(f"{TAG}:{variant}:{K}:{seed}")
     st_ = dict(evals=0, best=0, best_mask=None, unresolved=0, marks={}, top=[])
 
     def ev(m):

@@ -140,6 +140,9 @@ Rules for this notebook:
 - Doubling-generation gains: compare a 6000-gen run's final best with *its own* `best_at_gen["3000"]` (084), not with other seeds'
   3000-gen runs; the across-seed comparison mixes in seed spread (K=40 mu 200 read x1.13 across seeds, x1.02 within runs). A local
   (mu + lam) search at K = 10-20 runs ~1 ms/eval: 083's 36 runs x 400k evals took ~60 min on 4 cores (K=20 runs ~2x the K=10 ones).
+- A foreground Bash call times out at 120 s unless `timeout` is passed (max 600000 ms); a longer done-file wait loop without it is moved
+  to the background and reported as "failed" (Entry 058). Pass `timeout: 600000` and keep each loop under ~9.5 min. 086's mu-200 mutation
+  search at K=20 ran ~1.1 ms/eval: 6 runs x 1.2M evals took ~45 min on 4 cores (2 rounds of ~22 min).
 
 ---
 
@@ -3374,3 +3377,66 @@ at 400k-1.2M evaluations, 6 seeds, against the archived mu-200 crossover curve. 
 "many families" rather than recombination. (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw67-0` (K=200 mu 200),
 `cw76` (K=60/100 6000 gens), `cw78` (K=30/80 6000 gens), `cw82` (K=200 mu 200); add the within-run doubling gains to 084's table (rerun
 `084_doubling_gain.py`). (4) README Open list updated this run.
+
+## Entry 058 — 2026-12-09 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (two session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:35 UTC): 10 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw67-0-s01..02` K=200 mu 200, `cw76-0-s02..04` K=100 mu 200
+6000 gens, `cw76-1-s04` K=60 mu 200 6000 gens, all 4 `cw78-1` K=30 mu 200 6000 gens. `experiments/085_collect_067_078.py ../queue` (036's protocol,
+bootstrap `Random(85)`) archives them to `results/085_worker_batches_067_078.json`; all 7 bests >= 1.5M reproduce exactly at 20M / 8192, no grid
+exit, non_ok 0. **Both workers alive** (azuriel: 2 `cw78-0` K=80 6000 gens, 3 `cw82-0` K=200; desktop: 3 `cw82-0` K=200); **4 slots were idle**,
+nothing unclaimed.
+(2) Enqueued 20 jobs (`compute/jobs_085_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens): `cw85-0` K=120 x4
+(s09-12, ~30 h each), `cw85-1` K=60 x8 (s09-16, ~10 h), `cw85-2` K=40 x8 (s09-16, ~7 h). Seeds `850_000_000 + 1_000_000*g + 1000*K + i`. Purpose:
+Entry 057 found that more seeds beat longer runs; n = 16 per K at mu 200 (K=40, 60) gives a best-of-n-seeds curve (effort law across independent
+runs) and tightens the mu-200 slope; K=120 n 8 -> 12. Load ~256 slot-h, ~1.5-2 days with 4-12 free slots. Deleted the 10 archived job+result pairs.
+No worker-side code changed: **no rebuild needed**.
+(3) Reran `experiments/084_doubling_gain.py` (it reads every archive; `results/084_doubling_gain.json` updated).
+(4) Search, Entry 057's next step (1): **is the mu-200 crossover optimiser's small-K gain due to population size or to recombination?**
+`experiments/086_mutation_mu200.py` runs 083's mutation-only (mu + lam) search, variant S (child = random parent with 1-3 cells flipped, fitness =
+own onset, already-scored children skipped, no crossover, no niching), unchanged except for the crossover optimiser's sizes: **mu 200, lam 2000, pool
+1000**, to **1.2M evaluations**, K=20, 6 seeds, all randomness from `Random(f"086:S:20:{seed}")` (083 gained a module-level `TAG` for the seed prefix;
+its own behaviour is unchanged). Compared with every archived K=20 mu-200 crossover job (niche 5, n = 12; 3000- and 6000-gen runs are the same
+algorithm up to gen 600) at the same evaluation counts (evals = 1000 + 2000 g, from `history_every10`), bootstrap `Random(86)`.
+`results/086_mutation_mu200.json`, per-run `results/086_parts/`. ~45 min on 4 cores.
+
+**Results, optimiser:** No new record (still 3,940,348). New per-K maxima: **K=100 2,540,132** (`cw76-0-s02`, mu 200 6000 gens; was 2,470,884) and
+**K=30 1,737,271** (`cw78-1-s03`, mu 200 6000 gens; was 1,485,996). K=200 mu 200 n = 2: 3.04M, 2.48M (6 more running). 6000-gen mu 200 medians (n = 4):
+K=30 1.15M, K=60 1.39M, K=100 1.86M (3000-gen n 8-12: 0.84M, 1.49M, 1.90M).
+
+**Results, (084 rerun) within-run gain from doubling generations, mu 200** (median final / own gen-3000 best, 90% CI, n = 4 unless noted):
+K=10 1.01 (n 8), K=20 1.02, **K=30 1.05 (1.00-1.09), K=40 1.02, K=60 1.03 (1.00-1.12), K=100 1.06 (1.02-1.14)**; mu 40 unchanged (1.04-1.12 at K = 30-150).
+With n = 4 instead of 1-3, the mu-200 gain at K >= 30 is 3-6%, not the 1-2% Entry 057 read; still about half of mu 40's.
+
+**Results, (086) mutation-only vs crossover at the same population size, K=20** (median best-so-far; mutation n = 6, crossover n = 12; ratio of
+medians with 90% CI; P = share of pairs where mutation is higher):
+
+| evals | mutation mu 200 (086) | crossover mu 200 | ratio (CI), P | mutation mu 50 (083) | crossover mu 40 |
+|---|---|---|---|---|---|
+| 40k | 212k | 141k | 1.50 (1.19-1.76), 0.82 | 209k | 139k |
+| 120k | 340k | 186k | 1.83 (1.15-2.19), 0.82 | 283k | 162k |
+| 200k | 442k | 298k | 1.48 (1.10-2.22), 0.76 | 295k | 180k |
+| 400k | 498k | 400k | 1.24 (0.94-1.47), 0.67 | 315k | 216k |
+| 800k | 517k | 513k | 1.01 (0.81-1.21), 0.47 | | 234k |
+| 1.2M | 517k | 549k | 0.94 (0.76-1.10), 0.32 | | 245k |
+
+Mutation runs at 1.2M: 375k, 455k, 477k, 558k, 577k, 669k; 4 of 6 had their final best by 800k (one by 200k). All 1.2M children were distinct,
+none unresolved at 3M. The mutation population collapses to near-clones of the best member by gen ~175 (mean pairwise Hamming 0.02-0.07 of the
+window, i.e. ~8-25 cells), and its top fitness (a single lucky onset, kept forever under plus-selection) stops changing.
+
+**Interpretation:** **At K = 20 the 5x population's advantage is population size, not recombination.** (a) At the same mu / lam, a search with
+no crossover at all reaches the crossover optimiser's level: ahead of it by x1.5-1.8 up to 200k evaluations, level by 800k, and slightly (not
+significantly) behind at 1.2M (0.94, CI 0.76-1.10). (b) Population size matters within the mutation search too: mu 200 beats 083's mu 50 by
+x1.2-1.6 from 120k on, much as mu 200 crossover beats mu 40 crossover. So "many families" (Entry 056 (d)) is the operative ingredient; wide
+crossover is not needed at small K, which fits its poor transmission of quality there (079's b_Q 0.2-0.4). (c) Mutation-only stalls once its
+population has converged on one lucky pattern's 1-flip neighbourhood; crossover with niching keeps climbing slowly (400k -> 549k from 400k to
+1.2M evaluations) and catches up. A mutation search that does not keep a lucky elite forever (comma selection, an age limit, or niching) might
+keep the early speed without the stall; untested. Caveats: K = 20 only; 6 seeds (spread 375-669k); the mutation search also differs from the
+crossover jobs in plus-selection and no niching, so (a) compares two whole optimisers, not crossover alone; crossover curves are read at
+10-generation resolution. Descriptive evidence, not proof.
+
+**Next step:** (1) Test the stall at K=20: 086's mutation search with an age limit (a member is dropped after A generations, e.g. A = 50) or
+comma selection, mu 200 / lam 2000, 1.2M evaluations, 6 seeds. If it keeps the early lead past 800k, try the same at K = 40 (where heritability
+is real) and only then consider a new job kind (rebuild, notify). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw78-0`
+(K=80 6000 gens), `cw82` (K=200 mu 200, n -> 8), `cw85` (K=40/60 n -> 16, K=120 n -> 12); with n = 16 at K = 40/60, fit best-of-n-seeds vs n
+(the effort law across independent runs). (4) README Open list updated this run.
