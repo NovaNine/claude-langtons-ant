@@ -1,0 +1,16 @@
+{
+  "id": "cw85-1-K60-mu200-s09",
+  "kind": "crossover_window",
+  "params": {
+    "lam": 2000,
+    "mu": 200,
+    "niche": 5,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10,
+    "gens": 3000,
+    "K": 60,
+    "seed": 851060009
+  },
+  "created": "2026-12-09T04:36:57.881043+00:00"
+}
