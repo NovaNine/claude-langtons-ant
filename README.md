@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-09; evidence, not proof)
+## Summary so far (as of 2026-12-10; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -164,6 +164,9 @@ and records spending less time at open ground.
   200k evaluations), level by 800k-1.2M, where it stalls on one lucky pattern's neighbourhood. So
   the gain is "many families", not recombination. (With more runs, doubling the generations of a
   5x-population run now reads ~3-6% at K >= 30, still about half the standard optimiser's gain.)
+- Entry 060 checked whether that stall is caused by one lucky pattern holding its place forever. Retiring every member after 50
+  generations does not help (~10% behind, not significant): the population still collapses onto near-copies of one pattern. So
+  what keeps the crossover optimiser climbing is most likely its diversity-keeping (niching), not recombination; untested directly.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

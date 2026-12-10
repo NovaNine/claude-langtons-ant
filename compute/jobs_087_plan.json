@@ -1,0 +1,182 @@
+[
+ {
+  "id": "fill-87-0-K80-mu200-s09",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 80,
+   "seed": 870080009
+  }
+ },
+ {
+  "id": "fill-87-0-K80-mu200-s10",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 80,
+   "seed": 870080010
+  }
+ },
+ {
+  "id": "fill-87-0-K80-mu200-s11",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 80,
+   "seed": 870080011
+  }
+ },
+ {
+  "id": "fill-87-0-K80-mu200-s12",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 80,
+   "seed": 870080012
+  }
+ },
+ {
+  "id": "fill-87-0-K80-mu200-s13",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 80,
+   "seed": 870080013
+  }
+ },
+ {
+  "id": "fill-87-0-K80-mu200-s14",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 80,
+   "seed": 870080014
+  }
+ },
+ {
+  "id": "fill-87-1-K20-mu200-s17",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 20,
+   "seed": 871020017
+  }
+ },
+ {
+  "id": "fill-87-1-K20-mu200-s18",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 20,
+   "seed": 871020018
+  }
+ },
+ {
+  "id": "fill-87-1-K20-mu200-s19",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 20,
+   "seed": 871020019
+  }
+ },
+ {
+  "id": "fill-87-1-K20-mu200-s20",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 20,
+   "seed": 871020020
+  }
+ },
+ {
+  "id": "fill-87-1-K20-mu200-s21",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 20,
+   "seed": 871020021
+  }
+ },
+ {
+  "id": "fill-87-1-K20-mu200-s22",
+  "kind": "crossover_window",
+  "params": {
+   "lam": 2000,
+   "mu": 200,
+   "niche": 5,
+   "pool": 1000,
+   "max_steps": 6000000,
+   "ckpt_every": 10,
+   "gens": 3000,
+   "K": 20,
+   "seed": 871020022
+  }
+ }
+]

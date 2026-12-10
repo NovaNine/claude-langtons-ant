@@ -43,6 +43,7 @@ SEEDS = (1, 2, 3, 4, 5, 6)
 PARTS = ROOT / "results/083_parts"
 OUT = ROOT / "results/083_q_selection.json"
 TAG = "083"  # seed-string prefix; experiment 086 reuses search() with its own TAG and sizes
+AGE = None  # if set (experiment 088): a member is dropped once it has survived AGE generations since its birth
 
 
 def onset(mask, K):
@@ -81,6 +82,7 @@ def search(task):
         return sum(logs) / R, o
 
     seen = set()
+    birth = {}  # mask -> generation of birth (used only when AGE is set)
     pop = []  # (fitness, own onset, mask)
     for _ in range(POOL):
         m = 0
@@ -88,6 +90,7 @@ def search(task):
             if rng.random() < 0.5:
                 m |= 1 << i
         seen.add(m)
+        birth[m] = 0
         f, o = fitness(m)
         pop.append((f, o, m))
     pop.sort(key=lambda t: (-t[0], t[2]))
@@ -105,9 +108,13 @@ def search(task):
             if m in seen:
                 continue
             seen.add(m)
+            birth[m] = gen
             f, o = fitness(m)
             kids.append((f, o, m))
-        pop = sorted(pop + kids, key=lambda t: (-t[0], t[2]))[:MU]
+        cand = pop + kids
+        if AGE is not None:
+            cand = [t for t in cand if gen - birth[t[2]] < AGE]
+        pop = sorted(cand, key=lambda t: (-t[0], t[2]))[:MU]
         if gen % 25 == 0:
             trace.append(dict(gen=gen, evals=st_["evals"], best=st_["best"], pop_top_fitness=round(pop[0][0], 3),
                               pop_median_fitness=round(pop[MU // 2][0], 3),
@@ -115,7 +122,7 @@ def search(task):
                                                              for i in range(0, MU, 5) for j in range(i + 1, MU, 5)) / N, 3)))
     for M in MARKS:
         st_["marks"].setdefault(M, st_["best"])
-    out = dict(variant=variant, K=K, seed=seed, R=R, mu=MU, lam=LAM, pool=POOL, gens=gen, evals=st_["evals"],
+    out = dict(variant=variant, K=K, seed=seed, R=R, mu=MU, lam=LAM, pool=POOL, age=AGE, gens=gen, evals=st_["evals"],
                best=st_["best"], best_mask_hex=format(st_["best_mask"], "x"), unresolved=st_["unresolved"],
                marks={str(k): v for k, v in sorted(st_["marks"].items())}, distinct_children=len(seen),
                final_pop_own_onsets=sorted((o for _, o, _ in pop), reverse=True), trace=trace)

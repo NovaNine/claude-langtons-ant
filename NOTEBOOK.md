@@ -143,6 +143,8 @@ Rules for this notebook:
 - A foreground Bash call times out at 120 s unless `timeout` is passed (max 600000 ms); a longer done-file wait loop without it is moved
   to the background and reported as "failed" (Entry 058). Pass `timeout: 600000` and keep each loop under ~9.5 min. 086's mu-200 mutation
   search at K=20 ran ~1.1 ms/eval: 6 runs x 1.2M evals took ~45 min on 4 cores (2 rounds of ~22 min).
+- 083's `search()` has a module-level `AGE` (Entry 060; None = old behaviour, verified identical). 088's 6 runs x 1.2M evals at K=20 took 44 min on 4
+  cores (two rounds); the tool's 10-min cap means 5 wait loops of `for i in $(seq 56); do [ -f done ] && break; sleep 10; done`.
 
 ---
 
@@ -3452,3 +3454,57 @@ useful, so filler is never wasted. Give filler job ids a `fill-` prefix so
 planned jobs can be told apart, and top the filler back up each run.
 (Workers claim jobs in alphabetical order of id, so `fill-` jobs sort after
 planned `cw...` jobs and planned work always runs first.)
+
+## Entry 060 — 2026-12-10 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (three session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:36 UTC): 4 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw78-0-s01..02` K=80 mu 200 6000 gens, `cw85-1-s09..10` K=60
+mu 200. `experiments/087_collect_078_085.py ../queue` (036's protocol, bootstrap `Random(87)`) archives them to `results/087_worker_batches_078_085.json`;
+both bests >= 1.5M (K=80) reproduce exactly at 20M / 8192, no grid exit, non_ok 0. **Both workers alive, all 12 slots busy** (azuriel: 2 `cw82-0` K=200,
+2 `cw85-0` K=120, 2 `cw85-1` K=60; desktop: 4 `cw82-0` K=200, 2 `cw85-0` K=120). Unclaimed: `cw85-1-s13..16` K=60, `cw85-2-s09..16` K=40 (~96 slot-h).
+(2) Following Entry 059's standing-filler rule: enqueued **12 filler jobs** (`compute/jobs_087_plan.json`, ids `fill-87-*`, all pass `validate`, mu 200 / lam 2000,
+niche 5, max_steps 6M, 3000 gens): `fill-87-0` K=80 x6 (s09-14, ~15 h each) and `fill-87-1` K=20 x6 (s17-22, ~4 h each), seeds `870_000_000 + 1_000_000*g +
+1000*K + i`. Both K have only n = 8 at mu 200; more seeds feed the best-of-n-seeds effort law. Together with the unclaimed planned jobs ~210 slot-h,
+~1.5 days for the 6 slots that free up as the K=120 / K=60 jobs end (the K=200 ones run ~1-2 more days). Deleted the 4 archived job+result pairs.
+No worker-side code changed: **no rebuild needed**.
+(3) Search, Entry 058's next step (1): **does an age limit remove the mutation search's stall at K = 20?** 083's `search()` gained a module-level `AGE`
+(default None: unchanged; checked by re-running 083 S K10 seed 1 to 40k evaluations, identical 174,302). `experiments/088_age_limit_mu200.py` = 086
+(mutation-only, mu 200 / lam 2000 / pool 1000, plus-selection on own onset, 1.2M evaluations, K=20, 6 seeds) with **AGE = 50**: a member (initial
+pool born at gen 0) leaves the population once it has lived 50 generations (100k evaluations). Seeds `Random(f"088:S:20:{seed}")`, bootstrap `Random(88)`.
+`results/088_age_limit_mu200.json`, per-run `results/088_parts/`. 44 min on 4 cores.
+
+**Results, optimiser:** No new record (still 3,940,348). K=80 mu 200 6000 gens n = 2: 1.52M, 1.55M (3000-gen n 8 median 1.60M). K=60 mu 200 n = 10: median 1.36M.
+
+**Results, (088) age limit 50 vs no age limit (086) vs crossover, mu 200, K=20** (median best-so-far, n = 6 / 6 / 12; ratio of medians with 90% CI, P = share of pairs where age-50 is higher):
+
+| evals | age 50 (088) | no age (086) | age / no age (CI), P | crossover mu 200 | age / crossover (CI), P |
+|---|---|---|---|---|---|
+| 40k | 200k | 212k | 0.95 (0.80-1.23), 0.44 | 141k | 1.41 (1.22-1.68), 0.89 |
+| 120k | 293k | 340k | 0.86 (0.73-1.28), 0.44 | 186k | 1.57 (1.09-2.03), 0.81 |
+| 200k | 340k | 442k | 0.77 (0.62-1.07), 0.22 | 298k | 1.14 (0.89-1.83), 0.61 |
+| 400k | 433k | 498k | 0.87 (0.70-1.15), 0.33 | 400k | 1.08 (0.86-1.32), 0.56 |
+| 800k | 454k | 517k | 0.88 (0.73-1.21), 0.36 | 513k | 0.89 (0.77-1.23), 0.39 |
+| 1.2M | 463k | 517k | 0.90 (0.75-1.23), 0.42 | 549k | 0.84 (0.72-1.14), 0.25 |
+
+Age-50 runs at 1.2M: 381k, 450k, 458k, 468k, 544k, **806k** (seed 3; the K=20 maximum stays 941,339). 3 of 6 still improved after 800k evaluations (086: 1 of 6
+by more than 2%). No evaluation was unresolved at 3M. Population diversity (mean pairwise Hamming / K^2): 0.02-0.04 by gen 100 and 0.016-0.025 at the end, the
+same as 086 (0.016-0.03); the age limit makes the population's top fitness go up and down (e.g. seed 3: 13.60 at gen 450, 13.37 at gen 625) but does not
+spread it out.
+
+**Interpretation:** **The stall is not the immortal elite; it is convergence.** (a) Removing old members does not help: age-50 is behind the plain search
+at every budget (0.77-0.95, CIs include 1, n = 6), and not better than crossover at 0.8-1.2M (0.84-0.89). (b) Its population collapses to near-clones
+(~8 cells apart) just as fast as without the age limit: the next generation is still bred from the best ~200 of one 1-3-flip neighbourhood, so retiring
+the lucky parent just hands its place to its nearly identical children. The early speed (x1.4-1.6 over crossover up to 120k) is kept but is a little
+lower, because good parents are thrown away. (c) So what lets the crossover optimiser keep climbing from 400k to 1.2M evaluations is most likely its
+niching (diversity) rather than recombination or the absence of an elite. A mutation search with real diversity maintenance (niching, or islands:
+several independent sub-populations) is the remaining test; consistent with Entry 057's "more independent runs beat longer runs". A rough hint from
+existing data (one number each, not a test): the best of 086's six runs *at 200k evaluations each* (497k, 1.2M evaluations in total) is close to the
+median single run given all 1.2M (517k). (d) The 806k run shows that the mutation search can reach the same far tail; the spread between seeds is
+large (381-806k), so n = 6 resolves only differences of ~x1.3 or more. Caveats: K = 20 only, one age (50), 6 seeds; "convergence" is read from
+Hamming distance, not tested by intervention. Descriptive evidence, not proof.
+
+**Next step:** (1) Test the diversity explanation directly at K=20, locally: 086's mutation search split into islands (e.g. 10 independent
+sub-populations of mu 20 / lam 200, same total budget 1.2M, 6 seeds), against 086 and crossover. If islands keep the early lead past 800k, repeat at
+K = 40; only then consider a new job kind (rebuild, notify). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw82` (K=200 mu 200),
+`cw85` (K=40/60 n -> 16, K=120 n -> 12) and the `fill-87` jobs; with n = 16 at K = 40/60, fit best-of-n-seeds vs n. Top the filler back up to >= 12
+unclaimed `fill-` jobs. (4) README Open list updated this run.
