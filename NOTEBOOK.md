@@ -145,6 +145,9 @@ Rules for this notebook:
   search at K=20 ran ~1.1 ms/eval: 6 runs x 1.2M evals took ~45 min on 4 cores (2 rounds of ~22 min).
 - 083's `search()` has a module-level `AGE` (Entry 060; None = old behaviour, verified identical). 088's 6 runs x 1.2M evals at K=20 took 44 min on 4
   cores (two rounds); the tool's 10-min cap means 5 wait loops of `for i in $(seq 56); do [ -f done ] && break; sleep 10; done`.
+- Islands without migration are independent runs: simulate each island as its own Pool task (090: 60 islands x 120k evals at K=20, mu 20, in 29 min on
+  4 cores, no idle cores) and combine in the summary (best of the island set at E total evals = max of each island's best at E / n_islands). With
+  mu 20 and 1-3 flips, many children are duplicates (skipped, no eval), so an island runs ~750 generations for 120k evaluations, not 600.
 
 ---
 
@@ -3508,3 +3511,81 @@ sub-populations of mu 20 / lam 200, same total budget 1.2M, 6 seeds), against 08
 K = 40; only then consider a new job kind (rebuild, notify). (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw82` (K=200 mu 200),
 `cw85` (K=40/60 n -> 16, K=120 n -> 12) and the `fill-87` jobs; with n = 16 at K = 40/60, fit best-of-n-seeds vs n. Top the filler back up to >= 12
 unclaimed `fill-` jobs. (4) README Open list updated this run.
+
+## Entry 061 — 2026-12-11 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (three session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:35 UTC): 15 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw85-0-s09..12` K=120, `cw85-1-s11..16` K=60, `cw85-2-s09..13` K=40
+(all mu 200, 3000 gens). `experiments/089_collect_085.py ../queue` (036's protocol, bootstrap `Random(89)`) archives them to `results/089_worker_batches_085.json`;
+all 7 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. **Both workers alive, all 12 slots busy** (azuriel: 2 `cw82-0` K=200, `cw85-2-s14..16`
+K=40, `fill-87-0-s09` K=80; desktop: 4 `cw82-0` K=200, `fill-87-0-s10..11` K=80). Unclaimed before this run: `fill-87-0-s12..14` K=80, `fill-87-1-s17..22` K=20
+(9 filler jobs, ~70 slot-h).
+(2) Filler top-up (Entry 059's rule): enqueued **12 filler jobs** (`compute/jobs_089_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000
+gens): `fill-89-0` K=150 x4 (s09-12, ~38 h each) and `fill-89-1` K=30 x8 (s09-16, ~9 h each), seeds `890_000_000 + 1_000_000*g + 1000*K + i`; both K had n = 8
+at mu 200. Now 21 unclaimed `fill-` jobs, ~290 slot-h, ~2 days as slots free up (the K=200 jobs end within ~1 day). Deleted the 15 archived job+result pairs.
+No worker-side code changed: **no rebuild needed**.
+(3) **Best of n seeds** (Entry 058/060 next step (3)): `experiments/091_best_of_n_seeds.py` (no simulation, bootstrap `Random(91)`) takes every archived mu-200
+crossover run's best at gen 3000 (6000-gen runs contribute their `best_at_gen["3000"]`), and computes the exact expected best of a random n-subset of runs.
+`results/091_best_of_n_seeds.json`.
+(4) Search, Entry 060's next step (1): **does splitting the mutation search into independent islands remove its stall at K = 20?**
+`experiments/090_islands_mu200.py`: 086's mutation-only search (variant S, 1-3 flips of a uniform parent, plus-selection on own onset, duplicates skipped, max_steps 3M,
+grid 4096) split into **10 islands of mu 20 / lam 200 / pool 100, 120k evaluations each, no migration** (same total sizes and 1.2M budget as 086). Island i of run s:
+`Random(f"090:S:20:{100*s+i}")`, 6 runs. Bootstrap via 088's helper (`Random(88)`). `results/090_islands_mu200.json`, per-island `results/090_parts/`. 29 min on 4 cores.
+
+**Results, optimiser:** No new record (still 3,940,348). mu-200 medians: K=40 n = 13 1.16M, K=60 n = 16 1.41M, K=120 n = 12 1.89M; mu-200 slope over K = 10-175
+0.652 (0.565-0.705). Largest new bests: K=120 1.85M, K=60 1.72M, K=40 1.38M (per-K maxima unchanged).
+
+**Results, (091) best of n independent mu-200 runs, 3000 gens** (E[best of n] / median; per doubling of seeds = (E[max_8]/E[max_1])^(1/3), 90% CI; last column:
+equal compute, best of 2 runs / 1 run, beside 084's within-run 3000 -> 6000-gen median ratio):
+
+| K | N runs | n = 1 / 2 / 4 / 8 / 16 | per doubling of seeds | 2 seeds vs 1 | 2x gens (084) |
+|---|---|---|---|---|---|
+| 10 | 16 | 1.08 / 1.26 / 1.44 / 1.59 / 1.68 | 1.14 (1.09-1.16) | 1.17 (1.12-1.20) | 1.01 (n 8) |
+| 20 | 12 | 1.04 / 1.15 / 1.26 / 1.35 | 1.09 (1.06-1.11) | 1.11 (1.07-1.13) | 1.02 (n 4) |
+| 30 | 12 | 1.11 / 1.32 / 1.56 / 1.82 | 1.18 (1.10-1.20) | 1.19 (1.11-1.23) | 1.05 (n 4) |
+| 40 | 17 | 0.98 / 1.12 / 1.24 / 1.38 / 1.53 | 1.12 (1.06-1.14) | 1.14 (1.09-1.17) | 1.02 (n 4) |
+| 60 | 20 | 0.99 / 1.10 / 1.17 / 1.21 / 1.22 | 1.07 (1.05-1.09) | 1.11 (1.07-1.14) | 1.03 (n 4) |
+| 80 | 10 | 1.01 / 1.08 / 1.15 / 1.23 | 1.07 (1.03-1.08) | 1.07 (1.04-1.09) | |
+| 100 | 16 | 1.00 / 1.12 / 1.21 / 1.25 / 1.27 | 1.08 (1.05-1.11) | 1.13 (1.09-1.16) | 1.06 (n 4) |
+| 120 | 12 | 1.05 / 1.15 / 1.24 / 1.34 | 1.08 (1.04-1.10) | 1.09 (1.06-1.11) | |
+| 150 | 8 | 1.06 / 1.17 / 1.29 / 1.39 | 1.10 (1.04-1.12) | 1.11 (1.06-1.12) | |
+| 175 | 8 | 0.97 / 1.06 / 1.14 / 1.24 | 1.08 (1.03-1.10) | 1.09 (1.05-1.11) | |
+
+(Bootstrap CIs of a maximum are biased low at the top: a resample cannot exceed the sample's own largest value.)
+
+**Results, (090) 10 islands of mu 20 vs one population of mu 200, K=20** (median best-so-far over 6 runs; ratio of medians, 90% CI, P = share of pairs islands higher):
+
+| evals (total) | islands (090) | single pop mu 200 (086) | islands / 086 | crossover mu 200 (n 12) | islands / crossover |
+|---|---|---|---|---|---|
+| 40k | 159k | 212k | 0.75 (0.69-1.05), 0.31 | 141k | 1.13 (1.03-1.46), 0.81 |
+| 120k | 237k | 340k | 0.70 (0.57-0.92), 0.19 | 186k | 1.27 (0.87-1.47), 0.58 |
+| 200k | 239k | 442k | 0.54 (0.49-0.68), 0.00 | 298k | 0.80 (0.62-1.18), 0.40 |
+| 400k | 245k | 498k | 0.49 (0.43-0.63), 0.00 | 400k | 0.61 (0.52-0.70), 0.17 |
+| 800k | 303k | 517k | 0.59 (0.48-0.80), 0.06 | 513k | 0.59 (0.49-0.76), 0.06 |
+| 1.2M | 308k | 517k | 0.60 (0.48-0.80), 0.06 | 549k | 0.56 (0.46-0.70), 0.00 |
+
+Island-model runs at 1.2M: 261k, 269k, 282k, 335k, 380k, 383k (all 6 below every 086 run, 375-669k). One mu-20 island at 120k: median 233k (n = 60); best of the
+first 1 / 2 / 5 / 10 islands of a run: 233k / 298k / 304k / 308k. Within an island the population converges as before (final mean Hamming 0.01-0.03 of the window
+in 50 of 60 islands); between islands the best patterns are as far apart as random patterns (0.50). 2-3 of 10 islands per run still improved between 80k and 120k
+evaluations (086's mu-200 runs: 4 of 6 had their final best by 800k). No evaluation was unresolved at 3M.
+
+**Interpretation:** **(a) Splitting the population into independent families makes the mutation search much worse, not better.** At the same total budget, 10
+islands of mu 20 reach ~0.5-0.6 of one mu-200 population from 200k evaluations on (CIs exclude 1), and ~0.56-0.61 of the crossover optimiser at 0.4-1.2M. The
+islands have all the between-family diversity one could want (their bests are as different as random patterns), yet each tiny population converges and stalls at
+a low level (a mu-20 island's 120k-evaluation best, 233k, is below what one mu-200 population has at 120k, 340k, and below 083's mu-50 run at 120k, 283k). So
+Entry 060's reading "the stall is lack of diversity" is **not supported in this form**: diversity *across* separate families buys little when each family's
+budget and population are small; what one mu-200 population does well is put its selection pressure and budget behind the best neighbourhoods. (b) This bounds
+Entry 057's "more independent runs beat longer runs": it holds for runs that have each reached their own plateau at a good population size, and (091) there it
+is clear and holds at every K: at equal compute, the best of 2 mu-200 3000-gen runs is x1.07-1.19 above one run, against x1.01-1.06 for doubling one run's
+generations (the seed gain's CI lies above the generation gain at every K where 084 has a value, K = 10-100). Each doubling of seeds still gains ~7-18%, with no clear trend in K and no sign
+of flattening up to n = 8 (n = 16 at K = 60 / 100 suggests some, ~1-2% from 8 to 16; K = 10 / 40 still +6% / +11%). (c) What remains of the crossover
+optimiser's late climb (400k -> 1.2M) is its niche rule (no two members within Hamming 5), which binds hard in a 1-3-flip mutation search (086's population
+sits ~8 cells apart, with each child 1-3 cells from its parent), and recombination; the next test is 086 with `compute.crossover.select`'s niche 5 in place of
+plain top-mu. Caveats: one island size (mu 20) and no migration, so (a) mixes "split" with "small"; K = 20 only; 6 runs per arm. 091 uses runs from several
+batches with different seeds but the same parameters, and its CIs at the top are biased low. Descriptive evidence, not proof.
+
+**Next step:** (1) 086's mutation search with the crossover optimiser's niching (`compute.crossover.select(cands, 200, 5, K)` as the selection step), mu 200 /
+lam 2000, K=20, 1.2M evaluations, 6 seeds, against 086 and crossover. If it keeps climbing past 800k, niching (not recombination) is what keeps the crossover
+optimiser going at small K. (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw82` (K=200 mu 200, n -> 8), `cw85-2-s14..16`, `fill-87`
+(K=80/20) and `fill-89` (K=150/30); rerun 091 with the larger n. Keep >= 12 unclaimed `fill-` jobs; collectors must include the `fill-` prefix in NEW_PREFIXES
+(089's `("cw85-",)` would skip them). (4) README Open list updated this run.
