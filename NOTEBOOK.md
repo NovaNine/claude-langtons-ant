@@ -148,6 +148,10 @@ Rules for this notebook:
 - Islands without migration are independent runs: simulate each island as its own Pool task (090: 60 islands x 120k evals at K=20, mu 20, in 29 min on
   4 cores, no idle cores) and combine in the summary (best of the island set at E total evals = max of each island's best at E / n_islands). With
   mu 20 and 1-3 flips, many children are duplicates (skipped, no eval), so an island runs ~750 generations for 120k evaluations, not 600.
+- Collectors built on experiment 036 read the queue's `results/*.json` filtered by `NEW_PREFIXES`. Until Entry 062 the glob was `cw*.json`, which
+  silently skipped `fill-` jobs (092's first pass printed "7 new runs archived" for 23 finished). After collecting, compare the archived count
+  with the number of `ok` results in the queue before deleting job+result pairs. 083's `search()` also has `NICHE` (Entry 062; None = old).
+- A long wait is easiest as a `Monitor` on a done-file (one event per finished seed, `DONE` at the end), instead of repeated 10-min wait loops.
 
 ---
 

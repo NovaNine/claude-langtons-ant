@@ -53,7 +53,7 @@ def load_archives():
 
 def collect(queue, prev):
     runs, other = [], []
-    for f in sorted((queue / "results").glob("cw*.json")):
+    for f in sorted((queue / "results").glob("*.json")):  # filtered by NEW_PREFIXES below (was "cw*.json", which skipped fill- jobs; Entry 062)
         d = json.load(open(f))
         if d["job_id"] in prev or not d["job_id"].startswith(NEW_PREFIXES):
             continue

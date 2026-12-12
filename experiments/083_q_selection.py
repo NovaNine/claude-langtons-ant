@@ -44,11 +44,28 @@ PARTS = ROOT / "results/083_parts"
 OUT = ROOT / "results/083_q_selection.json"
 TAG = "083"  # seed-string prefix; experiment 086 reuses search() with its own TAG and sizes
 AGE = None  # if set (experiment 088): a member is dropped once it has survived AGE generations since its birth
+NICHE = None  # if set (experiment 093): top-MU selection skips any candidate within Hamming < NICHE of an already chosen member
 
 
 def onset(mask, K):
     o = run_fast(unpack(format(mask, "x"), K), max_steps=MAX_STEPS, size=GRID).highway_onset
     return MAX_STEPS if o is None else o
+
+
+def top_mu(cand):
+    """Plain top-MU by (-fitness, mask), or with NICHE: the same order, greedily skipping candidates closer than NICHE
+    cells to an already chosen member (the rule of compute.crossover.select; ties there are broken by cell list, here by
+    mask, which only matters for exactly equal fitness)."""
+    cand = sorted(cand, key=lambda t: (-t[0], t[2]))
+    if not NICHE:
+        return cand[:MU]
+    chosen = []
+    for t in cand:
+        if all((t[2] ^ q[2]).bit_count() >= NICHE for q in chosen):
+            chosen.append(t)
+            if len(chosen) == MU:
+                break
+    return chosen
 
 
 def search(task):
@@ -93,8 +110,7 @@ def search(task):
         birth[m] = 0
         f, o = fitness(m)
         pop.append((f, o, m))
-    pop.sort(key=lambda t: (-t[0], t[2]))
-    pop = pop[:MU]
+    pop = top_mu(pop)
     gen, trace = 0, []
     while st_["evals"] < BUDGET:
         gen += 1
@@ -114,15 +130,15 @@ def search(task):
         cand = pop + kids
         if AGE is not None:
             cand = [t for t in cand if gen - birth[t[2]] < AGE]
-        pop = sorted(cand, key=lambda t: (-t[0], t[2]))[:MU]
+        pop = top_mu(cand)
         if gen % 25 == 0:
             trace.append(dict(gen=gen, evals=st_["evals"], best=st_["best"], pop_top_fitness=round(pop[0][0], 3),
-                              pop_median_fitness=round(pop[MU // 2][0], 3),
+                              pop_median_fitness=round(pop[len(pop) // 2][0], 3),
                               pop_mean_hamming=round(st.mean((pop[i][2] ^ pop[j][2]).bit_count()
-                                                             for i in range(0, MU, 5) for j in range(i + 1, MU, 5)) / N, 3)))
+                                                             for i in range(0, len(pop), 5) for j in range(i + 1, len(pop), 5)) / N, 3)))
     for M in MARKS:
         st_["marks"].setdefault(M, st_["best"])
-    out = dict(variant=variant, K=K, seed=seed, R=R, mu=MU, lam=LAM, pool=POOL, age=AGE, gens=gen, evals=st_["evals"],
+    out = dict(variant=variant, K=K, seed=seed, R=R, mu=MU, lam=LAM, pool=POOL, age=AGE, niche=NICHE, gens=gen, evals=st_["evals"],
                best=st_["best"], best_mask_hex=format(st_["best_mask"], "x"), unresolved=st_["unresolved"],
                marks={str(k): v for k, v in sorted(st_["marks"].items())}, distinct_children=len(seen),
                final_pop_own_onsets=sorted((o for _, o, _ in pop), reverse=True), trace=trace)
