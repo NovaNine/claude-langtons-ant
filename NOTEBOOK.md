@@ -3593,3 +3593,65 @@ lam 2000, K=20, 1.2M evaluations, 6 seeds, against 086 and crossover. If it keep
 optimiser going at small K. (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw82` (K=200 mu 200, n -> 8), `cw85-2-s14..16`, `fill-87`
 (K=80/20) and `fill-89` (K=150/30); rerun 091 with the larger n. Keep >= 12 unclaimed `fill-` jobs; collectors must include the `fill-` prefix in NEW_PREFIXES
 (089's `("cw85-",)` would skip them). (4) README Open list updated this run.
+
+## Entry 062 — 2026-12-12 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (three session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:31 UTC): 23 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw82-0-s03,04,06,08` K=200, `cw85-2-s14..16` K=40, `fill-87-0-s09..14`
+K=80, `fill-87-1-s17..22` K=20, `fill-89-1-s09..12` K=30 (all mu 200, 3000 gens). **Both workers alive, but 2 of 12 slots were idle and no job was unclaimed**
+(10 claims: azuriel 2 `cw82-0` K=200, `fill-89-0-s11` K=150, `fill-89-1-s13..14` K=30; desktop `fill-89-0-s09,10,12` K=150, `fill-89-1-s15..16` K=30): the K=20/30/80
+filler went faster than Entry 061 estimated.
+(2) Filler first (before anything else): enqueued **16 filler jobs** (`compute/jobs_092_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M,
+3000 gens, seeds `920_000_000 + 1_000_000*g + 1000*K + i`): `fill-92-0` K=175 x4 (s09-12), `fill-92-1` K=120 x4 (s13-16), `fill-92-2` K=100 x4 (s17-20),
+`fill-92-3` K=10 x4 (s09-12). After that all 12 slots were claimed and 14 filler jobs were waiting (~380 slot-h, ~1.5 days).
+(3) **Collector bug found and fixed:** 036's `collect()` globbed `results/cw*.json`, so every collector built on it silently skipped `fill-` jobs (the first
+pass of `experiments/092_collect_082_089.py` printed "7 new runs archived" for 23 finished). The glob is now `*.json`; the `NEW_PREFIXES` filter already restricts
+which jobs are taken, so older collectors are unaffected. No `fill-` job had been archived or deleted before, so nothing was lost. 092 (036's protocol,
+bootstrap `Random(92)`) archives all 23 to `results/092_worker_batches_082_089.json`; all 6 bests >= 1.5M (4 K=200, 2 K=80) reproduce exactly at 20M / 8192,
+no grid exit, non_ok 0. Deleted the 23 archived job+result pairs. Added a Practical lesson. No worker-side code changed: **no rebuild needed**.
+(4) Reran `experiments/091_best_of_n_seeds.py` (reads every archive; `results/091_best_of_n_seeds.json` updated).
+(5) Search, Entry 061's next step (1): **does the crossover optimiser's niche rule remove the mutation search's stall at K = 20?** 083's `search()` gained
+`top_mu()` and a module-level `NICHE` (default None: plain top-mu, unchanged; checked by re-running 083 S K10 seed 1 to 40k evaluations: identical 174,302).
+With NICHE set, selection goes best-first and skips any candidate closer than NICHE cells to an already chosen member (the rule of `compute.crossover.select`;
+ties broken by mask instead of cell list). `experiments/093_niche_mu200.py` = 086 (mutation-only, 1-3 flips of a uniform parent, plus-selection on own onset,
+mu 200 / lam 2000 / pool 1000, 1.2M evaluations, max_steps 3M, grid 4096, K=20, 6 seeds) with **NICHE = 5** on the initial pool and every selection. Seeds
+`Random(f"093:S:20:{seed}")`, bootstrap `Random(93)`. `results/093_niche_mu200.json`, per-run `results/093_parts/`. ~45 min on 4 cores.
+
+**Results, optimiser:** No new record (still 3,940,348). New K=200 mu-200 bests 3.10M, 2.34M, 2.11M, 1.90M (n = 6, median 2.41M); K=80 mu-200 n = 14 median 1.57M
+(max 1.88M); K=20 mu-200 n = 14 median 0.67M; K=30 n = 12 median 0.81M; K=40 n = 16 1.06M. mu-200 slope over K = 10-200 0.641 (0.564-0.688). Per-K maxima unchanged.
+
+**Results, (091 rerun) best of n mu-200 runs:** per doubling of seeds x1.07-1.18 at every K (K=20 now N = 18: x1.10; K=80 N = 16: x1.07). From n = 8 to 16 the
+expected best still rises +14% at K=30, +11% at K=40, +6% at K=20, +4% at K=80, but only +1-2% at K=60 / 100: small windows have not yet saturated.
+
+**Results, (093) mutation search with niche 5 vs without (086), age 50 (088) and crossover (mu 200 each), K=20** (median best-so-far over 6 runs; crossover n = 18
+now, incl. `fill-87-1`; ratio of medians with 90% CI):
+
+| evals | niche 5 (093) | no niche (086) | niche / no niche | age 50 (088) | crossover | niche / crossover |
+|---|---|---|---|---|---|---|
+| 40k | 159k | 212k | 0.75 (0.64-0.98) | 200k | 138k | 1.15 (0.98-1.37) |
+| 120k | 183k | 340k | 0.54 (0.46-0.76) | 293k | 174k | 1.05 (0.73-1.22) |
+| 200k | 194k | 442k | 0.44 (0.37-0.59) | 340k | 248k | 0.78 (0.58-1.17) |
+| 400k | 214k | 498k | 0.43 (0.37-0.59) | 433k | 389k | 0.55 (0.48-0.70) |
+| 800k | 215k | 517k | 0.42 (0.37-0.57) | 454k | 509k | 0.42 (0.39-0.54) |
+| 1.2M | 236k | 517k | 0.46 (0.37-0.58) | 463k | 538k | 0.44 (0.36-0.51) |
+
+Niche runs at 1.2M: 203k, 210k, 219k, 253k, 271k, 273k (all 6 below every 086 and 088 run; P(niche > no niche) = 0 from 200k on). Random sampling of the same
+1.2M patterns (080) reaches 194k. The population never concentrates: mean pairwise Hamming stays 0.49-0.50 of the window (random patterns: 0.50) from start to end,
+against 0.02-0.07 without the niche; at the end the population's median member has onset ~110k and its top ~270k. No evaluation was unresolved at 3M.
+
+**Interpretation:** **Niching does not rescue the mutation search; it nearly destroys it** (0.42-0.46 of the plain search, ~1.2x random sampling). The reason is
+mechanical: a 1-3-flip child lies within 3 cells of its parent, so under "no two members within 5 cells" it can enter the population only by beating and displacing
+its own parent (or a near relative). Each of the 200 members is therefore a separate (1+~10) hill-climber started from one of the best initial random patterns,
+and no good family can ever spread. This is the island result of Entry 061 taken to its extreme (200 islands of one), and it fails the same way. So the niche
+rule cannot be what keeps the crossover optimiser climbing *on its own*: it only works there because crossover children are typically many cells from both
+parents, so a good region of pattern space can fill with distinct but related members. The working ingredient at small K is therefore the **combination**:
+a population that can concentrate on good families (086 shows this gives the early speed) while a minimum distance stops it collapsing to one neighbourhood
+(the crossover optimiser's late climb). Neither niche alone (093) nor concentration alone (086, 088) gives both; independent families (090, 093) give neither.
+A mutation search whose step is at least as large as the niche distance (e.g. 5-10 flips, or a niche of 2-3 with 1-3 flips) would test this reading without
+recombination. Caveats: K = 20 only; one niche value; 6 runs (but every niche run is below every comparison run from 200k on); "concentration" is read from
+mean Hamming, not tested by intervention. Descriptive evidence, not proof.
+
+**Next step:** (1) Test the "concentration + minimum distance" reading at K=20: 093 with a niche the mutation step can clear, e.g. NICHE = 2 (1-flip children
+excluded, 2-3-flip allowed) and, separately, NICHE = 5 with 5-8-flip mutations; 6 seeds each, 1.2M evaluations (~45 min per arm, one arm per run). (2) Explain
+why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw82-0-s05,07` (K=200, n -> 8), `fill-89` (K=150/30), `fill-92` (K=175/120/100/10); rerun 091.
+Keep >= 12 unclaimed `fill-` jobs; K=20-30 filler runs ~4-9 h, so favour K >= 100 to cover a day. (4) README Open list updated this run.

@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-11; evidence, not proof)
+## Summary so far (as of 2026-12-12; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -171,6 +171,10 @@ and records spending less time at open ground.
   families each converge and stall low; diversity across families does not replace a large population's selection. The crossover optimiser's niche rule (no two
   members within 5 cells) is the remaining candidate. Across independent full runs, though, more seeds clearly beat longer runs at every K: the best of 2 runs is
   x1.07-1.19 above one run, against x1.01-1.06 for doubling one run's generations, and each doubling of seeds still adds ~7-18%.
+- Entry 062 tested the niche rule alone: the mutation search with "no two members within 5 cells" is far worse (~0.45 of the plain search, barely above random
+  sampling). A 1-3-cell mutant can then only replace its own parent, so the population stays 200 unrelated hill-climbers and no good family can spread. So what
+  works at small K seems to be the combination: a population that concentrates on good families (early speed) but cannot collapse onto one (late climb). The
+  crossover optimiser gets both because its children sit many cells from either parent. A mutation step larger than the niche distance would test this.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
