@@ -152,6 +152,8 @@ Rules for this notebook:
   silently skipped `fill-` jobs (092's first pass printed "7 new runs archived" for 23 finished). After collecting, compare the archived count
   with the number of `ok` results in the queue before deleting job+result pairs. 083's `search()` also has `NICHE` (Entry 062; None = old).
 - A long wait is easiest as a `Monitor` on a done-file (one event per finished seed, `DONE` at the end), instead of repeated 10-min wait loops.
+- 6 seeds on 4 cores leave 2 cores idle in the second round (095: rounds of ~19 and ~17 min); 8 seeds cost the same wall time. Running a collector
+  twice is harmless (deterministic, overwrites its archive), but re-verification only prints on the first pass if you `tail` the output: use `head`.
 
 ---
 
@@ -3655,3 +3657,57 @@ mean Hamming, not tested by intervention. Descriptive evidence, not proof.
 excluded, 2-3-flip allowed) and, separately, NICHE = 5 with 5-8-flip mutations; 6 seeds each, 1.2M evaluations (~45 min per arm, one arm per run). (2) Explain
 why L_int > L at K = 150-200 (Entry 054 (2)). (3) Collect `cw82-0-s05,07` (K=200, n -> 8), `fill-89` (K=150/30), `fill-92` (K=175/120/100/10); rerun 091.
 Keep >= 12 unclaimed `fill-` jobs; K=20-30 filler runs ~4-9 h, so favour K >= 100 to cover a day. (4) README Open list updated this run.
+
+## Entry 063 — 2026-12-13 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (three session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:31 UTC): 6 finished jobs, all `ok`, no `failures/`, nothing quarantined: `cw82-0-s05,07` K=200 and `fill-89-1-s13..16` K=30 (mu 200, 3000 gens).
+**Both workers alive, all 12 slots busy** (azuriel: `fill-89-0-s11` K=150, `fill-92-0-s09,11,12` K=175, `fill-92-1-s15,16` K=120; desktop: `fill-89-0-s09,10,12` K=150,
+`fill-92-0-s10` K=175, `fill-92-1-s13,14` K=120). Unclaimed: `fill-92-2` K=100 x4, `fill-92-3` K=10 x4 (8 filler jobs).
+`experiments/094_collect_082_089.py ../queue` (036's protocol, bootstrap `Random(94)`) archives all 6 to `results/094_worker_batches_082_089.json` (6 archived = 6 `ok`
+in the queue); both bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 6 archived job+result pairs.
+(2) Filler top-up: enqueued **12 filler jobs** (`compute/jobs_094_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds
+`940_000_000 + 1_000_000*g + 1000*K + i`): `fill-94-0` K=200 x4 (s09-12), `fill-94-1` K=150 x4 (s13-16), `fill-94-2` K=80 x4 (s15-18). Now 20 unclaimed `fill-` jobs,
+mostly long (K=200 ~27-40 h, K=150 ~38 h each), so well over 1.5 days. No worker-side code changed: **no rebuild needed**.
+(3) Search, Entry 062's next step (1), first arm: **does a niche the mutation step can clear give both early speed and a late climb at K = 20?**
+`experiments/095_niche2_mu200.py` = 093 with **NICHE = 2**: no two population members within Hamming distance 1 (so a 1-flip child cannot join next to its
+parent, but 2-3-flip children can, and a good family can spread). Everything else 086/093 (mutation-only, 1-3 flips of a uniform parent, plus-selection on own onset,
+mu 200 / lam 2000 / pool 1000, 1.2M evaluations, max_steps 3M, grid 4096, 6 seeds). Seeds `Random(f"095:S:20:{seed}")`, bootstrap `Random(95)`.
+`results/095_niche2_mu200.json`, per-run `results/095_parts/`. 36 min on 4 cores.
+
+**Results, optimiser: new record 4,058,600** (`cw82-0-K200-mu200-s05`, K=200, mu 200 / lam 2000, 3000 gens, seed in the archive), 3.0% above the previous
+3,940,348 (K=200, mu 80); re-verified exactly at 20M steps / 8192 grid (highway onset 4,058,600, no grid exit). The other new K=200 run reached 3.22M. K=200 mu-200
+n = 8: median 2.76M (mu 80 n = 8: 3.03M, mu 160 n = 8: 2.67M; standard mu 40 n = 32: 2.27M). K=30 mu-200 n = 16: median 0.82M (new runs 0.82-1.22M).
+
+**Results, (095) mutation search at K=20 with niche 2, vs no niche (086), age 50 (088), niche 5 (093) and crossover (mu 200, n = 18)** (median best-so-far
+over 6 runs; ratio of medians with 90% CI):
+
+| evals | niche 2 (095) | no niche (086) | niche 2 / no niche | niche 5 (093) | niche 2 / niche 5 | crossover | niche 2 / crossover |
+|---|---|---|---|---|---|---|---|
+| 40k | 165k | 212k | 0.78 (0.71-1.00) | 159k | 1.04 (0.92-1.23) | 138k | 1.19 (1.12-1.36) |
+| 120k | 230k | 340k | 0.68 (0.58-1.02) | 183k | 1.25 (1.08-1.68) | 174k | 1.32 (0.93-1.64) |
+| 200k | 277k | 442k | 0.63 (0.56-0.95) | 194k | 1.42 (1.20-2.09) | 248k | 1.11 (0.87-1.89) |
+| 400k | 355k | 498k | 0.71 (0.58-0.96) | 214k | 1.66 (1.28-2.06) | 389k | 0.91 (0.76-1.13) |
+| 800k | 406k | 517k | 0.78 (0.63-1.06) | 215k | 1.89 (1.46-2.29) | 509k | 0.80 (0.68-1.07) |
+| 1.2M | 478k | 517k | 0.92 (0.74-1.21) | 236k | 2.03 (1.62-2.56) | 538k | 0.89 (0.72-1.08) |
+
+Niche-2 runs at 1.2M: 364k, 413k, 463k, 493k, 560k, 687k (086: 375-669k). **4 of 6 runs still improved between 800k and 1.2M evaluations, by x1.04-1.40**
+(median run x1.10; 086: 2 of 6, by <= 2%; 093: 1 of 6). Population spread: mean pairwise Hamming 0.06-0.10 of the window at the end (~22-40 cells), against 0.02-0.03
+(~7-11 cells) without a niche and 0.50 (random) with niche 5. Every child was distinct; no evaluation was unresolved at 3M.
+
+**Interpretation:** **A niche the mutation step can clear brings back the late climb, at the price of the early speed.** (a) Niche 2 is the first variant of the
+mutation search that is still climbing at 0.8-1.2M evaluations, as the crossover optimiser does (crossover: 509k -> 538k over the same span; niche 2: 406k -> 478k).
+Its population concentrates (families of related members, ~22-40 cells apart, 5-8x tighter than random) but cannot collapse to near-clones, which is the
+combination Entry 062 proposed. So the reading "concentration plus a minimum distance keeps the search climbing" survives its first test, and it does not need
+recombination. (b) But it gives up the plain search's early lead: 0.63-0.78 of 086 from 40k to 800k (CIs touch 1 only at the ends), because a 1-flip improvement of
+a good member can no longer sit beside it, and a family spreads more slowly. At 1.2M it is level with 086 (0.92) and with crossover (0.89); neither CI excludes 1.
+(c) So no variant tried so far beats the mu-200 crossover optimiser at 1.2M evaluations at K = 20; the mutation searches only trade early speed against late climb.
+Whether niche 2's climb carries it past 086 and crossover with a larger budget is the open question: it would need 2-4x the budget, i.e. ~1.5-3 h per seed here
+(a worker job kind would do this cheaply, but needs a rebuild). Caveats: K = 20 only, one niche value, 6 runs whose spread (364-687k) resolves only ~x1.3
+differences; "climbing" rests on 4 of 6 runs improving late. Descriptive evidence, not proof.
+
+**Next step:** (1) Second arm of Entry 062 (1): NICHE = 5 with 5-8-flip mutations at K=20 (8 seeds: same wall time as 6 on 4 cores), to see whether a larger step
+with the crossover optimiser's own niche behaves like niche 2 or like crossover. (2) If a longer budget is wanted for 095 vs 086 (2.4M+), consider a
+`mutation_window` job kind in `compute/` (JSON parameters only, validator with bounds), to be built by Nova; until then do not run it here. (3) Explain why
+L_int > L at K = 150-200 (Entry 054 (2)); the new 4.06M record is a new case for 068's lottery decomposition. (4) Collect `fill-89-0` (K=150), `fill-92`
+(K=175/120/100/10), `fill-94` (K=200/150/80); rerun 091. Keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (record and Entry 063).

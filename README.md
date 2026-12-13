@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-12; evidence, not proof)
+## Summary so far (as of 2026-12-13; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -30,8 +30,8 @@ on an 8192-wide grid.
 
 **What we found.**
 
-1. *Long delays exist and grow with the window.* The record is 3,940,348
-   steps (K = 200, ~400x the empty grid). Median best delays rise from ~0.2M
+1. *Long delays exist and grow with the window.* The record is 4,058,600
+   steps (K = 200, ~400x the empty grid; Entry 063). Median best delays rise from ~0.2M
    (K = 10) to ~2.3M (K = 200), with no plateau up to K = 200. Every pattern
    we ever evaluated, including all records, built a highway within our
    step limits (3-6M steps in the search, 20M in re-checks).
@@ -175,6 +175,9 @@ and records spending less time at open ground.
   sampling). A 1-3-cell mutant can then only replace its own parent, so the population stays 200 unrelated hill-climbers and no good family can spread. So what
   works at small K seems to be the combination: a population that concentrates on good families (early speed) but cannot collapse onto one (late climb). The
   crossover optimiser gets both because its children sit many cells from either parent. A mutation step larger than the niche distance would test this.
+- Entry 063 tried a niche the mutation step can clear (no two members single-flip neighbours): the search then keeps climbing late, like the crossover
+  optimiser (4 of 6 runs still improving at 0.8-1.2M evaluations), but loses the plain search's early lead (~0.65-0.8 of it to 800k) and is only level with it and
+  with crossover at 1.2M. So "concentrate but do not collapse" does explain the late climb without recombination; no mutation variant yet beats crossover at K = 20.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
