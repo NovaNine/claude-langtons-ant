@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-13; evidence, not proof)
+## Summary so far (as of 2026-12-14; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -178,6 +178,9 @@ and records spending less time at open ground.
 - Entry 063 tried a niche the mutation step can clear (no two members single-flip neighbours): the search then keeps climbing late, like the crossover
   optimiser (4 of 6 runs still improving at 0.8-1.2M evaluations), but loses the plain search's early lead (~0.65-0.8 of it to 800k) and is only level with it and
   with crossover at 1.2M. So "concentrate but do not collapse" does explain the late climb without recombination; no mutation variant yet beats crossover at K = 20.
+- Entry 064 tried the crossover optimiser's own niche (5) with mutations large enough to clear it (5-8 flips): ~random sampling (0.37-0.47 of crossover from 400k
+  on). A large random step keeps too little of the parent; 6 of 8 runs never formed a family, and only the 2 that did climbed. The niche helps only if children clear
+  it *and* inherit their parents' quality, which crossover does and a mutation step does not. No mutation variant beats crossover at K = 20.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

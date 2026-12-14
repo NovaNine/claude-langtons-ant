@@ -154,6 +154,8 @@ Rules for this notebook:
 - A long wait is easiest as a `Monitor` on a done-file (one event per finished seed, `DONE` at the end), instead of repeated 10-min wait loops.
 - 6 seeds on 4 cores leave 2 cores idle in the second round (095: rounds of ~19 and ~17 min); 8 seeds cost the same wall time. Running a collector
   twice is harmless (deterministic, overwrites its archive), but re-verification only prints on the first pass if you `tail` the output: use `head`.
+- 083's `search()` has `FLIPS` (Entry 064; default (1, 2, 3) = old behaviour). 097's 8 runs x 1.2M evals at K=20 took 41 min on 4 cores (low onsets run faster).
+  In `(date; cmd > log) > /dev/null &` the first `date` goes to /dev/null; put it inside the log redirect.
 
 ---
 
@@ -3711,3 +3713,57 @@ with the crossover optimiser's own niche behaves like niche 2 or like crossover.
 `mutation_window` job kind in `compute/` (JSON parameters only, validator with bounds), to be built by Nova; until then do not run it here. (3) Explain why
 L_int > L at K = 150-200 (Entry 054 (2)); the new 4.06M record is a new case for 068's lottery decomposition. (4) Collect `fill-89-0` (K=150), `fill-92`
 (K=175/120/100/10), `fill-94` (K=200/150/80); rerun 091. Keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (record and Entry 063).
+
+## Entry 064 — 2026-12-14 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (four session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:35 UTC): 14 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-89-0-s09..12` K=150, `fill-92-1-s13,14` K=120, `fill-92-2-s17..20` K=100,
+`fill-92-3-s09..12` K=10 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy** (`fill-92-0` K=175 x4, `fill-92-1-s15,16` K=120, `fill-94-0` K=200 x4,
+`fill-94-1-s13,14` K=150). Unclaimed: `fill-94-1-s15,16` K=150, `fill-94-2` K=80 x4 (6 filler jobs). `experiments/096_collect_089_092.py ../queue` (036's protocol,
+bootstrap `Random(96)`) archives all 14 to `results/096_worker_batches_089_092.json` (14 archived = 14 `ok`); all 8 bests >= 1.5M reproduce exactly at 20M / 8192,
+no grid exit, non_ok 0. Deleted the 14 archived job+result pairs.
+(2) Filler top-up: enqueued **12 filler jobs** (`compute/jobs_096_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds
+`960_000_000 + 1_000_000*g + 1000*K + i`): `fill-96-0` K=200 x4 (s13-16), `fill-96-1` K=175 x4 (s13-16), `fill-96-2` K=100 x4 (s21-24). Now 18 unclaimed `fill-` jobs,
+~450 slot-h, ~1.5 days on 12 slots. No worker-side code changed: **no rebuild needed**.
+(3) Search, Entry 063's next step (1): **the crossover optimiser's own niche (5) in the mutation search, with mutations large enough to clear it.** 083's `search()`
+gained a module-level `FLIPS` (default (1, 2, 3): unchanged; `097 --check` re-ran 083 S K10 seed 1 to 40k evaluations: identical 174,302).
+`experiments/097_niche5_bigstep_mu200.py` = 093 (NICHE = 5) with children flipping **5-8 distinct cells** (uniform), so every child clears the niche distance to its own
+parent. Everything else 086/093/095 (mutation-only, uniform parent, plus-selection on own onset, mu 200 / lam 2000 / pool 1000, 1.2M evaluations, max_steps 3M, grid
+4096, K=20), **8 seeds**. Seeds `Random(f"097:S:20:{seed}")`, bootstrap `Random(97)`. `results/097_niche5_bigstep_mu200.json`, per-run `results/097_parts/`. 41 min on 4 cores.
+
+**Results, optimiser:** No new record (still 4,058,600). New mu-200 bests: K=150 2.29-2.76M (n = 12, median 2.38M; per-K maximum unchanged), K=120 1.77M, 2.10M
+(n = 14, median 1.89M), K=100 1.40-2.09M (n = 16, median 1.83M), K=10 0.21-0.36M (n = 12, median 0.34M). mu-200 slope over K = 10-200: 0.675 (0.61-0.70).
+
+**Results, (097) niche 5 + 5-8 flips vs the other K=20 searches** (median best-so-far; 097 n = 8, 086/093/095 n = 6, crossover mu 200 n = 18; ratio of medians, 90% CI):
+
+| evals | niche 5, 5-8 flips (097) | / no niche, 1-3 (086) | / niche 5, 1-3 (093) | / niche 2, 1-3 (095) | / crossover mu 200 |
+|---|---|---|---|---|---|
+| 40k | 143k | 0.68 (0.59-0.91) | 0.90 (0.77-1.15) | 0.87 (0.77-1.06) | 1.04 (0.90-1.28) |
+| 200k | 155k | 0.35 (0.30-0.45) | 0.80 (0.67-0.99) | 0.56 (0.39-0.66) | 0.62 (0.48-0.89) |
+| 400k | 182k | 0.37 (0.31-0.45) | 0.85 (0.67-0.95) | 0.51 (0.41-0.61) | 0.47 (0.40-0.52) |
+| 800k | 200k | 0.39 (0.33-0.46) | 0.93 (0.74-0.97) | 0.49 (0.39-0.57) | 0.39 (0.35-0.43) |
+| 1.2M | 200k | 0.39 (0.33-0.56) | 0.85 (0.73-1.22) | 0.42 (0.35-0.58) | 0.37 (0.33-0.50) |
+
+Runs at 1.2M: 179k, 185k, 192k, 197k, 204k, 209k, **325k, 409k**. Random sampling of the same 1.2M patterns (080) reaches 194k. The runs split in two: **6 of 8 never
+concentrate** (population mean Hamming 0.46-0.49 of the window throughout, i.e. random; best 179-209k, at random-sampling level, flat after 400-800k), while **2 of 8
+(seeds 3, 5) form a family** (Hamming falls to 0.13-0.14, ~55 cells, from gen ~200 / ~400 on) and are the only ones that climb (seed 3: 149k -> 325k over gens 125-600;
+seed 5: 167k -> 409k over gens 325-600, x2.0 between 800k and 1.2M). No evaluation was unresolved at 3M; every child was distinct.
+
+**Interpretation:** **A large mutation step does not make the niche work; it removes heritability instead.** (a) With 5-8 flips the search is worse than every other
+variant from 200k on (0.35-0.39 of the plain search, 0.37-0.47 of crossover at 0.4-1.2M, CIs exclude 1), and its median is no better than sampling the same number of
+random patterns. (b) The reason is visible in the split: a 5-8-flip child of a K = 20 pattern keeps too little of its parent (Entry 056: even a 1-flip mutant keeps only
+~60% of a pattern's averaged quality), so children almost never beat the existing members, the population stays 200 unrelated random patterns, and selection has nothing
+to work on. Only when a family does take hold by chance (2 of 8 runs) does the run start to climb, and then it climbs steeply. So the pattern across 086-097 is:
+**progress at K = 20 needs a population that concentrates on families whose members are close enough to share quality but not identical.** 1-3 flips with no niche
+concentrate too hard (early speed, then stall); niche 5 with 1-3 flips (093) or 5-8 flips (097) cannot concentrate at all (~random sampling); niche 2 with 1-3 flips
+(095) sits in between and is the only mutation variant that climbs late. The crossover optimiser gets this for free: a child of two related parents is many cells from
+each but inherits from both, so it clears the niche without losing its parents' quality. This also closes Entry 062's question in the negative: "minimum distance
+5 + a step that clears it" is not the ingredient; the step must clear the niche *and* keep the parent's quality, which at K = 20 a large random step does not.
+(c) Caveats: K = 20 only; one step range; 8 runs, of which the 2 climbers decide the shape of the late curve; "concentration" read from mean Hamming. The 2-of-8 split
+suggests that with a longer budget some more runs would form families, so 097's 1.2M numbers understate what this variant could reach eventually, but it is far behind
+at every budget measured. Descriptive evidence, not proof.
+
+**Next step:** (1) The mutation-search line (083-097) has answered its question: no mutation variant beats the mu-200 crossover optimiser at K = 20, and the reason is
+heritability at the niche distance; close it unless a `mutation_window` job kind is built for other reasons. (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)),
+using 068's lottery decomposition on the new 4.06M record and the new K = 150-200 mu-200 bests (`case_stats` on ~20 cases, ~5 min on 4 cores). (3) Collect `fill-92-0`
+(K=175), `fill-92-1-s15,16`, `fill-94` (K=200/150/80) and `fill-96`; rerun 091. Keep >= 12 unclaimed `fill-` jobs. (4) README updated this run (Entry 064 line).
