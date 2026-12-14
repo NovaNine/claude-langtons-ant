@@ -45,6 +45,7 @@ OUT = ROOT / "results/083_q_selection.json"
 TAG = "083"  # seed-string prefix; experiment 086 reuses search() with its own TAG and sizes
 AGE = None  # if set (experiment 088): a member is dropped once it has survived AGE generations since its birth
 NICHE = None  # if set (experiment 093): top-MU selection skips any candidate within Hamming < NICHE of an already chosen member
+FLIPS = (1, 2, 3)  # number of cells a child flips, drawn uniformly from this tuple (experiment 097: 5-8 flips)
 
 
 def onset(mask, K):
@@ -119,7 +120,7 @@ def search(task):
             if st_["evals"] >= BUDGET:
                 break
             m = rng.choice(pop)[2]
-            for c in rng.sample(range(N), rng.choice((1, 2, 3))):
+            for c in rng.sample(range(N), rng.choice(FLIPS)):
                 m ^= 1 << c
             if m in seen:
                 continue
@@ -138,7 +139,7 @@ def search(task):
                                                              for i in range(0, len(pop), 5) for j in range(i + 1, len(pop), 5)) / N, 3)))
     for M in MARKS:
         st_["marks"].setdefault(M, st_["best"])
-    out = dict(variant=variant, K=K, seed=seed, R=R, mu=MU, lam=LAM, pool=POOL, age=AGE, niche=NICHE, gens=gen, evals=st_["evals"],
+    out = dict(variant=variant, K=K, seed=seed, R=R, mu=MU, lam=LAM, pool=POOL, age=AGE, niche=NICHE, flips=list(FLIPS), gens=gen, evals=st_["evals"],
                best=st_["best"], best_mask_hex=format(st_["best_mask"], "x"), unresolved=st_["unresolved"],
                marks={str(k): v for k, v in sorted(st_["marks"].items())}, distinct_children=len(seen),
                final_pop_own_onsets=sorted((o for _, o, _ in pop), reverse=True), trace=trace)
