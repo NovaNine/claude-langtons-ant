@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-14; evidence, not proof)
+## Summary so far (as of 2026-12-15; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -181,6 +181,11 @@ and records spending less time at open ground.
 - Entry 064 tried the crossover optimiser's own niche (5) with mutations large enough to clear it (5-8 flips): ~random sampling (0.37-0.47 of crossover from 400k
   on). A large random step keeps too little of the parent; 6 of 8 runs never formed a family, and only the 2 that did climbed. The niche helps only if children clear
   it *and* inherit their parents' quality, which crossover does and a mutation step does not. No mutation variant beats crossover at K = 20.
+- Entry 065 checked the lottery score itself. A slice-based estimate (072) had read higher than the visit-based one (068) at K = 150-200 (15 vs 10 at K = 200). That
+  turned out to come from how it was measured, not from the records: a flip at the ant's own cell kills the perturbed orbit ~2x faster than a flip 20-30 cells away
+  (more so at K = 200), and every perturbed orbit starts with low hazard while it still follows the parent, so slice estimates depend on slice length and flip mix by
+  up to 2x. A tail-hazard estimate from the same orbits confirms 068's trend: the score rises from ~5 (K = 10-20) to ~9 (K = 60-200) and is flat beyond. The 4.06M
+  record scores ~13, the highest measured.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

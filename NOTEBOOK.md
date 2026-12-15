@@ -156,6 +156,9 @@ Rules for this notebook:
   twice is harmless (deterministic, overwrites its archive), but re-verification only prints on the first pass if you `tail` the output: use `head`.
 - 083's `search()` has `FLIPS` (Entry 064; default (1, 2, 3) = old behaviour). 097's 8 runs x 1.2M evals at K=20 took 41 min on 4 cores (low onsets run faster).
   In `(date; cmd > log) > /dev/null &` the first `date` goes to /dev/null; put it inside the log redirect.
+- One-flip "generic orbit" designs: the ant's-cell band (0, 1) has a single cell, so cycling bands `j % 3` (072) repeats the identical flip NF/3 times per time point.
+  Use it once. Lottery-score estimators are not interchangeable (Entry 065): slice estimators (-ln S over slices) depend on slice length and on band weights by up to
+  2x; compare L only within one estimator. 099 (57 cases x 1,600 orbits run to onset, grid 4096) took ~3 min on 4 cores.
 
 ---
 
@@ -3767,3 +3770,73 @@ at every budget measured. Descriptive evidence, not proof.
 heritability at the niche distance; close it unless a `mutation_window` job kind is built for other reasons. (2) Explain why L_int > L at K = 150-200 (Entry 054 (2)),
 using 068's lottery decomposition on the new 4.06M record and the new K = 150-200 mu-200 bests (`case_stats` on ~20 cases, ~5 min on 4 cores). (3) Collect `fill-92-0`
 (K=175), `fill-92-1-s15,16`, `fill-94` (K=200/150/80) and `fill-96`; rerun 091. Keep >= 12 unclaimed `fill-` jobs. (4) README updated this run (Entry 064 line).
+
+## Entry 065 — 2026-12-15 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (four session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:31 UTC): 4 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-92-0-s10` K=175, `fill-92-1-s15,16` K=120, `fill-94-2-s15` K=80 (mu 200,
+3000 gens). **Both workers alive, all 12 slots busy** (`fill-92-0-s09,11,12` K=175, `fill-94-0` K=200 x4, `fill-94-1` K=150 x4, `fill-94-2-s16` K=80). Unclaimed before
+top-up: `fill-94-2-s17,18` K=80 and `fill-96` (12), i.e. 14. `experiments/098_collect_092_094.py ../queue` (036's protocol, bootstrap `Random(98)`) archives all 4 to
+`results/098_worker_batches_092_094.json` (4 archived = 4 `ok`); the 3 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 4 archived
+job+result pairs.
+(2) Filler top-up: enqueued **8 filler jobs** (`compute/jobs_098_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds
+`980_000_000 + 1_000_000*g + 1000*K + i`): `fill-98-0` K=20 x4 (s15-18; K=20 mu-200 n = 14), `fill-98-1` K=60 x4 (s17-20). Now 22 unclaimed `fill-` jobs, well over 1.5
+days on 12 slots. No worker-side code changed: **no rebuild needed**.
+(3) Mechanism, the long-deferred Entry 054 (2): **why does 072's slice-integrated L_int exceed 068's visit-based L at K = 150-200 (11.1 vs 9.4, 15.2 vs 10.1)?**
+`experiments/099_hazard_estimators.py`: for 068's 8 standard records per K (K = 10-200) plus the 4,058,600 record, take the parent's exact state at NT = 40 uniform times
+t_i = iT/40 and run NF = 40 one-flip orbits per time to their own onset (one ant's-cell flip, then alternating 072's [3, 6) and [20, 30) bands;
+`Random("099:label:i:j")`; run_fast cap 8M, grid 4096; 0 censored). From **one** set of lifetimes per case it computes every estimator side by side: L_mean = T / mean
+life (068's estimator in steps), L_mean3 (same, bands weighted 1/3 each as 068 does), L_tail = T x pooled hazard at ages 0.5-3 mean lives / mean life, L_slice =
+sum_i -ln S_i(T/40) (072's estimator on fine uniform slices), the pooled age-specific hazard, and emulations of 072 on 072's own slices with these lifetimes.
+Bootstrap over cases `Random(99)`. `results/099_hazard_estimators.json`, per-case lifetimes `results/099_parts/`. ~3 min on 4 cores.
+While writing it I noticed that **072's band cycling repeats one identical flip**: the ant's-cell band has a single cell, so 14 of every slice's 42 flips were the same
+orbit (068 has the same 1/3 weight on it, but one sample per time). 099 uses it once per time.
+
+**Results** (medians over 8 records, 90% CI in the JSON):
+
+| K | L (068) | L_int (072) | L_mean3 (099, 068's weights) | L_mean (099) | **L_tail (099)** | L_slice, T/40 slices (099) | 072 emulated on 099 lifetimes |
+|---|---|---|---|---|---|---|---|
+| 10 | 5.4 | 4.2 | 5.2 | 4.4 | **5.2** | 2.3 | 4.4 |
+| 20 | 5.1 | 5.8 | 5.3 | 4.6 | **5.4** | 2.1 | 5.2 |
+| 40 | 8.3 | 8.2 | 7.7 | 6.6 | **7.4** | 4.0 | 7.9 |
+| 60 | 9.7 | 9.9 | 9.8 | 8.1 | **8.8** | 4.9 | 8.6 |
+| 100 | 10.2 | 10.3 | 9.4 | 8.0 | **9.1** | 5.7 | 9.6 |
+| 150 | 9.4 | 11.1 | 9.7 | 8.1 | **8.8** | 6.1 | 9.8 |
+| 200 | 10.1 | 15.2 | 10.9 | 8.9 | **9.0** | 8.3 | 12.9 |
+
+The "072 emulated" column uses one pooled (time-independent) survival curve per band and 072's exact weighting, including the repeated ant's-cell flip; without that
+repetition (equal thirds, smooth) it reads 4.0 / 4.7 / 7.3 / 7.9 / 8.9 / 9.1 / 12.1, and with 099's weights 2.7-8.6. Letting the hazard vary along the timeline adds
+a further x1.05-1.10 at every K (L_slice / pooled-curve slicing: 1.06 at K=10, 1.10 at K=200).
+
+Two properties of generic orbits drive all of this:
+- **Flip distance matters ~2x.** Mean life over the case mean: ant's-cell flips 0.53-0.55 (K = 10-150), **0.46 at K = 200**, **0.36 for the 4.06M record**; [3, 6) flips
+  0.80-0.87; [20, 30) flips 1.16-1.23. Share dying within T/40: ant's cell 0.15-0.29 (K = 10-150), **0.42 at K = 200**; [20, 30) 0.01-0.11.
+- **The hazard rises with orbit age** (pooled, per mean life): ages < 0.05 mean lives 0.36-0.45 at K = 10-100, 0.56 at K = 150, 0.59 at K = 200; it reaches a plateau of
+  ~1.0-1.15 by ~0.5 mean lives at every K (plateau 1.15 at K = 10, 1.02 at K = 200). A flipped orbit first replays the parent's own surviving path until the ant
+  reaches the flipped cell, so its early hazard is low; far flips (distance 20-30) take longest to diverge. At K = 10-20 the hazard keeps rising (1.3-1.6 at 2-5 mean lives).
+  Lifetime CV 0.81-0.95 at K <= 100, 0.98-1.02 at K = 150-200.
+
+The 4,058,600 record (K = 200, mu 200, M = 6.0M evaluations): L_mean 13.1, **L_tail 13.3**, L_mean3 16.5, L_slice 19.5; L_tail / ln M = 0.85 (standard K = 200
+records: 9.0 / ln 1.2M = 0.64).
+
+**Interpretation:** **The L_int > L gap at K = 150-200 is an estimator artefact, not a property of the records.** (a) Any single "lottery score" depends on which
+perturbations define a generic orbit and, for slice estimators, on the slice length: flips at the ant's cell die ~2x faster than flips 20-30 cells away, and every
+flipped orbit has a low-hazard start while it still follows the parent. A slice estimator reads mostly the fast, near-ant flips (-ln of a mixture's survival is
+dominated by its fastest component when slices are short against its life) and, with fine slices, mostly the low-hazard start; 068's 1/mean reads a harmonic average.
+(b) Emulating 072's design on the new lifetimes, with no time dependence at all, reproduces 072's L_int within ~1 at K <= 150 and gives 12.9 of 15.2 at K = 200 (with
+the time-variation factor ~14). The K = 200 excess grows there because the near-ant flip is deadlier in the largest clouds (0.42 die within T/40, against 0.15-0.29
+at smaller K) and the low-hazard start is shorter relative to the mean life, so 072's 1/3-weighted, 14-times-repeated ant-cell flip pulls the estimate up most at K =
+200; at small K the two biases roughly cancel, which is why 068 and 072 agreed at K = 10-100. (c) What is robust: 068's L (equal band weights, 1/mean) is reproduced
+by an independent set of orbits within ~0.8 at every K, including K = 150-200 (L_mean3 9.7, 10.9); and the tail-hazard estimate L_tail, which is what governs a
+long survival, gives the same K-trend as 068 (5.2-5.4 at K = 10-20, 7.4 at K = 40, 8.8-9.1 at K = 60-200). So Entry 052/054's reading stands: the lottery score rises
+from ~5 to ~9-10 between K = 10 and K = 60 and is flat beyond, and Entry 054's remark that 072 "would put the K = 200 records at ~ln M" should be dropped (L_tail /
+ln M at K = 200 is ~0.64 for the standard records). The new record's L_tail of 13.3 is the highest lottery score measured, in line with its 5x larger search (0.85 ln M).
+(d) Absolute values of L carry a ~+-20% definitional uncertainty (L_mean vs L_mean3 vs L_tail), and slice-based values can be off by 2x; compare L only within one
+estimator. At K = 10-20 the rising hazard means even L_tail understates the improbability of a far-tail survival. Caveats: 8 records per K, one design (40 x 40
+orbits); "plateau" read from pooled life tables at ages 0.5-3 mean lives; the emulation treats the three bands' survival curves as fixed over the timeline. Descriptive
+evidence, not proof.
+
+**Next step:** (1) The near-ant flip is markedly deadlier in the 4.06M record's orbit (mean life 0.36 of the case mean, against 0.46-0.55 elsewhere): is the
+record's own ant-cell neighbourhood unusually "close to launching", i.e. does a fine distance scan (flip distance 0, 1, 2, 3-5, 6-10, 20-30) of lifetime / case mean
+separate records from random-pattern clouds at K = 200? 099's machinery with a distance-band loop, ~10 min. (2) Collect `fill-92-0` (K=175), `fill-94` (K=200/150/80),
+`fill-96`, `fill-98`; rerun 091. Keep >= 12 unclaimed `fill-` jobs. (3) README Open list updated this run (Entry 065 line).
