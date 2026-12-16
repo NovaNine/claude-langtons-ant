@@ -1057,3 +1057,34 @@ def periodic_breaks(initial_black, n_steps, min_match=26, t0=0, last=None, snap_
             rk = rotate_to_up(keys, d)
             snaps[t] = (rotate_to_up(blk, d), dict(zip(rk, (lst[q] for q in keys))))
     return dict(breaks=breaks, snaps=snaps, end_match=cur)
+
+
+def first_visits(initial_black, targets, n_steps, size=4096):
+    """Pure-Python replay for analysis (not used by workers). Ant starts at (0, 0)
+    facing up, as in `run_fast`. Returns {cell: s} for each cell in `targets` that the
+    ant stands on within n_steps, where s is the number of moves made when it first
+    stands there (0 for the start cell). A one-cell flip at c changes the orbit first
+    at that moment, so s is the flip's divergence time. Stops once all are found."""
+    half = size // 2
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    want = {(tx + half, ty + half) for (tx, ty) in targets}
+    out = {}
+    x = y = half
+    d = 0
+    if (x, y) in want:
+        out[(0, 0)] = 0
+        want.discard((x, y))
+    for s in range(1, n_steps + 1):
+        if not want:
+            break
+        i = y * size + x
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+        if (x, y) in want:
+            out[(x - half, y - half)] = s
+            want.discard((x, y))
+    return out

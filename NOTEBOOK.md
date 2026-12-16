@@ -159,6 +159,11 @@ Rules for this notebook:
 - One-flip "generic orbit" designs: the ant's-cell band (0, 1) has a single cell, so cycling bands `j % 3` (072) repeats the identical flip NF/3 times per time point.
   Use it once. Lottery-score estimators are not interchangeable (Entry 065): slice estimators (-ln S over slices) depend on slice length and on band weights by up to
   2x; compare L only within one estimator. 099 (57 cases x 1,600 orbits run to onset, grid 4096) took ~3 min on 4 cores.
+- `run_fast` tests for a highway only at t % 2000 == 0 (window 2080 periodic moves), so a young periodic stretch of ~2,080-4,184 moves that then breaks is caught
+  or not depending on the check phase. A restart from a snapshot at time t shifts the phase by t mod 2000: `run_fast(snapshot)` is an exact continuation of the
+  *motion* but not of the *detection*, and can stop early at a stretch the full run stepped over (102: 18 of 40 restart times of the 4.06M record stop at step
+  2,740,583). Before trusting restart-based lifetimes, run 102's check (unflipped restarts vs T - t) or `periodic_runs(pat, T, K, min_periods=19)` on the parent.
+  `ant.sim.first_visits(cells, targets, n)` gives a flip's divergence time (when the ant first stands on the flipped cell). 101 + 102 took ~2 + ~1 min on 4 cores.
 
 ---
 
@@ -3840,3 +3845,81 @@ evidence, not proof.
 record's own ant-cell neighbourhood unusually "close to launching", i.e. does a fine distance scan (flip distance 0, 1, 2, 3-5, 6-10, 20-30) of lifetime / case mean
 separate records from random-pattern clouds at K = 200? 099's machinery with a distance-band loop, ~10 min. (2) Collect `fill-92-0` (K=175), `fill-94` (K=200/150/80),
 `fill-96`, `fill-98`; rerun 091. Keep >= 12 unclaimed `fill-` jobs. (3) README Open list updated this run (Entry 065 line).
+
+## Entry 066 — 2026-12-16 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (four session branches at older master tips); worked on master and pushed there.
+(1) Queue (~04:31 UTC): 9 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-92-0-s09,11,12` K=175, `fill-94-1-s13,14,16` K=150, `fill-94-2-s16..18` K=80
+(mu 200, 3000 gens). **Both workers alive, all 12 slots busy** (`fill-94-0` K=200 x4, `fill-94-1-s15` K=150, `fill-96-0` K=200 x4, `fill-96-1-s13..15` K=175). Unclaimed
+before top-up: `fill-96-1-s16`, `fill-96-2` K=100 x4, `fill-98` K=20/60 x8 (13). `experiments/100_collect_092_094.py ../queue` (036's protocol, bootstrap `Random(100)`)
+archives all 9 to `results/100_worker_batches_092_094.json` (9 archived = 9 `ok`); all 7 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 9
+archived job+result pairs.
+(2) Filler top-up: enqueued **8 filler jobs** (`compute/jobs_100_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds
+`1_000_000_000 + 1_000_000*g + 1000*K + i`): `fill-100-0` K=200 x4 (s17-20; K=200 mu-200 has n = 8, 8 more running) and `fill-100-1` K=30 x4 (s17-20; 091 says K=30 has not
+saturated). Note `fill-100-*` sorts before `fill-92-*`, so these are claimed first (long K=200 jobs first, as the claim-order lesson recommends). Now 21 unclaimed `fill-` jobs.
+`ant/sim.py` gained only an analysis function (`first_visits`) that workers never call: **no rebuild needed**.
+(3) Mechanism, Entry 065's next step (1): **is a record's own ant neighbourhood unusually "close to launching"?** `experiments/101_flip_distance_scan.py`: cases = 068's 8
+standard K=200 records, the 8 mu-200 K=200 records (incl. 4,058,600), 068's 8 standard K=20 records, and 16 random K=200 / 8 random K=20 patterns (`Random(101)`). At NT = 40
+uniform times of each case's own transient, one-cell flips in fine distance bands (ant frame): the ant's cell d0, all 4 orthogonal neighbours d1, all 4 diagonals d1.4, and 6 / 6 /
+6 / 8 random cells at distance [2, 3), [3, 6), [6, 10), [20, 30) (reference band d20); each flipped orbit run to its onset (run_fast cap 8M, grid 4096; `Random("101:label:i:band:k")`).
+Part B (added after the first reading): each flip's **divergence time** tau, i.e. when the ant first stands on the flipped cell (new `ant.sim.first_visits`, replayed from the same
+snapshot, cap min(T - t, 2M)); until then the flipped orbit *is* the record's orbit. `results/101_flip_distance_scan.json`, parts `results/101_parts/`. ~2 min on 4 cores.
+(4) Tooling check prompted by 101 (some flipped orbits of the 4.06M record ended up to 1.28M steps *before* the ant reached the flipped cell): `experiments/102_restart_phase_check.py`.
+Part A restarts each record's **unflipped** orbit at 101's 40 times and compares the onset with T - t; part B lists, phase-free, every >= 15-period 104-periodic stretch before
+the onset (`periodic_runs`) in 068's 56 standard records (K = 10-200), the 8 mu-200 K=200 records and 068's 28 random patterns. `results/102_restart_phase_check.json`. ~1 min.
+
+**Results, optimiser:** No new overall record (still 4,058,600). **New K=175 maximum 3,575,704** (`fill-92-0-K175-mu200-s09`; previous 3,430,546), re-verified at 20M / 8192;
+the other new K=175 runs 3.54M, 2.59M. mu-200 medians: K=175 n = 12 2.86M (above K=200 n = 8 2.76M), K=150 n = 15 2.35M, K=80 n = 18 1.50M. mu-200 slope over K = 10-200
+0.676 (0.615-0.704).
+
+**Results, (102) the highway detector depends on phase.** `run_fast` tests only at t % 2000 == 0, needing the last 2080 moves periodic, so a young periodic stretch of
+~2,080-4,184 moves that later breaks is caught or not by phase, and a snapshot restart shifts the phase. Part A: unflipped restarts stop before T - t at 0 of 320 times
+(std K=200), 0 of 320 (std K=20), **22 of 320 (mu-200 K=200)**: 18 of 40 times in the 4.06M record, all at the same absolute step 2,740,583, and 4 in `cw67-0-K200-mu200-s01`.
+Part B (whole orbits): the 4.06M record contains exactly one long young highway, 3,295 matched steps (~32 periods) from step 2,740,585, which broke at depth 76 beyond the
+window; the full run's checks missed it (a stretch that long is caught at ~66% of phases). Stretches >= 15 periods: standard records 7 in 53.8M moves (0.13 per M moves), 3
+of them catchable at some phase (`cw17-4-K40-s04`, `cw17-3-K60-s01`, `-s07`, 2,231-2,879 matched); mu-200 K=200 3 in 22.2M moves, all catchable (2 records); random patterns
+none in 0.85M moves (too little exposure to compare). **No record contains a stretch long enough (>= 4,184) to be caught at every phase.** The final highways of the two
+mu-200 records are still periodic 20k steps after onset, 432-451 cells beyond the window.
+
+**Results, (101) flip distance in record orbits** (medians over 8 cases, 90% CI in the JSON; times where the unflipped restart stops early (102 A) dropped, 22 of 320 in mu-200 K=200;
+"life" = mean flipped-orbit life / d20 band's mean life; "post" = mean life after divergence (life - tau, diverged orbits only) / d20 mean life):
+
+| band | std K=200 life | tau | post | mu-200 K=200 life | tau | post | std K=20 life | tau | post |
+|---|---|---|---|---|---|---|---|---|---|
+| d0 (ant's cell) | 0.41 | 0 | 0.41 | 0.35 | 0 | 0.35 | 0.42 | 0 | 0.42 |
+| d1 | 0.56 | 0.12 | 0.40 | 0.57 | 0.12 | 0.43 | 0.56 | 0.09 | 0.46 |
+| d1.4 | 0.61 | 0.16 | 0.42 | 0.63 | 0.17 | 0.44 | 0.56 | 0.10 | 0.47 |
+| [2, 3) | 0.68 | 0.23 | 0.42 | 0.67 | 0.22 | 0.44 | 0.60 | 0.15 | 0.45 |
+| [3, 6) | 0.72 | 0.27 | 0.42 | 0.73 | 0.30 | 0.45 | 0.66 | 0.19 | 0.46 |
+| [6, 10) | 0.77 | 0.32 | 0.41 | 0.74 | 0.34 | 0.44 | 0.72 | 0.24 | 0.49 |
+| [20, 30) | 1 | 0.49 | 0.43 | 1 | 0.52 | 0.42 | 1 | 0.52 | 0.48 |
+
+Post-divergence life over the d0 band's: std K=200 1.00-1.09 for every band (all CIs include 1), mu-200 K=200 1.03-1.18 (CIs include 1), std K=20 1.10-1.13 (CIs 1.02-1.21, exclude 1).
+Share of flips reached before the parent's onset: d1 0.96-0.98, d20 0.77-0.89. 4.06M record alone (22 clean times): life d0 0.28, post 0.28 against 0.35-0.44 for the other bands
+(post / d0 1.3-1.6). The d1 neighbours by side (ahead / behind / left / right) differ by <= ~0.1 with overlapping CIs. Random patterns: d20 mean life is ~0.56 T (the parent's own
+remaining time, i.e. far flips are mostly never reached before these short onsets, 13-130k at K=200), so their band ratios (d0 1.2-1.4) are not comparable with records and
+part B was not run for them.
+Re-reading 099 for the 4.06M record without its 18 contaminated times: L_tail 13.3 -> 13.4, L_mean 13.1 -> 12.8, ant's-cell flip mean life 0.36 -> 0.34 of the case mean.
+
+**Interpretation:** **(a) A record's ant does not stand on ground unusually close to launching; near flips look deadly because far flips start late.** A flip changes the
+orbit only when the ant first steps on the flipped cell, and until then the flipped orbit is the record's own, which by construction has no highway before T. That inherited,
+protected stretch grows smoothly with distance (~0.12 of the reference life at distance 1, ~0.5 at 20-30) and accounts for almost the entire distance gradient in lifetime
+(0.41 -> 1 at std K=200). Measured from divergence, the remaining life is flat in distance at K=200 (0.40-0.43 of the reference in every band), so the ant's immediate
+neighbourhood is not special: a perturbation anywhere in the debris is equally fatal once the ant reaches it. At K=20 the ant's own cell is ~10% deadlier than any other
+cell after divergence (CI excludes 1), a small effect. (b) This re-reads Entry 065's "the near-ant flip is deadlier at K=200 (0.46) and in the 4.06M record (0.36)": in a
+larger cloud the ant takes longer to come back to a given cell, so far-flip orbits inherit more protected time and the near-ant ratio falls; it is a geometry/divergence effect,
+not a sign of a hair-trigger neighbourhood. The 4.06M record's own d0 post-divergence life (0.28) is still the lowest single case, but it is one case with 22 usable times and
+the other 7 mu-200 records do not share it. (c) **The highway detector is phase-dependent**, which matters for definitions more than for numbers. Every reported onset is the start
+of the first periodic stretch the 2000-step check grid happens to catch; a stretch caught but later broken would end a run too early, and a stretch missed is (correctly) not
+counted. So reported onsets are lower bounds on the true transient (time to the permanent highway), and records stand under the project's definition. Under a phase-free
+detector ("any 2080-move periodic stretch is a highway") the 4.06M record would read 2,740,583 and `cw67-0-s01` ~0.57M: 5 of 64 records (2 of the 8 mu-200 K=200 ones) owe part
+of their length to a missed stretch, a factor of ~0.3-0.9 in probability each, which is small beside the 1e-3-1e-6 lottery of Entry 051. (d) Restart-based lifetime
+experiments (068, 072, 099, 101) inherit the phase shift; the contamination is confined to the few records with catchable stretches and moves the 4.06M record's L by < 3%.
+Caveats: 8 cases per group; one cloud size contrast (K = 20 vs 200); tau capped at 2M (unreached flips excluded from "post"); random-pattern controls failed for a design reason, so
+"not special" is relative to other cells of the same orbit, not to other clouds. Descriptive evidence, not proof.
+
+**Next step:** (1) The records' young highways: 102 B gives 10 stretches >= 15 periods in 76M record moves. Is their rate and length distribution the same in generic orbits
+(one-flip orbits of the same records, 099/101 parts can be re-run with `periodic_runs`)? If records have *more* catchable-but-missed stretches than generic orbits, the optimiser is
+exploiting the check grid; if the same, the detector is irrelevant to selection. ~10 min. (2) Optionally propose (do not apply) a phase-free check in `compute/runner.py`
+for Nova (e.g. test every 104 steps): it changes fitness semantics, so only if (1) shows exploitation. (3) Collect `fill-94-0`, `fill-94-1-s15`, `fill-96`, `fill-98`, `fill-100`;
+rerun 091. Keep >= 12 unclaimed `fill-` jobs. (4) README Open list updated this run (Entry 066 line).

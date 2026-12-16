@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-15; evidence, not proof)
+## Summary so far (as of 2026-12-16; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -186,6 +186,13 @@ and records spending less time at open ground.
   (more so at K = 200), and every perturbed orbit starts with low hazard while it still follows the parent, so slice estimates depend on slice length and flip mix by
   up to 2x. A tail-hazard estimate from the same orbits confirms 068's trend: the score rises from ~5 (K = 10-20) to ~9 (K = 60-200) and is flat beyond. The 4.06M
   record scores ~13, the highest measured.
+- Entry 066 scanned flip distance finely (0 to 30 cells) in K = 20 and K = 200 records. A flip near the ant only *looks* deadlier because a far flip changes
+  nothing until the ant first steps on it, and until then the orbit is the record's own protected one (that inherited stretch is ~12% of a far-flip orbit's mean life at
+  distance 1 and ~50% at 20-30). Measured from the moment the ant reaches the flipped cell, the remaining life is the same at every distance at K = 200 (ant's
+  own cell within ~10%), so a record's ant does not stand on ground unusually close to launching. Side finding: `run_fast` checks for a highway only every 2,000 steps,
+  so a young highway of ~2,100-4,200 steps that then breaks is caught or missed depending on timing. 5 of 64 records contain such a stretch (the 4.06M record one at
+  2.74M), none long enough to be caught at every timing. Reported onsets are therefore lower bounds on the true transient (a caught young run ends the run early).
+  Restarts from mid-run snapshots shift the timing, which slightly contaminated earlier lifetime experiments; checked, the effect is small (the record's score 13.3 -> 13.4).
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
