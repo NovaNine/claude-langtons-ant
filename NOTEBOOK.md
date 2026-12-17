@@ -3923,3 +3923,52 @@ Caveats: 8 cases per group; one cloud size contrast (K = 20 vs 200); tau capped 
 exploiting the check grid; if the same, the detector is irrelevant to selection. ~10 min. (2) Optionally propose (do not apply) a phase-free check in `compute/runner.py`
 for Nova (e.g. test every 104 steps): it changes fitness semantics, so only if (1) shows exploitation. (3) Collect `fill-94-0`, `fill-94-1-s15`, `fill-96`, `fill-98`, `fill-100`;
 rerun 091. Keep >= 12 unclaimed `fill-` jobs. (4) README Open list updated this run (Entry 066 line).
+
+## Entry 067 — 2026-12-17 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Queue (~04:35 UTC): 4 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-94-0-s09,11,12` K=200 and `fill-94-1-s15` K=150 (mu 200, 3000 gens; the K=200 ones
+took 67-70 h on nova-desktop). **Both workers alive, all 12 slots busy** (`fill-100-0` K=200 x4, `fill-94-0-s10`, `fill-96-0` K=200 x4, `fill-96-1-s13..15` K=175); 17 unclaimed.
+`experiments/103_collect_094_096.py ../queue` (036's protocol, bootstrap `Random(103)`) archives all 4 to `results/103_worker_batches_094_096.json`; all 4 bests reproduce exactly at
+20M / 8192, no grid exit, non_ok 0. Deleted the 4 archived job+result pairs.
+(2) Filler: enqueued **8 jobs** (`compute/jobs_103_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_030_000_000 + 1_000_000*g + 1000*K + i`):
+`fill-103-0` K=120 x4 (s17-20) and `fill-103-1` K=10 x4 (s13-16). Now 25 unclaimed. No worker-side code changed: **no rebuild needed**.
+(3) Mechanism / tooling, Entry 066's next step (1): **do records hold more young highways than generic orbits of the same cloud?** `experiments/104_young_highways_generic.py`. Cases =
+102 part B's records (068's 56 standard records, K = 10-200, and the 8 mu-200 K=200 records). Generic orbits: at NT = 80 uniform times of each record's run, flip the ant's own cell (the
+orbit diverges at once) and follow the flipped orbit to its own `run_fast` onset O (grid 4096, cap 8M), then `periodic_runs` over O + 20k lists every >= 15-period stretch, phase-free:
+stretches before O are **missed** young highways; the stretch at O either still runs 20k later (final highway) or broke (**caught** young highway, which ended the orbit early). 5,120 orbits,
+365M moves (std 282M, mu-200 82.5M), none censored, every onset matched to a stretch. Records' own counts from `results/102_restart_phase_check.json`. ~3 min on 4 cores; deterministic.
+A first pass at NT = 20 (98M moves) was superseded; one bookkeeping fix: 101's case builder now finds 11 mu-200 K=200 records (3 archived since 102), only 102's 8 enter the comparison.
+
+**Results, optimiser:** No new record (still 4,058,600). New runs: K=200 3.46M, 2.78M, 2.46M; K=150 2.59M. mu-200 medians: K=200 n = 11 2.78M, K=150 n = 16 2.38M. mu-200 slope over
+K = 10-200 0.678 (0.622-0.704).
+
+**Results, (104) young highways in records vs generic orbits** (stretches >= 15 periods, per million moves; "catchable" = >= 1976 matched steps, i.e. run_fast catches it at some check phase):
+
+| group | records: all / catchable | generic: all / catchable (missed + caught) | records expected at generic rate: all / catchable |
+|---|---|---|---|
+| std (K = 10-200) | 7 in 53.8M (0.13) / 3 | 28 in 282M (0.10) / 7 + 2 | 5.3 / 1.7 |
+| mu-200 K=200 | 3 in 22.2M (0.13) / 3 | 11 in 82.5M (0.13) / 7 + 2 | 3.0 / 2.4 |
+| together | 10 / 6 | 39 / 18 | 8.3 (P(>=10) ~0.3) / 4.1 (P(>=6) ~0.2) |
+
+**Most generic stretches are the record's own young highways, re-launched.** 30 of the 39 generic stretches (and 16 of 18 catchable ones, including all 4 caught) have exactly the length of one of the
+same record's stretches (e.g. 2,022 x4, 2,231 x4, 2,256-2,257 x3, 2,879 x2, 3,295 x2), starting within a few hundred to ~200k moves of the record's own. The perturbed orbit diverges at once,
+yet comes back to the same launch site and builds the same young highway, which breaks at the same debris. Only 9 generic stretches (8 distinct sites) are novel, all < 2,100 matched steps.
+**Phase luck:** generic orbits met catchable stretches 18 times and the 2000-step grid caught 4; a uniform check phase predicts 3.4. Each record missed all its own catchable stretches with probability
+0.87 (`cw17-4-K40-s04`), 0.86 (`cw17-3-K60-s01`), 0.55 (`cw17-3-K60-s07`), 0.84 (`cw67-0-K200-mu200-s01`), 0.34 (4.06M record); 1 for the other 59 records.
+
+**Interpretation:** **(a) The optimiser does not measurably exploit the check grid.** Records contain young highways at about the rate generic orbits in the same clouds do (all stretches: 10 vs 8.3
+expected; catchable: 6 vs 4.1 expected; neither excess is significant), and generic orbits are caught at the rate phase luck predicts. The selection the grid exerts is the trivial one: a record must
+have missed its catchable stretches, which cost it a factor 0.34-0.87 in probability in 5 of 64 records and nothing in the rest, negligible beside the 1e-3-1e-6 lottery of Entry 051. So a phase-free
+detector would shorten a handful of records (4.06M -> 2.74M) but would not change what the search finds; Entry 066's step (2) (proposing a change to `compute/runner.py`) is **not** warranted, and
+I did not make one. (b) **New: young-highway sites are durable features of a cloud.** A one-cell flip at the ant sends it onto a different orbit, but that orbit re-launches the record's own young
+highway, of exactly the same length, in 30 of 39 cases. So the place where a highway can start and the debris that will stop it outlast a perturbation of the trajectory: the "lottery" draws of
+Entry 050-051 happen at a fixed set of launch sites the cloud offers, revisited by any orbit in it, rather than at sites the orbit creates on the fly. This fits Entry 066 (a perturbation matters once
+the ant reaches it, and not more near the ant) and suggests a sharper picture of the lottery: a cloud has a set of sites, each with its own "successful launch" chance per visit, and the record's
+orbit is one that visited them without a success. Caveats: a "same site" is inferred from equal stretch length, not checked by position (position check is the next step); 10 record stretches and 39
+generic ones are small counts; only young highways >= 15 periods are counted, not the short failed launches of Entry 048. Descriptive evidence, not proof.
+
+**Next step:** (1) Check the "durable launch site" reading directly: for the record stretches and the generic ones with the same length, compare the ant's position and heading at the stretch start
+(replay with `trajectory`, or add position output to `periodic_runs`). If confirmed, extend to the successful launches: across many one-flip orbits of one record (e.g. the 4.06M one and a K=20 record),
+how many distinct cells host the final highways' starts? A small set of recurring launch sites would make the lottery a per-site property that can be measured (and perhaps predicted from the debris
+around the site). ~20-30 min. (2) Collect `fill-94-0-s10`, `fill-96`, `fill-98`, `fill-100`, `fill-103`; keep >= 12 unclaimed `fill-` jobs. (3) README Open list updated this run (Entry 067 line).

@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-16; evidence, not proof)
+## Summary so far (as of 2026-12-17; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -193,6 +193,10 @@ and records spending less time at open ground.
   so a young highway of ~2,100-4,200 steps that then breaks is caught or missed depending on timing. 5 of 64 records contain such a stretch (the 4.06M record one at
   2.74M), none long enough to be caught at every timing. Reported onsets are therefore lower bounds on the true transient (a caught young run ends the run early).
   Restarts from mid-run snapshots shift the timing, which slightly contaminated earlier lifetime experiments; checked, the effect is small (the record's score 13.3 -> 13.4).
+- Entry 067 asked whether the optimiser exploits that check grid. It does not, measurably: records contain young highways (periodic stretches that later break) at the same rate as generic orbits
+  of the same clouds (orbits after a one-cell flip under the ant), and the grid catches generic ones at the rate a random phase predicts. Missing them cost 5 of 64 records a factor 0.34-0.87 in
+  probability. Side finding: in 30 of 39 cases the flipped orbit re-launches the record's *own* young highway, with exactly the same length, so places where a highway can start (and the debris that
+  will stop it) seem to be durable features of a cloud that any orbit in it revisits. Not yet checked by position.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
