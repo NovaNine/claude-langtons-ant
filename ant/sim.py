@@ -303,7 +303,7 @@ def box_visits(initial_black, K, n_steps, margin=400, samples=100, size=8192, ta
     return dict(B=B, lo_box=lo_box, count=count, first=first, series=series, end=end, tail_old=tail_old)
 
 
-def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192):
+def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192, positions=False):
     """Pure-Python replay for analysis (not used by workers). Finds the stretches
     of the first n_steps steps during which the ant's turn sequence is periodic
     with the highway period P = 104, i.e. maximal runs of steps t with
@@ -314,7 +314,12 @@ def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192):
     first step of the first period (run start - P), and depth_at_end the ant's
     L-inf distance beyond the K x K window edge (lo = -(K // 2), negative inside)
     when the run broke (or at n_steps if it had not). A run still going at
-    n_steps is flagged by the returned `open_run` (or None)."""
+    n_steps is flagged by the returned `open_run` (or None).
+
+    positions (added Entry 068; default off = old output): each run tuple gets two
+    more entries, (x, y, d) after the run's first matched step (absolute grid
+    coordinates of `initial_black`'s frame, d the heading index into DX/DY) and
+    (x, y) after the step that broke it (for `open_run`: after step n_steps)."""
     P = HIGHWAY_PERIOD
     half = size // 2
     lo = -(K // 2)
@@ -327,6 +332,7 @@ def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192):
     cur = 0
     x = y = 0
     d = 0
+    start = None
     minlen = min_periods * P
 
     def depth():
@@ -346,13 +352,16 @@ def periodic_runs(initial_black, n_steps, K, min_periods=3, size=8192):
         y += DY[d]
         if t > P and turns[t] == turns[t - P]:
             cur += 1
+            if positions and cur == 1:
+                start = (x, y, d)
         else:
             if cur >= minlen:
-                runs.append((t - cur - P, cur, depth()))
+                runs.append((t - cur - P, cur, depth()) + ((start, (x, y)) if positions else ()))
             cur = 0
         if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
             raise RuntimeError("ant reached grid edge")
-    open_run = (n_steps + 1 - cur - P, cur, depth()) if cur >= minlen else None
+    open_run = ((n_steps + 1 - cur - P, cur, depth()) + ((start, (x, y)) if positions else ())
+                if cur >= minlen else None)
     return dict(runs=runs, open_run=open_run)
 
 

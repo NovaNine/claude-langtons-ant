@@ -164,6 +164,8 @@ Rules for this notebook:
   *motion* but not of the *detection*, and can stop early at a stretch the full run stepped over (102: 18 of 40 restart times of the 4.06M record stop at step
   2,740,583). Before trusting restart-based lifetimes, run 102's check (unflipped restarts vs T - t) or `periodic_runs(pat, T, K, min_periods=19)` on the parent.
   `ant.sim.first_visits(cells, targets, n)` gives a flip's divergence time (when the ant first stands on the flipped cell). 101 + 102 took ~2 + ~1 min on 4 cores.
+- `periodic_runs(..., positions=True)` adds each stretch's start (x, y, d) and break (x, y). Positions from a `state_snapshots` restart are in the ant's frame: map back with the
+  inverse of `rotate_to_up` ((u, v) -> (-v, u), d times, then + (x, y); heading h -> (h + d) & 3), as `experiments/106_launch_sites.py` `to_abs` does. 106 (5,120 orbits) took ~2.5 min on 4 cores.
 
 ---
 
@@ -3972,3 +3974,63 @@ generic ones are small counts; only young highways >= 15 periods are counted, no
 (replay with `trajectory`, or add position output to `periodic_runs`). If confirmed, extend to the successful launches: across many one-flip orbits of one record (e.g. the 4.06M one and a K=20 record),
 how many distinct cells host the final highways' starts? A small set of recurring launch sites would make the lottery a per-site property that can be measured (and perhaps predicted from the debris
 around the site). ~20-30 min. (2) Collect `fill-94-0-s10`, `fill-96`, `fill-98`, `fill-100`, `fill-103`; keep >= 12 unclaimed `fill-` jobs. (3) README Open list updated this run (Entry 067 line).
+
+## Entry 068 — 2026-12-18 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Queue (~04:31 UTC): 1 finished job, `ok`, no `failures/`, nothing quarantined: `fill-96-1-s14` K=175 (mu 200, 3000 gens, 51 h). **Both workers alive, all 12 slots busy**
+(`fill-100-0` K=200 x4, `fill-100-1-s17` K=30, `fill-94-0-s10`, `fill-96-0` K=200 x4, `fill-96-1-s13,15` K=175); 24 unclaimed (~30 h of slot time by the archived mu-200 job hours).
+`experiments/105_collect_096.py ../queue` (036's protocol, bootstrap `Random(105)`) archives it to `results/105_worker_batches_096.json`; its best reproduces exactly at 20M / 8192, no grid
+exit, non_ok 0. Deleted the archived job+result pair.
+(2) Filler: enqueued **4 jobs** (`compute/jobs_105_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_050_000_000 + 1000*K + i`): `fill-105-0` K=40 x4
+(s17-20), ~12 h each, bringing unclaimed work to ~34 h on 12 slots. Now 28 unclaimed.
+(3) `ant/sim.py`: `periodic_runs(..., positions=True)` also returns, per stretch, the ant's (x, y, d) after the first matched step and its (x, y) after the breaking step (default off; old
+output unchanged, checked on the empty grid). Analysis only, workers never call it: **no rebuild needed**.
+(4) Mechanism, Entry 067's next step (1): **are highway launch sites durable features of a cloud?** `experiments/106_launch_sites.py` re-uses 104's exact generic orbits (56 standard records
+K = 10-200 + 8 mu-200 K=200 records; at 80 uniform times of each record's run, flip the ant's cell, follow to the `run_fast` onset O, onsets read from 104's parts and every young stretch
+re-matched to 104's) and replays them with positions, mapped from the snapshot's ant frame back to the record's absolute frame (checked: unflipped restarts reproduce the record's own final
+highway to the cell and heading). The records' own orbits are replayed the same way. (A) generic young highways with a record stretch of the same length: same start cell (Chebyshev <= 4)?
+same heading? identical break cell? (B) final highways: two launches share a *site* if they run in the same diagonal direction, on lines within 2 (invariant sy*x - sx*y) and start within 4
+cells; single-linkage clusters per record. (C, added after reading B) pair rate of shared sites by flip-time separation |i - j| (units of T/80), against a null of pairs of final highways from
+*different* records of the same group (same window, similar cloud extent: any match is coincidence). 5,116 final highways, ~2.5 min on 4 cores, deterministic. `results/106_launch_sites.json`,
+parts `results/106_parts/`.
+
+**Results, optimiser:** No new record (still 4,058,600). New K=175 run 2,775,861. mu-200 medians: K=175 n = 13 2.81M, K=200 n = 11 2.78M; slope over K = 10-200 0.676 (0.624-0.704).
+
+**Results, (A) young highways by position.** All **34 of 34** generic young highways with a record stretch's length start on the *same cell* as that record stretch (median distance 0), 33 with the
+same heading, and **all 34 break on the identical cell**. The 9 novel stretches (other lengths) are not near the record's: 3 can be compared (the other 6 are in records with no young highway),
+at 19, 44 and 208 cells from the nearest record start.
+
+**Results, (B) final highways.** Per record, the 80 generic orbits' final highways fall on a median 56 distinct sites (41-64); the largest site holds a median ~10% of them; ~43% of orbits share
+their site with an orbit flipped at a non-adjacent time. The record's own final-highway site recurs in every record (414 of 5,116 orbits, 8%), mostly from flips in the last third of the run but
+in 8 records also from flips at 0.2-0.5 T (e.g. `cw18-0-K200-s02`: 25 of 80 orbits, first at flip 15 of 80). Final highways almost never start at a record's young-highway site: **1 of 5,116**.
+
+**Results, (C) persistence** (P(two final highways share a site); "not own" excludes the record's own final site):
+
+| flip-time separation (units of T/80) | pairs | all | not own | K <= 30 | K >= 40 |
+|---|---|---|---|---|---|
+| 1 | 5,049 | 0.078 | 0.053 | 0.088 | 0.074 |
+| 2-5 | 19,553 | 0.060 | 0.039 | 0.072 | 0.056 |
+| 6-20 | 64,220 | 0.033 | 0.020 | 0.040 | 0.030 |
+| 21-40 | 63,269 | 0.010 | 0.006 | 0.012 | 0.010 |
+| 41-79 | 49,835 | 0.003 | 0.001 | 0.002 | 0.003 |
+| null: different records, same group | 1,431,360 | 0.0006 | | | |
+
+**Interpretation:** **(a) Entry 067's reading is confirmed by position: a young highway is a property of the debris, not of the trajectory.** A generic orbit that diverged from the record at
+once comes back, often hundreds of thousands of steps later, to the very cell where the record's young highway started, launches it with the same heading, and it dies on the very same
+cell. So both the launch geometry and the debris that stops it are durable, and a young-highway site is a *trap*: it re-launches and re-breaks, and essentially never hosts a permanent
+highway (1 in 5,116). **(b) Successful launch sites are also durable, but they fade.** Two orbits of the same cloud launch their final highway at the same site ~120x more often than chance
+when flipped at adjacent times, still ~50-95x at 2.5-25 % of T apart, ~16x at a quarter to half of T, and ~5x (1.6x excluding the record's own site) beyond. Half of the sharing is gone at a
+separation of roughly T/8. **The decay is the same in units of T at K <= 30 and K >= 40**, although T differs ~10x, so a cloud's set of launch sites turns over on a time scale that grows
+with the record's length: the large clouds are slower to re-randomise, consistent with Entry 052's longer steps per open-ground visit. **(c) A sharper picture of the lottery.** At any time
+a cloud offers a few dozen candidate launch sites, some traps (open start, debris in the path) and some genuine; their population changes slowly as the ant churns the debris. The
+record's own final site is one of the genuine ones, and in some records it existed for most of the run (reached from flips at 0.2 T): the record's ant passed near it many times without
+launching, which fits Entry 050's "each visit is a fine-grained lottery" now at a *named* site. Caveats: the null (other records' clouds) ignores that a cloud's own boundary shape
+concentrates sites, so the ratios over chance are upper bounds on "memory" beyond geometry; the site criterion (line +-2, start +-4) is a choice and was not varied; clusters are
+single-linkage; only highways that ended an orbit are seen (each orbit contributes one final site), so a site's per-visit success chance is not measured yet. Descriptive evidence, not proof.
+
+**Next step:** (1) Measure the lottery per site: for one K = 20 and one K = 200 record, take the 3-5 most-shared final sites (B) plus the record's own, and count how often the record's
+own orbit (and a few generic orbits) passes the site cell with the launching heading, and with what outcome (no stretch / young stretch / highway). That gives a per-site success chance per
+pass; compare genuine sites with trap sites (A) and ask whether the record's ant simply visits its genuine sites less, or visits them as often and loses. ~30 min. (2) Vary the site
+criterion (start +-2 / +-8) to check (C) is not a threshold artefact. (3) Collect `fill-94-0-s10`, `fill-96`, `fill-98`, `fill-100`, `fill-103`, `fill-105`; keep >= 12 unclaimed `fill-` jobs.
+(4) README Open list updated this run (Entry 068 line).
