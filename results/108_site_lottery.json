@@ -1,0 +1,6755 @@
+{
+ "HOLDOUT": false,
+ "WIN": 0.1,
+ "TAIL": 20000,
+ "SUCCESS": 10000,
+ "NCLUSTER": 5,
+ "MINCLUSTER": 3,
+ "by_case": [
+  {
+   "label": "mu200:record:cw67-0-K200-mu200-s01",
+   "K": 200,
+   "T": 3044190,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      46,
+      -168,
+      2
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.9995920096971608,
+     "rec_pass_times": [
+      0.9996
+     ],
+     "gen_passes": 12,
+     "gen_launches": 3,
+     "paired_rec": 2,
+     "paired_gen": 11,
+     "rec_expected_local": 0.3333333333333333,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.2222222222222222,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 18,
+      "q90": 18,
+      "max": 18,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 11,
+      "q90": 18,
+      "max": 19,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      18
+     ],
+     "gen_fail_depths_top": [
+      4,
+      7,
+      8,
+      8,
+      11,
+      11,
+      18,
+      18,
+      19
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -183,
+      30,
+      3
+     ],
+     "cluster_size": 7,
+     "length": null,
+     "members": 7,
+     "members_launching_at_state": 7,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 7,
+     "gen_launches": 7,
+     "paired_rec": 0,
+     "paired_gen": 7,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -169,
+      15,
+      2
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 5,
+     "rec_launches": 0,
+     "rec_first_pass": 0.622398076335577,
+     "rec_pass_times": [
+      0.6224,
+      0.6225,
+      0.623,
+      0.6455,
+      0.7572
+     ],
+     "gen_passes": 29,
+     "gen_launches": 5,
+     "paired_rec": 24,
+     "paired_gen": 24,
+     "rec_expected_local": 0.19047619047619047,
+     "rec_visits_with_local_generic": 5,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 3,
+     "gen_modal_depth": 6,
+     "gen_fail_modal_share": 0.4583333333333333,
+     "rec_fail_depth": {
+      "n": 5,
+      "median": 6,
+      "q90": 16,
+      "max": 28,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 24,
+      "median": 6.0,
+      "q90": 20,
+      "max": 28,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      6,
+      6,
+      16,
+      28
+     ],
+     "gen_fail_depths_top": [
+      13,
+      16,
+      16,
+      16,
+      18,
+      20,
+      20,
+      28,
+      28,
+      28
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      104,
+      68,
+      0
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 9,
+     "rec_launches": 0,
+     "rec_first_pass": 0.3475380971621351,
+     "rec_pass_times": [
+      0.3475,
+      0.3491,
+      0.3494,
+      0.3495,
+      0.5028,
+      0.6092,
+      0.9173,
+      0.9678,
+      0.9848
+     ],
+     "gen_passes": 47,
+     "gen_launches": 4,
+     "paired_rec": 42,
+     "paired_gen": 43,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 9,
+     "rec_fail_depth_seen_in_generic": 9,
+     "rec_fail_depth_modal": 3,
+     "gen_modal_depth": 12,
+     "gen_fail_modal_share": 0.16279069767441862,
+     "rec_fail_depth": {
+      "n": 9,
+      "median": 12,
+      "q90": 15,
+      "max": 17,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 43,
+      "median": 12,
+      "q90": 17,
+      "max": 26,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      7,
+      11,
+      12,
+      12,
+      12,
+      14,
+      15,
+      17
+     ],
+     "gen_fail_depths_top": [
+      17,
+      17,
+      17,
+      17,
+      17,
+      18,
+      19,
+      24,
+      26,
+      26
+     ]
+    },
+    {
+     "kind": "trap",
+     "state": [
+      160,
+      -10,
+      0
+     ],
+     "cluster_size": null,
+     "length": 2022,
+     "members": 0,
+     "members_launching_at_state": 0,
+     "rec_passes": 5,
+     "rec_launches": 0,
+     "rec_first_pass": 0.186623042582756,
+     "rec_pass_times": [
+      0.1866,
+      0.7056,
+      0.7262,
+      0.7305,
+      0.9894
+     ],
+     "gen_passes": 37,
+     "gen_launches": 0,
+     "paired_rec": 23,
+     "paired_gen": 37,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 5,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 12,
+     "gen_fail_modal_share": 0.35135135135135137,
+     "rec_fail_depth": {
+      "n": 5,
+      "median": 12,
+      "q90": 12,
+      "max": 2033,
+      "ge104": 1,
+      "ge500": 1
+     },
+     "gen_fail_depth": {
+      "n": 37,
+      "median": 12,
+      "q90": 20,
+      "max": 2033,
+      "ge104": 4,
+      "ge500": 4
+     },
+     "rec_fail_depths": [
+      6,
+      7,
+      12,
+      12,
+      2033
+     ],
+     "gen_fail_depths_top": [
+      12,
+      12,
+      12,
+      12,
+      17,
+      20,
+      2033,
+      2033,
+      2033,
+      2033
+     ]
+    },
+    {
+     "kind": "trap",
+     "state": [
+      124,
+      92,
+      0
+     ],
+     "cluster_size": null,
+     "length": 2257,
+     "members": 0,
+     "members_launching_at_state": 0,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6094823253476295,
+     "rec_pass_times": [
+      0.6095,
+      0.8687,
+      0.8688,
+      0.9158
+     ],
+     "gen_passes": 21,
+     "gen_launches": 0,
+     "paired_rec": 21,
+     "paired_gen": 21,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 10,
+     "gen_fail_modal_share": 0.23809523809523808,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 11.5,
+      "q90": 13,
+      "max": 2356,
+      "ge104": 1,
+      "ge500": 1
+     },
+     "gen_fail_depth": {
+      "n": 21,
+      "median": 10,
+      "q90": 2356,
+      "max": 2356,
+      "ge104": 3,
+      "ge500": 3
+     },
+     "rec_fail_depths": [
+      8,
+      10,
+      13,
+      2356
+     ],
+     "gen_fail_depths_top": [
+      10,
+      10,
+      13,
+      13,
+      13,
+      13,
+      16,
+      2356,
+      2356,
+      2356
+     ]
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw67-0-K200-mu200-s02",
+   "K": 200,
+   "T": 2475453,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -202,
+      13,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 3,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -17,
+      -117,
+      0
+     ],
+     "cluster_size": 16,
+     "length": null,
+     "members": 16,
+     "members_launching_at_state": 16,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 16,
+     "gen_launches": 16,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -108,
+      130,
+      2
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 6,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 1,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 5,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 1,
+      "median": 5,
+      "q90": 5,
+      "max": 5,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      5
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      65,
+      -119,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6850778423181535,
+     "rec_pass_times": [
+      0.6851,
+      0.6951,
+      0.6956
+     ],
+     "gen_passes": 11,
+     "gen_launches": 3,
+     "paired_rec": 8,
+     "paired_gen": 8,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.375,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 11,
+      "q90": 11,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 8,
+      "median": 11.0,
+      "q90": 14,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      7,
+      11,
+      14
+     ],
+     "gen_fail_depths_top": [
+      7,
+      7,
+      8,
+      11,
+      11,
+      11,
+      14,
+      14
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      129,
+      -139,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 7,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 4,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 20,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 4,
+      "median": 20.0,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      20,
+      20,
+      20,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw82-0-K200-mu200-s03",
+   "K": 200,
+   "T": 2337051,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -143,
+      -118,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 9,
+     "members_launching_at_state": 9,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 12,
+     "gen_launches": 9,
+     "paired_rec": 0,
+     "paired_gen": 3,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.6666666666666666,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 3,
+      "median": 14,
+      "q90": 14,
+      "max": 18,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      18
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -161,
+      -65,
+      0
+     ],
+     "cluster_size": 9,
+     "length": null,
+     "members": 9,
+     "members_launching_at_state": 9,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 18,
+     "gen_launches": 9,
+     "paired_rec": 0,
+     "paired_gen": 11,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 41,
+     "gen_fail_modal_share": 0.7777777777777778,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 41,
+      "q90": 41,
+      "max": 41,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      13,
+      24,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41,
+      41
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      126,
+      115,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 10,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 23,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 6,
+      "median": 18.0,
+      "q90": 23,
+      "max": 23,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      8,
+      8,
+      18,
+      18,
+      23,
+      23
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -9,
+      162,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 4,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 4,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      132,
+      13,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.38756492691002464,
+     "rec_pass_times": [
+      0.3876,
+      0.9738,
+      0.974
+     ],
+     "gen_passes": 18,
+     "gen_launches": 3,
+     "paired_rec": 16,
+     "paired_gen": 15,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 32,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 12,
+      "q90": 12,
+      "max": 32,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 15,
+      "median": 12,
+      "q90": 32,
+      "max": 32,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      12,
+      32
+     ],
+     "gen_fail_depths_top": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      32,
+      32,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -81,
+      198,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 14,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 11,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.36363636363636365,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 11,
+      "median": 11,
+      "q90": 13,
+      "max": 68,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      8,
+      8,
+      8,
+      11,
+      11,
+      11,
+      13,
+      13,
+      13,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw82-0-K200-mu200-s04",
+   "K": 200,
+   "T": 1902451,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -115,
+      84,
+      1
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 14,
+     "members_launching_at_state": 14,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.1700926856986067,
+     "rec_pass_times": [
+      0.1701
+     ],
+     "gen_passes": 17,
+     "gen_launches": 14,
+     "paired_rec": 4,
+     "paired_gen": 17,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 31,
+     "gen_fail_modal_share": 0.6666666666666666,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 19,
+      "q90": 19,
+      "max": 19,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 3,
+      "median": 31,
+      "q90": 31,
+      "max": 31,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      19
+     ],
+     "gen_fail_depths_top": [
+      19,
+      31,
+      31
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      18,
+      -111,
+      3
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 7,
+     "rec_launches": 0,
+     "rec_first_pass": 0.3606437169735252,
+     "rec_pass_times": [
+      0.3606,
+      0.4947,
+      0.514,
+      0.5145,
+      0.6945,
+      0.7573,
+      0.8239
+     ],
+     "gen_passes": 36,
+     "gen_launches": 4,
+     "paired_rec": 27,
+     "paired_gen": 32,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 7,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 3,
+     "gen_modal_depth": 9,
+     "gen_fail_modal_share": 0.21875,
+     "rec_fail_depth": {
+      "n": 7,
+      "median": 9,
+      "q90": 11,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 32,
+      "median": 9.0,
+      "q90": 20,
+      "max": 25,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      7,
+      9,
+      9,
+      9,
+      11,
+      11,
+      20
+     ],
+     "gen_fail_depths_top": [
+      11,
+      11,
+      11,
+      14,
+      17,
+      20,
+      20,
+      20,
+      20,
+      25
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -139,
+      -42,
+      3
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 4,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      123,
+      31,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.902989879897038,
+     "rec_pass_times": [
+      0.903,
+      0.9043,
+      0.9133
+     ],
+     "gen_passes": 15,
+     "gen_launches": 3,
+     "paired_rec": 13,
+     "paired_gen": 15,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 10,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 8,
+      "q90": 8,
+      "max": 10,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 12,
+      "median": 8.5,
+      "q90": 10,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      8,
+      10
+     ],
+     "gen_fail_depths_top": [
+      5,
+      6,
+      8,
+      8,
+      9,
+      10,
+      10,
+      10,
+      12,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw82-0-K200-mu200-s05",
+   "K": 200,
+   "T": 4058600,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -147,
+      -15,
+      2
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 3,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -30,
+      -168,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 7,
+     "rec_launches": 0,
+     "rec_first_pass": 0.35708865125905487,
+     "rec_pass_times": [
+      0.3571,
+      0.3582,
+      0.4369,
+      0.4372,
+      0.5137,
+      0.5363,
+      0.6061
+     ],
+     "gen_passes": 41,
+     "gen_launches": 3,
+     "paired_rec": 24,
+     "paired_gen": 38,
+     "rec_expected_local": 0.22424242424242424,
+     "rec_visits_with_local_generic": 7,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.2631578947368421,
+     "rec_fail_depth": {
+      "n": 7,
+      "median": 9,
+      "q90": 19,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 38,
+      "median": 9.0,
+      "q90": 19,
+      "max": 31,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      8,
+      8,
+      9,
+      9,
+      11,
+      19,
+      20
+     ],
+     "gen_fail_depths_top": [
+      14,
+      15,
+      15,
+      19,
+      19,
+      19,
+      20,
+      20,
+      20,
+      31
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      154,
+      107,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 2,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8648092938451682,
+     "rec_pass_times": [
+      0.8648,
+      0.8669
+     ],
+     "gen_passes": 6,
+     "gen_launches": 3,
+     "paired_rec": 4,
+     "paired_gen": 3,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 2,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 7,
+     "gen_fail_modal_share": 0.6666666666666666,
+     "rec_fail_depth": {
+      "n": 2,
+      "median": 30.0,
+      "q90": 22,
+      "max": 38,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 3,
+      "median": 7,
+      "q90": 7,
+      "max": 22,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      22,
+      38
+     ],
+     "gen_fail_depths_top": [
+      7,
+      7,
+      22
+     ]
+    },
+    {
+     "kind": "trap",
+     "state": [
+      155,
+      -114,
+      3
+     ],
+     "cluster_size": null,
+     "length": 3295,
+     "members": 0,
+     "members_launching_at_state": 0,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6752616665845366,
+     "rec_pass_times": [
+      0.6753,
+      0.9895,
+      0.9896
+     ],
+     "gen_passes": 8,
+     "gen_launches": 0,
+     "paired_rec": 6,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.75,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 14,
+      "q90": 14,
+      "max": 3366,
+      "ge104": 1,
+      "ge500": 1
+     },
+     "gen_fail_depth": {
+      "n": 8,
+      "median": 14.0,
+      "q90": 3366,
+      "max": 3366,
+      "ge104": 2,
+      "ge500": 2
+     },
+     "rec_fail_depths": [
+      14,
+      14,
+      3366
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      3366,
+      3366
+     ]
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw82-0-K200-mu200-s06",
+   "K": 200,
+   "T": 3098236,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      129,
+      -129,
+      0
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 3,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -132,
+      72,
+      2
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.9779332497588951,
+     "rec_pass_times": [
+      0.9779
+     ],
+     "gen_passes": 9,
+     "gen_launches": 3,
+     "paired_rec": 1,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 82,
+     "gen_fail_modal_share": 0.16666666666666666,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 36,
+      "q90": 36,
+      "max": 36,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 6,
+      "median": 28.0,
+      "q90": 36,
+      "max": 82,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      36
+     ],
+     "gen_fail_depths_top": [
+      10,
+      12,
+      24,
+      32,
+      36,
+      82
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -67,
+      -178,
+      3
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      122,
+      -17,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 8,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7241239853903964,
+     "rec_pass_times": [
+      0.7241,
+      0.7243,
+      0.7244,
+      0.7248,
+      0.7253,
+      0.8628,
+      0.867,
+      0.8682
+     ],
+     "gen_passes": 15,
+     "gen_launches": 3,
+     "paired_rec": 11,
+     "paired_gen": 14,
+     "rec_expected_local": 1.25,
+     "rec_visits_with_local_generic": 8,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 42,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": {
+      "n": 8,
+      "median": 12.0,
+      "q90": 18,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 12,
+      "median": 11.0,
+      "q90": 42,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      7,
+      9,
+      11,
+      13,
+      13,
+      18,
+      20
+     ],
+     "gen_fail_depths_top": [
+      6,
+      7,
+      9,
+      11,
+      11,
+      13,
+      18,
+      42,
+      42,
+      42
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -148,
+      -93,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 3,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw82-0-K200-mu200-s07",
+   "K": 200,
+   "T": 3219374,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -86,
+      -134,
+      0
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      38,
+      -153,
+      1
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6917105623639875,
+     "rec_pass_times": [
+      0.6917
+     ],
+     "gen_passes": 13,
+     "gen_launches": 5,
+     "paired_rec": 2,
+     "paired_gen": 8,
+     "rec_expected_local": 0.5,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 41,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 27,
+      "q90": 27,
+      "max": 27,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 8,
+      "median": 34.0,
+      "q90": 41,
+      "max": 41,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      27
+     ],
+     "gen_fail_depths_top": [
+      10,
+      14,
+      20,
+      27,
+      41,
+      41,
+      41,
+      41
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      46,
+      -132,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 7,
+     "rec_launches": 0,
+     "rec_first_pass": 0.10286347594283858,
+     "rec_pass_times": [
+      0.1029,
+      0.2368,
+      0.3823,
+      0.69,
+      0.8155,
+      0.8293,
+      0.8341
+     ],
+     "gen_passes": 42,
+     "gen_launches": 3,
+     "paired_rec": 13,
+     "paired_gen": 40,
+     "rec_expected_local": 0.45238095238095233,
+     "rec_visits_with_local_generic": 7,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.1794871794871795,
+     "rec_fail_depth": {
+      "n": 7,
+      "median": 9,
+      "q90": 13,
+      "max": 25,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 39,
+      "median": 11,
+      "q90": 18,
+      "max": 56,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      6,
+      8,
+      9,
+      11,
+      13,
+      25
+     ],
+     "gen_fail_depths_top": [
+      13,
+      13,
+      18,
+      18,
+      18,
+      18,
+      25,
+      25,
+      56,
+      56
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -61,
+      129,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 5,
+     "rec_launches": 0,
+     "rec_first_pass": 0.3568128462241417,
+     "rec_pass_times": [
+      0.3568,
+      0.3984,
+      0.3987,
+      0.6123,
+      0.8705
+     ],
+     "gen_passes": 18,
+     "gen_launches": 3,
+     "paired_rec": 20,
+     "paired_gen": 18,
+     "rec_expected_local": 0.8999999999999999,
+     "rec_visits_with_local_generic": 5,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 27,
+     "gen_fail_modal_share": 0.2,
+     "rec_fail_depth": {
+      "n": 5,
+      "median": 25,
+      "q90": 26,
+      "max": 27,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 15,
+      "median": 22,
+      "q90": 27,
+      "max": 27,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      8,
+      22,
+      25,
+      26,
+      27
+     ],
+     "gen_fail_depths_top": [
+      12,
+      13,
+      22,
+      22,
+      25,
+      26,
+      26,
+      27,
+      27,
+      27
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -127,
+      129,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.5183684778469354,
+     "rec_pass_times": [
+      0.5184,
+      0.5234,
+      0.5235,
+      0.8787
+     ],
+     "gen_passes": 15,
+     "gen_launches": 3,
+     "paired_rec": 14,
+     "paired_gen": 12,
+     "rec_expected_local": 0.6000000000000001,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 18,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 13.0,
+      "q90": 18,
+      "max": 24,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 12,
+      "median": 16.0,
+      "q90": 18,
+      "max": 24,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      7,
+      8,
+      18,
+      24
+     ],
+     "gen_fail_depths_top": [
+      8,
+      8,
+      15,
+      16,
+      16,
+      18,
+      18,
+      18,
+      20,
+      24
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      119,
+      63,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 9,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 12,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 6,
+      "median": 10.0,
+      "q90": 12,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      5,
+      7,
+      8,
+      12,
+      12,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "label": "mu200:record:cw82-0-K200-mu200-s08",
+   "K": 200,
+   "T": 2109294,
+   "group": "mu200:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      144,
+      -10,
+      0
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 15,
+     "members_launching_at_state": 15,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 17,
+     "gen_launches": 15,
+     "paired_rec": 0,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 40,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 24.5,
+      "q90": 9,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      9,
+      40
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      26,
+      125,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 7,
+     "rec_launches": 0,
+     "rec_first_pass": 0.3389925728703538,
+     "rec_pass_times": [
+      0.339,
+      0.5517,
+      0.5526,
+      0.5534,
+      0.5585,
+      0.7397,
+      0.7403
+     ],
+     "gen_passes": 31,
+     "gen_launches": 4,
+     "paired_rec": 27,
+     "paired_gen": 27,
+     "rec_expected_local": 0.2,
+     "rec_visits_with_local_generic": 7,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 3,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": {
+      "n": 7,
+      "median": 8,
+      "q90": 8,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 27,
+      "median": 8,
+      "q90": 21,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      7,
+      7,
+      8,
+      8,
+      8,
+      21
+     ],
+     "gen_fail_depths_top": [
+      8,
+      10,
+      10,
+      14,
+      14,
+      21,
+      21,
+      21,
+      21,
+      21
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      143,
+      -22,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 4,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 4,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -115,
+      -60,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8588338088478894,
+     "rec_pass_times": [
+      0.8588,
+      0.9247,
+      0.9848
+     ],
+     "gen_passes": 21,
+     "gen_launches": 3,
+     "paired_rec": 20,
+     "paired_gen": 21,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 6,
+     "gen_fail_modal_share": 0.6111111111111112,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 6,
+      "q90": 6,
+      "max": 27,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 18,
+      "median": 6.0,
+      "q90": 27,
+      "max": 27,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      6,
+      27
+     ],
+     "gen_fail_depths_top": [
+      6,
+      6,
+      6,
+      9,
+      27,
+      27,
+      27,
+      27,
+      27,
+      27
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      5,
+      129,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 2,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7399983122314859,
+     "rec_pass_times": [
+      0.74,
+      0.7869
+     ],
+     "gen_passes": 14,
+     "gen_launches": 3,
+     "paired_rec": 9,
+     "paired_gen": 11,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 2,
+     "rec_fail_depth_seen_in_generic": 2,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 17,
+     "gen_fail_modal_share": 0.36363636363636365,
+     "rec_fail_depth": {
+      "n": 2,
+      "median": 11.5,
+      "q90": 6,
+      "max": 17,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 11,
+      "median": 16,
+      "q90": 17,
+      "max": 65,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      17
+     ],
+     "gen_fail_depths_top": [
+      6,
+      7,
+      8,
+      13,
+      16,
+      17,
+      17,
+      17,
+      17,
+      65
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -95,
+      110,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6828014492052791,
+     "rec_pass_times": [
+      0.6828
+     ],
+     "gen_passes": 17,
+     "gen_launches": 3,
+     "paired_rec": 4,
+     "paired_gen": 16,
+     "rec_expected_local": 0.2857142857142857,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 42,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 42,
+      "q90": 42,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 14,
+      "median": 39.5,
+      "q90": 42,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      42
+     ],
+     "gen_fail_depths_top": [
+      11,
+      11,
+      37,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s01",
+   "K": 20,
+   "T": 178894,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      54,
+      -88,
+      0
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 7,
+     "members_launching_at_state": 7,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.947868570214764,
+     "rec_pass_times": [
+      0.9479
+     ],
+     "gen_passes": 22,
+     "gen_launches": 7,
+     "paired_rec": 13,
+     "paired_gen": 15,
+     "rec_expected_local": 0.3333333333333333,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 63,
+     "gen_fail_modal_share": 0.8666666666666667,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 63,
+      "q90": 63,
+      "max": 63,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 15,
+      "median": 63,
+      "q90": 63,
+      "max": 63,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      63
+     ],
+     "gen_fail_depths_top": [
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -5,
+      -45,
+      0
+     ],
+     "cluster_size": 8,
+     "length": null,
+     "members": 8,
+     "members_launching_at_state": 8,
+     "rec_passes": 2,
+     "rec_launches": 0,
+     "rec_first_pass": 0.15804890046619785,
+     "rec_pass_times": [
+      0.158,
+      0.8284
+     ],
+     "gen_passes": 31,
+     "gen_launches": 8,
+     "paired_rec": 17,
+     "paired_gen": 29,
+     "rec_expected_local": 0.1111111111111111,
+     "rec_visits_with_local_generic": 2,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 37,
+     "gen_fail_modal_share": 0.30434782608695654,
+     "rec_fail_depth": {
+      "n": 2,
+      "median": 39.5,
+      "q90": 37,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 23,
+      "median": 15,
+      "q90": 37,
+      "max": 37,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      37,
+      42
+     ],
+     "gen_fail_depths_top": [
+      17,
+      17,
+      25,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -13,
+      -36,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 12,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 10,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 10,
+     "gen_fail_modal_share": 0.2222222222222222,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 10,
+      "q90": 15,
+      "max": 28,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      8,
+      9,
+      9,
+      10,
+      10,
+      11,
+      15,
+      15,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s02",
+   "K": 20,
+   "T": 211393,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      54,
+      -69,
+      1
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 12,
+     "members_launching_at_state": 12,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 41,
+     "gen_launches": 12,
+     "paired_rec": 0,
+     "paired_gen": 41,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 9,
+     "gen_fail_modal_share": 0.20689655172413793,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 29,
+      "median": 13,
+      "q90": 38,
+      "max": 55,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      19,
+      19,
+      21,
+      25,
+      25,
+      25,
+      38,
+      38,
+      55,
+      55
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      34,
+      31,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 3,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.22533858737044274,
+     "rec_pass_times": [
+      0.2253,
+      0.3526,
+      0.3565
+     ],
+     "gen_passes": 34,
+     "gen_launches": 3,
+     "paired_rec": 21,
+     "paired_gen": 31,
+     "rec_expected_local": 0.1875,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 9,
+     "gen_fail_modal_share": 0.22580645161290322,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 6,
+      "q90": 6,
+      "max": 9,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 31,
+      "median": 9,
+      "q90": 16,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      6,
+      9
+     ],
+     "gen_fail_depths_top": [
+      10,
+      10,
+      10,
+      13,
+      14,
+      14,
+      16,
+      20,
+      23,
+      40
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -27,
+      32,
+      3
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6791379090130705,
+     "rec_pass_times": [
+      0.6791,
+      0.6873,
+      0.7046,
+      0.9775
+     ],
+     "gen_passes": 42,
+     "gen_launches": 4,
+     "paired_rec": 45,
+     "paired_gen": 38,
+     "rec_expected_local": 0.14761904761904762,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 10,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 11.0,
+      "q90": 12,
+      "max": 34,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 38,
+      "median": 10.0,
+      "q90": 13,
+      "max": 34,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      10,
+      10,
+      12,
+      34
+     ],
+     "gen_fail_depths_top": [
+      12,
+      12,
+      12,
+      12,
+      13,
+      13,
+      13,
+      34,
+      34,
+      34
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      33,
+      38,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 3,
+     "rec_launches": 0,
+     "rec_first_pass": 0.3550401385097898,
+     "rec_pass_times": [
+      0.355,
+      0.7347,
+      0.7367
+     ],
+     "gen_passes": 43,
+     "gen_launches": 3,
+     "paired_rec": 34,
+     "paired_gen": 40,
+     "rec_expected_local": 0.21428571428571427,
+     "rec_visits_with_local_generic": 3,
+     "rec_fail_depth_seen_in_generic": 3,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.2,
+     "rec_fail_depth": {
+      "n": 3,
+      "median": 14,
+      "q90": 14,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 40,
+      "median": 10.0,
+      "q90": 40,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      8,
+      14,
+      40
+     ],
+     "gen_fail_depths_top": [
+      14,
+      19,
+      23,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      14,
+      44,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7428817415903081,
+     "rec_pass_times": [
+      0.7429
+     ],
+     "gen_passes": 27,
+     "gen_launches": 6,
+     "paired_rec": 12,
+     "paired_gen": 22,
+     "rec_expected_local": 0.3076923076923077,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.47619047619047616,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 14,
+      "q90": 14,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 21,
+      "median": 14,
+      "q90": 24,
+      "max": 76,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      14
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      24,
+      76,
+      76
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      8,
+      39,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6603198781416603,
+     "rec_pass_times": [
+      0.6603
+     ],
+     "gen_passes": 25,
+     "gen_launches": 3,
+     "paired_rec": 10,
+     "paired_gen": 22,
+     "rec_expected_local": 0.21428571428571427,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.2727272727272727,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 20,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 22,
+      "median": 11.5,
+      "q90": 20,
+      "max": 60,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      20
+     ],
+     "gen_fail_depths_top": [
+      14,
+      16,
+      20,
+      20,
+      20,
+      20,
+      20,
+      28,
+      28,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s03",
+   "K": 20,
+   "T": 633268,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -155,
+      -39,
+      2
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 9.5,
+      "q90": 8,
+      "max": 11,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      8,
+      11
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -11,
+      105,
+      2
+     ],
+     "cluster_size": 12,
+     "length": null,
+     "members": 12,
+     "members_launching_at_state": 12,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 12,
+     "gen_launches": 12,
+     "paired_rec": 0,
+     "paired_gen": 12,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -103,
+      86,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 4,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      25,
+      -14,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8915167038283949,
+     "rec_pass_times": [
+      0.8915
+     ],
+     "gen_passes": 13,
+     "gen_launches": 3,
+     "paired_rec": 6,
+     "paired_gen": 10,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.6,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 11,
+      "q90": 11,
+      "max": 11,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 10,
+      "median": 11.0,
+      "q90": 11,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      11
+     ],
+     "gen_fail_depths_top": [
+      8,
+      8,
+      10,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      20
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -23,
+      -93,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8982895077597478,
+     "rec_pass_times": [
+      0.8983
+     ],
+     "gen_passes": 10,
+     "gen_launches": 3,
+     "paired_rec": 6,
+     "paired_gen": 10,
+     "rec_expected_local": 0.2857142857142857,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 19,
+     "gen_fail_modal_share": 0.7142857142857143,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 19,
+      "q90": 19,
+      "max": 19,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 7,
+      "median": 19,
+      "q90": 48,
+      "max": 48,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      19
+     ],
+     "gen_fail_depths_top": [
+      19,
+      19,
+      19,
+      19,
+      19,
+      48,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s04",
+   "K": 20,
+   "T": 178790,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      90,
+      6,
+      2
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 9,
+     "members_launching_at_state": 9,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 10,
+     "gen_launches": 9,
+     "paired_rec": 0,
+     "paired_gen": 10,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 48,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 1,
+      "median": 48,
+      "q90": 48,
+      "max": 48,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      48
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      67,
+      -33,
+      0
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 5,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6933832988422172,
+     "rec_pass_times": [
+      0.6934,
+      0.6958,
+      0.6996,
+      0.7069,
+      0.7263
+     ],
+     "gen_passes": 73,
+     "gen_launches": 5,
+     "paired_rec": 72,
+     "paired_gen": 69,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 5,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": {
+      "n": 5,
+      "median": 8,
+      "q90": 8,
+      "max": 11,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 68,
+      "median": 8.0,
+      "q90": 15,
+      "max": 34,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      6,
+      8,
+      8,
+      11
+     ],
+     "gen_fail_depths_top": [
+      14,
+      15,
+      15,
+      17,
+      18,
+      26,
+      26,
+      26,
+      26,
+      34
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      81,
+      -31,
+      2
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.47668214105934337,
+     "rec_pass_times": [
+      0.4767,
+      0.7049,
+      0.9855,
+      0.9879
+     ],
+     "gen_passes": 61,
+     "gen_launches": 4,
+     "paired_rec": 59,
+     "paired_gen": 57,
+     "rec_expected_local": 0.5538461538461539,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 13,
+     "gen_fail_modal_share": 0.3684210526315789,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 11.5,
+      "q90": 13,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 57,
+      "median": 10,
+      "q90": 13,
+      "max": 44,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      10,
+      13,
+      42
+     ],
+     "gen_fail_depths_top": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      22,
+      42,
+      42,
+      44
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      46,
+      -1,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 7,
+     "rec_launches": 0,
+     "rec_first_pass": 0.19318194529895408,
+     "rec_pass_times": [
+      0.1932,
+      0.2335,
+      0.4051,
+      0.4321,
+      0.4511,
+      0.6149,
+      0.7489
+     ],
+     "gen_passes": 59,
+     "gen_launches": 3,
+     "paired_rec": 71,
+     "paired_gen": 57,
+     "rec_expected_local": 0.4,
+     "rec_visits_with_local_generic": 7,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 9,
+     "gen_fail_modal_share": 0.23214285714285715,
+     "rec_fail_depth": {
+      "n": 7,
+      "median": 11,
+      "q90": 17,
+      "max": 83,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 56,
+      "median": 10.5,
+      "q90": 18,
+      "max": 83,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      7,
+      9,
+      11,
+      12,
+      17,
+      83
+     ],
+     "gen_fail_depths_top": [
+      17,
+      17,
+      18,
+      18,
+      25,
+      25,
+      83,
+      83,
+      83,
+      83
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      37,
+      -58,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8460708093293808,
+     "rec_pass_times": [
+      0.8461,
+      0.8481,
+      0.8632,
+      0.8793
+     ],
+     "gen_passes": 69,
+     "gen_launches": 3,
+     "paired_rec": 70,
+     "paired_gen": 66,
+     "rec_expected_local": 0.0392156862745098,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.19696969696969696,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 17.0,
+      "q90": 25,
+      "max": 33,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 66,
+      "median": 12.0,
+      "q90": 33,
+      "max": 65,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      8,
+      9,
+      25,
+      33
+     ],
+     "gen_fail_depths_top": [
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      60,
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s05",
+   "K": 20,
+   "T": 198268,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -45,
+      25,
+      2
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 6,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 26,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 19.5,
+      "q90": 13,
+      "max": 26,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      13,
+      26
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      44,
+      30,
+      2
+     ],
+     "cluster_size": 7,
+     "length": null,
+     "members": 7,
+     "members_launching_at_state": 7,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 18,
+     "gen_launches": 7,
+     "paired_rec": 0,
+     "paired_gen": 18,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 26,
+     "gen_fail_modal_share": 0.5454545454545454,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 11,
+      "median": 26,
+      "q90": 26,
+      "max": 26,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      6,
+      7,
+      10,
+      24,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -56,
+      -9,
+      3
+     ],
+     "cluster_size": 7,
+     "length": null,
+     "members": 7,
+     "members_launching_at_state": 7,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8727126919119575,
+     "rec_pass_times": [
+      0.8727
+     ],
+     "gen_passes": 18,
+     "gen_launches": 7,
+     "paired_rec": 5,
+     "paired_gen": 11,
+     "rec_expected_local": 0.5555555555555556,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 5,
+     "gen_fail_modal_share": 0.36363636363636365,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 5,
+      "q90": 5,
+      "max": 5,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 11,
+      "median": 9,
+      "q90": 23,
+      "max": 49,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5
+     ],
+     "gen_fail_depths_top": [
+      5,
+      5,
+      5,
+      6,
+      9,
+      9,
+      13,
+      15,
+      23,
+      49
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      22,
+      -82,
+      0
+     ],
+     "cluster_size": 7,
+     "length": null,
+     "members": 7,
+     "members_launching_at_state": 7,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 8,
+     "gen_launches": 7,
+     "paired_rec": 0,
+     "paired_gen": 1,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 10,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 1,
+      "median": 10,
+      "q90": 10,
+      "max": 10,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s06",
+   "K": 20,
+   "T": 193086,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -62,
+      12,
+      2
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 7,
+     "members_launching_at_state": 6,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 24,
+     "gen_launches": 6,
+     "paired_rec": 0,
+     "paired_gen": 18,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 7,
+     "gen_fail_modal_share": 0.4444444444444444,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 18,
+      "median": 9.5,
+      "q90": 21,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      7,
+      12,
+      13,
+      21,
+      21,
+      21,
+      21,
+      21,
+      28,
+      40
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -19,
+      31,
+      2
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8744393689858405,
+     "rec_pass_times": [
+      0.8744,
+      0.8965,
+      0.9448,
+      0.9591
+     ],
+     "gen_passes": 52,
+     "gen_launches": 4,
+     "paired_rec": 58,
+     "paired_gen": 48,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 66,
+     "gen_fail_modal_share": 0.16666666666666666,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 11.5,
+      "q90": 12,
+      "max": 66,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 48,
+      "median": 12.0,
+      "q90": 66,
+      "max": 98,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      11,
+      12,
+      66
+     ],
+     "gen_fail_depths_top": [
+      40,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      98
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -28,
+      21,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7299079166796143,
+     "rec_pass_times": [
+      0.7299,
+      0.9146,
+      0.9191,
+      0.9364
+     ],
+     "gen_passes": 55,
+     "gen_launches": 5,
+     "paired_rec": 50,
+     "paired_gen": 54,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 32,
+     "gen_fail_modal_share": 0.28,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 14.0,
+      "q90": 17,
+      "max": 32,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 50,
+      "median": 15.5,
+      "q90": 32,
+      "max": 32,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      7,
+      11,
+      17,
+      32
+     ],
+     "gen_fail_depths_top": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      65,
+      9,
+      0
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 8,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 4,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 4,
+      "median": 9.0,
+      "q90": 10,
+      "max": 25,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      7,
+      8,
+      10,
+      25
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      61,
+      -6,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7526853319246346,
+     "rec_pass_times": [
+      0.7527
+     ],
+     "gen_passes": 19,
+     "gen_launches": 3,
+     "paired_rec": 9,
+     "paired_gen": 18,
+     "rec_expected_local": 0.14285714285714285,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 45,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 45,
+      "q90": 45,
+      "max": 45,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 16,
+      "median": 41.0,
+      "q90": 45,
+      "max": 45,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      45
+     ],
+     "gen_fail_depths_top": [
+      37,
+      37,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s07",
+   "K": 20,
+   "T": 438703,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      7,
+      96,
+      1
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 10,
+     "members_launching_at_state": 10,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 11,
+     "gen_launches": 10,
+     "paired_rec": 0,
+     "paired_gen": 1,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 32,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 1,
+      "median": 32,
+      "q90": 32,
+      "max": 32,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      32
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      1,
+      -80,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 6,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 21,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 14.5,
+      "q90": 8,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      8,
+      21
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      60,
+      12,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 7,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 8.5,
+      "q90": 7,
+      "max": 10,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      7,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw17-6-K20-s08",
+   "K": 20,
+   "T": 183015,
+   "group": "std:K20",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -67,
+      10,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 15,
+     "members_launching_at_state": 15,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 20,
+     "gen_launches": 15,
+     "paired_rec": 0,
+     "paired_gen": 5,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.4,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 5,
+      "median": 14,
+      "q90": 14,
+      "max": 15,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      7,
+      9,
+      14,
+      14,
+      15
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      28,
+      -19,
+      1
+     ],
+     "cluster_size": 9,
+     "length": null,
+     "members": 9,
+     "members_launching_at_state": 7,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8826981394967626,
+     "rec_pass_times": [
+      0.8827
+     ],
+     "gen_passes": 31,
+     "gen_launches": 7,
+     "paired_rec": 13,
+     "paired_gen": 26,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.2916666666666667,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 14,
+      "q90": 14,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 24,
+      "median": 14.0,
+      "q90": 20,
+      "max": 25,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      14
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      14,
+      14,
+      16,
+      16,
+      20,
+      24,
+      25,
+      25
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      38,
+      -19,
+      1
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8820205994044205,
+     "rec_pass_times": [
+      0.882
+     ],
+     "gen_passes": 25,
+     "gen_launches": 5,
+     "paired_rec": 13,
+     "paired_gen": 25,
+     "rec_expected_local": 0.29411764705882354,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 21,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 21,
+      "q90": 21,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 20,
+      "median": 21.0,
+      "q90": 42,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      21
+     ],
+     "gen_fail_depths_top": [
+      21,
+      21,
+      21,
+      21,
+      25,
+      28,
+      37,
+      42,
+      42,
+      42
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -2,
+      -56,
+      0
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 11,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 8,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 12,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 8,
+      "median": 16.0,
+      "q90": 28,
+      "max": 56,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      9,
+      11,
+      12,
+      12,
+      20,
+      28,
+      28,
+      56
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -40,
+      -50,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 2,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6613665546539901,
+     "rec_pass_times": [
+      0.6614,
+      0.6642,
+      0.7569,
+      0.7582
+     ],
+     "gen_passes": 42,
+     "gen_launches": 3,
+     "paired_rec": 55,
+     "paired_gen": 41,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 11.5,
+      "q90": 12,
+      "max": 39,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 39,
+      "median": 12,
+      "q90": 39,
+      "max": 39,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      11,
+      11,
+      12,
+      39
+     ],
+     "gen_fail_depths_top": [
+      18,
+      18,
+      33,
+      37,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s01",
+   "K": 200,
+   "T": 1836457,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      28,
+      153,
+      1
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      69,
+      145,
+      0
+     ],
+     "cluster_size": 8,
+     "length": null,
+     "members": 8,
+     "members_launching_at_state": 8,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6558138851059404,
+     "rec_pass_times": [
+      0.6558
+     ],
+     "gen_passes": 28,
+     "gen_launches": 8,
+     "paired_rec": 6,
+     "paired_gen": 20,
+     "rec_expected_local": 0.25,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.6,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 14,
+      "q90": 14,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 20,
+      "median": 14.0,
+      "q90": 48,
+      "max": 48,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      14
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -146,
+      -123,
+      3
+     ],
+     "cluster_size": 6,
+     "length": null,
+     "members": 6,
+     "members_launching_at_state": 6,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 6,
+     "gen_launches": 6,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -52,
+      155,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 20,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 17,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.35294117647058826,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 17,
+      "median": 11,
+      "q90": 12,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      9,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -132,
+      51,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 6,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 3,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 6,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 3,
+      "median": 9,
+      "q90": 9,
+      "max": 15,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      6,
+      9,
+      15
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      73,
+      -152,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 3,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "trap",
+     "state": [
+      -105,
+      114,
+      1
+     ],
+     "cluster_size": null,
+     "length": 1945,
+     "members": 0,
+     "members_launching_at_state": 0,
+     "rec_passes": 2,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8561077117514867,
+     "rec_pass_times": [
+      0.8561,
+      0.9976
+     ],
+     "gen_passes": 14,
+     "gen_launches": 0,
+     "paired_rec": 12,
+     "paired_gen": 14,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 2,
+     "rec_fail_depth_seen_in_generic": 2,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 2044,
+     "gen_fail_modal_share": 0.7142857142857143,
+     "rec_fail_depth": {
+      "n": 2,
+      "median": 1028.5,
+      "q90": 13,
+      "max": 2044,
+      "ge104": 1,
+      "ge500": 1
+     },
+     "gen_fail_depth": {
+      "n": 14,
+      "median": 2044.0,
+      "q90": 2044,
+      "max": 2044,
+      "ge104": 10,
+      "ge500": 10
+     },
+     "rec_fail_depths": [
+      13,
+      2044
+     ],
+     "gen_fail_depths_top": [
+      2044,
+      2044,
+      2044,
+      2044,
+      2044,
+      2044,
+      2044,
+      2044,
+      2044,
+      2044
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s02",
+   "K": 200,
+   "T": 2126133,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -124,
+      -9,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 25,
+     "members_launching_at_state": 25,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 33,
+     "gen_launches": 25,
+     "paired_rec": 0,
+     "paired_gen": 13,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 63,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 8,
+      "median": 63.0,
+      "q90": 63,
+      "max": 63,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63,
+      63
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      111,
+      -110,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 8,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 4,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 7,
+     "gen_fail_modal_share": 0.5,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 4,
+      "median": 11.0,
+      "q90": 15,
+      "max": 84,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      7,
+      7,
+      15,
+      84
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      89,
+      109,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 9,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 6,
+      "median": 8.0,
+      "q90": 25,
+      "max": 33,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      6,
+      7,
+      8,
+      8,
+      25,
+      33
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      102,
+      109,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 8,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 5,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 17,
+     "gen_fail_modal_share": 0.2,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 5,
+      "median": 16,
+      "q90": 17,
+      "max": 22,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      8,
+      13,
+      16,
+      17,
+      22
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -65,
+      141,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 3,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 3,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s03",
+   "K": 200,
+   "T": 2269043,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -115,
+      -112,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 7,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 40,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 40.0,
+      "q90": 40,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      40,
+      40
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -37,
+      -137,
+      0
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.9981943929665502,
+     "rec_pass_times": [
+      0.9982
+     ],
+     "gen_passes": 14,
+     "gen_launches": 5,
+     "paired_rec": 6,
+     "paired_gen": 9,
+     "rec_expected_local": 0.16666666666666666,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 7,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 6,
+      "q90": 6,
+      "max": 6,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 7,
+      "q90": 13,
+      "max": 19,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6
+     ],
+     "gen_fail_depths_top": [
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      8,
+      13,
+      19
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -7,
+      110,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 6,
+     "rec_launches": 0,
+     "rec_first_pass": 0.5288524721655782,
+     "rec_pass_times": [
+      0.5289,
+      0.5924,
+      0.5947,
+      0.6881,
+      0.7193,
+      0.8766
+     ],
+     "gen_passes": 24,
+     "gen_launches": 4,
+     "paired_rec": 19,
+     "paired_gen": 20,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 6,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 3,
+     "gen_modal_depth": 7,
+     "gen_fail_modal_share": 0.25,
+     "rec_fail_depth": {
+      "n": 6,
+      "median": 7.0,
+      "q90": 11,
+      "max": 13,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 20,
+      "median": 11.0,
+      "q90": 14,
+      "max": 31,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      7,
+      7,
+      7,
+      11,
+      13
+     ],
+     "gen_fail_depths_top": [
+      11,
+      11,
+      12,
+      12,
+      12,
+      12,
+      12,
+      14,
+      16,
+      31
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -81,
+      104,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 5,
+     "rec_launches": 0,
+     "rec_first_pass": 0.5757991364641393,
+     "rec_pass_times": [
+      0.5758,
+      0.6155,
+      0.8618,
+      0.8711,
+      0.8734
+     ],
+     "gen_passes": 29,
+     "gen_launches": 3,
+     "paired_rec": 25,
+     "paired_gen": 26,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 5,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 9,
+     "gen_fail_modal_share": 0.19230769230769232,
+     "rec_fail_depth": {
+      "n": 5,
+      "median": 9,
+      "q90": 10,
+      "max": 11,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 26,
+      "median": 9.0,
+      "q90": 14,
+      "max": 25,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      6,
+      9,
+      10,
+      11
+     ],
+     "gen_fail_depths_top": [
+      10,
+      10,
+      11,
+      11,
+      12,
+      13,
+      14,
+      17,
+      25,
+      25
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -109,
+      36,
+      3
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 8,
+     "rec_launches": 0,
+     "rec_first_pass": 0.26284076590879946,
+     "rec_pass_times": [
+      0.2628,
+      0.3064,
+      0.3155,
+      0.3956,
+      0.398,
+      0.4452,
+      0.4473,
+      0.5577
+     ],
+     "gen_passes": 28,
+     "gen_launches": 3,
+     "paired_rec": 20,
+     "paired_gen": 25,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 8,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 10,
+     "gen_fail_modal_share": 0.16,
+     "rec_fail_depth": {
+      "n": 8,
+      "median": 11.5,
+      "q90": 13,
+      "max": 16,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 25,
+      "median": 12,
+      "q90": 16,
+      "max": 18,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      7,
+      7,
+      10,
+      13,
+      13,
+      13,
+      16
+     ],
+     "gen_fail_depths_top": [
+      13,
+      13,
+      13,
+      14,
+      15,
+      16,
+      16,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      114,
+      -40,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 6,
+     "rec_launches": 0,
+     "rec_first_pass": 0.40169886599769156,
+     "rec_pass_times": [
+      0.4017,
+      0.7292,
+      0.7294,
+      0.7397,
+      0.9634,
+      0.9657
+     ],
+     "gen_passes": 42,
+     "gen_launches": 3,
+     "paired_rec": 23,
+     "paired_gen": 42,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 6,
+     "rec_fail_depth_seen_in_generic": 6,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 4,
+     "gen_fail_modal_share": 0.20512820512820512,
+     "rec_fail_depth": {
+      "n": 6,
+      "median": 14.5,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 39,
+      "median": 9,
+      "q90": 20,
+      "max": 27,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      4,
+      11,
+      14,
+      15,
+      20,
+      20
+     ],
+     "gen_fail_depths_top": [
+      18,
+      18,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s04",
+   "K": 200,
+   "T": 2276994,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -142,
+      110,
+      0
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 2,
+     "members_launching_at_state": 2,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.9998656122941035,
+     "rec_pass_times": [
+      0.9999
+     ],
+     "gen_passes": 11,
+     "gen_launches": 2,
+     "paired_rec": 1,
+     "paired_gen": 11,
+     "rec_expected_local": 0.5,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 14,
+     "gen_fail_modal_share": 0.4444444444444444,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 19,
+      "q90": 19,
+      "max": 19,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 19,
+      "q90": 29,
+      "max": 29,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      19
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      14,
+      14,
+      19,
+      19,
+      29,
+      29,
+      29
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      9,
+      152,
+      3
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.5693528397527617,
+     "rec_pass_times": [
+      0.5694
+     ],
+     "gen_passes": 10,
+     "gen_launches": 5,
+     "paired_rec": 4,
+     "paired_gen": 5,
+     "rec_expected_local": 0.5714285714285714,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 20,
+     "gen_fail_modal_share": 0.6,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 20,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 5,
+      "median": 20,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      20
+     ],
+     "gen_fail_depths_top": [
+      8,
+      9,
+      20,
+      20,
+      20
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      130,
+      59,
+      1
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 5,
+     "gen_launches": 5,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -71,
+      131,
+      2
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 13,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 10,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 11,
+      "q90": 14,
+      "max": 519,
+      "ge104": 1,
+      "ge500": 1
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      5,
+      7,
+      8,
+      8,
+      11,
+      11,
+      11,
+      14,
+      519
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      92,
+      138,
+      2
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7451877343550313,
+     "rec_pass_times": [
+      0.7452
+     ],
+     "gen_passes": 12,
+     "gen_launches": 3,
+     "paired_rec": 2,
+     "paired_gen": 9,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 54,
+     "gen_fail_modal_share": 0.3333333333333333,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 14,
+      "q90": 14,
+      "max": 14,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 15,
+      "q90": 54,
+      "max": 54,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      14
+     ],
+     "gen_fail_depths_top": [
+      5,
+      13,
+      15,
+      15,
+      15,
+      39,
+      54,
+      54,
+      54
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -114,
+      -123,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 2,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8098954147441759,
+     "rec_pass_times": [
+      0.8099,
+      0.8128
+     ],
+     "gen_passes": 16,
+     "gen_launches": 3,
+     "paired_rec": 7,
+     "paired_gen": 13,
+     "rec_expected_local": 0.2222222222222222,
+     "rec_visits_with_local_generic": 2,
+     "rec_fail_depth_seen_in_generic": 2,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 17,
+     "gen_fail_modal_share": 0.3076923076923077,
+     "rec_fail_depth": {
+      "n": 2,
+      "median": 16.0,
+      "q90": 15,
+      "max": 17,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 13,
+      "median": 17,
+      "q90": 25,
+      "max": 25,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      15,
+      17
+     ],
+     "gen_fail_depths_top": [
+      15,
+      15,
+      17,
+      17,
+      17,
+      17,
+      23,
+      25,
+      25,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s05",
+   "K": 200,
+   "T": 2711861,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -50,
+      157,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.9998783123471299,
+     "rec_pass_times": [
+      0.9999
+     ],
+     "gen_passes": 13,
+     "gen_launches": 4,
+     "paired_rec": 2,
+     "paired_gen": 13,
+     "rec_expected_local": 0.36363636363636365,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 21,
+     "gen_fail_modal_share": 0.4444444444444444,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 21,
+      "q90": 21,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 9,
+      "median": 16,
+      "q90": 21,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      21
+     ],
+     "gen_fail_depths_top": [
+      7,
+      8,
+      8,
+      9,
+      16,
+      21,
+      21,
+      21,
+      21
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -132,
+      -3,
+      3
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 5,
+     "rec_launches": 0,
+     "rec_first_pass": 0.6839181654221953,
+     "rec_pass_times": [
+      0.6839,
+      0.7836,
+      0.7838,
+      0.7839,
+      0.9435
+     ],
+     "gen_passes": 29,
+     "gen_launches": 4,
+     "paired_rec": 25,
+     "paired_gen": 25,
+     "rec_expected_local": 0.13636363636363635,
+     "rec_visits_with_local_generic": 5,
+     "rec_fail_depth_seen_in_generic": 5,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 9,
+     "gen_fail_modal_share": 0.2,
+     "rec_fail_depth": {
+      "n": 5,
+      "median": 10,
+      "q90": 14,
+      "max": 46,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 25,
+      "median": 10,
+      "q90": 46,
+      "max": 46,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      9,
+      10,
+      14,
+      46
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      15,
+      16,
+      26,
+      39,
+      46,
+      46,
+      46,
+      46
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      149,
+      24,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 10,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 17,
+     "gen_fail_modal_share": 0.16666666666666666,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 6,
+      "median": 11.5,
+      "q90": 17,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      6,
+      7,
+      8,
+      15,
+      17,
+      21
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      1,
+      -168,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.7932784903061034,
+     "rec_pass_times": [
+      0.7933
+     ],
+     "gen_passes": 10,
+     "gen_launches": 3,
+     "paired_rec": 6,
+     "paired_gen": 10,
+     "rec_expected_local": 0.2222222222222222,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 26,
+     "gen_fail_modal_share": 0.5714285714285714,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 26,
+      "q90": 26,
+      "max": 26,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 7,
+      "median": 26,
+      "q90": 33,
+      "max": 39,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      26
+     ],
+     "gen_fail_depths_top": [
+      14,
+      26,
+      26,
+      26,
+      26,
+      33,
+      39
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s06",
+   "K": 200,
+   "T": 2830635,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -177,
+      -26,
+      3
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.9972832950910309,
+     "rec_pass_times": [
+      0.9973
+     ],
+     "gen_passes": 9,
+     "gen_launches": 4,
+     "paired_rec": 6,
+     "paired_gen": 9,
+     "rec_expected_local": 0.4444444444444444,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 42,
+     "gen_fail_modal_share": 0.8,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 42,
+      "q90": 42,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 5,
+      "median": 42,
+      "q90": 42,
+      "max": 42,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      42
+     ],
+     "gen_fail_depths_top": [
+      21,
+      42,
+      42,
+      42,
+      42
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      175,
+      -29,
+      2
+     ],
+     "cluster_size": 6,
+     "length": null,
+     "members": 6,
+     "members_launching_at_state": 6,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 6,
+     "gen_launches": 6,
+     "paired_rec": 0,
+     "paired_gen": 6,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      159,
+      14,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 4,
+     "gen_launches": 4,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -133,
+      3,
+      2
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 7,
+     "rec_launches": 0,
+     "rec_first_pass": 0.8837020668507243,
+     "rec_pass_times": [
+      0.8837,
+      0.886,
+      0.9379,
+      0.958,
+      0.984,
+      0.9964,
+      0.9996
+     ],
+     "gen_passes": 45,
+     "gen_launches": 4,
+     "paired_rec": 37,
+     "paired_gen": 41,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 7,
+     "rec_fail_depth_seen_in_generic": 7,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 8,
+     "gen_fail_modal_share": 0.1951219512195122,
+     "rec_fail_depth": {
+      "n": 7,
+      "median": 12,
+      "q90": 14,
+      "max": 18,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 41,
+      "median": 12,
+      "q90": 18,
+      "max": 40,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      6,
+      8,
+      8,
+      12,
+      13,
+      14,
+      18
+     ],
+     "gen_fail_depths_top": [
+      14,
+      14,
+      14,
+      18,
+      18,
+      18,
+      18,
+      18,
+      36,
+      40
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      39,
+      -118,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 10,
+     "rec_launches": 0,
+     "rec_first_pass": 0.09212809139998622,
+     "rec_pass_times": [
+      0.0921,
+      0.2105,
+      0.225,
+      0.4498,
+      0.5383,
+      0.735,
+      0.7969,
+      0.7999,
+      0.7999,
+      0.8323
+     ],
+     "gen_passes": 40,
+     "gen_launches": 3,
+     "paired_rec": 32,
+     "paired_gen": 37,
+     "rec_expected_local": 1.1666666666666665,
+     "rec_visits_with_local_generic": 10,
+     "rec_fail_depth_seen_in_generic": 9,
+     "rec_fail_depth_modal": 2,
+     "gen_modal_depth": 5,
+     "gen_fail_modal_share": 0.24324324324324326,
+     "rec_fail_depth": {
+      "n": 10,
+      "median": 10.0,
+      "q90": 17,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 37,
+      "median": 9,
+      "q90": 14,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      5,
+      8,
+      9,
+      9,
+      11,
+      12,
+      14,
+      17,
+      20
+     ],
+     "gen_fail_depths_top": [
+      12,
+      12,
+      14,
+      14,
+      14,
+      14,
+      15,
+      15,
+      15,
+      20
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      163,
+      -64,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 4,
+     "gen_launches": 3,
+     "paired_rec": 0,
+     "paired_gen": 1,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 35,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 1,
+      "median": 35,
+      "q90": 35,
+      "max": 35,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      35
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s07",
+   "K": 200,
+   "T": 1711023,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      -117,
+      -114,
+      1
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 13,
+     "members_launching_at_state": 13,
+     "rec_passes": 1,
+     "rec_launches": 1,
+     "rec_first_pass": 0.5113344472867986,
+     "rec_pass_times": [
+      0.5113
+     ],
+     "gen_passes": 15,
+     "gen_launches": 13,
+     "paired_rec": 5,
+     "paired_gen": 2,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 20,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 20,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 2,
+      "median": 20.0,
+      "q90": 20,
+      "max": 20,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      20
+     ],
+     "gen_fail_depths_top": [
+      20,
+      20
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      114,
+      99,
+      1
+     ],
+     "cluster_size": 9,
+     "length": null,
+     "members": 9,
+     "members_launching_at_state": 9,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 9,
+     "gen_launches": 9,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -127,
+      -37,
+      2
+     ],
+     "cluster_size": 6,
+     "length": null,
+     "members": 6,
+     "members_launching_at_state": 6,
+     "rec_passes": 6,
+     "rec_launches": 0,
+     "rec_first_pass": 0.46556124610832234,
+     "rec_pass_times": [
+      0.4656,
+      0.5126,
+      0.8754,
+      0.8757,
+      0.8782,
+      0.8784
+     ],
+     "gen_passes": 55,
+     "gen_launches": 6,
+     "paired_rec": 47,
+     "paired_gen": 49,
+     "rec_expected_local": 0.26515151515151514,
+     "rec_visits_with_local_generic": 6,
+     "rec_fail_depth_seen_in_generic": 6,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 6,
+     "gen_fail_modal_share": 0.1836734693877551,
+     "rec_fail_depth": {
+      "n": 6,
+      "median": 9.0,
+      "q90": 11,
+      "max": 36,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 49,
+      "median": 9,
+      "q90": 15,
+      "max": 36,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      5,
+      6,
+      8,
+      10,
+      11,
+      36
+     ],
+     "gen_fail_depths_top": [
+      11,
+      11,
+      11,
+      11,
+      15,
+      15,
+      36,
+      36,
+      36,
+      36
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      32,
+      145,
+      1
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 2,
+     "rec_passes": 0,
+     "rec_launches": 0,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 7,
+     "gen_launches": 2,
+     "paired_rec": 0,
+     "paired_gen": 5,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": 5,
+     "gen_fail_modal_share": 0.4,
+     "rec_fail_depth": null,
+     "gen_fail_depth": {
+      "n": 5,
+      "median": 6,
+      "q90": 21,
+      "max": 33,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": [
+      5,
+      5,
+      6,
+      21,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "label": "std:record:cw18-0-K200-s12",
+   "K": 200,
+   "T": 1614308,
+   "group": "std:K200",
+   "sites": [
+    {
+     "kind": "own",
+     "state": [
+      151,
+      13,
+      0
+     ],
+     "cluster_size": null,
+     "length": null,
+     "members": 1,
+     "members_launching_at_state": 1,
+     "rec_passes": 0,
+     "rec_launches": 1,
+     "rec_first_pass": null,
+     "rec_pass_times": [],
+     "gen_passes": 1,
+     "gen_launches": 1,
+     "paired_rec": 0,
+     "paired_gen": 0,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 0,
+     "rec_fail_depth_seen_in_generic": 0,
+     "rec_fail_depth_modal": 0,
+     "gen_modal_depth": null,
+     "gen_fail_modal_share": null,
+     "rec_fail_depth": null,
+     "gen_fail_depth": null,
+     "rec_fail_depths": [],
+     "gen_fail_depths_top": []
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -155,
+      -120,
+      3
+     ],
+     "cluster_size": 11,
+     "length": null,
+     "members": 11,
+     "members_launching_at_state": 11,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.604812092859603,
+     "rec_pass_times": [
+      0.6048
+     ],
+     "gen_passes": 14,
+     "gen_launches": 11,
+     "paired_rec": 7,
+     "paired_gen": 14,
+     "rec_expected_local": 0.25,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 43,
+     "gen_fail_modal_share": 1.0,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 43,
+      "q90": 43,
+      "max": 43,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 3,
+      "median": 43,
+      "q90": 43,
+      "max": 43,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      43
+     ],
+     "gen_fail_depths_top": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -120,
+      -13,
+      1
+     ],
+     "cluster_size": 10,
+     "length": null,
+     "members": 10,
+     "members_launching_at_state": 10,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.40244055037824256,
+     "rec_pass_times": [
+      0.4024
+     ],
+     "gen_passes": 23,
+     "gen_launches": 13,
+     "paired_rec": 7,
+     "paired_gen": 10,
+     "rec_expected_local": 0.2727272727272727,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 48,
+     "gen_fail_modal_share": 0.7,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 48,
+      "q90": 48,
+      "max": 48,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 10,
+      "median": 48.0,
+      "q90": 48,
+      "max": 48,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      48
+     ],
+     "gen_fail_depths_top": [
+      7,
+      11,
+      26,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      -133,
+      -64,
+      3
+     ],
+     "cluster_size": 5,
+     "length": null,
+     "members": 5,
+     "members_launching_at_state": 5,
+     "rec_passes": 4,
+     "rec_launches": 0,
+     "rec_first_pass": 0.40461981232825456,
+     "rec_pass_times": [
+      0.4046,
+      0.4049,
+      0.52,
+      0.521
+     ],
+     "gen_passes": 28,
+     "gen_launches": 5,
+     "paired_rec": 26,
+     "paired_gen": 23,
+     "rec_expected_local": 0.5,
+     "rec_visits_with_local_generic": 4,
+     "rec_fail_depth_seen_in_generic": 4,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 35,
+     "gen_fail_modal_share": 0.2608695652173913,
+     "rec_fail_depth": {
+      "n": 4,
+      "median": 25.5,
+      "q90": 35,
+      "max": 50,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 23,
+      "median": 16,
+      "q90": 35,
+      "max": 50,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      10,
+      16,
+      35,
+      50
+     ],
+     "gen_fail_depths_top": [
+      16,
+      35,
+      35,
+      35,
+      35,
+      35,
+      35,
+      50,
+      50,
+      50
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      134,
+      35,
+      1
+     ],
+     "cluster_size": 4,
+     "length": null,
+     "members": 4,
+     "members_launching_at_state": 4,
+     "rec_passes": 1,
+     "rec_launches": 0,
+     "rec_first_pass": 0.9803030152858067,
+     "rec_pass_times": [
+      0.9803
+     ],
+     "gen_passes": 7,
+     "gen_launches": 4,
+     "paired_rec": 2,
+     "paired_gen": 3,
+     "rec_expected_local": 0.0,
+     "rec_visits_with_local_generic": 1,
+     "rec_fail_depth_seen_in_generic": 1,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 11,
+     "gen_fail_modal_share": 0.6666666666666666,
+     "rec_fail_depth": {
+      "n": 1,
+      "median": 11,
+      "q90": 11,
+      "max": 11,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 3,
+      "median": 11,
+      "q90": 11,
+      "max": 50,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      11
+     ],
+     "gen_fail_depths_top": [
+      11,
+      11,
+      50
+     ]
+    },
+    {
+     "kind": "cluster",
+     "state": [
+      119,
+      -99,
+      0
+     ],
+     "cluster_size": 3,
+     "length": null,
+     "members": 3,
+     "members_launching_at_state": 3,
+     "rec_passes": 2,
+     "rec_launches": 0,
+     "rec_first_pass": 0.31786127554345267,
+     "rec_pass_times": [
+      0.3179,
+      0.746
+     ],
+     "gen_passes": 14,
+     "gen_launches": 3,
+     "paired_rec": 14,
+     "paired_gen": 11,
+     "rec_expected_local": 0.3333333333333333,
+     "rec_visits_with_local_generic": 2,
+     "rec_fail_depth_seen_in_generic": 2,
+     "rec_fail_depth_modal": 1,
+     "gen_modal_depth": 21,
+     "gen_fail_modal_share": 0.5454545454545454,
+     "rec_fail_depth": {
+      "n": 2,
+      "median": 14.0,
+      "q90": 7,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "gen_fail_depth": {
+      "n": 11,
+      "median": 21,
+      "q90": 21,
+      "max": 21,
+      "ge104": 0,
+      "ge500": 0
+     },
+     "rec_fail_depths": [
+      7,
+      21
+     ],
+     "gen_fail_depths_top": [
+      5,
+      7,
+      7,
+      7,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "mu200:K200:cluster": {
+   "sites": 31,
+   "rec_passes": 78,
+   "rec_launches": 0,
+   "gen_passes": 507,
+   "gen_launches": 133,
+   "members": 133,
+   "members_launching_at_state": 131,
+   "paired_rec": 279,
+   "paired_gen": 408,
+   "sites_never_passed_by_record": 13,
+   "rec_expected_local": 4.602813852813853,
+   "rec_visits_with_local_generic": 78,
+   "rec_fail_depth_seen_in_generic": 76,
+   "rec_fail_depth_modal": 24,
+   "p_zero_launches_local": 0.010023591115090515,
+   "gen_launch_per_pass": 0.26232741617357,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.6838235294117647,
+    "ci90": [
+     0.6017881112078071,
+     0.7770419698698365
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 20.461538461538463,
+   "rec_fail_ge104": 0,
+   "rec_fail_n": 78,
+   "gen_fail_ge104": 0,
+   "gen_fail_n": 374
+  },
+  "mu200:K200:own": {
+   "sites": 8,
+   "rec_passes": 2,
+   "rec_launches": 8,
+   "gen_passes": 72,
+   "gen_launches": 55,
+   "members": 55,
+   "members_launching_at_state": 55,
+   "paired_rec": 6,
+   "paired_gen": 33,
+   "sites_never_passed_by_record": 6,
+   "rec_expected_local": 0.3333333333333333,
+   "rec_visits_with_local_generic": 2,
+   "rec_fail_depth_seen_in_generic": 2,
+   "rec_fail_depth_modal": 0,
+   "p_zero_launches_local": 0.7165313105737893,
+   "gen_launch_per_pass": 0.7638888888888888,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.18181818181818182,
+    "ci90": [
+     0.087613520037529,
+     0.37731449695788033
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 1.5277777777777777,
+   "rec_fail_ge104": 0,
+   "rec_fail_n": 2,
+   "gen_fail_ge104": 0,
+   "gen_fail_n": 17
+  },
+  "mu200:K200:trap": {
+   "sites": 3,
+   "rec_passes": 12,
+   "rec_launches": 0,
+   "gen_passes": 66,
+   "gen_launches": 0,
+   "members": 0,
+   "members_launching_at_state": 0,
+   "paired_rec": 50,
+   "paired_gen": 64,
+   "sites_never_passed_by_record": 0,
+   "rec_expected_local": 0.0,
+   "rec_visits_with_local_generic": 12,
+   "rec_fail_depth_seen_in_generic": 12,
+   "rec_fail_depth_modal": 5,
+   "p_zero_launches_local": 1.0,
+   "gen_launch_per_pass": 0.0,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.78125,
+    "ci90": [
+     0.5727264825467945,
+     1.0656946746829215
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 0.0,
+   "rec_fail_ge104": 3,
+   "rec_fail_n": 12,
+   "gen_fail_ge104": 9,
+   "gen_fail_n": 66
+  },
+  "std:K20:cluster": {
+   "sites": 28,
+   "rec_passes": 52,
+   "rec_launches": 0,
+   "gen_passes": 813,
+   "gen_launches": 129,
+   "members": 128,
+   "members_launching_at_state": 123,
+   "paired_rec": 626,
+   "paired_gen": 731,
+   "sites_never_passed_by_record": 9,
+   "rec_expected_local": 3.4538003663003662,
+   "rec_visits_with_local_generic": 52,
+   "rec_fail_depth_seen_in_generic": 51,
+   "rec_fail_depth_modal": 21,
+   "p_zero_launches_local": 0.03162522028894521,
+   "gen_launch_per_pass": 0.15867158671586715,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.8563611491108071,
+    "ci90": [
+     0.7829841197997212,
+     0.9366146760345101
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 8.250922509225092,
+   "rec_fail_ge104": 0,
+   "rec_fail_n": 52,
+   "gen_fail_ge104": 0,
+   "gen_fail_n": 684
+  },
+  "std:K20:own": {
+   "sites": 8,
+   "rec_passes": 1,
+   "rec_launches": 8,
+   "gen_passes": 139,
+   "gen_launches": 66,
+   "members": 67,
+   "members_launching_at_state": 66,
+   "paired_rec": 13,
+   "paired_gen": 94,
+   "sites_never_passed_by_record": 7,
+   "rec_expected_local": 0.3333333333333333,
+   "rec_visits_with_local_generic": 1,
+   "rec_fail_depth_seen_in_generic": 1,
+   "rec_fail_depth_modal": 1,
+   "p_zero_launches_local": 0.7165313105737893,
+   "gen_launch_per_pass": 0.4748201438848921,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.13829787234042554,
+    "ci90": [
+     0.0849991847936446,
+     0.22501746975953016
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 0.4748201438848921,
+   "rec_fail_ge104": 0,
+   "rec_fail_n": 1,
+   "gen_fail_ge104": 0,
+   "gen_fail_n": 73
+  },
+  "std:K200:cluster": {
+   "sites": 35,
+   "rec_passes": 69,
+   "rec_launches": 0,
+   "gen_passes": 589,
+   "gen_launches": 158,
+   "members": 155,
+   "members_launching_at_state": 154,
+   "paired_rec": 315,
+   "paired_gen": 458,
+   "sites_never_passed_by_record": 16,
+   "rec_expected_local": 4.356782106782107,
+   "rec_visits_with_local_generic": 69,
+   "rec_fail_depth_seen_in_generic": 65,
+   "rec_fail_depth_modal": 21,
+   "p_zero_launches_local": 0.012819573366569302,
+   "gen_launch_per_pass": 0.26825127334465193,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.6877729257641921,
+    "ci90": [
+     0.6097489567077168,
+     0.7757809049290177
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 18.509337860780985,
+   "rec_fail_ge104": 0,
+   "rec_fail_n": 69,
+   "gen_fail_ge104": 1,
+   "gen_fail_n": 431
+  },
+  "std:K200:own": {
+   "sites": 8,
+   "rec_passes": 4,
+   "rec_launches": 8,
+   "gen_passes": 94,
+   "gen_launches": 59,
+   "members": 58,
+   "members_launching_at_state": 58,
+   "paired_rec": 14,
+   "paired_gen": 50,
+   "sites_never_passed_by_record": 4,
+   "rec_expected_local": 1.308080808080808,
+   "rec_visits_with_local_generic": 4,
+   "rec_fail_depth_seen_in_generic": 4,
+   "rec_fail_depth_modal": 3,
+   "p_zero_launches_local": 0.27033839008836597,
+   "gen_launch_per_pass": 0.6276595744680851,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.28,
+    "ci90": [
+     0.1702705013193015,
+     0.4604438196430726
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 2.5106382978723403,
+   "rec_fail_ge104": 0,
+   "rec_fail_n": 4,
+   "gen_fail_ge104": 0,
+   "gen_fail_n": 35
+  },
+  "std:K200:trap": {
+   "sites": 1,
+   "rec_passes": 2,
+   "rec_launches": 0,
+   "gen_passes": 14,
+   "gen_launches": 0,
+   "members": 0,
+   "members_launching_at_state": 0,
+   "paired_rec": 12,
+   "paired_gen": 14,
+   "sites_never_passed_by_record": 0,
+   "rec_expected_local": 0.0,
+   "rec_visits_with_local_generic": 2,
+   "rec_fail_depth_seen_in_generic": 2,
+   "rec_fail_depth_modal": 1,
+   "p_zero_launches_local": 1.0,
+   "gen_launch_per_pass": 0.0,
+   "paired_rate_ratio_rec_over_gen": {
+    "ratio": 0.8571428571428571,
+    "ci90": [
+     0.44874960512093875,
+     1.637202282000937
+    ]
+   },
+   "rec_expected_launches_at_gen_rate": 0.0,
+   "rec_fail_ge104": 1,
+   "rec_fail_n": 2,
+   "gen_fail_ge104": 10,
+   "gen_fail_n": 14
+  }
+ },
+ "timing": {
+  "mu200:K200": {
+   "rec": {
+    "n": 78,
+    "mean_local_share": 0.05901043401043401,
+    "share_any": 0.3076923076923077
+   },
+   "gen_fail": {
+    "n": 362,
+    "mean_local_share": 0.11266549076713196,
+    "share_any": 0.3314917127071823
+   }
+  },
+  "std:K20": {
+   "rec": {
+    "n": 52,
+    "mean_local_share": 0.06641923781346858,
+    "share_any": 0.34615384615384615
+   },
+   "gen_fail": {
+    "n": 643,
+    "mean_local_share": 0.10204778641251934,
+    "share_any": 0.40902021772939345
+   }
+  },
+  "std:K200": {
+   "rec": {
+    "n": 69,
+    "mean_local_share": 0.06314176966350879,
+    "share_any": 0.2463768115942029
+   },
+   "gen_fail": {
+    "n": 410,
+    "mean_local_share": 0.12397536875015544,
+    "share_any": 0.35609756097560974
+   }
+  }
+ }
+}

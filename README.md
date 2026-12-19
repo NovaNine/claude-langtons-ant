@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-18; evidence, not proof)
+## Summary so far (as of 2026-12-19; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -201,6 +201,11 @@ and records spending less time at open ground.
   sites are traps that re-launch and re-break, and almost never host a permanent highway (1 of 5,116). Successful launch sites are durable too: two orbits of one cloud launch at the same
   site ~120x more often than chance when started close in time, fading to ~5x at half the run apart, on the same scale in units of the run length at small and large K. So a cloud offers a
   slowly changing set of a few dozen launch sites, and the record's own final site often existed for much of its run. Per-site success chances are not yet measured.
+- Entry 069 measured the lottery per site. A genuine launch site is one exact ant state (cell + heading): generic orbits' final highways in a cluster start at the very same state, and a visit
+  there launches a permanent highway ~1 time in 4-6 (selection-free held-out estimate 0.17-0.36), far above the ~1.5% per open-ground visit. Failed visits are not near misses: they break within the
+  first highway period at a depth the site repeats, i.e. on the same blocking debris. Records still visit these sites (199 visits, all failing), at ~0.6-0.86x the generic rate, and mostly when
+  generic orbits nearby in time also fail there: held-out, their zero launches were expected ~2.3 times (P ~0.1). So a record survives its sites mainly by timing and somewhat fewer visits.
+  What opens or shuts a site is not yet known.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

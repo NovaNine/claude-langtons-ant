@@ -1097,3 +1097,83 @@ def first_visits(initial_black, targets, n_steps, size=4096):
             out[(x - half, y - half)] = s
             want.discard((x, y))
     return out
+
+
+def highway_depth(turns, s, cap):
+    """Analysis helper: the longest prefix of turns[s+1:] (up to cap) that matches the highway's
+    turn word at *some* phase, and that phase. Chaos matches some phase for ~7 steps by chance;
+    a launching highway matches to the cap."""
+    H = highway_turns()
+    P = HIGHWAY_PERIOD
+    n = min(cap, len(turns) - s - 1)
+    best, bphi = 0, None
+    for phi in range(P):
+        j = 0
+        while j < n and turns[s + 1 + j] == H[(phi + j) % P]:
+            j += 1
+        if j > best:
+            best, bphi = j, phi
+            if j >= n:
+                break
+    return best, bphi
+
+
+def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096):
+    """Pure-Python replay for analysis (not used by workers; added Entry 069).
+
+    Replays the orbit of `initial_black` for T + tail steps and, at each fork (t_f, n_f) in
+    `forks` (t_f increasing, t_f < T), copies the grid, flips the cell under the ant after step
+    t_f (= 104's / 106's one-cell "generic" orbit) and runs that branch for n_f + tail more steps
+    (n_f = the branch's own onset O). `sites` is a list of absolute ant states (x, y, d); a *pass*
+    is a step after which the ant is exactly in one of them.
+
+    Returns dict(main=[(t, site_index, depth, phase), ...], forks=[[...], ...]) with times
+    absolute (steps since the start of the original orbit), depth / phase from `highway_depth`
+    with cap = tail (depth == tail means a highway followed, as far as the data reach)."""
+    half = size // 2
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    mark = bytearray(size * size)
+    sidx = {}
+    for k, (sx, sy, sd) in enumerate(sites):
+        mark[(sy + half) * size + (sx + half)] = 1
+        sidx[(sx, sy, sd)] = k
+
+    def go(grid, x, y, d, turns, k0, n):
+        """Advance n steps; turn of step k0 + k goes to turns[k0 + k]; returns hits (k0 + k, site)."""
+        hits = []
+        for k in range(k0 + 1, k0 + n + 1):
+            i = (y + half) * size + (x + half)
+            if grid[i]:
+                d = (d - 1) & 3
+                turns[k] = 1
+            else:
+                d = (d + 1) & 3
+            grid[i] ^= 1
+            x += DX[d]
+            y += DY[d]
+            if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+                raise RuntimeError("ant reached grid edge")
+            if mark[(y + half) * size + (x + half)] and (x, y, d) in sidx:
+                hits.append((k, sidx[(x, y, d)]))
+        return x, y, d, hits
+
+    x = y = d = 0
+    t = 0
+    mturns = bytearray(T + tail + 1)
+    mhits, branches = [], []
+    for (tf, nf) in forks:
+        x, y, d, h = go(grid, x, y, d, mturns, t, tf - t)
+        mhits += h
+        t = tf
+        g = bytearray(grid)
+        g[(y + half) * size + (x + half)] ^= 1
+        bt = bytearray(nf + tail + 1)
+        bh = go(g, x, y, d, bt, 0, nf + tail)[3]
+        del g
+        branches.append([(t + k, j) + highway_depth(bt, k, tail) for k, j in bh])
+    x, y, d, h = go(grid, x, y, d, mturns, t, T + tail - t)
+    mhits += h
+    main = [(k, j) + highway_depth(mturns, k, tail) for k, j in mhits]
+    return dict(main=main, forks=branches)

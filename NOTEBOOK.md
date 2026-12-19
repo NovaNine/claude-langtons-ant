@@ -166,6 +166,10 @@ Rules for this notebook:
   `ant.sim.first_visits(cells, targets, n)` gives a flip's divergence time (when the ant first stands on the flipped cell). 101 + 102 took ~2 + ~1 min on 4 cores.
 - `periodic_runs(..., positions=True)` adds each stretch's start (x, y, d) and break (x, y). Positions from a `state_snapshots` restart are in the ant's frame: map back with the
   inverse of `rotate_to_up` ((u, v) -> (-v, u), d times, then + (x, y); heading h -> (h + d) & 3), as `experiments/106_launch_sites.py` `to_abs` does. 106 (5,120 orbits) took ~2.5 min on 4 cores.
+- Never pipe a collector into `head`: `python3 experiments/107_collect_*.py ../queue | head -60` printed the re-verification lines and then died of SIGPIPE
+  *before* writing its archive (Entry 069; nothing in `results/`). Redirect to a log file and `tail`/`grep` it. `ant.sim.fork_site_passes` forks all 80 one-flip
+  orbits off a single replay (grid copy per fork), so 108's 24 records x 80 orbits took ~25 s on 4 cores; a running highway passes its own start state ~4 times in
+  its first period, so group passes < 2 x 104 steps apart into one visit before counting launches.
 
 ---
 
@@ -4034,3 +4038,61 @@ own orbit (and a few generic orbits) passes the site cell with the launching hea
 pass; compare genuine sites with trap sites (A) and ask whether the record's ant simply visits its genuine sites less, or visits them as often and loses. ~30 min. (2) Vary the site
 criterion (start +-2 / +-8) to check (C) is not a threshold artefact. (3) Collect `fill-94-0-s10`, `fill-96`, `fill-98`, `fill-100`, `fill-103`, `fill-105`; keep >= 12 unclaimed `fill-` jobs.
 (4) README Open list updated this run (Entry 068 line).
+
+## Entry 069 — 2026-12-19 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Queue (~04:31 UTC): 11 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-94-0-s10` K=200, `fill-96-0-s14,15` K=200, `fill-96-1-s13,15` K=175, `fill-100-1-s17..20` K=30,
+`fill-103-1-s13,15` K=10 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy** (`fill-100-0` K=200 x4, `fill-96-0-s13,16` K=200, `fill-103-0` K=120 x4, `fill-103-1-s14,16` K=10).
+`experiments/107_collect_094_103.py ../queue` (036's protocol, bootstrap `Random(107)`) archives all 11 to `results/107_worker_batches_094_103.json` (11 archived = 11 `ok`); all 5 bests >= 1.5M
+reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 11 archived job+result pairs. (A first pass piped into `head` and was killed before writing; see Practical lessons.)
+(2) Filler: enqueued **4 jobs** `fill-107-0` K=150 x4 (s17-20; `compute/jobs_107_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds
+`1_070_000_000 + 1000*K + i`), ~38 h each. Now 21 unclaimed (K=40 x4, K=175 x1, K=100 x4, K=20 x4, K=60 x4, K=150 x4). Note `fill-1xx` sorts before `fill-9x`, so `fill-96-2` / `fill-98` (queued since
+Entries 064-065) wait behind every newer batch; harmless, they are all filler.
+(3) `ant/sim.py` gained `highway_depth` and `fork_site_passes` (analysis only, workers never call them): **no rebuild needed**.
+(4) Mechanism, Entry 068's next step (1): **the lottery per launch site.** `experiments/108_site_lottery.py`. Cases: 106's records at K = 20 (8 standard), K = 200 (8 standard) and the 8 mu-200 K = 200
+records; generic orbits exactly 104's / 106's (flip the ant's cell at t_i = i T / 80, run to the branch's onset O_i), replayed by `fork_site_passes`, which forks them off one replay of the record. Sites
+are exact ant states (x, y, d): the record's own final-highway start ("own"), the 5 largest clusters (size >= 3) of 106's generic final highways other than the own site ("cluster", canonical state = the
+members' most common exact start state) and the record's young-highway starts ("trap"). A **visit** is a pass through the exact state (passes < 208 steps apart merged); its depth is how many following
+turns match the highway's turn word at some phase (cap 20k); depth >= 10k = launch. Counted in the record's orbit over (0, T) and in each generic orbit over (t_i, t_i + O_i]. Paired rate: record visits
+vs generic visits in the same absolute windows (t_i, t_i + O_i], summed over orbits. Added after the first reading: a **held-out** variant (`... holdout`: cluster sites chosen from even-indexed orbits,
+rates read on odd-indexed ones, since choosing sites where generic orbits launched inflates their launch rate) and (D) a timing test (launch share of other generic orbits' visits to the same site within
++-0.1 T of each visit, record visits vs generic failed visits). Deterministic, no RNG; ~25 s per variant on 4 cores. `results/108_site_lottery.json`, `results/108_site_lottery_holdout.json`, parts in
+`results/108_parts*/`.
+
+**Results, optimiser:** No new record (still 4,058,600). New runs: K=200 3,507,621 (2nd best mu-200 K=200), 2.61M, 2.58M; K=175 2.84M, 2.46M; K=30 0.83-1.33M; K=10 0.37M, 0.25M. mu-200 medians:
+K=200 n = 14 2.70M, K=175 n = 15 2.81M, K=30 n = 20 0.85M, K=10 n = 14 0.34M; slope over K = 10-200 0.670 (0.630-0.698).
+
+**Results, (108) launch sites are exact states.** Generic final highways of a cluster start at the cluster's one canonical exact state: 131/133 (mu-200), 123/128 (K=20), 154/155 (K=200); own site 179/180.
+
+**Results, per-visit launch chance and the record's visits** (cluster sites; "all" = sites chosen from all orbits, "held-out" = chosen from even orbits, counted on odd ones):
+
+| group | sites all / held-out | generic launches per visit, all / held-out | record visits (all fail), all / held-out | paired visit rate record / generic, all (90% CI) / held-out | record launches expected at the time-local generic rate, all / held-out |
+|---|---|---|---|---|---|
+| std K=20 | 28 / 11 | 0.16 / 0.17 | 52 / 20 | 0.86 (0.78-0.94) / 0.72 (0.59-0.89) | 3.5 / 1.0 |
+| std K=200 | 35 / 11 | 0.27 / 0.23 | 69 / 18 | 0.69 (0.61-0.78) / 0.75 (0.56-0.99) | 4.4 / 1.3 |
+| mu-200 K=200 | 31 / 8 | 0.26 / 0.36 | 78 / 8 | 0.68 (0.60-0.78) / 0.61 (0.38-0.97) | 4.6 / 0.0 |
+
+(The time-independent expectation, record visits x pooled launch rate, would be 8.3 / 18.5 / 20.5 (all) and 3.4 / 4.2 / 2.9 (held-out).) **Failed visits are stereotyped and immediate:** every record failure
+and all but 1 of ~1,490 generic failures at cluster sites die within the first highway period (depth < 104; median ~15-40 turns), and 192 of 199 record failures have a depth that generic orbits' failures at
+the same site also show (the site's single most common generic depth in 66). **Own sites:** the record visited its own final site before T only 7 times in 24 records (1 / 4 / 2), at 0.14-0.28x the generic
+rate (held-out 0.16-0.38), and generic orbits launch there on 47-76% of visits. **Traps:** 4 sites, 14 record and 80 generic visits, 0 launches; 4 record and 19 generic visits re-launched the young highway
+(depth >= 104). **(D) timing**, mean launch share of other orbits' visits within +-0.1 T: all sites, record visits 0.059-0.066 vs generic failed visits 0.10-0.12 (share with any nearby launch 0.25-0.35 vs
+0.33-0.41); held-out, record 0.00 / 0.049 / 0.074 vs generic 0.047 / 0.071 / 0.073 (n = 8-20 record visits).
+
+**Interpretation:** **(a) The lottery has a sharp unit: an exact ant state, open in a time window.** A cloud's genuine launch sites are single states (cell + heading), and a visit to one launches a permanent
+highway with a high chance, ~1 in 4-6 (held-out 0.17-0.36), against ~1.3-1.6% per open-ground visit (Entry 051): open ground is mostly not a launch site. A failed visit is not a near miss: it breaks within
+the first period, at a depth the same site shows again and again, i.e. at the same blocking debris; success presumably needs that debris to be in the right state at the moment of the visit. **(b) How a
+record avoids its sites.** Its ant still visits them (199 visits to sites where generic orbits launched, all failed), at a somewhat lower rate than generic orbits in the same time windows (x0.6-0.86, CIs exclude 1
+in every group, held-out included), and mostly at times when the site is closed: against the time-local launch rate its zero launches are expected 3.5-4.6 per group with all sites (P(0) ~0.01-0.03 each, but these
+sites were selected by generic launches, which biases upwards), and only 0.0-1.3 per group held-out (P(0) 0.26-1; combined 2.3, P ~0.1). So, as far as these sites go, the record's survival is mostly timing
+(visiting when closed) plus a modest avoidance (~0.7x the visits), not losing many fair draws at open sites. Its own final site in particular is visited rarely before T, which is expected: at 47-76% per visit a
+record could not have visited it often. **(c) This refines Entry 050's "each visit is a fine-grained lottery":** the fine grain is mostly *which* exact state the ant passes and *when*; the per-visit odds at a live
+site are not small. What keeps sites closed or opens them (the blocking debris) is the next thing to look at. Caveats: only sites that hosted >= 3 generic launches (the 5 largest per record) are seen, so the many
+single-launch sites and the time a record spends near them are not covered; held-out counts are small (8-20 record visits per group, n = 30 sites); the +-0.1 T window and "share of other orbits' visits" are
+choices that were not varied, and generic visits cluster in time near their own flips, so the all-sites timing contrast (0.06 vs 0.11) may partly be a sampling difference; descriptive evidence, not proof.
+
+**Next step:** (1) What opens a site? For the largest held-out clusters, compare the grid around the canonical state (the highway's first-period footprint, ~20 x 20 cells ahead) at launching vs failing visits:
+which cells differ, and is it the cell at the failure depth (the stereotyped blocker)? If one or two "gate" cells decide, track their colour over the record's run to see whether the record's ant visits when the
+gate is shut. `fork_site_passes` can be extended to dump local grids at visits. ~30 min. (2) Coverage: repeat 108 with all clusters of size >= 2 (more sites, smaller rates), and vary WIN (0.05 / 0.2 T).
+(3) Collect `fill-96-0-s13,16`, `fill-100-0`, `fill-103`, `fill-105`, `fill-96-1-s16`, `fill-96-2`, `fill-98`, `fill-107`; keep >= 12 unclaimed `fill-` jobs. (4) README Open list updated this run (Entry 069 line).
