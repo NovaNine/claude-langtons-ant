@@ -1177,3 +1177,189 @@ def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096):
     mhits += h
     main = [(k, j) + highway_depth(mturns, k, tail) for k, j in mhits]
     return dict(main=main, forks=branches)
+
+
+def replay_state(initial_black, t_end, flip_at=None, size=4096, trail=0):
+    """Pure-Python replay for analysis (not used by workers; added Entry 070).
+
+    Returns (grid, x, y, d) after t_end steps of the orbit of `initial_black` (grid is a
+    size*size bytearray, cell (x, y) at index (y + size//2) * size + x + size//2). If `flip_at`
+    is given (0 <= flip_at <= t_end), the cell under the ant after step flip_at is flipped:
+    the one-cell "generic" orbit of experiments 104 / 106 / 108. With trail > 0 also returns the
+    set of cells (x, y) the ant flipped in its last `trail` steps (its approach): (grid, x, y, d, cells)."""
+    half = size // 2
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    x = y = d = 0
+    recent = set()
+    for t in range(1, t_end + 1):
+        if flip_at is not None and t - 1 == flip_at:
+            grid[(y + half) * size + (x + half)] ^= 1
+        i = (y + half) * size + (x + half)
+        if t > t_end - trail:
+            recent.add((x, y))
+        d = (d - 1) & 3 if grid[i] else (d + 1) & 3
+        grid[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+    if flip_at is not None and flip_at == t_end:
+        grid[(y + half) * size + (x + half)] ^= 1
+    if trail:
+        return grid, x, y, d, recent
+    return grid, x, y, d
+
+
+def highway_footprint(grid, x, y, d, n, size=4096):
+    """Analysis helper (Entry 070): run n steps from state (x, y, d) on a *copy* of grid and return
+    the footprint [(x, y, k, colour), ...]: every cell the ant reads, with k = the index of the
+    step that first reads it (0 = the cell under the ant) and the colour it has then. As long as a
+    later orbit in state (x, y, d) finds every footprint cell with k < m in its listed colour, it
+    retraces these m steps exactly; its first mismatching cell (smallest k) ends the match at depth k.
+    (Cells are only changed by the ant, and a cell's first read precedes any change by this path.)"""
+    half = size // 2
+    g = bytearray(grid)
+    seen = {}
+    for k in range(n):
+        i = (y + half) * size + (x + half)
+        if i not in seen:
+            seen[i] = (x, y, k, g[i])
+        d = (d - 1) & 3 if g[i] else (d + 1) & 3
+        g[i] ^= 1
+        x += DX[d]
+        y += DY[d]
+    return list(seen.values())
+
+
+def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size=4096, sample_every=500, exclude=None):
+    """Pure-Python replay for analysis (not used by workers; added Entry 070).
+
+    Same orbits as `fork_site_passes` (the record's orbit for T + tail steps; branch f flips the cell
+    under the ant after step t_f and runs n_f + tail steps). For each site j (state sites[j]) with
+    footprint footprints[j] (from `highway_footprint`, the reference launch), tracks which footprint
+    cells currently differ from the reference colour ("mismatches"). The site is *open* when there
+    are none: a pass through its state then retraces the reference launch for the whole footprint.
+    `exclude[j]` (optional, a set of k) removes cells from the *static* footprint: the cells the
+    reference's own approach wrote just before it launched. Openness, windows and samples refer to
+    the static footprint (all cells if exclude is None); `depth` and n_mis to the full one.
+
+    Per orbit (main and each branch) returns dict with
+      passes:  [(t, j, depth, n_mis, n_static_mis, sgate_k, sgate_age), ...] where depth = smallest
+               mismatched k (number of footprint steps if none), n_static_mis counts static
+               mismatches, sgate_k is the smallest statically mismatched k and sgate_age = t - last
+               flip time of that cell (None if not flipped since the orbit's start / t = 0);
+      windows: [(j, t_open, t_end, how, k), ...]: maximal open intervals; how = 'launch' (a pass
+               while open; tracking of j stops in that orbit), 'close' (a flip of footprint cell k),
+               or 'end' (orbit's horizon); t_open of a window already open at the orbit's start is its
+               start time;
+      samples: every `sample_every` steps (absolute t multiple), [(t, [n_mis_j for j]), ...].
+    Branch times are absolute. Sites may repeat a state with different footprints (a highway can be
+    entered at several phases of its first period from the same state); each is tracked separately."""
+    half = size // 2
+    grid = bytearray(size * size)
+    for (x, y) in initial_black:
+        grid[(y + half) * size + (x + half)] = 1
+    smark = bytearray(size * size)
+    sidx = {}                      # several sites may share a state (one per launch phase)
+    for j, (sx, sy, sd) in enumerate(sites):
+        smark[(sy + half) * size + (sx + half)] = 1
+        sidx.setdefault((sx, sy, sd), []).append(j)
+    fmark = bytearray(size * size)
+    fmap = {}
+    nsteps = []
+    for j, fp in enumerate(footprints):
+        nsteps.append(max(k for _, _, k, _ in fp) + 1 if fp else 0)
+        ex = exclude[j] if exclude else ()
+        for (fx, fy, k, c) in fp:
+            i = (fy + half) * size + (fx + half)
+            fmark[i] = 1
+            fmap.setdefault(i, []).append((j, k, c, k not in ex))
+    NS = len(sites)
+
+    kcell = {}
+    for i, lst in fmap.items():
+        for (j, k, c, s) in lst:
+            kcell[(j, k)] = i
+
+    def init_state(g, t0):
+        mis = [set() for _ in range(NS)]
+        smis = [set() for _ in range(NS)]
+        for i, lst in fmap.items():
+            for (j, k, c, s) in lst:
+                if g[i] != c:
+                    mis[j].add(k)
+                    if s:
+                        smis[j].add(k)
+        opened = [t0 if not smis[j] else None for j in range(NS)]
+        return dict(mis=mis, smis=smis, last={}, opened=opened, done=[False] * NS,
+                    passes=[], windows=[], samples=[])
+
+    def go(g, x, y, d, st, t0, n):
+        mis, smis, last, opened, done = st["mis"], st["smis"], st["last"], st["opened"], st["done"]
+        for t in range(t0 + 1, t0 + n + 1):
+            i = (y + half) * size + (x + half)
+            d = (d - 1) & 3 if g[i] else (d + 1) & 3
+            g[i] ^= 1
+            if fmark[i]:
+                last[i] = t
+                v = g[i]
+                for (j, k, c, s) in fmap[i]:
+                    if done[j]:
+                        continue
+                    if v == c:
+                        mis[j].discard(k)
+                        if s:
+                            smis[j].discard(k)
+                            if not smis[j]:
+                                opened[j] = t
+                    else:
+                        mis[j].add(k)
+                        if s:
+                            if not smis[j]:
+                                st["windows"].append((j, opened[j], t, "close", k))
+                                opened[j] = None
+                            smis[j].add(k)
+            x += DX[d]
+            y += DY[d]
+            if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
+                raise RuntimeError("ant reached grid edge")
+            if smark[(y + half) * size + (x + half)] and (x, y, d) in sidx:
+                for j in sidx[(x, y, d)]:
+                  if not done[j]:
+                      depth = min(mis[j]) if mis[j] else nsteps[j]
+                      if smis[j]:
+                          gk = min(smis[j])
+                          gi = kcell[(j, gk)]
+                          st["passes"].append((t, j, depth, len(mis[j]), len(smis[j]), gk,
+                                               (t - last[gi]) if gi in last else None))
+                      else:
+                          st["passes"].append((t, j, depth, len(mis[j]), 0, None, None))
+                          if not mis[j]:
+                              st["windows"].append((j, opened[j], t, "launch", None))
+                              opened[j] = None
+                              done[j] = True
+            if t % sample_every == 0:
+                st["samples"].append((t, [len(m) if not done[j] else -1 for j, m in enumerate(smis)]))
+        return x, y, d
+
+    def finish(st, t):
+        for j in range(NS):
+            if st["opened"][j] is not None and not st["done"][j]:
+                st["windows"].append((j, st["opened"][j], t, "end", None))
+        return dict(passes=st["passes"], windows=st["windows"], samples=st["samples"])
+
+    x = y = d = 0
+    t = 0
+    mst = init_state(grid, 0)
+    branches = []
+    for (tf, nf) in forks:
+        x, y, d = go(grid, x, y, d, mst, t, tf - t)
+        t = tf
+        g = bytearray(grid)
+        g[(y + half) * size + (x + half)] ^= 1
+        bst = init_state(g, t)
+        go(g, x, y, d, bst, t, nf + tail)
+        del g
+        branches.append(finish(bst, t + nf + tail))
+    x, y, d = go(grid, x, y, d, mst, t, T + tail - t)
+    return dict(main=finish(mst, T + tail), forks=branches)

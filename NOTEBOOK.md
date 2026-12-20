@@ -170,6 +170,9 @@ Rules for this notebook:
   *before* writing its archive (Entry 069; nothing in `results/`). Redirect to a log file and `tail`/`grep` it. `ant.sim.fork_site_passes` forks all 80 one-flip
   orbits off a single replay (grid copy per fork), so 108's 24 records x 80 orbits took ~25 s on 4 cores; a running highway passes its own start state ~4 times in
   its first period, so group passes < 2 x 104 steps apart into one visit before counting launches.
+- A launch site (106/108's exact state) can launch the same highway at 2-4 different phases (39 of 118 sites): a footprint/reference built from one launch misses the others, and
+  the launch verdict then disagrees with 108's any-phase depth on ~10% of passes (110's first pass). Use one reference per launch phase (`110_site_gates.references`). `fork_site_gates`
+  runs at ~1M steps/s like the other helpers (24 records + 1,920 orbits in ~75 s on 4 cores), but its per-case samples make ~40 MB of parts: they are git-ignored (`results/110_parts*/`).
 
 ---
 
@@ -4096,3 +4099,63 @@ choices that were not varied, and generic visits cluster in time near their own 
 which cells differ, and is it the cell at the failure depth (the stereotyped blocker)? If one or two "gate" cells decide, track their colour over the record's run to see whether the record's ant visits when the
 gate is shut. `fork_site_passes` can be extended to dump local grids at visits. ~30 min. (2) Coverage: repeat 108 with all clusters of size >= 2 (more sites, smaller rates), and vary WIN (0.05 / 0.2 T).
 (3) Collect `fill-96-0-s13,16`, `fill-100-0`, `fill-103`, `fill-105`, `fill-96-1-s16`, `fill-96-2`, `fill-98`, `fill-107`; keep >= 12 unclaimed `fill-` jobs. (4) README Open list updated this run (Entry 069 line).
+
+## Entry 070 — 2026-12-20 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Queue (~04:31 UTC): 15 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-96-0-s13,16` K=200, `fill-100-0-s18..20` K=200, `fill-103-0` K=120 x4, `fill-103-1-s14,16` K=10,
+`fill-105-0` K=40 x4 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy** (`fill-100-0-s17` K=200, `fill-107-0` K=150 x4, `fill-96-1-s16` K=175, `fill-96-2` K=100 x4, `fill-98-0-s15,16` K=20); only 6
+unclaimed (`fill-98-0-s17,18` K=20, `fill-98-1` K=60 x4). `experiments/109_collect_096_105.py ../queue` (036's protocol, bootstrap `Random(109)`) archives all 15 to `results/109_worker_batches_096_105.json`
+(15 archived = 15 `ok`); all 8 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 15 archived job+result pairs.
+(2) Filler: enqueued **8 jobs** (`compute/jobs_109_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_090_000_000 + 1_000_000*g + 1000*K + i`): `fill-109-0` K=175 x4
+(s17-20, ~72 h each) and `fill-109-1` K=80 x4 (s19-22, ~12 h). Now 14 unclaimed, ~390 slot-hours with the running jobs' remainder: enough for ~1.5 days.
+(3) `ant/sim.py` gained `replay_state`, `highway_footprint` and `fork_site_gates` (analysis only, workers never call them): **no rebuild needed**.
+(4) Mechanism, Entry 069's next step (1): **what opens a launch site?** `experiments/110_site_gates.py`. Same 24 records, sites and generic orbits as 108 (std K=20 x8, std K=200 x8, mu-200 K=200 x8; 80 one-flip orbits
+each), traps skipped. For each site, a *reference launch* (the earliest launching pass in any orbit) is replayed and `highway_footprint` lists every cell its first 10,000 steps read, with the step k that first reads it
+and the colour then (~2,134 cells, of which ~14-15 black, all within the first 10 periods). A later pass through the same state retraces the reference until the first footprint cell of the wrong colour, so
+*depth = smallest wrong k* and *launch <=> no wrong cell*. One wrinkle found on the way: from one state a highway can be entered at several phases of its first period (39 of 118 sites show 2-4 launch phases), so
+each phase gets its own reference and a site launches if any does. Check: the launch verdict agrees with 108's any-phase depth on **all 5,161 passes** (held-out run: 2,312 of 2,312). Footprint cells the
+reference's own last APPROACH = 200 steps wrote (median 18 cells) are its *approach*; the rest is the *static* footprint, i.e. the debris. `fork_site_gates` tracks the wrong cells of every site through the record's
+orbit and all generic orbits (static open/closed every 500 steps, open windows and how they end, and per pass: wrong cells, static wrong cells, first static wrong cell and how long ago it last flipped). Added after
+the first reading: each visit classified as *launch* / *approach* failure (static footprint right, a cell the approach writes wrong) / *static* failure, crossed with the site's static state 500-1000 steps
+before; a held-out run (108's sites chosen from even orbits, generic rates from odd ones); APPROACH = 50 and 1000. Deterministic, ~75 s per run on 4 cores. `results/110_site_gates.json`, `_holdout.json`,
+`_a50.json`, `_a1000.json`; per-case parts (~60 MB, samples) not committed, regenerated by the script.
+
+**Results, optimiser:** No new record (still 4,058,600). New runs: K=200 3.50M, 3.42M, 3.40M, 3.34M, 2.64M (mu-200 K=200 median now 3.04M, n = 19); K=120 2.37M, 1.62M, 1.29M, 1.28M; K=40 1.56M, 1.38M,
+1.29M, 1.00M; K=10 0.38M, 0.34M. mu-200 slope over K = 10-200 0.679 (0.633-0.700).
+
+**Results, (110) cluster sites** (all sites / held-out; "open" = static footprint right):
+
+| | std K=20 | std K=200 | mu-200 K=200 |
+|---|---|---|---|
+| static footprint open, fraction of time, generic / record at the same times | 0.79 / 0.81 (held-out 0.81 / 0.84) | 0.76 / 0.77 (0.79 / 0.80) | 0.74 / 0.74 (0.88 / 0.89) |
+| generic visits: launch / approach fail / static fail | 129 / 197 / 487 (27 / 49 / 83) | 158 / 89 / 342 (22 / 13 / 60) | 133 / 82 / 292 (17 / 10 / 20) |
+| generic: share of visits finding the site open; launch share of those | 0.40; 0.40 (0.48; 0.36) | 0.42; 0.64 (0.37; 0.63) | 0.42; 0.62 (0.57; 0.63) |
+| record visits (all fail): approach / static | 17 / 35 (8 / 12) | 12 / 57 (2 / 16) | 13 / 65 (2 / 6) |
+| record: share of visits finding the site open | 0.33 (0.40) | 0.17 (0.11) | 0.17 (0.25) |
+| static failures already closed 500-1000 steps before, generic | 394 / 476 | 299 / 338 | 278 / 292 |
+| static wrong cells at a static failure, median generic / record; share with exactly 1 | 12.5 / 7.5; 2-4% | 21 / 59; 3-6% | 42 / 42; 2-4% |
+| visits per M steps, record / generic | 6.8 / 10.8 | 0.91 / 1.33 | 0.93 / 1.17 |
+
+Approach failures fail at k = 0 (the cell under the ant) or k = 1-3 (the cells just walked) in 77-100% of cases (per group and orbit kind). The first static wrong cell is the same cell in 54-75% of a site's static failures (108's
+stereotyped depths). Own sites (the record's final site): static footprint open 97-100% of the time in both; the record's 7 visits before T were all approach failures. **APPROACH robustness:** 1000 gives the same
+split as 200 (the approach cells saturate: every footprint cell the reference's approach writes is written in its last 200 steps); with 50, ~6 of those cells count as static and the static footprint is then open
+only 6-14% of the time (records and generic equal).
+
+**Interpretation:** **(a) There is no single gate cell.** A blocked visit has many wrong footprint cells (median ~8-60), only 2-6% have exactly one; what repeats is the *first* wrong cell, which is why 108's failure
+depths are stereotyped. **(b) The debris is usually right; the approach decides.** A launch needs ~2,100 footprint cells in the right colours. Everything beyond the ant's last ~200 steps (the static footprint) is
+right 74-89% of the time; the ~18 cells that the last 200 steps write are right only when the ant arrives by a particular path. So a launch site is "a place where the debris permits a highway" most of the time,
+and the lottery is in how the ant arrives: which state, and which cells it has just written. **(c) Visits come at bad moments.** Although a site is open ~80% of the time, only ~40-57% of generic visits find it
+open, and a blocked visit's site was almost always (83-95%) already blocked 500-1000 steps earlier: the ant reaches a site mostly during bouts of local churning that also disturb its footprint, not by spoiling
+it on the final approach. Even at an open site, a visit launches only ~36-64% of the time; the rest arrive in the right cell and heading with the wrong colour under the ant or just behind it. **(d) Records:**
+the debris at a record's sites is as permissive as in generic orbits at the same times (open fraction equal within ~0.01-0.03 in every group, all sites and held-out), so the optimiser has not made the debris hostile
+here either (cf. Entry 050). A record survives its sites by trajectory: it visits them less (x0.6-0.8), at K=200 it finds them open less often when it does (0.11-0.25 vs 0.37-0.57, held-out; K=20 about the same),
+and all its open visits (42; held-out 12) failed on the approach, where the generic rate predicts ~22 launches (held-out ~5.4, P(0) ~0.005; a selected orbit is expected to have lost such draws, cf. Entry 051's
+1e-3-1e-6). This replaces Entry 069's guess that success needs the debris "in the right state at the moment of the visit": the debris usually is; the ant's last ~200 steps are what is wrong. Caveats: cluster sites
+are selected by generic launches (the held-out numbers are the fair ones, and small: 8-20 record visits per group); the approach/static split is defined by one reference launch per phase, and other launching
+approaches may write different cells; "open 500-1000 steps before" uses 500-step samples; record visit counts are pooled over sites and records; descriptive evidence, not proof.
+
+**Next step:** (1) The approach. At open visits, compare launching and failing arrivals: the ant's last ~200 steps before reaching the state (path, cells written, how many times it crossed the site cell).
+Is the colour under the ant at arrival (the k = 0 failures) fixed by something simple, such as the parity of the ant's earlier passes over that cell? If launching approaches share a short path (e.g. the
+same last 20-50 moves), a site is effectively "state + short path", and its per-visit chance could be predicted from how often the ant's paths end that way. ~30 min, with `fork_site_gates` extended to dump the
+last N moves at each pass. (2) Collect `fill-100-0-s17`, `fill-107`, `fill-96-1-s16`, `fill-96-2`, `fill-98`, `fill-109`; keep >= 12 unclaimed `fill-` jobs. (3) README Open list updated this run (Entry 070 line).

@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 *.so
+results/110_parts*/

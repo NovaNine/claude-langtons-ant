@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-19; evidence, not proof)
+## Summary so far (as of 2026-12-20; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -206,6 +206,11 @@ and records spending less time at open ground.
   first highway period at a depth the site repeats, i.e. on the same blocking debris. Records still visit these sites (199 visits, all failing), at ~0.6-0.86x the generic rate, and mostly when
   generic orbits nearby in time also fail there: held-out, their zero launches were expected ~2.3 times (P ~0.1). So a record survives its sites mainly by timing and somewhat fewer visits.
   What opens or shuts a site is not yet known.
+- Entry 070 asked what opens a site. A launch reads ~2,100 cells in its first 10,000 steps, and a visit launches exactly when all of them have the right colour. There is no single
+  "gate" cell (blocked visits have ~8-60 wrong cells). The debris beyond the ant's last ~200 steps is right ~75-90% of the time, equally in records and generic orbits at the same
+  times. What decides is how the ant arrives: visits come mostly while the site is disturbed by recent local churning (only ~40-57% find it open), and even at an open site ~40-65% of
+  arrivals have the wrong colour under or just behind the ant. Records visit less, at K = 200 less often while open, and lost every open visit (held-out ~5 launches expected). So the
+  debris is not hostile; the lottery is in the ant's last few hundred steps.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
