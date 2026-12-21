@@ -1,0 +1,394 @@
+{
+ "M": [
+  20,
+  50,
+  100,
+  200,
+  500,
+  1000,
+  2000
+ ],
+ "steps": {
+  "mu200:K200:rec": 22243049,
+  "mu200:K200:gen": 41416795,
+  "std:K200:rec": 17374854,
+  "std:K200:gen": 39113385,
+  "std:K20:rec": 2213817,
+  "std:K20:gen": 9350060
+ },
+ "summary": {
+  "mu200:K200:gen:m20": {
+   "off": 83,
+   "launch": 32,
+   "fail": 4,
+   "n": 119,
+   "p_launch": 0.2689075630252101,
+   "p_launch_if_reached": 0.8888888888888888,
+   "passes_per_Msteps": 2.8732305336518675
+  },
+  "mu200:K200:gen:m50": {
+   "off": 130,
+   "launch": 20,
+   "fail": 2,
+   "n": 152,
+   "p_launch": 0.13157894736842105,
+   "p_launch_if_reached": 0.9090909090909091,
+   "passes_per_Msteps": 3.670008748866251
+  },
+  "mu200:K200:gen:m100": {
+   "off": 118,
+   "launch": 20,
+   "fail": 2,
+   "n": 140,
+   "p_launch": 0.14285714285714285,
+   "p_launch_if_reached": 0.9090909090909091,
+   "passes_per_Msteps": 3.3802712160610207
+  },
+  "mu200:K200:gen:m200": {
+   "off": 216,
+   "launch": 25,
+   "fail": 2,
+   "n": 243,
+   "p_launch": 0.102880658436214,
+   "p_launch_if_reached": 0.9259259259259259,
+   "passes_per_Msteps": 5.867185039305914
+  },
+  "mu200:K200:gen:m500": {
+   "off": 337,
+   "launch": 15,
+   "n": 352,
+   "p_launch": 0.04261363636363636,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 8.498967628953423
+  },
+  "mu200:K200:gen:m1000": {
+   "off": 575,
+   "launch": 14,
+   "n": 589,
+   "p_launch": 0.023769100169779286,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 14.221283901856722
+  },
+  "mu200:K200:gen:m2000": {
+   "off": 604,
+   "launch": 12,
+   "n": 616,
+   "p_launch": 0.01948051948051948,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 14.87319335066849
+  },
+  "mu200:K200:rec:m20": {
+   "off": 23,
+   "fail": 2,
+   "n": 25,
+   "p_launch": 0.0,
+   "p_launch_if_reached": 0.0,
+   "passes_per_Msteps": 1.123946631597134,
+   "expected_launches_at_gen_rate": 6.722689075630252,
+   "pass_rate_ratio_rec_gen": 0.39117871623360523
+  },
+  "mu200:K200:rec:m50": {
+   "off": 33,
+   "fail": 1,
+   "n": 34,
+   "p_launch": 0.0,
+   "p_launch_if_reached": 0.0,
+   "passes_per_Msteps": 1.5285674189721024,
+   "expected_launches_at_gen_rate": 4.473684210526316,
+   "pass_rate_ratio_rec_gen": 0.4165023910213597
+  },
+  "mu200:K200:rec:m100": {
+   "off": 48,
+   "fail": 1,
+   "n": 49,
+   "p_launch": 0.0,
+   "p_launch_if_reached": 0.0,
+   "passes_per_Msteps": 2.202935397930383,
+   "expected_launches_at_gen_rate": 7.0,
+   "pass_rate_ratio_rec_gen": 0.6517037412451864
+  },
+  "mu200:K200:rec:m200": {
+   "off": 80,
+   "fail": 1,
+   "n": 81,
+   "p_launch": 0.0,
+   "p_launch_if_reached": 0.0,
+   "passes_per_Msteps": 3.6415870863747144,
+   "expected_launches_at_gen_rate": 8.333333333333334,
+   "pass_rate_ratio_rec_gen": 0.6206702297573203
+  },
+  "mu200:K200:rec:m500": {
+   "off": 173,
+   "n": 173,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 7.777710690652167,
+   "expected_launches_at_gen_rate": 7.37215909090909,
+   "pass_rate_ratio_rec_gen": 0.9151359353524127
+  },
+  "mu200:K200:rec:m1000": {
+   "off": 283,
+   "n": 283,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 12.723075869679558,
+   "expected_launches_at_gen_rate": 6.7266553480475375,
+   "pass_rate_ratio_rec_gen": 0.8946502972223515
+  },
+  "mu200:K200:rec:m2000": {
+   "off": 325,
+   "n": 325,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 14.611306210762743,
+   "expected_launches_at_gen_rate": 6.3311688311688314,
+   "pass_rate_ratio_rec_gen": 0.982392003268486
+  },
+  "std:K200:gen:m20": {
+   "off": 129,
+   "launch": 41,
+   "fail": 15,
+   "n": 185,
+   "p_launch": 0.22162162162162163,
+   "p_launch_if_reached": 0.7321428571428571,
+   "passes_per_Msteps": 4.729838647307053
+  },
+  "std:K200:gen:m50": {
+   "launch": 40,
+   "off": 133,
+   "fail": 1,
+   "n": 174,
+   "p_launch": 0.22988505747126436,
+   "p_launch_if_reached": 0.975609756097561,
+   "passes_per_Msteps": 4.448604998007715
+  },
+  "std:K200:gen:m100": {
+   "off": 156,
+   "launch": 31,
+   "fail": 4,
+   "n": 191,
+   "p_launch": 0.16230366492146597,
+   "p_launch_if_reached": 0.8857142857142857,
+   "passes_per_Msteps": 4.8832388196521475
+  },
+  "std:K200:gen:m200": {
+   "off": 315,
+   "launch": 14,
+   "n": 329,
+   "p_launch": 0.0425531914893617,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 8.411442783589301
+  },
+  "std:K200:gen:m500": {
+   "off": 385,
+   "launch": 20,
+   "n": 405,
+   "p_launch": 0.04938271604938271,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 10.35451163329382
+  },
+  "std:K200:gen:m1000": {
+   "launch": 17,
+   "off": 490,
+   "n": 507,
+   "p_launch": 0.03353057199211045,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 12.962314563160412
+  },
+  "std:K200:gen:m2000": {
+   "off": 769,
+   "launch": 11,
+   "n": 780,
+   "p_launch": 0.014102564102564103,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 19.942022404862172
+  },
+  "std:K200:rec:m20": {
+   "off": 27,
+   "fail": 2,
+   "n": 29,
+   "p_launch": 0.0,
+   "p_launch_if_reached": 0.0,
+   "passes_per_Msteps": 1.6690787732662387,
+   "expected_launches_at_gen_rate": 6.4270270270270276,
+   "pass_rate_ratio_rec_gen": 0.352882814346433
+  },
+  "std:K200:rec:m50": {
+   "off": 35,
+   "n": 35,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 2.0144054160109777,
+   "expected_launches_at_gen_rate": 8.045977011494253,
+   "pass_rate_ratio_rec_gen": 0.45281732518691115
+  },
+  "std:K200:rec:m100": {
+   "off": 52,
+   "n": 52,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 2.9928309037877385,
+   "expected_launches_at_gen_rate": 8.43979057591623,
+   "pass_rate_ratio_rec_gen": 0.6128782585327108
+  },
+  "std:K200:rec:m200": {
+   "off": 100,
+   "n": 100,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 5.755444045745651,
+   "expected_launches_at_gen_rate": 4.25531914893617,
+   "pass_rate_ratio_rec_gen": 0.6842398140036694
+  },
+  "std:K200:rec:m500": {
+   "off": 142,
+   "n": 142,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 8.172730544958824,
+   "expected_launches_at_gen_rate": 7.012345679012345,
+   "pass_rate_ratio_rec_gen": 0.7892917439660107
+  },
+  "std:K200:rec:m1000": {
+   "off": 227,
+   "n": 227,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 13.064857983842627,
+   "expected_launches_at_gen_rate": 7.611439842209072,
+   "pass_rate_ratio_rec_gen": 1.0079108881506122
+  },
+  "std:K200:rec:m2000": {
+   "off": 355,
+   "n": 355,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 20.43182636239706,
+   "expected_launches_at_gen_rate": 5.006410256410256,
+   "pass_rate_ratio_rec_gen": 1.0245613984174176
+  },
+  "std:K20:gen:m20": {
+   "off": 350,
+   "fail": 6,
+   "launch": 52,
+   "n": 408,
+   "p_launch": 0.12745098039215685,
+   "p_launch_if_reached": 0.896551724137931,
+   "passes_per_Msteps": 43.63608361871475
+  },
+  "std:K20:gen:m50": {
+   "off": 347,
+   "launch": 41,
+   "fail": 3,
+   "n": 391,
+   "p_launch": 0.10485933503836317,
+   "p_launch_if_reached": 0.9318181818181818,
+   "passes_per_Msteps": 41.81791346793497
+  },
+  "std:K20:gen:m100": {
+   "off": 381,
+   "launch": 28,
+   "fail": 1,
+   "n": 410,
+   "p_launch": 0.06829268292682927,
+   "p_launch_if_reached": 0.9655172413793104,
+   "passes_per_Msteps": 43.849985989394725
+  },
+  "std:K20:gen:m200": {
+   "off": 533,
+   "launch": 17,
+   "n": 550,
+   "p_launch": 0.03090909090909091,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 58.82315193699292
+  },
+  "std:K20:gen:m500": {
+   "off": 834,
+   "launch": 31,
+   "fail": 5,
+   "n": 870,
+   "p_launch": 0.035632183908045977,
+   "p_launch_if_reached": 0.8611111111111112,
+   "passes_per_Msteps": 93.0475312457888
+  },
+  "std:K20:gen:m1000": {
+   "off": 948,
+   "launch": 26,
+   "n": 974,
+   "p_launch": 0.026694045174537988,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 104.17045452114746
+  },
+  "std:K20:gen:m2000": {
+   "off": 1068,
+   "launch": 3,
+   "n": 1071,
+   "p_launch": 0.0028011204481792717,
+   "p_launch_if_reached": 1.0,
+   "passes_per_Msteps": 114.54471949912622
+  },
+  "std:K20:rec:m20": {
+   "off": 42,
+   "n": 42,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 18.971757828221573,
+   "expected_launches_at_gen_rate": 5.352941176470588,
+   "pass_rate_ratio_rec_gen": 0.4347722401944642
+  },
+  "std:K20:rec:m50": {
+   "off": 49,
+   "n": 49,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 22.133717466258503,
+   "expected_launches_at_gen_rate": 5.138107416879795,
+   "pass_rate_ratio_rec_gen": 0.5292879445845651
+  },
+  "std:K20:rec:m100": {
+   "off": 56,
+   "n": 56,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 25.29567710429543,
+   "expected_launches_at_gen_rate": 3.8243902439024393,
+   "pass_rate_ratio_rec_gen": 0.5768685333311915
+  },
+  "std:K20:rec:m200": {
+   "off": 79,
+   "n": 79,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 35.68497305784534,
+   "expected_launches_at_gen_rate": 2.441818181818182,
+   "pass_rate_ratio_rec_gen": 0.6066484348895225
+  },
+  "std:K20:rec:m500": {
+   "off": 161,
+   "n": 161,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 72.72507167484936,
+   "expected_launches_at_gen_rate": 5.736781609195402,
+   "pass_rate_ratio_rec_gen": 0.7815905559357954
+  },
+  "std:K20:rec:m1000": {
+   "off": 186,
+   "n": 186,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 84.0177846678384,
+   "expected_launches_at_gen_rate": 4.965092402464066,
+   "pass_rate_ratio_rec_gen": 0.8065414042211181
+  },
+  "std:K20:rec:m2000": {
+   "off": 234,
+   "n": 234,
+   "p_launch": 0.0,
+   "p_launch_if_reached": null,
+   "passes_per_Msteps": 105.69979361437733,
+   "expected_launches_at_gen_rate": 0.6554621848739496,
+   "pass_rate_ratio_rec_gen": 0.9227818975555974
+  }
+ }
+}

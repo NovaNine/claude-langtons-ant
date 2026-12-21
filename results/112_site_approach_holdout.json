@@ -1,0 +1,9152 @@
+{
+"HOLDOUT": true,
+"H": 200,
+"summary": {
+"mu200:K200:cluster:gen": {
+"n": 47,
+"launch": {
+"n": 17,
+"S_median": 200,
+"S_q25": 131,
+"S_q75": 200,
+"S_ge20": 15,
+"S_geH": 9,
+"hw_median": 37,
+"beyond_hw_gt5": 14,
+"on_site_median": 1,
+"site_in_path": 15
+},
+"approach": {
+"n": 10,
+"S_median": 1.0,
+"S_q25": 0,
+"S_q75": 1,
+"S_ge20": 2,
+"S_geH": 2,
+"hw_median": 18.0,
+"beyond_hw_gt5": 2,
+"on_site_median": 0.0,
+"site_in_path": 0
+},
+"static": {
+"n": 20,
+"S_median": 2.0,
+"S_q25": 0,
+"S_q75": 2,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 7.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 6
+},
+"p_launch_given_S": {
+"0": [
+17,
+27
+],
+"1": [
+17,
+23
+],
+"2": [
+17,
+20
+],
+"3": [
+17,
+20
+],
+"5": [
+17,
+19
+],
+"10": [
+17,
+19
+],
+"20": [
+15,
+17
+],
+"30": [
+15,
+17
+],
+"50": [
+14,
+16
+],
+"100": [
+14,
+16
+],
+"150": [
+12,
+14
+],
+"200": [
+9,
+11
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+4
+],
+"2": [
+0,
+7
+],
+"3": [
+0,
+7
+],
+"5": [
+0,
+8
+],
+"10": [
+0,
+8
+],
+"20": [
+2,
+10
+],
+"30": [
+2,
+10
+],
+"50": [
+3,
+11
+],
+"100": [
+3,
+11
+],
+"150": [
+5,
+13
+],
+"200": [
+8,
+16
+]
+},
+"approach_depth": {
+"k0": {
+"n": 8,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k1-3": {
+"n": 2,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": 4
+},
+"mu200:K200:cluster:rec": {
+"n": 8,
+"launch": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"approach": {
+"n": 2,
+"S_median": 100.5,
+"S_q25": 1,
+"S_q75": 1,
+"S_ge20": 1,
+"S_geH": 1,
+"hw_median": 19.5,
+"beyond_hw_gt5": 1,
+"on_site_median": 0.0,
+"site_in_path": 0
+},
+"static": {
+"n": 6,
+"S_median": 1.5,
+"S_q25": 0,
+"S_q75": 2,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 6.5,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 2
+},
+"p_launch_given_S": {
+"0": [
+0,
+2
+],
+"1": [
+0,
+2
+],
+"2": [
+0,
+1
+],
+"3": [
+0,
+1
+],
+"5": [
+0,
+1
+],
+"10": [
+0,
+1
+],
+"20": [
+0,
+1
+],
+"30": [
+0,
+1
+],
+"50": [
+0,
+1
+],
+"100": [
+0,
+1
+],
+"150": [
+0,
+1
+],
+"200": [
+0,
+1
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+0
+],
+"2": [
+0,
+1
+],
+"3": [
+0,
+1
+],
+"5": [
+0,
+1
+],
+"10": [
+0,
+1
+],
+"20": [
+0,
+1
+],
+"30": [
+0,
+1
+],
+"50": [
+0,
+1
+],
+"100": [
+0,
+1
+],
+"150": [
+0,
+1
+],
+"200": [
+0,
+1
+]
+},
+"approach_depth": {
+"k0": {
+"n": 2,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k1-3": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": null
+},
+"mu200:K200:own:gen": {
+"n": 30,
+"launch": {
+"n": 23,
+"S_median": 200,
+"S_q25": 200,
+"S_q75": 200,
+"S_ge20": 23,
+"S_geH": 23,
+"hw_median": 33,
+"beyond_hw_gt5": 23,
+"on_site_median": 0,
+"site_in_path": 11
+},
+"approach": {
+"n": 3,
+"S_median": 3,
+"S_q25": 0,
+"S_q75": 3,
+"S_ge20": 1,
+"S_geH": 0,
+"hw_median": 23,
+"beyond_hw_gt5": 0,
+"on_site_median": 1,
+"site_in_path": 2
+},
+"static": {
+"n": 4,
+"S_median": 1.5,
+"S_q25": 0,
+"S_q75": 2,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 8.5,
+"beyond_hw_gt5": 0,
+"on_site_median": 1.0,
+"site_in_path": 2
+},
+"p_launch_given_S": {
+"0": [
+23,
+26
+],
+"1": [
+23,
+25
+],
+"2": [
+23,
+25
+],
+"3": [
+23,
+25
+],
+"5": [
+23,
+24
+],
+"10": [
+23,
+24
+],
+"20": [
+23,
+24
+],
+"30": [
+23,
+23
+],
+"50": [
+23,
+23
+],
+"100": [
+23,
+23
+],
+"150": [
+23,
+23
+],
+"200": [
+23,
+23
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+1
+],
+"2": [
+0,
+1
+],
+"3": [
+0,
+1
+],
+"5": [
+0,
+2
+],
+"10": [
+0,
+2
+],
+"20": [
+0,
+2
+],
+"30": [
+0,
+3
+],
+"50": [
+0,
+3
+],
+"100": [
+0,
+3
+],
+"150": [
+0,
+3
+],
+"200": [
+0,
+3
+]
+},
+"approach_depth": {
+"k0": {
+"n": 1,
+"site_in_path": 1,
+"last_on_median": 8
+},
+"k1-3": {
+"n": 1,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 1,
+"site_in_path": 1,
+"last_on_median": 4
+}
+},
+"launch_last_on_median": 120
+},
+"mu200:K200:own:rec": {
+"n": 2,
+"launch": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"approach": {
+"n": 2,
+"S_median": 11.5,
+"S_q25": 0,
+"S_q75": 0,
+"S_ge20": 1,
+"S_geH": 0,
+"hw_median": 21.5,
+"beyond_hw_gt5": 0,
+"on_site_median": 2.0,
+"site_in_path": 2
+},
+"static": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"p_launch_given_S": {
+"0": [
+0,
+2
+],
+"1": [
+0,
+1
+],
+"2": [
+0,
+1
+],
+"3": [
+0,
+1
+],
+"5": [
+0,
+1
+],
+"10": [
+0,
+1
+],
+"20": [
+0,
+1
+],
+"30": [
+0,
+0
+],
+"50": [
+0,
+0
+],
+"100": [
+0,
+0
+],
+"150": [
+0,
+0
+],
+"200": [
+0,
+0
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+1
+],
+"2": [
+0,
+1
+],
+"3": [
+0,
+1
+],
+"5": [
+0,
+1
+],
+"10": [
+0,
+1
+],
+"20": [
+0,
+1
+],
+"30": [
+0,
+2
+],
+"50": [
+0,
+2
+],
+"100": [
+0,
+2
+],
+"150": [
+0,
+2
+],
+"200": [
+0,
+2
+]
+},
+"approach_depth": {
+"k0": {
+"n": 1,
+"site_in_path": 1,
+"last_on_median": 4
+},
+"k1-3": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 1,
+"site_in_path": 1,
+"last_on_median": 4
+}
+},
+"launch_last_on_median": null
+},
+"std:K20:cluster:gen": {
+"n": 159,
+"launch": {
+"n": 27,
+"S_median": 200,
+"S_q25": 200,
+"S_q75": 200,
+"S_ge20": 26,
+"S_geH": 23,
+"hw_median": 37,
+"beyond_hw_gt5": 26,
+"on_site_median": 2,
+"site_in_path": 25
+},
+"approach": {
+"n": 49,
+"S_median": 3,
+"S_q25": 1,
+"S_q75": 7,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 12,
+"beyond_hw_gt5": 0,
+"on_site_median": 0,
+"site_in_path": 7
+},
+"static": {
+"n": 83,
+"S_median": 2,
+"S_q25": 1,
+"S_q75": 3,
+"S_ge20": 1,
+"S_geH": 0,
+"hw_median": 8,
+"beyond_hw_gt5": 1,
+"on_site_median": 0,
+"site_in_path": 31
+},
+"p_launch_given_S": {
+"0": [
+27,
+76
+],
+"1": [
+27,
+65
+],
+"2": [
+26,
+61
+],
+"3": [
+26,
+54
+],
+"5": [
+26,
+41
+],
+"10": [
+26,
+26
+],
+"20": [
+26,
+26
+],
+"30": [
+26,
+26
+],
+"50": [
+25,
+25
+],
+"100": [
+24,
+24
+],
+"150": [
+23,
+23
+],
+"200": [
+23,
+23
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+11
+],
+"2": [
+1,
+15
+],
+"3": [
+1,
+22
+],
+"5": [
+1,
+35
+],
+"10": [
+1,
+50
+],
+"20": [
+1,
+50
+],
+"30": [
+1,
+50
+],
+"50": [
+2,
+51
+],
+"100": [
+3,
+52
+],
+"150": [
+4,
+53
+],
+"200": [
+4,
+53
+]
+},
+"approach_depth": {
+"k0": {
+"n": 18,
+"site_in_path": 4,
+"last_on_median": 4.0
+},
+"k1-3": {
+"n": 28,
+"site_in_path": 2,
+"last_on_median": 16.0
+},
+"k4+": {
+"n": 3,
+"site_in_path": 1,
+"last_on_median": 164
+}
+},
+"launch_last_on_median": 84
+},
+"std:K20:cluster:rec": {
+"n": 20,
+"launch": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"approach": {
+"n": 8,
+"S_median": 3.0,
+"S_q25": 1,
+"S_q75": 3,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 17.5,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 3
+},
+"static": {
+"n": 12,
+"S_median": 2.0,
+"S_q25": 0,
+"S_q75": 3,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 8.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.5,
+"site_in_path": 6
+},
+"p_launch_given_S": {
+"0": [
+0,
+8
+],
+"1": [
+0,
+8
+],
+"2": [
+0,
+5
+],
+"3": [
+0,
+5
+],
+"5": [
+0,
+2
+],
+"10": [
+0,
+0
+],
+"20": [
+0,
+0
+],
+"30": [
+0,
+0
+],
+"50": [
+0,
+0
+],
+"100": [
+0,
+0
+],
+"150": [
+0,
+0
+],
+"200": [
+0,
+0
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+0
+],
+"2": [
+0,
+3
+],
+"3": [
+0,
+3
+],
+"5": [
+0,
+6
+],
+"10": [
+0,
+8
+],
+"20": [
+0,
+8
+],
+"30": [
+0,
+8
+],
+"50": [
+0,
+8
+],
+"100": [
+0,
+8
+],
+"150": [
+0,
+8
+],
+"200": [
+0,
+8
+]
+},
+"approach_depth": {
+"k0": {
+"n": 4,
+"site_in_path": 2,
+"last_on_median": 40.0
+},
+"k1-3": {
+"n": 4,
+"site_in_path": 1,
+"last_on_median": 8
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": null
+},
+"std:K20:own:gen": {
+"n": 73,
+"launch": {
+"n": 33,
+"S_median": 200,
+"S_q25": 200,
+"S_q75": 200,
+"S_ge20": 31,
+"S_geH": 30,
+"hw_median": 93,
+"beyond_hw_gt5": 31,
+"on_site_median": 1,
+"site_in_path": 17
+},
+"approach": {
+"n": 22,
+"S_median": 2.0,
+"S_q25": 0,
+"S_q75": 2,
+"S_ge20": 1,
+"S_geH": 0,
+"hw_median": 15.0,
+"beyond_hw_gt5": 1,
+"on_site_median": 0.0,
+"site_in_path": 0
+},
+"static": {
+"n": 18,
+"S_median": 1.0,
+"S_q25": 0,
+"S_q75": 4,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 7.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 3
+},
+"p_launch_given_S": {
+"0": [
+33,
+55
+],
+"1": [
+33,
+46
+],
+"2": [
+33,
+46
+],
+"3": [
+32,
+35
+],
+"5": [
+31,
+33
+],
+"10": [
+31,
+32
+],
+"20": [
+31,
+32
+],
+"30": [
+31,
+32
+],
+"50": [
+31,
+31
+],
+"100": [
+31,
+31
+],
+"150": [
+31,
+31
+],
+"200": [
+30,
+30
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+9
+],
+"2": [
+0,
+9
+],
+"3": [
+1,
+20
+],
+"5": [
+2,
+22
+],
+"10": [
+2,
+23
+],
+"20": [
+2,
+23
+],
+"30": [
+2,
+23
+],
+"50": [
+2,
+24
+],
+"100": [
+2,
+24
+],
+"150": [
+2,
+24
+],
+"200": [
+3,
+25
+]
+},
+"approach_depth": {
+"k0": {
+"n": 14,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k1-3": {
+"n": 7,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 1,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": 92
+},
+"std:K20:own:rec": {
+"n": 1,
+"launch": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"approach": {
+"n": 1,
+"S_median": 2,
+"S_q25": 2,
+"S_q75": 2,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 15,
+"beyond_hw_gt5": 0,
+"on_site_median": 0,
+"site_in_path": 0
+},
+"static": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"p_launch_given_S": {
+"0": [
+0,
+1
+],
+"1": [
+0,
+1
+],
+"2": [
+0,
+1
+],
+"3": [
+0,
+0
+],
+"5": [
+0,
+0
+],
+"10": [
+0,
+0
+],
+"20": [
+0,
+0
+],
+"30": [
+0,
+0
+],
+"50": [
+0,
+0
+],
+"100": [
+0,
+0
+],
+"150": [
+0,
+0
+],
+"200": [
+0,
+0
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+0
+],
+"2": [
+0,
+0
+],
+"3": [
+0,
+1
+],
+"5": [
+0,
+1
+],
+"10": [
+0,
+1
+],
+"20": [
+0,
+1
+],
+"30": [
+0,
+1
+],
+"50": [
+0,
+1
+],
+"100": [
+0,
+1
+],
+"150": [
+0,
+1
+],
+"200": [
+0,
+1
+]
+},
+"approach_depth": {
+"k0": {
+"n": 1,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k1-3": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": null
+},
+"std:K200:cluster:gen": {
+"n": 95,
+"launch": {
+"n": 22,
+"S_median": 200.0,
+"S_q25": 200,
+"S_q75": 200,
+"S_ge20": 22,
+"S_geH": 22,
+"hw_median": 35.0,
+"beyond_hw_gt5": 22,
+"on_site_median": 1.0,
+"site_in_path": 15
+},
+"approach": {
+"n": 13,
+"S_median": 1,
+"S_q25": 0,
+"S_q75": 9,
+"S_ge20": 1,
+"S_geH": 0,
+"hw_median": 9,
+"beyond_hw_gt5": 1,
+"on_site_median": 0,
+"site_in_path": 4
+},
+"static": {
+"n": 60,
+"S_median": 1.0,
+"S_q25": 0,
+"S_q75": 2,
+"S_ge20": 4,
+"S_geH": 0,
+"hw_median": 10.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 19
+},
+"p_launch_given_S": {
+"0": [
+22,
+35
+],
+"1": [
+22,
+30
+],
+"2": [
+22,
+26
+],
+"3": [
+22,
+26
+],
+"5": [
+22,
+26
+],
+"10": [
+22,
+23
+],
+"20": [
+22,
+23
+],
+"30": [
+22,
+23
+],
+"50": [
+22,
+23
+],
+"100": [
+22,
+22
+],
+"150": [
+22,
+22
+],
+"200": [
+22,
+22
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+5
+],
+"2": [
+0,
+9
+],
+"3": [
+0,
+9
+],
+"5": [
+0,
+9
+],
+"10": [
+0,
+12
+],
+"20": [
+0,
+12
+],
+"30": [
+0,
+12
+],
+"50": [
+0,
+12
+],
+"100": [
+0,
+13
+],
+"150": [
+0,
+13
+],
+"200": [
+0,
+13
+]
+},
+"approach_depth": {
+"k0": {
+"n": 8,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k1-3": {
+"n": 5,
+"site_in_path": 4,
+"last_on_median": 8.0
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": 92
+},
+"std:K200:cluster:rec": {
+"n": 18,
+"launch": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"approach": {
+"n": 2,
+"S_median": 0.0,
+"S_q25": 0,
+"S_q75": 0,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 32.5,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 0
+},
+"static": {
+"n": 16,
+"S_median": 1.0,
+"S_q25": 0,
+"S_q75": 1,
+"S_ge20": 1,
+"S_geH": 0,
+"hw_median": 9.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 5
+},
+"p_launch_given_S": {
+"0": [
+0,
+2
+],
+"1": [
+0,
+0
+],
+"2": [
+0,
+0
+],
+"3": [
+0,
+0
+],
+"5": [
+0,
+0
+],
+"10": [
+0,
+0
+],
+"20": [
+0,
+0
+],
+"30": [
+0,
+0
+],
+"50": [
+0,
+0
+],
+"100": [
+0,
+0
+],
+"150": [
+0,
+0
+],
+"200": [
+0,
+0
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+2
+],
+"2": [
+0,
+2
+],
+"3": [
+0,
+2
+],
+"5": [
+0,
+2
+],
+"10": [
+0,
+2
+],
+"20": [
+0,
+2
+],
+"30": [
+0,
+2
+],
+"50": [
+0,
+2
+],
+"100": [
+0,
+2
+],
+"150": [
+0,
+2
+],
+"200": [
+0,
+2
+]
+},
+"approach_depth": {
+"k0": {
+"n": 1,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k1-3": {
+"n": 1,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": null
+},
+"std:K200:own:gen": {
+"n": 46,
+"launch": {
+"n": 27,
+"S_median": 200,
+"S_q25": 200,
+"S_q75": 200,
+"S_ge20": 26,
+"S_geH": 24,
+"hw_median": 33,
+"beyond_hw_gt5": 25,
+"on_site_median": 2,
+"site_in_path": 21
+},
+"approach": {
+"n": 18,
+"S_median": 0.0,
+"S_q25": 0,
+"S_q75": 3,
+"S_ge20": 4,
+"S_geH": 0,
+"hw_median": 34.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 6
+},
+"static": {
+"n": 1,
+"S_median": 0,
+"S_q25": 0,
+"S_q75": 0,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 6,
+"beyond_hw_gt5": 0,
+"on_site_median": 1,
+"site_in_path": 1
+},
+"p_launch_given_S": {
+"0": [
+27,
+45
+],
+"1": [
+27,
+34
+],
+"2": [
+27,
+34
+],
+"3": [
+26,
+33
+],
+"5": [
+26,
+31
+],
+"10": [
+26,
+30
+],
+"20": [
+26,
+30
+],
+"30": [
+26,
+30
+],
+"50": [
+25,
+25
+],
+"100": [
+25,
+25
+],
+"150": [
+25,
+25
+],
+"200": [
+24,
+24
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+11
+],
+"2": [
+0,
+11
+],
+"3": [
+1,
+12
+],
+"5": [
+1,
+14
+],
+"10": [
+1,
+15
+],
+"20": [
+1,
+15
+],
+"30": [
+1,
+15
+],
+"50": [
+2,
+20
+],
+"100": [
+2,
+20
+],
+"150": [
+2,
+20
+],
+"200": [
+3,
+21
+]
+},
+"approach_depth": {
+"k0": {
+"n": 3,
+"site_in_path": 1,
+"last_on_median": 4
+},
+"k1-3": {
+"n": 15,
+"site_in_path": 5,
+"last_on_median": 4
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": 8
+},
+"std:K200:own:rec": {
+"n": 4,
+"launch": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"approach": {
+"n": 4,
+"S_median": 0.0,
+"S_q25": 0,
+"S_q75": 0,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": 27.0,
+"beyond_hw_gt5": 0,
+"on_site_median": 0.0,
+"site_in_path": 1
+},
+"static": {
+"n": 0,
+"S_median": null,
+"S_q25": null,
+"S_q75": null,
+"S_ge20": 0,
+"S_geH": 0,
+"hw_median": null,
+"beyond_hw_gt5": 0,
+"on_site_median": null,
+"site_in_path": 0
+},
+"p_launch_given_S": {
+"0": [
+0,
+4
+],
+"1": [
+0,
+0
+],
+"2": [
+0,
+0
+],
+"3": [
+0,
+0
+],
+"5": [
+0,
+0
+],
+"10": [
+0,
+0
+],
+"20": [
+0,
+0
+],
+"30": [
+0,
+0
+],
+"50": [
+0,
+0
+],
+"100": [
+0,
+0
+],
+"150": [
+0,
+0
+],
+"200": [
+0,
+0
+]
+},
+"p_launch_given_S_lt": {
+"1": [
+0,
+4
+],
+"2": [
+0,
+4
+],
+"3": [
+0,
+4
+],
+"5": [
+0,
+4
+],
+"10": [
+0,
+4
+],
+"20": [
+0,
+4
+],
+"30": [
+0,
+4
+],
+"50": [
+0,
+4
+],
+"100": [
+0,
+4
+],
+"150": [
+0,
+4
+],
+"200": [
+0,
+4
+]
+},
+"approach_depth": {
+"k0": {
+"n": 2,
+"site_in_path": 1,
+"last_on_median": 4
+},
+"k1-3": {
+"n": 2,
+"site_in_path": 0,
+"last_on_median": null
+},
+"k4+": {
+"n": 0,
+"site_in_path": 0,
+"last_on_median": null
+}
+},
+"launch_last_on_median": null
+}
+},
+"distinct_paths": {
+"mu200:K200": {
+"5": {
+"launches": 17,
+"distinct": 6,
+"modal": 17
+},
+"10": {
+"launches": 17,
+"distinct": 6,
+"modal": 17
+},
+"20": {
+"launches": 17,
+"distinct": 7,
+"modal": 15
+},
+"50": {
+"launches": 17,
+"distinct": 8,
+"modal": 14
+},
+"100": {
+"launches": 17,
+"distinct": 8,
+"modal": 14
+},
+"200": {
+"launches": 17,
+"distinct": 13,
+"modal": 9
+}
+},
+"std:K20": {
+"5": {
+"launches": 27,
+"distinct": 9,
+"modal": 27
+},
+"10": {
+"launches": 27,
+"distinct": 9,
+"modal": 27
+},
+"20": {
+"launches": 27,
+"distinct": 9,
+"modal": 27
+},
+"50": {
+"launches": 27,
+"distinct": 9,
+"modal": 27
+},
+"100": {
+"launches": 27,
+"distinct": 10,
+"modal": 26
+},
+"200": {
+"launches": 27,
+"distinct": 11,
+"modal": 25
+}
+},
+"std:K200": {
+"5": {
+"launches": 22,
+"distinct": 8,
+"modal": 22
+},
+"10": {
+"launches": 22,
+"distinct": 8,
+"modal": 22
+},
+"20": {
+"launches": 22,
+"distinct": 8,
+"modal": 22
+},
+"50": {
+"launches": 22,
+"distinct": 8,
+"modal": 22
+},
+"100": {
+"launches": 22,
+"distinct": 8,
+"modal": 22
+},
+"200": {
+"launches": 22,
+"distinct": 9,
+"modal": 20
+}
+}
+},
+"visits": [
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 23,
+"hw": 23,
+"nlib": 2,
+"depth": 18,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 2,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 8,
+"nlib": 2,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 9,
+"nlib": 2,
+"depth": 0,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 20,
+"nlib": 2,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 23,
+"hw": 23,
+"nlib": 2,
+"depth": 18,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 30,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 36
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 5,
+"nlib": 2,
+"depth": 9997,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 38,
+"hw": 41,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 131,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 131,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 156,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 157,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 157,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 8,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 5,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 96
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw67-0-K200-mu200-s02",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 96
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 59,
+"nlib": 5,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 59,
+"nlib": 5,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 13,
+"hw": 117,
+"nlib": 5,
+"depth": 9991,
+"on_site": 5,
+"last_on": 8
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 13,
+"hw": 113,
+"nlib": 5,
+"depth": 9991,
+"on_site": 5,
+"last_on": 8
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 5,
+"depth": 9991,
+"on_site": 4,
+"last_on": 8
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 5,
+"depth": 9991,
+"on_site": 4,
+"last_on": 8
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 5,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 5,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s03",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 3,
+"depth": 9976,
+"on_site": 4,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 9,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 9,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 9,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 9,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 9,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s04",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 9,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 2,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 5,
+"nlib": 2,
+"depth": 9997,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 4,
+"nlib": 3,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 5,
+"hw": 5,
+"nlib": 3,
+"depth": 2,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 8,
+"nlib": 7,
+"depth": 0,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 28,
+"nlib": 7,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "mu200:K200",
+"label": "mu200:record:cw82-0-K200-mu200-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 7,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 2,
+"hw": 8,
+"nlib": 1,
+"depth": 9998,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 3,
+"hw": 7,
+"nlib": 1,
+"depth": 9998,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 1,
+"depth": 9998,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 1,
+"depth": 9998,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 1,
+"depth": 9998,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 1,
+"depth": 9998,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 4,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 2,
+"hw": 15,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 16,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 16,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 19,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 23,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 5,
+"hw": 26,
+"nlib": 4,
+"depth": 1,
+"on_site": 1,
+"last_on": 28
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 119,
+"hw": 7,
+"nlib": 4,
+"depth": 9975,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 7,
+"nlib": 4,
+"depth": 9975,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 7,
+"nlib": 4,
+"depth": 9975,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 7,
+"nlib": 4,
+"depth": 9975,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 4,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 11,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 6,
+"hw": 6,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 16,
+"hw": 16,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 16,
+"hw": 16,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 1,
+"hw": 51,
+"nlib": 4,
+"depth": 1,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 3,
+"hw": 23,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 16,
+"hw": 16,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 15,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 12,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 14,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 6,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 14,
+"nlib": 4,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 4,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 12,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 6,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 20,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 11,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 11,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 7,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 9,
+"hw": 9,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 3,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 12,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 12,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 15,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 15,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 154,
+"nlib": 4,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 154,
+"nlib": 4,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 4,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 14,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 12,
+"hw": 12,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s02",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 3,
+"hw": 15,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 9,
+"hw": 9,
+"nlib": 1,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 1,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 1,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 10,
+"nlib": 1,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 6,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 6,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 6,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 6,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 6,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 6,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 4,
+"nlib": 4,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 15,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 31,
+"hw": 5,
+"nlib": 4,
+"depth": 9997,
+"on_site": 1,
+"last_on": 104
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 9,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 5,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 4,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 11,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 11,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 11,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 4,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 5,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 5,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 5,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 11,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 18,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 4,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 4,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 0,
+"on_site": 3,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 4,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 7,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 2,
+"hw": 11,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 5,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 4,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 3,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s04",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 4,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": -1,
+"hw": 7,
+"nlib": 0,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": -1,
+"hw": 18,
+"nlib": 0,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 5,
+"nlib": 0,
+"depth": 9997,
+"on_site": 1,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 5,
+"nlib": 0,
+"depth": 9997,
+"on_site": 1,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 5,
+"nlib": 0,
+"depth": 9997,
+"on_site": 1,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 5,
+"nlib": 0,
+"depth": 9997,
+"on_site": 1,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 28,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 76,
+"hw": 37,
+"nlib": 4,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 4,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 4,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 10,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 9,
+"nlib": 4,
+"depth": 1,
+"on_site": 3,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 12,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 23,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 72
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 13,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 13,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 16,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 13,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 3,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 3,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 3,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 3,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 3,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 3,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 3,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 3,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s05",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 12
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 10,
+"nlib": 5,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 10,
+"nlib": 5,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 10,
+"nlib": 5,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 10,
+"nlib": 5,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 10,
+"nlib": 5,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 30,
+"nlib": 5,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 46,
+"hw": 33,
+"nlib": 5,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 5,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 5,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 5,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 11,
+"nlib": 5,
+"depth": 1,
+"on_site": 1,
+"last_on": 12
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 7,
+"nlib": 5,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 7,
+"nlib": 5,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 7,
+"nlib": 5,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 6,
+"nlib": 5,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 19,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 14,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 32,
+"on_site": 1,
+"last_on": 164
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 10,
+"nlib": 4,
+"depth": 27,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 32,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 1,
+"hw": 14,
+"nlib": 4,
+"depth": 9976,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 9,
+"nlib": 4,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 8,
+"nlib": 4,
+"depth": 4,
+"on_site": 3,
+"last_on": 8
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 14,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 3,
+"on_site": 1,
+"last_on": 192
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 3,
+"on_site": 1,
+"last_on": 192
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 3,
+"on_site": 1,
+"last_on": 192
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 8,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 4,
+"hw": 8,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 7,
+"hw": 8,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 3,
+"on_site": 1,
+"last_on": 192
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 4,
+"hw": 8,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 8,
+"nlib": 6,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 6,
+"depth": 9999,
+"on_site": 1,
+"last_on": 88
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 6,
+"depth": 9999,
+"on_site": 1,
+"last_on": 88
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 6,
+"depth": 9999,
+"on_site": 1,
+"last_on": 88
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 6,
+"depth": 9999,
+"on_site": 1,
+"last_on": 88
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 178,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 93,
+"nlib": 8,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 8,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 6,
+"nlib": 8,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 20,
+"nlib": 8,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 6,
+"hw": 6,
+"nlib": 8,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 13,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 55,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 5,
+"nlib": 3,
+"depth": 1,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 34,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 76
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 6,
+"hw": 8,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 9,
+"nlib": 3,
+"depth": 9973,
+"on_site": 3,
+"last_on": 84
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 9,
+"nlib": 3,
+"depth": 9973,
+"on_site": 3,
+"last_on": 84
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 24,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 5,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 37,
+"hw": 9,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 1,
+"hw": 34,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K20",
+"label": "std:record:cw17-6-K20-s08",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 1,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 2,
+"last_on": 76
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 33,
+"nlib": 0,
+"depth": 9999,
+"on_site": 1,
+"last_on": 180
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 33,
+"nlib": 0,
+"depth": 9999,
+"on_site": 1,
+"last_on": 180
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 33,
+"nlib": 0,
+"depth": 9999,
+"on_site": 1,
+"last_on": 180
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 33,
+"nlib": 0,
+"depth": 9999,
+"on_site": 1,
+"last_on": 180
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 33,
+"nlib": 0,
+"depth": 9999,
+"on_site": 1,
+"last_on": 180
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 21,
+"nlib": 4,
+"depth": 1,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 21,
+"nlib": 4,
+"depth": 1,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 21,
+"nlib": 4,
+"depth": 1,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 1,
+"hw": 21,
+"nlib": 4,
+"depth": 1,
+"on_site": 1,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9975,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9975,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9975,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9975,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 20,
+"nlib": 4,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 164
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 1,
+"last_on": 164
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 9,
+"hw": 9,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 9,
+"hw": 9,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 9,
+"hw": 9,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s01",
+"site": 3,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 10,
+"nlib": 3,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 36,
+"hw": 36,
+"nlib": 14,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 36,
+"hw": 36,
+"nlib": 14,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 36,
+"hw": 36,
+"nlib": 14,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 36,
+"hw": 36,
+"nlib": 14,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 2,
+"hw": 4,
+"nlib": 14,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 37,
+"hw": 38,
+"nlib": 14,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 167,
+"hw": 37,
+"nlib": 14,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 14,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 14,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 8,
+"nlib": 14,
+"depth": 10000,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 14,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 6,
+"nlib": 14,
+"depth": 10000,
+"on_site": 3,
+"last_on": 96
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 14,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 14,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s02",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 14,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 30,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 3,
+"hw": 30,
+"nlib": 3,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 5,
+"nlib": 4,
+"depth": 9997,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 11,
+"nlib": 4,
+"depth": 6,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 4,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 13,
+"nlib": 4,
+"depth": 1,
+"on_site": 3,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 13,
+"nlib": 4,
+"depth": 1,
+"on_site": 3,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 13,
+"nlib": 4,
+"depth": 1,
+"on_site": 3,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 53,
+"hw": 33,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 9,
+"nlib": 3,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 10,
+"nlib": 3,
+"depth": 1,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 13,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 8,
+"nlib": 3,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 6,
+"nlib": 3,
+"depth": 0,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 5,
+"nlib": 3,
+"depth": 3,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 29,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 20,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s03",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 3,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s04",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9975,
+"on_site": 5,
+"last_on": 120
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s04",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 0,
+"on_site": 2,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 11,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 6,
+"hw": 37,
+"nlib": 1,
+"depth": 1,
+"on_site": 1,
+"last_on": 28
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 6,
+"nlib": 1,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s05",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 57,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 57,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 57,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 20,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 1,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 57,
+"nlib": 1,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s06",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 4,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 34,
+"nlib": 6,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 34,
+"nlib": 6,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 13,
+"nlib": 6,
+"depth": 9991,
+"on_site": 2,
+"last_on": 8
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 0,
+"sk": "own",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 34,
+"nlib": 6,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 4,
+"depth": 9999,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 8,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 4,
+"depth": 4,
+"on_site": 1,
+"last_on": 16
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 10,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 10,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 10,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 10,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 2,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 3,
+"hw": 17,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 7,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 116
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 7,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 116
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 7,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 116
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 7,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 116
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 9,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 10,
+"nlib": 4,
+"depth": 4,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 2,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 7,
+"hw": 13,
+"nlib": 4,
+"depth": 0,
+"on_site": 1,
+"last_on": 116
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 8,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s07",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 33,
+"nlib": 3,
+"depth": 9999,
+"on_site": 1,
+"last_on": 84
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 0,
+"sk": "own",
+"kind": "gen",
+"cls": "launch",
+"S": -1,
+"hw": 5,
+"nlib": 0,
+"depth": 9997,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 56,
+"nlib": 7,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 7,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 7,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 7,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 1,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 105,
+"nlib": 7,
+"depth": 9974,
+"on_site": 5,
+"last_on": 92
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 1,
+"sk": "cluster",
+"kind": "rec",
+"cls": "approach",
+"S": 0,
+"hw": 56,
+"nlib": 7,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "approach",
+"S": 0,
+"hw": 6,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "launch",
+"S": 200,
+"hw": 37,
+"nlib": 4,
+"depth": 9996,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 50,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 4,
+"depth": 0,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 24,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 1,
+"hw": 8,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 37,
+"hw": 38,
+"nlib": 4,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 37,
+"hw": 38,
+"nlib": 4,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 41,
+"hw": 37,
+"nlib": 4,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "gen",
+"cls": "static",
+"S": 41,
+"hw": 37,
+"nlib": 4,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 12,
+"nlib": 4,
+"depth": 1,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 0,
+"hw": 7,
+"nlib": 4,
+"depth": 50,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 1,
+"hw": 7,
+"nlib": 4,
+"depth": 2,
+"on_site": 0,
+"last_on": null
+},
+{
+"g": "std:K200",
+"label": "std:record:cw18-0-K200-s12",
+"site": 2,
+"sk": "cluster",
+"kind": "rec",
+"cls": "static",
+"S": 41,
+"hw": 37,
+"nlib": 4,
+"depth": 2,
+"on_site": 1,
+"last_on": 4
+}
+]
+}

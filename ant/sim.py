@@ -1231,7 +1231,7 @@ def highway_footprint(grid, x, y, d, n, size=4096):
     return list(seen.values())
 
 
-def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size=4096, sample_every=500, exclude=None):
+def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size=4096, sample_every=500, exclude=None, history=0):
     """Pure-Python replay for analysis (not used by workers; added Entry 070).
 
     Same orbits as `fork_site_passes` (the record's orbit for T + tail steps; branch f flips the cell
@@ -1253,6 +1253,10 @@ def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size
                or 'end' (orbit's horizon); t_open of a window already open at the orbit's start is its
                start time;
       samples: every `sample_every` steps (absolute t multiple), [(t, [n_mis_j for j]), ...].
+    With history = N > 0 (added Entry 071) every pass tuple gets an 8th element: the ant's last N turns
+    before the pass as a string of '0' (white: right) / '1' (black: left), oldest first (fewer if the
+    orbit, counting the record's steps before a fork, is shorter). Together with the pass state this
+    fixes the ant's last N moves exactly (see `approach_path`).
     Branch times are absolute. Sites may repeat a state with different footprints (a highway can be
     entered at several phases of its first period from the same state); each is tracked separately."""
     half = size // 2
@@ -1292,12 +1296,17 @@ def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size
                         smis[j].add(k)
         opened = [t0 if not smis[j] else None for j in range(NS)]
         return dict(mis=mis, smis=smis, last={}, opened=opened, done=[False] * NS,
-                    passes=[], windows=[], samples=[])
+                    passes=[], windows=[], samples=[], hist=bytearray())
 
     def go(g, x, y, d, st, t0, n):
         mis, smis, last, opened, done = st["mis"], st["smis"], st["last"], st["opened"], st["done"]
+        hist = st["hist"]
         for t in range(t0 + 1, t0 + n + 1):
             i = (y + half) * size + (x + half)
+            if history:
+                if len(hist) > 4 * history + 4096:      # keep only the tail we can need
+                    del hist[:len(hist) - history]
+                hist.append(g[i])
             d = (d - 1) & 3 if g[i] else (d + 1) & 3
             g[i] ^= 1
             if fmark[i]:
@@ -1327,13 +1336,14 @@ def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size
                 for j in sidx[(x, y, d)]:
                   if not done[j]:
                       depth = min(mis[j]) if mis[j] else nsteps[j]
+                      hx = (("".join("1" if c else "0" for c in hist[-history:]),) if history else ())
                       if smis[j]:
                           gk = min(smis[j])
                           gi = kcell[(j, gk)]
                           st["passes"].append((t, j, depth, len(mis[j]), len(smis[j]), gk,
-                                               (t - last[gi]) if gi in last else None))
+                                               (t - last[gi]) if gi in last else None) + hx)
                       else:
-                          st["passes"].append((t, j, depth, len(mis[j]), 0, None, None))
+                          st["passes"].append((t, j, depth, len(mis[j]), 0, None, None) + hx)
                           if not mis[j]:
                               st["windows"].append((j, opened[j], t, "launch", None))
                               opened[j] = None
@@ -1358,8 +1368,24 @@ def fork_site_gates(initial_black, T, forks, sites, footprints, tail=20000, size
         g = bytearray(grid)
         g[(y + half) * size + (x + half)] ^= 1
         bst = init_state(g, t)
+        if history:
+            bst["hist"] += mst["hist"][-history:]
         go(g, x, y, d, bst, t, nf + tail)
         del g
         branches.append(finish(bst, t + nf + tail))
     x, y, d = go(grid, x, y, d, mst, t, T + tail - t)
     return dict(main=finish(mst, T + tail), forks=branches)
+
+
+def approach_path(x, y, d, turns):
+    """Analysis helper (Entry 071): the cells the ant stood on during its last len(turns) moves,
+    oldest first, given its state (x, y, d) *after* them and the turn string from
+    `fork_site_gates(..., history=N)` ('1' = the cell was black, the ant turned left). The last
+    element is the cell it left on the final move (just behind the ant)."""
+    cells = []
+    for c in reversed(turns):
+        x -= DX[d]
+        y -= DY[d]
+        cells.append((x, y))
+        d = (d + 1) & 3 if c == "1" else (d - 1) & 3
+    return cells[::-1]

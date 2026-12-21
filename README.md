@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-20; evidence, not proof)
+## Summary so far (as of 2026-12-21; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -30,8 +30,8 @@ on an 8192-wide grid.
 
 **What we found.**
 
-1. *Long delays exist and grow with the window.* The record is 4,058,600
-   steps (K = 200, ~400x the empty grid; Entry 063). Median best delays rise from ~0.2M
+1. *Long delays exist and grow with the window.* The record is 4,500,813
+   steps (K = 200, ~450x the empty grid; Entry 071). Median best delays rise from ~0.2M
    (K = 10) to ~2.3M (K = 200), with no plateau up to K = 200. Every pattern
    we ever evaluated, including all records, built a highway within our
    step limits (3-6M steps in the search, 20M in re-checks).
@@ -211,6 +211,11 @@ and records spending less time at open ground.
   times. What decides is how the ant arrives: visits come mostly while the site is disturbed by recent local churning (only ~40-57% find it open), and even at an open site ~40-65% of
   arrivals have the wrong colour under or just behind the ant. Records visit less, at K = 200 less often while open, and lost every open visit (held-out ~5 launches expected). So the
   debris is not hostile; the lottery is in the ant's last few hundred steps.
+- Entry 071 looked at those steps. Launches at a site nearly all arrive along one *route*: different orbits' launches share their last ~500-2,000+ moves exactly (the ant
+  retracing the same path through the same undisturbed debris), while failed arrivals share almost nothing with them (median 0-1 moves). An open visit launches ~95-100% of the
+  time if its last 20 moves match a known launch route and ~3-8% otherwise. But a route is not a conveyor: from 20 moves before the site only ~13-27% of passes stay on it, from
+  2,000 moves ~0.3-2%. Records reach the far ends of routes as often as generic orbits, but fall off more on the way in (~0.4x as many passes 20 moves out) and none of their 96
+  passes there continued (~18 expected at the pooled generic rate, not time-matched). So the lottery is spread along a route, not concentrated at its end.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
