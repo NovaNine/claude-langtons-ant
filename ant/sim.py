@@ -9,6 +9,7 @@ at the centre facing up. A run ends when the highway is detected, the ant
 leaves the grid, or max_steps is reached.
 """
 
+import array
 from dataclasses import dataclass
 
 DX = (0, 1, 0, -1)   # up, right, down, left
@@ -1118,7 +1119,7 @@ def highway_depth(turns, s, cap):
     return best, bphi
 
 
-def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096):
+def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096, probe=None, probe_every=0):
     """Pure-Python replay for analysis (not used by workers; added Entry 069).
 
     Replays the orbit of `initial_black` for T + tail steps and, at each fork (t_f, n_f) in
@@ -1129,7 +1130,12 @@ def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096):
 
     Returns dict(main=[(t, site_index, depth, phase), ...], forks=[[...], ...]) with times
     absolute (steps since the start of the original orbit), depth / phase from `highway_depth`
-    with cap = tail (depth == tail means a highway followed, as far as the data reach)."""
+    with cap = tail (depth == tail means a highway followed, as far as the data reach).
+
+    With `probe` (added Entry 072) the replay also keeps `last`, an array of each cell's last flip time
+    (absolute; 0 = never; a branch inherits the record's times), and calls probe(f, t, k, grid, last) at
+    every pass (f = fork index, -1 = the record; t absolute; k = site index), and, if probe_every > 0, at
+    every absolute t divisible by it with k = None. The probe must not modify grid or last."""
     half = size // 2
     grid = bytearray(size * size)
     for (x, y) in initial_black:
@@ -1140,7 +1146,9 @@ def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096):
         mark[(sy + half) * size + (sx + half)] = 1
         sidx[(sx, sy, sd)] = k
 
-    def go(grid, x, y, d, turns, k0, n):
+    last0 = array.array("i", bytes(4 * size * size)) if probe else None
+
+    def go(grid, x, y, d, turns, k0, n, last=None, base=0, f=-1):
         """Advance n steps; turn of step k0 + k goes to turns[k0 + k]; returns hits (k0 + k, site)."""
         hits = []
         for k in range(k0 + 1, k0 + n + 1):
@@ -1151,29 +1159,39 @@ def fork_site_passes(initial_black, T, forks, sites, tail=20000, size=4096):
             else:
                 d = (d + 1) & 3
             grid[i] ^= 1
+            if last is not None:
+                last[i] = base + k
             x += DX[d]
             y += DY[d]
             if not (-half + 2 < x < half - 2 and -half + 2 < y < half - 2):
                 raise RuntimeError("ant reached grid edge")
             if mark[(y + half) * size + (x + half)] and (x, y, d) in sidx:
                 hits.append((k, sidx[(x, y, d)]))
+                if last is not None:
+                    probe(f, base + k, sidx[(x, y, d)], grid, last)
+            if probe_every and last is not None and (base + k) % probe_every == 0:
+                probe(f, base + k, None, grid, last)
         return x, y, d, hits
 
     x = y = d = 0
     t = 0
     mturns = bytearray(T + tail + 1)
     mhits, branches = [], []
-    for (tf, nf) in forks:
-        x, y, d, h = go(grid, x, y, d, mturns, t, tf - t)
+    for fi, (tf, nf) in enumerate(forks):
+        x, y, d, h = go(grid, x, y, d, mturns, t, tf - t, last0)
         mhits += h
         t = tf
         g = bytearray(grid)
         g[(y + half) * size + (x + half)] ^= 1
+        bl = None
+        if probe:
+            bl = array.array("i", last0)
+            bl[(y + half) * size + (x + half)] = t
         bt = bytearray(nf + tail + 1)
-        bh = go(g, x, y, d, bt, 0, nf + tail)[3]
+        bh = go(g, x, y, d, bt, 0, nf + tail, bl, t, fi)[3]
         del g
         branches.append([(t + k, j) + highway_depth(bt, k, tail) for k, j in bh])
-    x, y, d, h = go(grid, x, y, d, mturns, t, T + tail - t)
+    x, y, d, h = go(grid, x, y, d, mturns, t, T + tail - t, last0)
     mhits += h
     main = [(k, j) + highway_depth(mturns, k, tail) for k, j in mhits]
     return dict(main=main, forks=branches)

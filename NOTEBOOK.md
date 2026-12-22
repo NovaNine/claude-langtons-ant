@@ -178,6 +178,9 @@ Rules for this notebook:
   matches ~7-8 by chance) before reading S. `fork_site_gates(..., history=N)` adds the last N turns to every pass (N = 2000 costs little: 24 records + 1,920 orbits ~1 min on 4
   cores); `ant.sim.approach_path` / `113_route_entries.states_back` turn them back into cells / states (checked against direct replays). An outcome "m moves later" must lie inside
   the orbit's window, or a record shows "launches" past its own T (113's first pass).
+- Record-vs-generic comparisons need the *run-in* removed (115 / 116): a generic orbit is followed up to its own launch, a record's comparison window is not, so the last ~1,000 steps before the
+  generic launch add near-site passes and "open" visits that no non-launching orbit has. Cut every generic window >= 1,000 steps before its launch (2,500 used; 1,000-10,000 give the same answer) and count the
+  record in the same cut windows. `fork_site_passes(..., probe=f, probe_every=N)` hands a callback the live grid and each cell's last flip time at every pass; 115 takes ~35 s on 4 cores with size 2048.
 
 ---
 
@@ -4232,3 +4235,73 @@ vanishes when time-matched, records simply move along routes when the routes are
 cell where its colour differs from the launch path, and how recently the ant itself wrote it. ~30 min, from 113's parts plus a `fork_site_passes` replay. (2) Collect `fill-107-0-s19,20`, `fill-109`, `fill-96-1-s16`,
 `fill-98`, `fill-111`; keep >= 12 unclaimed `fill-` jobs. (3) README: record and Open list updated this run (Entry 071 line). The new 4.50M record is not yet in the mechanism case sets (104-113 use the
 older records); add it when cases are next rebuilt.
+
+## Entry 072 — 2026-12-22 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Queue (~04:31 UTC): 8 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-107-0-s19,20` K=150, `fill-109-1` K=80 x4, `fill-96-1-s16` K=175, `fill-98-0-s17` K=20 (mu 200, 3000 gens). **Both
+workers alive, all 12 slots busy** (`fill-109-0` K=175 x4, `fill-111-0` K=200 x4, `fill-111-1` K=100 x4); 5 unclaimed (`fill-98-0-s18` K=20, `fill-98-1` K=60 x4). `experiments/114_collect_096_109.py ../queue` (036's
+protocol, bootstrap `Random(114)`) archives all 8 to `results/114_worker_batches_096_109.json` (8 archived = 8 `ok`); all 6 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 8
+archived job+result pairs.
+(2) Filler: enqueued **8 jobs** (`compute/jobs_114_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_140_000_000 + 1_000_000*g + 1000*K + i`): `fill-114-0` K=120 x4
+(s21-24) and `fill-114-1` K=10 x4 (s17-20). Now 13 unclaimed.
+(3) `ant/sim.py`: `fork_site_passes` gained `probe` / `probe_every` (a callback with the live grid and last-flip times; default off, output identical to the old version on a test orbit). Analysis only, workers never
+call it: **no rebuild needed**.
+(4) Mechanism, Entry 071's next step (1): **why does a record's ant fall off launch routes more often?** `experiments/115_route_departures.py` (same 24 records and 113's held-out routes: launches of even-indexed
+generic orbits, passes counted in odd-indexed orbits and the record; m up to 1,800 so that 200 earlier moves are known). (A) Record and generic passes of each route state counted in the *same* absolute windows
+(t_i, t_i + O_i], also with each window cut 1,000-10,000 steps before the generic orbit's launch. (B) How many moves each pass stays on the route (until the first cell of the wrong colour), against generic passes of
+the same state within +-0.1 T. (C) Age and origin of that wrong cell. (D) Share of time a route's debris is fully right. The cuts, and the cut version of (B), were added after the first reading showed the generic
+excess sitting next to the launch. ~35 s, replays deterministic, bootstrap over records `Random(115)`. `results/115_route_departures.json`.
+Then `experiments/116_runin_recheck.py` (no simulation; `Random(116)`): the same cut applied to Entry 069's visit rates and Entry 070's open shares. `results/116_runin_recheck.json`.
+
+**Results, optimiser:** No new record (still 4,500,813). New runs: K=175 2.33M; K=150 2.35M, 1.63M; K=80 2.05M, 1.96M, 1.74M, 1.49M; K=20 0.71M. mu-200 medians: K=80 n = 22 1.57M, K=150 n = 20 2.35M, K=175 n = 16
+2.79M; slope over K = 10-200 0.672 (0.629-0.693).
+
+**Results, (115 A) record / generic passes of the state m moves before a launch, same time windows** (pooled, 24 records, 90% CI over records):
+
+| m | whole windows | cut 1,000 before launch | cut 2,500 | cut 10,000 |
+|---|---|---|---|---|
+| 20 | 338 / 523 = **0.65** (0.54-0.73) | 0.79 (0.67-0.91) | **0.83** (0.71-0.94) | 0.83 (0.71-0.98) |
+| 50 | 424 / 579 = 0.73 (0.61-0.85) | 0.91 (0.79-1.02) | 0.95 (0.84-1.07) | 1.01 (0.90-1.14) |
+| 200 | 798 / 1,043 = 0.77 (0.64-0.89) | 0.89 (0.76-1.03) | 0.92 (0.80-1.04) | 0.93 (0.81-1.07) |
+| 500 | 1,420 / 1,572 = 0.90 (0.84-0.96) | 0.96 (0.90-1.02) | 0.98 (0.92-1.04) | 1.01 (0.97-1.07) |
+| 1,800 | 2,295 / 2,363 = 0.97 (0.91-1.04) | 0.95 (0.89-1.02) | 0.98 (0.91-1.05) | 1.00 (0.95-1.07) |
+
+(The record's count can exceed its real passes: windows of different generic orbits overlap.)
+
+**(B) Staying on.** Record passes that stay >= 20 moves, observed / expected from generic passes at the same state and time: 3 / 6.3 (m = 20), 3 / 8.5 (200), 4 / 7.1 (500), 10 / 13.0 (1,800); with the run-in cut on both
+sides 2 / 1.8, 3 / 4.5, 3 / 3.6, 10 / 11.9. (Rows overlap: one approach is seen at several m.) Generic against other generic passes gives 0.85-1.21 by group (stays >= 20), so the expectation is calibrated to ~+-20%.
+**Leaving is immediate:** of 2,265 generic passes at m = 1,800, 69 (3%) stay 10 moves, 52 stay 20, 41 stay 100, 15 all 1,800; at m = 500, of 1,495: 74, 57, 55, and 53 all 500. The median pass leaves at its first or second move,
+in records and generic orbits alike.
+**(C) What turns it off** (m = 1,800, record / generic): a cell the launch itself had written in its 200 moves *before* the route state in 54% / 58% (m = 50: 74% / 78%), otherwise older debris; the ant had flipped the wrong
+cell within its own last 200 steps in 35% / 35%, 200-20,000 steps ago in 24% / 26%, longer ago in 34% / 32%, never in 7% / 6%.
+**(D) Routes' debris fully right,** share of time, record / generic in the same cut windows: last 100 moves 0.395 / 0.385, last 500 0.084 / 0.081, last 1,800 0.031 / 0.029 (ratios 1.03, 1.04, 1.08; CIs 1.01-1.04, 0.99-1.08, 1.04-1.16).
+**Check:** all but 2 of 852 passes that stayed on the route were at the site m moves later; 142 other passes (14% of those at the site at t + m) got there although a route cell was wrong, so 113's "stayed" slightly over-counts.
+
+**Results, (116) Entries 069 / 070 with the run-in cut** (cluster sites; 2,500 steps; other cuts agree):
+
+| | std K=20 | std K=200 | mu-200 K=200 | held-out, pooled |
+|---|---|---|---|---|
+| visits, record / generic: whole windows -> cut | 1.00 -> 1.00 (0.84-1.09) | 0.75 -> 0.81 (0.65-0.93) | 0.75 -> 0.77 (0.67-0.87) | 0.82 -> 0.89 (0.72-1.02) |
+| share of generic visits finding the site open: whole -> cut | 0.40 -> 0.28 | 0.42 -> **0.17** | 0.42 -> **0.19** | 0.46 -> 0.27 |
+| the record's share | 0.33 | 0.18 | 0.17 | 0.26 |
+
+(108's own visit counting reproduces Entry 069's 0.86 / 0.69 / 0.68 with whole windows and gives 1.00 / 0.81 / 0.77 with the cut. The uncut numbers differ partly because 108
+lets generic windows run past the record's T (K = 20: 0.94 when clipped); the rest is presumably 110's tracker, which stops counting a site once it launches. With the cut the two agree.)
+
+**Interpretation:** **(a) This corrects Entries 070 and 071: the record's "drop-off along routes" and its "finding sites open less often" are artefacts of the comparison.** Generic orbits were followed right up to their own
+launch, and that run-in necessarily passes the near route states and an open site. No orbit that has not launched yet can show it, record or not. With the last 1,000-10,000 steps before each generic launch removed, records pass route states
+at the generic rate from 50 moves out onwards (0.92-1.02 at a 2,500-step cut), stay on them about as long as expected from the few events there are, are turned off by the same kinds of cells, and find sites open as often (0.21 vs 0.22 pooled). Their routes' debris is
+right at least as often. So Entry 071's suggestion that the record's own churning turns it off more often is **not supported**. **(b) What is left** is a modest deficit very close to the launch sites: 0.83x at 20 moves and
+~0.8x visits at K = 200. These sites were partly chosen because generic orbits launched there, and held-out the visit deficit is 0.89 with a CI that includes 1, so I read it as unresolved rather than as avoidance.
+**(c) A record's orbit looks like a generic orbit that simply has not launched yet.** That is what the lottery reading (Entries 050-051) predicts, now down to single launch routes. It is not proof that nothing distinguishes the
+two: every test has limited power, and the counts of long stays are in single digits.
+**(d) Entry 071's "the lottery is spread along the route" also needs changing.** Passing through a route state is mostly a coincidence of position and heading: 97% of passes at 1,800 moves out leave within 10 moves,
+because the ant arrived another way and the cells around it differ. Those that hold for 20 moves often go far (93% of them the whole way at m = 500, 29% at m = 1,800). So the draw is mostly *getting onto* a route, plus a
+smaller, distance-dependent risk of falling off. Caveats: 24 records, 27 + 22 + 17 held-out launches; the cut length is a choice (tested 1,000-10,000); removing the run-in conditions generic orbits on not launching soon, which is the right match for a record but makes
+"stays to the end" zero by construction, so (B) can only be read at short stays; "right debris" excludes the route's own last 200 moves before the state; descriptive evidence, not proof.
+
+**Next step:** (1) How does an orbit get *onto* a route? Launch histories of 2,000 moves are often shared in full (Entry 071), so routes start further back. Rerun 112 with H = 20,000 on the held-out sites and find, for each
+pair of launches at a site, where their paths first coincide, and what is special there (does the ant re-enter debris untouched for a long time? how old are the cells it reads in the first 50 shared moves?). `probe` gives the ages directly. ~30 min. (2) The
+4.50M record is still missing from the mechanism case sets (104-116); it needs 104 / 106 / 108 parts first. As a single new case it is a fair out-of-sample check of (a). (3) Collect `fill-109-0`, `fill-111`, `fill-98`,
+`fill-114`; keep >= 12 unclaimed `fill-` jobs. (4) README Open list updated this run (Entries 070-072 lines).

@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-21; evidence, not proof)
+## Summary so far (as of 2026-12-22; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -209,13 +209,16 @@ and records spending less time at open ground.
 - Entry 070 asked what opens a site. A launch reads ~2,100 cells in its first 10,000 steps, and a visit launches exactly when all of them have the right colour. There is no single
   "gate" cell (blocked visits have ~8-60 wrong cells). The debris beyond the ant's last ~200 steps is right ~75-90% of the time, equally in records and generic orbits at the same
   times. What decides is how the ant arrives: visits come mostly while the site is disturbed by recent local churning (only ~40-57% find it open), and even at an open site ~40-65% of
-  arrivals have the wrong colour under or just behind the ant. Records visit less, at K = 200 less often while open, and lost every open visit (held-out ~5 launches expected). So the
-  debris is not hostile; the lottery is in the ant's last few hundred steps.
+  arrivals have the wrong colour under or just behind the ant. Records lost every open visit (held-out ~5 launches expected). So the
+  debris is not hostile; the lottery is in how the ant arrives. (An apparent tendency of K = 200 records to find sites open less often was an artefact; see Entry 072.)
 - Entry 071 looked at those steps. Launches at a site nearly all arrive along one *route*: different orbits' launches share their last ~500-2,000+ moves exactly (the ant
   retracing the same path through the same undisturbed debris), while failed arrivals share almost nothing with them (median 0-1 moves). An open visit launches ~95-100% of the
   time if its last 20 moves match a known launch route and ~3-8% otherwise. But a route is not a conveyor: from 20 moves before the site only ~13-27% of passes stay on it, from
-  2,000 moves ~0.3-2%. Records reach the far ends of routes as often as generic orbits, but fall off more on the way in (~0.4x as many passes 20 moves out) and none of their 96
-  passes there continued (~18 expected at the pooled generic rate, not time-matched). So the lottery is spread along a route, not concentrated at its end.
+  2,000 moves ~0.3-2%. (Entry 071 also read records as falling off routes more often than generic orbits; Entry 072 corrects this.)
+- Entry 072 compared records and generic orbits at the same times and found that difference to be an artefact. Generic orbits had been followed right up to their own launch, a stretch that
+  no orbit still waiting to launch can show. Without it, records pass launch routes as often as generic orbits (0.92-1.02x from 50 moves out), leave them for the same reasons, and find sites open equally often
+  (0.21 vs 0.22 of visits). A small deficit right at the sites (~0.8-0.9x) is unresolved. So by every measure tried here a record's orbit looks like a generic orbit that simply has not launched yet, as the lottery
+  reading predicts. Also, most passes through a route are coincidences: ~97% of those far out leave within 10 moves because the ant arrived another way. What puts an ant onto a route is not yet known.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.
