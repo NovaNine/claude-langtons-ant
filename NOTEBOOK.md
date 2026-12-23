@@ -181,6 +181,10 @@ Rules for this notebook:
 - Record-vs-generic comparisons need the *run-in* removed (115 / 116): a generic orbit is followed up to its own launch, a record's comparison window is not, so the last ~1,000 steps before the
   generic launch add near-site passes and "open" visits that no non-launching orbit has. Cut every generic window >= 1,000 steps before its launch (2,500 used; 1,000-10,000 give the same answer) and count the
   record in the same cut windows. `fork_site_passes(..., probe=f, probe_every=N)` hands a callback the live grid and each cell's last flip time at every pass; 115 takes ~35 s on 4 cores with size 2048.
+- One-flip "generic" orbits are NOT independent of the record (118 / 119): ~97% rejoin the record's own path (median ~110 steps after the flip) and spend ~40-65% of their time on it, a little ahead or behind. Any
+  record-vs-generic comparison is therefore diluted (much of the "generic" time *is* the record's path), and any lifetime or hazard includes protected time. Mark on-path steps with `119_rejoin.Path` / `on_path` and report off-path results too.
+- `ant.sim.Tracer` (C stepper in `ant/trace.c`, needs numpy, analysis only) gives turns + previous flip time of every cell read at ~100M steps/s, with cheap forks; prefer it to the pure-Python replays: 76 records x 80 orbits
+  take 31 s (118) / 73 s (119) on 4 cores. Trap: `np.searchsorted(int32_array, python_int)` casts (copies) the whole array on every call; pass a numpy int32 (it made 118 run > 20 min instead of 31 s).
 
 ---
 
@@ -4305,3 +4309,69 @@ smaller, distance-dependent risk of falling off. Caveats: 24 records, 27 + 22 + 
 pair of launches at a site, where their paths first coincide, and what is special there (does the ant re-enter debris untouched for a long time? how old are the cells it reads in the first 50 shared moves?). `probe` gives the ages directly. ~30 min. (2) The
 4.50M record is still missing from the mechanism case sets (104-116); it needs 104 / 106 / 108 parts first. As a single new case it is a fair out-of-sample check of (a). (3) Collect `fill-109-0`, `fill-111`, `fill-98`,
 `fill-114`; keep >= 12 unclaimed `fill-` jobs. (4) README Open list updated this run (Entries 070-072 lines).
+
+## Entry 073 — 2026-12-22 (scheduled run)
+
+(Same local date as Entry 072; this run started 2026-12-23 04:30 UTC.)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there.
+(1) Queue (~04:31 UTC): 5 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-109-0-s19,20` K=175, `fill-111-1-s25..27` K=100 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy** (`fill-109-0` K=175 x2,
+`fill-111-0` K=200 x4, `fill-111-1-s28` K=100, `fill-114-0` K=120 x4, `fill-114-1-s17` K=10); 8 unclaimed. `experiments/117_collect_109_111.py ../queue` (036's protocol, bootstrap `Random(117)`) archives all 5 to
+`results/117_worker_batches_109_111.json` (5 archived = 5 `ok`); all 5 bests reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 5 archived job+result pairs.
+(2) Filler: enqueued **8 jobs** (`compute/jobs_117_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_170_000_000 + 1_000_000*g + 1000*K + i`): `fill-117-0` K=175 x4 (s21-24) and
+`fill-117-1` K=40 x4 (s21-24). Now 16 unclaimed.
+(3) New `ant/trace.c` + `ant.sim.Tracer`: a C stepper for analysis that keeps each cell's last flip time (checked against `trajectory` and a brute-force age count). Workers never call it: **no rebuild needed**.
+(4) Mechanism, Entry 072's next step (1): **how does an orbit get onto a launch route?** I first ran the null that Entries 071-072 lacked: how often does *any* stretch of a generic orbit retrace moves another orbit made?
+`experiments/118_route_entry.py`: 76 records (106's 64, plus 12 newer mu-200 K=200 ones, not used in 104-116, incl. the 4,500,813 record) x 104's 80 one-flip orbits; all 5,120 onsets shared with 104 agree. S(e) = longest stretch of moves
+ending at step e that some other generic orbit of the same record also made (S_rec: the record's own orbit). Read at every launch (first highway step, *all* launches, not only those at shared sites), at fixed distances before it, and at
+"base" points: other orbits at the same absolute time (+-2% T), >= 10,000 steps before their own launch. The record's own points and the match on time since the fork were added after a 4-case pilot. `118b_offpath.py`
+(added after reading 118): the same without queries on the record's path. `experiments/119_rejoin.py` (likewise added): for every step, is a forked orbit *on its parent's path* (inside a stretch of >= 100 moves the parent also makes)?
+With controls: forks of generic parents (8 per record with onset >= 60k, 5 forks each) and of 068's random patterns. Seeds `Random("118:label")`, `Random("119:label")`; bootstraps over records `Random(118)`, `Random(1182)`,
+`Random(119)`. `results/118_route_entry.json`, `118b_offpath.json`, `119_rejoin.json`. 119's masks agree exactly with an independent dictionary-based ant on 3 orbits.
+
+**Results, optimiser:** No new record (still 4,500,813). New runs: K=175 2.32M, 1.85M; K=100 2.05M, 1.98M, 1.55M. mu-200 medians: K=175 n = 18 2.76M, K=100 n = 23 1.82M; slope over K = 10-200 0.671 (0.627-0.691).
+
+**Results, (118) sharing is the normal state, and mostly runs through the record's path** (76 records pooled, 90% CI over records):
+
+| point | n | S >= 100 | S >= 2,000 | on a >= 100-move stretch of the record's path |
+|---|---|---|---|---|
+| launch | 5,902 | 0.34 (0.33-0.35) | 0.16 | 0.08 |
+| 2,000 moves before launch | 5,725 | 0.29 | 0.16 | 0.14 |
+| 20,000 moves before launch | 4,340 | 0.41 | 0.28 | 0.35 |
+| base (ordinary, time-matched) | 58,230 | **0.53** (0.52-0.55) | 0.40 | **0.53** (0.51-0.55) |
+
+The 12 new records alone give the same (launch 0.37, base 0.55, record's path 0.59). At base points the record made the same moves a median 128 steps earlier or later.
+**Off the record's path** (118b), launches do end shared stretches more often than ordinary points: 0.28 vs 0.14, x**2.0** (1.8-2.2) at equal time since the fork, x1.7 (1.55-1.82) when also matched on how much of the ground is older than the fork. The excess
+fades going back: 0.25 / 0.21 / 0.18 / 0.15 / 0.13 at 200 / 1,000 / 2,000 / 5,000 / 10,000 moves before launch.
+**Where paths merge** (uncensored merges, 50 moves after vs before): the ant enters older ground, median age of the cells 78k vs 21k steps for launch paths, 32k vs 9k for base points; share untouched since the fork 0.66 vs 0.46 and 0.64 vs 0.46.
+Every merge (26,657) is at one cell entered with opposite colours, as reversibility requires.
+
+**Results, (119) one-flip orbits rejoin their parent:**
+
+| | std K <= 20 | K = 40-60 | K >= 100 | mu-200 K=200 | all 76 |
+|---|---|---|---|---|---|
+| share of generic orbits' time on the record's path | 0.42 (0.39-0.45) | 0.50 | 0.60 | 0.63 (0.61-0.65) | **0.59** (0.57-0.60) |
+| the same with stretches >= 1,000 | 0.38 | 0.45 | 0.56 | 0.60 | 0.55 |
+| orbits that ever rejoin; first return, median steps after the flip | 0.94; 100 | 0.97; 101 | 0.98; 123 | 0.99; 98 | **0.97; 108** |
+| on the parent's path 2,000 / 20,000 steps after the flip: record parents | 0.53 / 0.20 | 0.56 / 0.36 | 0.59 / 0.48 | 0.62 / 0.54 | 0.58 / 0.42 |
+| ... generic parents | 0.58 / 0.28 | 0.58 / 0.41 | 0.57 / 0.42 | 0.56 / 0.46 | **0.57 / 0.41** |
+
+Random patterns' own orbits: 0.54 / 0.28 (155 forks). About 57% of on-path stretch starts are within 200 steps of the record's own timing, 67% within 1,000, 85% within 10,000. Only 8% of launches happen on the path; orbits are off it for a median 2,700
+steps before launching. **Entry 067/068's repeated young highways:** of 30 before an orbit's onset, 28 were launched by an orbit already on the record's path 200 steps earlier (26 at 1,000 steps).
+**Lottery score with this flip (ant's cell only)**, median per record, T x launches / steps: all steps 15.5 (K <= 20: 8.4; mu-200: 21.8); off-path steps and launches only **35.6** (12.3; 59.2), against ln(evaluations) = 14.0 (mu-200: 15.6).
+
+**Interpretation:** **(a) "Generic" orbits are not independent of the record.** Flip the cell under the ant and it takes a short detour, returns to its old path, and follows it slightly early or late, for thousands of steps at a time, until it meets
+a cell the detour changed; then it may return again. This is how the ant behaves, not a trait of records: orbits forked off generic parents do it as much, and random patterns' do it too. So Entry 042's picture ("any change the ant touches sends it onto
+a different, generic orbit") is too strong: the orbit does lose most of the remaining delay, but through repeated departures, not one. **(b) Corrections.** Entry 067/068's "a diverged orbit comes back and re-launches the record's young highway, so sites are durable" is mostly this:
+the orbit was on the record's path and did what the record did. Entry 071's shared routes are real but much less special than they looked: retracing old paths is what the ant does about half the time, 071 had no null for it, and its sites were chosen for repeated
+launches. Over all launches, a third end a shared stretch, *fewer* than at ordinary moments; only off the record's path is there a ~2x excess, confined to the last few thousand moves. **(c) How a path is joined** (the question I started with): by running into ground
+undisturbed for a long time, which then dictates the moves. That holds for ordinary paths as much as for launch routes. **(d) Every record-vs-generic comparison so far (054-072) is diluted**, since ~40-65% of the generic time is the record's own path. The null
+results ("records' visits, open ground, debris and routes look generic") are weaker evidence than stated, and small differences (Entry 072's 0.8-0.9x near launch sites) may be larger off the path. I have not redone them. **(e) The lottery score is
+now uncertain by ~2x or more.** Time spent on the record's path is protected by construction. If the off-path hazard applied to the record's whole run, L would be ~36-59 at K >= 100, far beyond what ~10^6-10^7 independent draws can find (ln M ~14-16); already the
+all-step value for this flip exceeds ln M. So either the hazard along undisturbed old paths is much lower than off them (then the all-step value is nearer the truth), or records are not found as single lucky draws but built up over generations by children
+that rejoin their parent's path and inherit its protected stretches. Entry 051's "records sit where independent draws would put them" should be read as open again. Caveats: "on path" = 100 identical moves at any time offset (1,000 gives nearly the same);
+only ant's-cell flips; generic parents are selected for onset >= 60k; the base points' 10,000-step clearance excludes the run-in by design; the 2x route excess depends on the matching used; descriptive evidence, not proof.
+
+**Next step:** (1) Redo the key record-vs-generic comparisons with on-path time removed: at minimum 116's visit and open shares, 115 (A)'s route passes and 056's open-ground share, per off-path step, next to the record in the same windows; `119_rejoin.on_path` gives the mask. Do
+the nulls survive? (2) Separate the two readings in (e): do the optimiser's own children (077's replays, or 071's window flips of a record) rejoin the *parent's* path, for how long, and do those that beat or come near their parent spend more time on it? That would be a mechanism for
+heritability (Entries 054-056). (3) Collect `fill-109-0-s17,18`, `fill-111`, `fill-114`, `fill-98`, `fill-117`; keep >= 12 unclaimed `fill-` jobs. (4) README updated this run (mechanism bullets and Open list).

@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-22; evidence, not proof)
+## Summary so far (as of 2026-12-22, Entry 073; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -71,8 +71,9 @@ on an 8192-wide grid.
      in finer detail: the exact debris near the ant and the few hundred steps
      between reaching open ground and the highway's start.
    - The delay is fragile at the single-cell level. Flipping one cell
-     the ant is about to stand on sends it onto a generic orbit and cuts the
-     remaining delay to a median ~10% (2% for the record). Deleting or
+     the ant is about to stand on cuts the remaining delay to a median ~10%
+     (2% for the record). The ant usually returns to its old path within
+     ~100 steps and leaves it again later (Entry 073). Deleting or
      rotating the outer edge of the cloud does the same. Random patterns
      are unaffected by either.
    - Each visit is a fine-grained lottery, and a record's failed visits are
@@ -82,6 +83,9 @@ on an 8192-wide grid.
      one, and successful launches are equally fragile in both (Entry 050).
      So the optimiser has not made the debris robustly hostile; the record
      is a long run of losing draws (~650-850 at ~1-1.5% each).
+   - *Caution (Entry 073):* "generic" orbits spend about half their time on
+     the record's own path, so the comparisons in this section are diluted
+     and "no difference" is weaker evidence than it sounds.
    - So the cloud's size buys a moderate delay (generic orbits in a
      record's cloud last 50-300k steps). The optimiser's selection buys the
      rest, by finding one exact trajectory that happens to miss a highway
@@ -218,7 +222,12 @@ and records spending less time at open ground.
 - Entry 072 compared records and generic orbits at the same times and found that difference to be an artefact. Generic orbits had been followed right up to their own launch, a stretch that
   no orbit still waiting to launch can show. Without it, records pass launch routes as often as generic orbits (0.92-1.02x from 50 moves out), leave them for the same reasons, and find sites open equally often
   (0.21 vs 0.22 of visits). A small deficit right at the sites (~0.8-0.9x) is unresolved. So by every measure tried here a record's orbit looks like a generic orbit that simply has not launched yet, as the lottery
-  reading predicts. Also, most passes through a route are coincidences: ~97% of those far out leave within 10 moves because the ant arrived another way. What puts an ant onto a route is not yet known.
+  reading predicts. Also, most passes through a route are coincidences: ~97% of those far out leave within 10 moves because the ant arrived another way. What puts an ant onto a route: see Entry 073.
+- Entry 073 found that our "generic" orbits (the record with one cell flipped) are not independent of the record. After the flip the ant makes a short detour and returns to its old path (97% of orbits, median ~110 steps later),
+  then follows it a little early or late, leaving and rejoining. It spends ~40-65% of its time there. Orbits forked off non-record parents do the same, so this is how the ant behaves in old debris, not a trait of records. Consequences:
+  the repeated "young highways" of Entries 067-068 were mostly orbits riding the record's path; sharing a path is normal (about half of ordinary moments), and only off the record's path do launches end shared routes ~2x more often than other
+  moments; and **all the record-vs-generic comparisons above are diluted, so "records look generic" is weaker evidence than stated**, and the lottery score is uncertain by a factor of 2 or more. Whether records are single lucky draws or
+  are built up by children that inherit parts of a parent's path is open again. The comparisons have not yet been redone.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably.

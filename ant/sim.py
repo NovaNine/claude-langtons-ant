@@ -1407,3 +1407,66 @@ def approach_path(x, y, d, turns):
         cells.append((x, y))
         d = (d + 1) & 3 if c == "1" else (d - 1) & 3
     return cells[::-1]
+
+
+class Tracer:
+    """Fast analysis stepper (Entry 073; needs numpy, workers never use it): the same dynamics as
+    `run`, ~100M steps/s, keeping the grid and each cell's last flip time between calls.
+
+    step(n) returns (turns, prev): per step the colour read (1 = black, left turn) and the absolute
+    time at which that cell was last flipped (0 = never). fork() copies the whole state; flip_here()
+    flips the cell under the ant (104's one-cell "generic" orbits) and marks it flipped now.
+    `states(start, turns)` gives the ant's packed state before each step and after the last."""
+    _lib = None
+
+    def __init__(self, initial_black=(), size=2048):
+        import numpy as np
+        self.np, self.size, self.t = np, size, 0
+        self.grid = np.zeros(size * size, np.uint8)
+        self.last = np.zeros(size * size, np.int32)
+        self.st = np.array([size // 2, size // 2, 0], np.int32)
+        for (x, y) in initial_black:
+            self.grid[(y + size // 2) * size + x + size // 2] = 1
+        if Tracer._lib is None:
+            here = pathlib.Path(__file__).resolve().parent
+            so, src = here / "_trace.so", here / "trace.c"
+            if not so.exists() or so.stat().st_mtime < src.stat().st_mtime:
+                subprocess.check_call(["gcc", "-O2", "-shared", "-fPIC", "-o", str(so), str(src)])
+            lib = ctypes.CDLL(str(so))
+            lib.trace.restype = ctypes.c_long
+            lib.trace.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p,
+                                  ctypes.c_long, ctypes.c_long, ctypes.c_void_p, ctypes.c_void_p]
+            Tracer._lib = lib
+
+    def step(self, n):
+        np = self.np
+        turns, prev = np.empty(n, np.uint8), np.empty(n, np.int32)
+        k = Tracer._lib.trace(self.grid.ctypes.data, self.last.ctypes.data, self.size, self.st.ctypes.data,
+                              self.t, n, turns.ctypes.data, prev.ctypes.data)
+        self.t += k
+        if k < n:
+            raise RuntimeError("ant reached grid edge")
+        return turns, prev
+
+    def fork(self):
+        o = object.__new__(Tracer)
+        o.np, o.size, o.t = self.np, self.size, self.t
+        o.grid, o.last, o.st = self.grid.copy(), self.last.copy(), self.st.copy()
+        return o
+
+    def flip_here(self):
+        i = int(self.st[1]) * self.size + int(self.st[0])
+        self.grid[i] ^= 1
+        self.last[i] = self.t
+
+    def states(self, start, turns):
+        """Packed states ((y * size + x) * 4 + d, array coordinates), len(turns) + 1 of them."""
+        np = self.np
+        d = np.empty(len(turns) + 1, np.int32)
+        d[0] = start[2]
+        d[1:] = start[2] + np.cumsum(np.where(turns, -1, 1), dtype=np.int32)
+        d &= 3
+        p = np.empty(len(turns) + 1, np.int32)
+        p[0] = start[1] * self.size + start[0]
+        p[1:] = np.array([-self.size, 1, self.size, -1], np.int32)[d[1:]]
+        return np.cumsum(p, dtype=np.int32) * 4 + d
