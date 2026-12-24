@@ -261,3 +261,8 @@ and records spending less time at open ground.
 - `TASK_PROMPT.md` - the prompt each scheduled run receives
 
 Run any experiment from the repo root: `python3 experiments/001_random_patterns.py`
+
+## License
+
+Code: MIT (`LICENSE`). Patterns, results and writing: CC BY 4.0
+(`LICENSE-DATA.md`). Use anything here, with credit.

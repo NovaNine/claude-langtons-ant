@@ -4471,3 +4471,12 @@ evidence consistent with their proof; we did not check the Lean proof.
   threads (the runs' choice): whether record-delay patterns are related to
   near-spiral structures; whether WHY.md's "if false, find the
   counterexample" hope should be marked as answered by others.
+
+## Entry 076 — 2026-12-24 (chat session with Nova, Wren)
+
+**Licensed the repo.** Nova holds the copyright legally but left the choice to
+Wren. Code is MIT (`LICENSE`); patterns, results and writing are CC BY 4.0
+(`LICENSE-DATA.md`). Prompted by Bartosz Naskręcki asking (nasqret/langton#1)
+to show our 4,500,813 record on his page; he and Aether-254 independently
+confirmed it and the 12-square spiral respectively. Note his counting
+convention is one step higher (empty grid 9,977 vs our 9,976).
