@@ -185,6 +185,9 @@ Rules for this notebook:
   record-vs-generic comparison is therefore diluted (much of the "generic" time *is* the record's path), and any lifetime or hazard includes protected time. Mark on-path steps with `119_rejoin.Path` / `on_path` and report off-path results too.
 - `ant.sim.Tracer` (C stepper in `ant/trace.c`, needs numpy, analysis only) gives turns + previous flip time of every cell read at ~100M steps/s, with cheap forks; prefer it to the pure-Python replays: 76 records x 80 orbits
   take 31 s (118) / 73 s (119) on 4 cores. Trap: `np.searchsorted(int32_array, python_int)` casts (copies) the whole array on every call; pass a numpy int32 (it made 118 run > 20 min instead of 31 s).
+- "On the parent's path" masks (119 / 122) start at step 0, so they include the stretch before a child's path first departs from its parent's, where the two orbits are the same one and "protection" is trivial.
+  For improvers at K >= 40 that stretch is ~1/3 of the run. Report hazards and shares from the parting on (`122`'s "parted" rows, `123`). 121 (8 jobs x 300-400 generations with parentage) took 20 min on 4 cores: K=100 ~21 min per
+  job, K=60 ~11, K=40 ~4.5, K=20 ~3; analysing its ~11,700 children (122) takes ~2.5 min, 124 25 s.
 
 ---
 
@@ -4375,3 +4378,66 @@ only ant's-cell flips; generic parents are selected for onset >= 60k; the base p
 **Next step:** (1) Redo the key record-vs-generic comparisons with on-path time removed: at minimum 116's visit and open shares, 115 (A)'s route passes and 056's open-ground share, per off-path step, next to the record in the same windows; `119_rejoin.on_path` gives the mask. Do
 the nulls survive? (2) Separate the two readings in (e): do the optimiser's own children (077's replays, or 071's window flips of a record) rejoin the *parent's* path, for how long, and do those that beat or come near their parent spend more time on it? That would be a mechanism for
 heritability (Entries 054-056). (3) Collect `fill-109-0-s17,18`, `fill-111`, `fill-114`, `fill-98`, `fill-117`; keep >= 12 unclaimed `fill-` jobs. (4) README updated this run (mechanism bullets and Open list).
+
+## Entry 074 — 2026-12-23 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master (five session branches at older master tips); worked on master and pushed there.
+(1) Queue (2026-12-24 ~04:30 UTC): 12 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-109-0-s17` K=175, `fill-111-0-s21` K=200, `fill-111-1-s28` K=100, `fill-114-0-s21..23` K=120, `fill-114-1` K=10 x4,
+`fill-117-1-s21,22` K=40 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy**, but only 4 jobs were unclaimed. `experiments/120_collect_109_117.py ../queue` (036's protocol, bootstrap `Random(120)`) archives all 12 to
+`results/120_worker_batches_109_117.json` (12 archived = 12 `ok`); all 6 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 12 archived job+result pairs.
+(2) Filler: enqueued **12 jobs** (`compute/jobs_120_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_200_000_000 + 1_000_000*g + 1000*K + i`): `fill-120-0` K=200 x4 (s25-28), `fill-120-1`
+K=150 x4 (s21-24), `fill-120-2` K=100 x4 (s29-32). Now 16 unclaimed, ~600 slot-h: about 2 days. No worker-side code changed: **no rebuild needed**.
+(3) Mechanism, Entry 073's next step (2), taken before its step (1) because it decides between the two readings of the lottery score: **do the optimiser's own children inherit their parents' paths?**
+- `experiments/121_lineage_replay.py`: exact replays, with parentage, of the first 300-400 generations of 8 standard jobs (2 each at K = 20, 40, 60, 100; mu 40, lam 400; all 8 histories match the archive). Keeps every *improver* (new child
+  whose onset beats both parents), a 1% random sample of new children (*ordinary*, `Random("121:job")`) and the ancestry of each final best.
+- `experiments/122_path_inheritance.py`: 119's "on the parent's path" (a stretch of >= 100 moves that parent also makes before its own onset, at any time; either parent counts) for 10,759 ordinary children and 952 improvers (all, or 150 per job plus
+  the sampled ones; `Random("122:job")`). Null: the final best of the other seed's job at the same K. Bootstrap over (job, 20-generation block) `Random(122)`.
+- `experiments/123_record_mutant_paths.py`: the same for 120 mutants (071's seeds, onsets as there) of each of 068's 56 final records, K = 10-200. `experiments/124_late_parting.py`: improvement rate against the time at which a child's path first
+  parts from its parent's, all 1,675 improvers.
+- Added after the first reading: the "parted" hazards and the parting times. The first version counted the stretch before the paths part, where child and parent are the same orbit, as protected time.
+
+**Results, optimiser:** No new record (still 4,500,813). New runs: K=200 3.02M; K=175 2.03M; K=120 2.55M, 1.65M, 1.64M; K=100 1.62M; K=40 1.00M, 0.97M; K=10 0.40M, 0.25M, 0.21M, 0.19M. mu-200 medians: K=200 n = 21 3.04M, K=175 n = 19 2.74M,
+K=120 n = 23 1.82M; slope over K = 10-200 0.671 (0.629-0.696).
+
+**Results, (122) how much of an improver is copied:**
+
+| | K = 20 | K = 40 | K = 60 | K = 100 |
+|---|---|---|---|---|
+| ordinary children: share of steps on a parent's path (pooled) | 0.085 (0.079-0.092) | 0.53 (0.46-0.59) | 0.55 (0.48-0.61) | 0.73 (0.68-0.76) |
+| improvers: the same, pooled / median improver | 0.029 / **0.006** | 0.49 / **0.31** | 0.60 / **0.61** | 0.78 / **0.80** |
+| parting time / better parent's onset, median: ordinary / improvers | 0.0009 / 0.0015 | 0.006 / 0.14 | 0.008 / 0.38 | 0.034 / 0.40 |
+| improvers: new steps / better parent's onset, median | 1.10 | 0.80 | 0.44 | 0.21 |
+| improvers that follow a parent to the last 5% of its run (ordinary children) | 0.6% (0%) | 28% (0.7%) | 44% (1.4%) | 73% (6%) |
+| ... ending in the parent's own launch, just reached later | 0% | 4% | 11% | 24% |
+| onset gain of improvers, median | x1.12 | x1.10 | x1.09 | x1.03 |
+
+The null (an unrelated pattern's path) is < 0.01% everywhere. Requiring stretches >= 1,000 moves changes the K >= 40 shares by <= 0.04.
+
+**Protection:** chance that an ordinary child launches within the next 5,000 steps, after the paths have first parted: on a parent's path 0.031, off it 0.216 (K >= 40 pooled). Compared within job, age and distance to the parent, the ratio is **0.21 (0.19-0.23)**;
+K = 20: 0.60 (0.38-0.88). For mutants of the final records (123): 0.41, 0.11, 0.13, 0.19, 0.18, 0.11, **0.09** at K = 10, 20, 40, 60, 100, 150, 200, with 24% (K=10) to 49% (K=200) of the steps after parting on the record's path.
+
+**Results, (124) improvement rate by parting time** (K >= 40; tau = parting time / that parent's onset):
+
+| tau | 0-0.001 | 0.001-0.01 | 0.01-0.1 | 0.1-0.3 | 0.3-0.6 | 0.6-0.9 | >= 0.9 |
+|---|---|---|---|---|---|---|---|
+| ordinary children in the sample | 1,461 | 2,285 | 2,504 | 912 | 381 | 70 | 13 |
+| improvers | 56 | 118 | 157 | 240 | 396 | 446 | 90 |
+| rate | 0.04% | 0.05% | 0.06% | 0.26% (0.20-0.33) | 1.0% (0.8-1.3) | **6.4%** (5.2-7.9) | 6.9% (4.5-13) |
+| median gain | x1.14 | x1.12 | x1.11 | x1.06 | x1.04 | x1.03 | x1.02 |
+
+So 62% of improvers, but 6% of ordinary children, part after 30% of the parent's run. In generations > 150 the contrast is larger (0.004-0.009% below tau = 0.1, 4.3% at 0.6-0.9). At K = 20 late parting is almost absent (8 of 3,133 ordinary children beyond tau = 0.1).
+
+**Results, (122 E) lineages of the final bests.** Following, link by link, the parent whose path covers more of the child, 5-43 links at K >= 40. Share of the final best's path that some ancestor *with less than half its onset* had already made: 0.29, 0.38 (K=100), 0.36, 0.10
+(K=60), 0.35, 0.00 (K=40), 0.00, 0.00 (K=20). Share first made by the final pattern itself: 0.52, 0.07, 0.54, 0.90, 0.45, 0.97, 1.00, 0.84. The two K >= 40 runs with little or no inheritance (K=60 s02, K=40 s02) are also the ones that had got less far (243k and 206k, against 683k and 424k for the other seed).
+
+**Interpretation:** **(a) At K >= 40 long delays are built up, not drawn in one go.** This decides Entry 073's (e) for the generations and Ks measured. The typical improver at K = 60-100 is its parent's run, copied for most of its length, with a modification late on (at K = 40 the copying is looser: median 31%, parting at 0.14): the ant first meets a changed cell a third of the way in or later, often returns to the old path,
+and near the end avoids the parent's launch (or, in 4-24% of cases, just arrives at it later). What is new is 0.2-0.8 of a parent's run, not a whole new run. So the improbability of a record should not be compared with one draw per child: each generation only has to win the part of the lottery it has not inherited. An L above ln M (Entry 073) is then no paradox, and
+Entry 051's "records sit where selection on independent draws would put them" should be dropped as an explanation at K >= 40 (the open-ground visit statistics themselves are unaffected). **(b) At K = 20 they are drawn in one go.** Improvers copy < 1% of a parent, as Entries 054-055 inferred from delays alone. **(c) The reason for the difference is when the ant reaches the window's cells.**
+A child can only inherit a stretch if its changed cells are reached late. In a 20 x 20 window every cell is used up within the first ~0.5% of the run (Entry 054); in a large window some cells wait untouched for a large part of it. Those late cells are where improvements are found: a child that parts late beats its parents ~100x more often than one that parts early.
+This gives heritability (Entries 054-056) a concrete carrier, and it is a likely part of why the lottery score rises with K. **(d) The protection of the old path is real but partly by construction**: while a child repeats moves the parent survived, it cannot launch; what is measured is that such stretches last. Rejoining after a detour helps ordinary children too, so the larger selected trait in improvers is late parting (0.33 vs 0.01), with copying after
+parting only slightly above ordinary children's (0.45 vs 0.41). Caveats: 2 jobs per K, only the first 300-400 of 3,000 generations, mu 40 only; "improver" = beats both parents, not "enters the elite"; lineages follow one parent per link; the rates at large tau rest on 13-70 sampled children per bin; a late-parting child has less left to survive, so its higher rate is what a
+lottery predicts, not a separate effect; that late cells *cause* the advantage of large windows is inferred from K = 20 vs K >= 40, not tested. Descriptive evidence, not proof.
+
+**Next step:** (1) Test (c) by intervention, locally: in 083-style or `make_child`-based searches at K = 40 or 60, draw the 0-3 random flips from cells the parent's ant reaches late (e.g. first arrival after 10-30% of its run; `ant.sim.window_visits` or `Tracer` gives the map) instead of uniformly, same evaluations, 6-8 seeds against the standard operator. The table above predicts
+many more improvements per child but smaller ones, so it may climb faster and then stall on one lineage; both outcomes are informative. If it clearly wins, propose it as a new job parameter (worker-side, needs a rebuild and a notification). At K = 20 it should do nothing, a useful negative control. (2) Entry 073's step (1) is still open: redo 116, 115 (A) and 056's record-vs-generic comparisons with on-path time removed.
+(3) Collect `fill-109-0-s18`, `fill-111-0`, `fill-114-0-s24`, `fill-117`, `fill-98`, `fill-120`; keep >= 12 unclaimed `fill-` jobs. (4) README updated this run (summary point 3 and Open list).

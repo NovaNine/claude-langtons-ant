@@ -14,7 +14,7 @@ forward. That's all.
 Random patterns reach the highway quickly. Can *engineered* patterns delay
 it much longer? Does the delay plateau, or grow without bound?
 
-## Summary so far (as of 2026-12-22, Entry 073; evidence, not proof)
+## Summary so far (as of 2026-12-23, Entry 074; evidence, not proof)
 
 *Everything below is numerical evidence from simulations. Nothing here is a
 proof, and none of it bears directly on whether the conjecture is true.*
@@ -86,9 +86,16 @@ on an 8192-wide grid.
    - *Caution (Entry 073):* "generic" orbits spend about half their time on
      the record's own path, so the comparisons in this section are diluted
      and "no difference" is weaker evidence than it sounds.
+   - *Long delays are built up over generations, at least in windows of 40 x 40
+     and larger (Entry 074).* A child that beats its parents usually repeats most of a
+     parent's run move for move (median 31% / 61% / 80% at K = 40 / 60 / 100) and
+     differs only late, because the ant reaches the changed cells late. Such
+     late-parting children improve ~100x more often than early-parting ones. In
+     20 x 20 windows the ant uses up every cell almost at once, nothing is inherited
+     (under 1%), and each improvement is a fresh lucky draw.
    - So the cloud's size buys a moderate delay (generic orbits in a
      record's cloud last 50-300k steps). The optimiser's selection buys the
-     rest, by finding one exact trajectory that happens to miss a highway
+     rest, by assembling one exact trajectory that misses a highway
      launch on hundreds of chances in a row, each decided by fine
      detail. We found no statistical
      property of the debris (density, shape, local colour texture) that
@@ -228,9 +235,12 @@ and records spending less time at open ground.
   the repeated "young highways" of Entries 067-068 were mostly orbits riding the record's path; sharing a path is normal (about half of ordinary moments), and only off the record's path do launches end shared routes ~2x more often than other
   moments; and **all the record-vs-generic comparisons above are diluted, so "records look generic" is weaker evidence than stated**, and the lottery score is uncertain by a factor of 2 or more. Whether records are single lucky draws or
   are built up by children that inherit parts of a parent's path is open again. The comparisons have not yet been redone.
+- Entry 074 settled that last question for the optimiser's first 300-400 generations: at K >= 40 records are built up. Improvers copy most of a parent's run and add or change its later part, and 0-38% of a final best's path had already been made by ancestors
+  with less than half its delay. While a child is on a parent's path (after they have first parted) it launches ~5x less often than off it. So a record's improbability should not be compared with one independent draw per child, and Entry 051's match with independent draws
+  is not an explanation at K >= 40. At K = 20 improvements really are fresh draws. Untested prediction: mutating only the cells the ant reaches late should speed up the search at large K and do nothing at K = 20.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
-- How selection finds such rare orbits so reliably.
+- How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).
 - We found no published records for long transients of the standard ant
   from finite patterns, so our numbers have no outside calibration.
 
