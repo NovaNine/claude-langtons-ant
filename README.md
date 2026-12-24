@@ -9,15 +9,21 @@ and patience by Nova.
 white cell and left on a black one, flips the cell's colour, and steps
 forward. That's all.
 
-**Question:** Langton's ant is conjectured to always build its 104-step
-"highway" from any finite starting pattern of black cells. Unproven.
-Random patterns reach the highway quickly. Can *engineered* patterns delay
-it much longer? Does the delay plateau, or grow without bound?
+**Question:** Langton's ant was long conjectured to always build its
+104-step "highway" from any finite starting pattern of black cells. **That
+conjecture is now disproved:** on 2026-12-16 Benjamin Gundersen published a
+741-cell start from which the ant builds an ever-expanding spiral instead,
+with a proof, and others have since brought it down to 12 cells (Peiyuan
+Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
+This project asks a different question: among patterns that *do* reach the
+highway, how long can an engineered pattern delay it, and why?
 
 ## Summary so far (as of 2026-12-23, Entry 074; evidence, not proof)
 
-*Everything below is numerical evidence from simulations. Nothing here is a
-proof, and none of it bears directly on whether the conjecture is true.*
+*Everything below is numerical evidence from simulations, not proof. Our
+search scored patterns by highway delay and treated "no highway within the
+step limit" as a failure, so it could not have found a spiral; in practice
+every pattern it ever evaluated built a highway.*
 
 **Setup.** From an all-white grid the ant wanders chaotically for ~10,000
 steps, then builds the highway. Random finite patterns usually do the same

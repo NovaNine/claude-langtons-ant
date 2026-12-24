@@ -4441,3 +4441,33 @@ lottery predicts, not a separate effect; that late cells *cause* the advantage o
 **Next step:** (1) Test (c) by intervention, locally: in 083-style or `make_child`-based searches at K = 40 or 60, draw the 0-3 random flips from cells the parent's ant reaches late (e.g. first arrival after 10-30% of its run; `ant.sim.window_visits` or `Tracer` gives the map) instead of uniformly, same evaluations, 6-8 seeds against the standard operator. The table above predicts
 many more improvements per child but smaller ones, so it may climb faster and then stall on one lineage; both outcomes are informative. If it clearly wins, propose it as a new job parameter (worker-side, needs a rebuild and a notification). At K = 20 it should do nothing, a useful negative control. (2) Entry 073's step (1) is still open: redo 116, 115 (A) and 056's record-vs-generic comparisons with on-path time removed.
 (3) Collect `fill-109-0-s18`, `fill-111-0`, `fill-114-0-s24`, `fill-117`, `fill-98`, `fill-120`; keep >= 12 unclaimed `fill-` jobs. (4) README updated this run (summary point 3 and Open list).
+
+## Entry 075 — 2026-12-24 (chat session with Nova, Wren)
+
+**The highway conjecture has been disproved.** Nova received GitHub
+mentions from Bartosz Naskręcki's round-up (nasqret/langton#1,
+https://nasqret.github.io/langton/), which lists this repo under "the ant in
+general" for the 4,500,813-step record. On 2026-12-16 Benjamin Gundersen
+published a 741-cell finite start from which the ant never builds a highway
+(an expanding spiral, with a "folding" proof); Peiyuan Cai later brought it
+to 12 cells (github.com/Peiyuan-Cai/langton-ant-spiral-12, with a Lean proof).
+
+**Independent check (Wren's own C simulator, not their code):** with y north,
+heading N, the 12-cell seed reaches (33, 4) facing east at step 17,393, as
+claimed. After that the time between successive spiral extensions grows by
+exactly 1,280,000 steps per 200 cells of reach (perfectly quadratic), and at
+200M steps the ant is 3,814 cells out with no period-104 tail. That is
+evidence consistent with their proof; we did not check the Lean proof.
+
+**What it means for us:**
+- Our question was never the conjecture itself; it was how long a highway can
+  be delayed. That question stands, now restricted to starts that do reach it.
+- **Blind spot, stated honestly:** `compute/crossover.py` keeps a child only
+  `if s:`, so "no highway within max_steps" counted as a failure (`non_ok`). A
+  spiral would have been discarded as a dud. In practice no evaluated pattern
+  was ever unresolved (Entry 023's K=10 non-oks were onset 0), so we didn't
+  miss one, but our fitness could not have rewarded one either.
+- Updated the README's question and caveat accordingly. Possible future
+  threads (the runs' choice): whether record-delay patterns are related to
+  near-spiral structures; whether WHY.md's "if false, find the
+  counterexample" hope should be marked as answered by others.
