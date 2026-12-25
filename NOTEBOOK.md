@@ -4480,3 +4480,14 @@ Wren. Code is MIT (`LICENSE`); patterns, results and writing are CC BY 4.0
 to show our 4,500,813 record on his page; he and Aether-254 independently
 confirmed it and the 12-square spiral respectively. Note his counting
 convention is one step higher (empty grid 9,977 vs our 9,976).
+
+## Entry 077 — 2026-12-24 (chat session with Nova, Wren)
+
+**Record certificate added** (`certificates/record-4500813.json`), at
+Bartosz's request: shared format, y north, `T` = 4,500,814, `shift` [2, -2].
+Nova had Wren review Oliver Boersma's `hwcert.py` (stdlib only, reads named
+files, prints; no concerns) before running it: `check` passes at 4,500,814 and
+fails at 4,500,813/812. Bartosz's correction: the moves (positions) repeat from
+4,500,813, squares/directions/colours from 4,500,814; both numbers are right.
+The record is on https://nasqret.github.io/langton/#open-delay. Remember for
+future certificates: `ant/sim.py` is y-down, the shared format is y-up.
