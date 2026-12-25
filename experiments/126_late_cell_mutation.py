@@ -171,6 +171,22 @@ def summary():
         nl = [n for r in A["L"] for n in r["n_late"]]
         d["n_late_cells_median"], d["share_fallback"] = st.median(nl), st.mean(n < MIN_LATE for n in nl)
         print("   late cells per parent, median", d["n_late_cells_median"], "fallback share", round(d["share_fallback"], 2), "unresolved", d["unresolved"])
+    # added after the first reading: are the best runs those whose population concentrated on one family?
+    rows = [((r["K"], r["arm"]), r["final_hamming"] < .25, float(np.log(r["best"]))) for r in runs]
+    def gap(R):
+        d = [st.mean(y for k, c, y in R if k == g and c) - st.mean(y for k, c, y in R if k == g and not c) for g in sorted({k for k, _, _ in R})
+             if len({c for k, c, _ in R if k == g}) == 2]
+        return st.mean(d)
+    obs, null = gap(rows), []
+    for _ in range(4000):
+        R = []
+        for g in sorted({k for k, _, _ in rows}):
+            z = [x for x in rows if x[0] == g]
+            R += [(k, c, y) for (k, c, _), y in zip(z, rng.sample([y for _, _, y in z], len(z)))]
+        null.append(gap(R))
+    out["concentration"] = dict(threshold=.25, counts={f"K{k[0]}_{k[1]}": sum(c for g, c, _ in rows if g == k) for k in sorted({k for k, _, _ in rows})},
+                                mean_ratio_of_best=float(np.exp(obs)), permutation_p=st.mean(x >= obs for x in null))
+    print("concentrated (mean Hamming < 0.25):", out["concentration"])
     json.dump(dict(params=dict(MU=MU, LAM=LAM, NICHE=NICHE, POOL=POOL, LATE=LATE, MIN_LATE=MIN_LATE, MAX_STEPS=MAX_STEPS), table=out), open(OUT, "w"), indent=1)
 
 

@@ -188,6 +188,9 @@ Rules for this notebook:
 - "On the parent's path" masks (119 / 122) start at step 0, so they include the stretch before a child's path first departs from its parent's, where the two orbits are the same one and "protection" is trivial.
   For improvers at K >= 40 that stretch is ~1/3 of the run. Report hazards and shares from the parting on (`122`'s "parted" rows, `123`). 121 (8 jobs x 300-400 generations with parentage) took 20 min on 4 cores: K=100 ~21 min per
   job, K=60 ~11, K=40 ~4.5, K=20 ~3; analysing its ~11,700 children (122) takes ~2.5 min, 124 25 s.
+- `ant.sim.trajectory` returns two lists `(xs, ys)`, not a list of points. `126_late_cell_mutation.first_arrivals(pat, K, T)` gives the first-arrival step of every window cell from `Tracer` in milliseconds (checked equal to a brute-force replay);
+  use it instead of the pure-Python `window_visits` when only first arrivals are needed. Which cells are "late" depends strongly on the parent's onset, so read such maps on parents of the stage you mean (127: weak, early and record parents differ completely). Local
+  mu-40 searches (126): ~3.8 min per K=40 run of 300 generations, 1.5 min at K=20 / 200, 4.5 min at K=60 / 200; 48 runs took 41 min on 4 cores, 127 one minute.
 
 ---
 
@@ -4491,3 +4494,58 @@ fails at 4,500,813/812. Bartosz's correction: the moves (positions) repeat from
 4,500,813, squares/directions/colours from 4,500,814; both numbers are right.
 The record is on https://nasqret.github.io/langton/#open-delay. Remember for
 future certificates: `ant/sim.py` is y-down, the shared format is y-up.
+
+## Entry 078 — 2026-12-24 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there. (Started 2026-12-25 04:30 UTC.)
+(1) Queue: 7 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-109-0-s18` K=175, `fill-111-0-s22,23` K=200, `fill-114-0-s24` K=120, `fill-117-1-s23,24` K=40, `fill-98-0-s18` K=20 (mu 200, 3000 gens). **Both workers alive, all 12
+slots busy**; 9 unclaimed. `experiments/125_collect_098_117.py ../queue` (036's protocol, bootstrap `Random(125)`) archives all 7 to `results/125_worker_batches_098_117.json`; all 4 bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+Deleted the 7 archived job+result pairs.
+(2) Filler: enqueued **8 jobs** (`compute/jobs_125_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_250_000_000 + 1_000_000*g + 1000*K + i`): `fill-125-0` K=120 x4 (s25-28), `fill-125-1` K=30 x4 (s21-24).
+Now 17 unclaimed. No worker-side code changed: **no rebuild needed**.
+(3) Search, Entry 074's next step (1): **does aiming mutations at cells the ant reaches late speed up the search?** `experiments/126_late_cell_mutation.py`: the standard optimiser (mu 40, lam 400, niche 5, pool 1000), but half the children are mutants of one parent
+with 1-3 flipped cells. Arm U draws the cells uniformly; arm L only from cells the parent's ant first reaches after 0.1 of its onset T (at least the 10 latest). Fixed before running: threshold, budget, 8 seeds per arm, L vs U as the comparison. Same starting pool per
+seed; K = 40 (300 generations), K = 60 (200), K = 20 (200, meant as negative control). Archived standard jobs as outside reference. Seeds in the docstring; bootstrap `Random(126)`.
+(4) `experiments/127_flip_time_response.py` (added after reading the K = 40 runs, where L hardly helped): the same question with **the parent held fixed**. 160 parents, single flips binned by when the ant first reaches the cell (up to 60 per bin), against a one-parameter
+lottery: exp(-h (T - f)), h = the parent's own launch rate after parting. Parents: final bests of 126 ("early"), 3000-generation records, and weak starting-pool members ("pool", added after the first reading, as was the concentration test below). Bootstrap over parents `Random(127)`.
+
+**Results, optimiser:** No new record (still 4,500,813). New runs: K=200 3.44M, 2.84M; K=175 3.32M; K=120 2.20M; K=40 1.38M, 0.96M; K=20 0.50M. mu-200 medians: K=200 n = 23 3.04M, K=175 n = 20 2.76M, K=120 n = 24 1.83M; slope over K = 10-200 0.674 (0.635-0.701).
+
+**Results, (126) late-aimed vs uniform mutation** (median best of 8; ratio of medians, 90% CI; "steps" = at equal simulated ant steps, since late children live longer):
+
+| K | generations | U | L | L / U | seed pairs won by L | L / U at equal steps | L / archived standard (n 30-32) |
+|---|---|---|---|---|---|---|---|
+| 20 | 200 | 159k | 215k | **1.35 (1.02-1.70)** | 5 of 8 | 1.23 (1.00-1.48) | 1.37 (1.12-1.67) |
+| 40 | 50 / 300 | 171k / 306k | 215k / 289k | 1.26 (1.05-1.36) / **0.94 (0.73-1.32)** | 6 / 4 of 8 | 0.87 (0.74-1.16) | 1.23 / 0.90 (0.74-1.27) |
+| 60 | 50 / 200 | 272k / 367k | 254k / 384k | 0.93 (0.73-1.24) / **1.04 (0.80-1.19)** | 5 / 5 of 8 | 0.96 (0.83-1.17) | 1.12 / 0.89 (0.79-1.08) |
+
+Share of new mutants that beat their parent, generations 1-50 / 51-150 / later: K=20 U 0.67 / 0.11 / 0.08%, L 2.06 / 0.66 / 0.36%; K=40 U 1.00 / 0.30 / 0.15%, L 1.63 / 0.36 / 0.17%; K=60 U 1.72 / 0.41 / 0.22%, L 1.97 / 0.49 / 0.38%. Median gains are about equal in the two arms (x1.04-1.17).
+**Concentration:** 17 of the 48 runs ended with a population gathered around one family (mean pairwise Hamming < 0.25 of the window; U 0 / 3 / 5 and L 4 / 1 / 4 of 8 at K = 20 / 40 / 60). Within K and arm their bests are x**1.40** those of the other runs (0 of 4,000 permutations as large).
+
+**Results, (127) chance that one flip beats a fixed parent** (observed, and lottery prediction in brackets):
+
+| parents (16 each) | T median | reached before 0.1 T | 0.1-0.3 T | 0.3-0.6 T | 0.6-0.9 T | window cells first reached at 0.3-0.6 / 0.6-0.9 T | improving single flips per parent, mean (parents with any) |
+|---|---|---|---|---|---|---|---|
+| pool K=20 | 33k | 1.9-3.5% (3.1-3.8) | 6.3% (6.6) | 16% (15) | 62% (43), n = 13 | 2.8% / 0.2% | 15 (15) |
+| pool K=40 | 45k | 3.4-3.9% (7.3-8.5) | 8.3% (12) | 24% (21) | 49% (51) | 9.1% / 2.2% | 130 (16) |
+| pool K=60 | 64k | 4.0-4.8% (7.7-8.7) | 8.5% (12) | 22% (24) | 43% (50) | 17% / 6.0% | 407 (16) |
+| early K=20 | 182k | 0 | 0 | 0 of 91 (0.2) | 0 of 7 | 1.4% / 0.1% | 0 (0) |
+| early K=40 | 296k | 0 | 0 (0.02) | 0.25% (0.26) | 5.9% (7.3), n = 68, all from one parent | 2.7% / 0.3% | 0.4 (3) |
+| early K=60 | 373k | 0 (0.02) | 0 (0.07) | 0.35% (0.69) | **6.5% (6.5)** | 6.5% / 1.3% | 3.7 (9) |
+| record K=20 / 40 / 60 | 208k / 591k / 854k | 0 | 0 | 0 (<= 0.06) | 0 of 16 / 46 / 187 (4.2 / 0.5 / 0.7) | 1.5-2.9% / 0.2-0.3% | 0 (0) |
+| record K=100 | 1.06M | 0 | 0 | 0.21% (0.03) | 0.84% (2.4) | 3.7% / 0.4% | 0.7 (5) |
+
+For early and record parents together, **0 of 25,473** flips of cells reached before 0.3 T improved the parent. No child was unresolved at 8M steps.
+
+**Interpretation:** **(a) Entry 074's table is confirmed as an effect of the cell, not of which parents were pooled.** With the parent fixed, the chance of improving rises steeply with the time the cell is reached, about as a lottery with one constant rate per parent says: flip late, and there is
+little left to survive. (I suspected a pooling artefact after 126's K = 40 runs; 127 rules that out.) So "late cells are special" adds little beyond "less time left to survive". **(b) But the predicted speed-up at K >= 40 did not appear.** L is level with U at the end of the runs
+(the CIs allow ~-27% to +32% at K = 40, -20% to +19% at K = 60), after a possible early lead at K = 40. Two reasons fit the data. First, the threshold was wrong: for a good parent, cells reached at 0.1-0.3 T are as useless as early ones, and they are most of L's pool (at K = 40, 9.3% of the window against 3.0%
+beyond 0.3 T). Second, the useful cells run out: a K = 60 starting pattern has ~400 improving single flips, a 200-generation best ~4, a record none found; at K = 40, 130 / 0.4 / 0. **(c) This gives the climb a plain description.** Improving flips are plentiful at first and vanish as T grows, because the ant uses up the window in a shrinking
+share of the run while the chance to survive the rest falls. Small windows run out first. Records are (nearly) one-flip optima, as Entries 005-006 found by annealing. **(d) K = 20 went against the prediction:** L came out ahead there (x1.35), where I expected nothing. In hindsight the prediction leaned on records and good parents; weak K = 20 parents do have
+late cells, and L's mutants improve 3-6x more often. The CI barely excludes 1, L won only 5 of 8 pairs, and this is one of several comparisons, so it is a lead, not a finding. **(e) What goes with a good run is concentration,** at every K and in both arms, matching Entries 062-064. The direction is open: a lucky pattern may cause the takeover, or the takeover
+the climb. L does not make it more common at K >= 40, which may be why more improving mutants did not turn into better bests. No case for a new job kind. Caveats: 8 runs per arm resolve only ~x1.3; one threshold; early in the search (200-300 of 3,000 generations), mu 40 only; 127 tests single flips
+only, while the optimiser also flips 2-3 cells and crosses over; "early" parents are best-of-run patterns, half of them from arm L, which had already spent its late cells; h is estimated from the same children it predicts, and it over-predicts at early cells of weak parents (~2x) and at late cells of records (small counts); descriptive evidence, not proof.
+
+**Next step:** (1) Settle (d) cheaply: 24 more seeds per arm at K = 20 (200 generations: ~20 min on 4 cores; seeds 9-32, needs a `first seed` argument in 126), with L vs U at 200 generations as the only test. (2) If records have no improving single flip, how do runs keep improving late? From 121's lineages, take improvers of strong parents and
+ask how many cells differ from the parent, when each is reached, and whether any one of them alone would have improved it. If improvement needs several cells at once, crossover between near-clones is what supplies them, which would explain (e). ~20 min. (3) Entry 073's step (1) is still open: redo 116, 115 (A) and 056 with on-path time removed.
+(4) Collect `fill-111-0-s24`, `fill-117-0`, `fill-120`, `fill-98-1`, `fill-125`; keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (summary point 3 and Open list).

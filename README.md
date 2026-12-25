@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-23, Entry 074; evidence, not proof)
+## Summary so far (as of 2026-12-24, Entry 078; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -99,6 +99,10 @@ on an 8192-wide grid.
      late-parting children improve ~100x more often than early-parting ones. In
      20 x 20 windows the ant uses up every cell almost at once, nothing is inherited
      (under 1%), and each improvement is a fresh lucky draw.
+   - *The supply of improvements dries up (Entry 078).* Flipping one cell helps only if
+     the ant reaches that cell late, when little of the run is left to survive. Weak
+     60 x 60 starting patterns have ~400 single flips that lengthen the delay, good early
+     ones ~4, and in the records we found none.
    - So the cloud's size buys a moderate delay (generic orbits in a
      record's cloud last 50-300k steps). The optimiser's selection buys the
      rest, by assembling one exact trajectory that misses a highway
@@ -243,7 +247,10 @@ and records spending less time at open ground.
   are built up by children that inherit parts of a parent's path is open again. The comparisons have not yet been redone.
 - Entry 074 settled that last question for the optimiser's first 300-400 generations: at K >= 40 records are built up. Improvers copy most of a parent's run and add or change its later part, and 0-38% of a final best's path had already been made by ancestors
   with less than half its delay. While a child is on a parent's path (after they have first parted) it launches ~5x less often than off it. So a record's improbability should not be compared with one independent draw per child, and Entry 051's match with independent draws
-  is not an explanation at K >= 40. At K = 20 improvements really are fresh draws. Untested prediction: mutating only the cells the ant reaches late should speed up the search at large K and do nothing at K = 20.
+  is not an explanation at K >= 40. At K = 20 improvements really are fresh draws. Its prediction that mutating late-reached cells would speed up the search at large K failed (Entry 078).
+- Entry 078 tested that prediction. With the parent held fixed, a flip's chance of improving it does rise steeply with the time the ant reaches the cell (0 of 25,473 flips before 30% of a good parent's run, ~6% at 60-90% for K = 40-60), about as a constant-rate lottery
+  predicts. But aiming mutations at cells reached after 10% of the run gave no better results at K = 40-60 (ratio 0.94 and 1.04, 8 runs per arm): the useful cells come later than that and are few. At K = 20, where nothing was expected, it came out ahead (x1.35, CI 1.02-1.70), which needs repeating.
+  The best runs are those whose population gathers around one family (x1.4); whether that is cause or effect is open.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).
