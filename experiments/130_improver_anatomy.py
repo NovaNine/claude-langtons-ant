@@ -5,7 +5,7 @@ Experiment 130: how does the optimiser keep improving patterns that no single fl
 taken apart. Source "late": the 200-member populations of the 12 mu-200 jobs running on the workers (their queue checkpoints of
 2026-12-26, generations 420-2110, K = 100-200; `snapshot` stores them compactly in results/130_populations.json). From each, children by
 compute.crossover.make_child on random member pairs, exactly as the job would draw them. Source "early": the improvers of 121's replays
-(mu 40, first 300-400 generations, K = 40 and 60).
+(mu 40, first 400 generations, K = 40 and 60; up to 150 per job from generations <= 100 and 150 from later ones).
 
 (A) anatomy of every improver (child whose onset O beats both parents; bar = the better parent's onset):
     p = the parent it follows longer (the ant meets the first cell differing from p later); R = the cells differing from p that the child's
@@ -186,7 +186,9 @@ def run(part):
             d = json.load(open(g))
             assert d["history_matches_archive"]
             if d["K"] in (40, 60):
-                tasks += [(d["job"], d["K"], r) for r in d["rows"] if r["win"]]
+                W = [r for r in d["rows"] if r["win"]]
+                for w in ([r for r in W if r["gen"] <= 100], [r for r in W if r["gen"] > 100]):          # up to 150 per job and stage
+                    tasks += [(d["job"], d["K"], r) for r in random.Random("130:early:" + d["job"]).sample(w, min(150, len(w)))]
         f = early
     else:
         tasks, f = sorted(fixed_parents(), key=lambda p: -p[3]), fixed
