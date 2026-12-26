@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-24, Entry 078; evidence, not proof)
+## Summary so far (as of 2026-12-25, Entry 079; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -102,7 +102,8 @@ on an 8192-wide grid.
    - *The supply of improvements dries up (Entry 078).* Flipping one cell helps only if
      the ant reaches that cell late, when little of the run is left to survive. Weak
      60 x 60 starting patterns have ~400 single flips that lengthen the delay, good early
-     ones ~4, and in the records we found none.
+     ones ~4, and in the records we found none. Changing 2 or 4 late cells at once does not
+     help more often (Entry 079).
    - So the cloud's size buys a moderate delay (generic orbits in a
      record's cloud last 50-300k steps). The optimiser's selection buys the
      rest, by assembling one exact trajectory that misses a highway
@@ -249,8 +250,11 @@ and records spending less time at open ground.
   with less than half its delay. While a child is on a parent's path (after they have first parted) it launches ~5x less often than off it. So a record's improbability should not be compared with one independent draw per child, and Entry 051's match with independent draws
   is not an explanation at K >= 40. At K = 20 improvements really are fresh draws. Its prediction that mutating late-reached cells would speed up the search at large K failed (Entry 078).
 - Entry 078 tested that prediction. With the parent held fixed, a flip's chance of improving it does rise steeply with the time the ant reaches the cell (0 of 25,473 flips before 30% of a good parent's run, ~6% at 60-90% for K = 40-60), about as a constant-rate lottery
-  predicts. But aiming mutations at cells reached after 10% of the run gave no better results at K = 40-60 (ratio 0.94 and 1.04, 8 runs per arm): the useful cells come later than that and are few. At K = 20, where nothing was expected, it came out ahead (x1.35, CI 1.02-1.70), which needs repeating.
+  predicts. But aiming mutations at cells reached after 10% of the run gave no better results at K = 40-60 (ratio 0.94 and 1.04, 8 runs per arm): the useful cells come later than that and are few. At K = 20, where nothing was expected, it came out ahead (x1.35, CI 1.02-1.70), which held up when repeated (Entry 079).
   The best runs are those whose population gathers around one family (x1.4); whether that is cause or effect is open.
+- Entry 079 repeated the K = 20 surprise with 24 new seeds per arm and it held: mutating late-reached cells gives x1.27 (CI 1.14-1.32) after 200 generations, mostly by avoiding poor runs. Whether it lasts over a full run is untested. It also asked how strong patterns still improve.
+  Not through untried combinations: flipping 2 or 4 late cells helps them no more often than flipping one (none of 2,468 at K = 40-60). Late changes to a finished pattern succeed ~10x less often than its earlier ones suggest, partly because launches get more likely towards the end of a run (K = 40-60), partly, we think, by selection.
+  In populations 420-2,110 generations old, 5 of 11,772 new children beat both parents, by at most 1.3%, all by taking late cells from the other parent.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).

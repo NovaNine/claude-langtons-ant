@@ -191,6 +191,9 @@ Rules for this notebook:
 - `ant.sim.trajectory` returns two lists `(xs, ys)`, not a list of points. `126_late_cell_mutation.first_arrivals(pat, K, T)` gives the first-arrival step of every window cell from `Tracer` in milliseconds (checked equal to a brute-force replay);
   use it instead of the pure-Python `window_visits` when only first arrivals are needed. Which cells are "late" depends strongly on the parent's onset, so read such maps on parents of the stage you mean (127: weak, early and record parents differ completely). Local
   mu-40 searches (126): ~3.8 min per K=40 run of 300 generations, 1.5 min at K=20 / 200, 4.5 min at K=60 / 200; 48 runs took 41 min on 4 cores, 127 one minute.
+- A sampled task list must be sized before launch: 121's K = 40 / 60 replays hold 6,333 improvers, and dissecting one (130: ~60 single-cell tests plus pruning) costs ~1.5 s, so "all of them" would have
+  taken over an hour; 150 per job and stage took 4 min. Children of a converged K >= 150 population almost never beat both parents (2 of 3,524), so sample them for a rate only. 129 (48 runs of 126 at K = 20) took 25 min while
+  sharing 4 cores with 121 (K = 40 / 60 only: 17 min); the queue's checkpoints (`pop` = 200 members with onsets) are a free sample of late-stage populations.
 
 ---
 
@@ -4549,3 +4552,66 @@ only, while the optimiser also flips 2-3 cells and crosses over; "early" parents
 **Next step:** (1) Settle (d) cheaply: 24 more seeds per arm at K = 20 (200 generations: ~20 min on 4 cores; seeds 9-32, needs a `first seed` argument in 126), with L vs U at 200 generations as the only test. (2) If records have no improving single flip, how do runs keep improving late? From 121's lineages, take improvers of strong parents and
 ask how many cells differ from the parent, when each is reached, and whether any one of them alone would have improved it. If improvement needs several cells at once, crossover between near-clones is what supplies them, which would explain (e). ~20 min. (3) Entry 073's step (1) is still open: redo 116, 115 (A) and 056 with on-path time removed.
 (4) Collect `fill-111-0-s24`, `fill-117-0`, `fill-120`, `fill-98-1`, `fill-125`; keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (summary point 3 and Open list).
+
+## Entry 079 — 2026-12-25 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there. (Started 2026-12-26 04:30 UTC.)
+(1) Queue: 3 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-117-0-s22,24` K=175, `fill-120-1-s22` K=150 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy**; 14 unclaimed. `experiments/128_collect_117_120.py ../queue` (036's
+protocol, bootstrap `Random(128)`) archives them to `results/128_worker_batches_117_120.json`; all 3 bests reproduce exactly at 20M / 8192, no grid exit, non_ok 0. Deleted the 3 archived job+result pairs.
+(2) Filler: enqueued **8 jobs** (`compute/jobs_128_plan.json`, all pass `validate`, mu 200 / lam 2000, niche 5, max_steps 6M, 3000 gens, seeds `1_280_000_000 + 1_000_000*g + 1000*K + i`): `fill-128-0` K=150 x4 (s25-28), `fill-128-1` K=80 x4 (s23-26). Now
+22 unclaimed. No worker-side code changed: **no rebuild needed**.
+(3) Search, Entry 078's next step (1): **does the K = 20 gain from late-aimed mutation repeat?** `experiments/129_k20_late_replication.py`: 126 unchanged with 24 new seeds per arm (9-32). Fixed in advance: the only test is L vs U at 200 generations on the new seeds.
+Bootstrap `Random(129)`.
+(4) Mechanism, Entry 078's next step (2): **how do runs keep improving when no single flip helps?** `experiments/130_improver_anatomy.py`. (A) Improvers (children beating both parents) taken apart: which changed cells does the ant reach, does any one of them
+alone beat the better parent, and how small a set still does (greedy pruning, so an upper bound)? "Early": 657 improvers from 121's replays at K = 40 / 60 (regenerated, histories match the archive; up to 150 per job and stage, a cap I added when the full set proved too slow). "Late":
+new children drawn with `make_child` from the 200-member populations of the 12 jobs now running (queue checkpoints, generations 420-2110, stored in `results/130_populations.json`). (B) 60 fixed parents (48 mu-40 records at K = 40 / 60 / 100, the 12 running
+jobs' bests): flip 1, 2 or 4 cells, the first reached at 0.3-0.6 or 0.6-0.9 T, the others later. My guess was that untried *combinations* of late cells refill the supply that single flips have used up. (C, added after reading B) Improvements by
+flips at 0.6-0.9 T against what the same parents' flips at 0.3-0.6 T predict. Seeds in the docstring; bootstrap `Random(130)`.
+
+**Results, optimiser:** No new record (still 4,500,813). New runs: K=175 3.54M, 2.34M; K=150 2.86M. mu-200 medians: K=175 n = 22 2.76M, K=150 n = 21 2.35M; slope over K = 10-200 0.674 (0.637-0.702).
+
+**Results, (129) K = 20, 24 new seeds per arm:** at 200 generations L 211k, U 167k: ratio of medians **1.27 (90% CI 1.14-1.32)**, L wins **18 of 24** pairs (126's first 8 seeds: 1.35, 5 of 8). The gap builds up slowly: 1.14 / 1.17 / 1.22 / 1.30 / 1.27 at 20 / 50 / 100 / 150 / 200 generations.
+New mutants beating their parent, generations 1-50 / 51-150 / later: U 0.66 / 0.16 / 0.10%, L 1.93 / 0.46 / 0.33%. The largest runs are equal (U 435k, L 432k); what L lacks is bad runs (7 of 24 U runs end below 153k, 2 of L's). Ant steps per run are similar (median 1.0G vs 1.1G).
+
+**Results, (130 A) improvers:**
+
+| | K = 40, gens <= 100 | K = 40, later | K = 60, gens <= 100 | K = 60, later |
+|---|---|---|---|---|
+| improvers; better parent's onset, median | 213; 108k | 84; 267k | 183; 127k | 177; 284k |
+| changed cells the ant reaches, quartiles | 2 / 12 / 93 | 1 / 4 / 10 | 1 / 40 / 248 | 1 / 1 / 6 |
+| parting from the followed parent, median share of its run | 0.17 | 0.37 | 0.15 | 0.61 |
+| only one changed cell reached | 49 | 31 | 49 | 93 |
+| some single cell alone beats the better parent (among improvers with every cell tested) | - | 43 of 79 | - | 122 of 168 |
+| ... no single cell does | 51 of 151 | **36 of 79** | 15 of 99 | **46 of 168** |
+
+(Dashes: many early improvers have too many changed cells to test all.) In the later stage the pruned set comes wholly from the other parent in 167 of 261 cases, wholly from random flips in 71, from both in 23. Where no single cell suffices, the pruned set has 2-3 cells in 11 of 36 (K = 40) and 25 of 46 (K = 60).
+Control: the reached cells alone reproduce the child's onset in all 662 cases.
+**Late populations:** 11,772 distinct new children, **5 improvers** (K = 100: 3 of 8,248; K >= 150: 2 of 3,524), none a new best. All five got every relevant cell from the other parent and none from a random flip; they part at 0.76-0.83 of the followed parent's run and gain 0-1.3%. In 3 of the 5 no single cell suffices.
+
+**Results, (130 B) flips of strong parents** (improved / children; lottery = 127's constant-rate prediction):
+
+| parents | first cell at | 1 cell | 2 cells | 4 cells | lottery, 1 / 2 / 4 |
+|---|---|---|---|---|---|
+| records K = 40 (16) | 0.6-0.9 T | 0 / 46 | 0 / 144 | 0 / 182 | 4.0 / 3.4 / 3.5% |
+| records K = 60 (16) | 0.6-0.9 T | 0 / 187 | 0 / 908 | 0 / 1,234 | 1.5 / 1.0 / 0.9% |
+| records K = 100 (16) | 0.6-0.9 T | 3 / 514 = 0.58% | 8 / 1,982 = 0.40% (0.21-0.65) | 3 / 2,312 = 0.13% (0.04-0.27) | 2.4 / 2.0 / 2.0% |
+| running, K = 100-200 (12) | 0.6-0.9 T | 8 / 841 | 2 / 2,252 | 3 / 2,312 | 0.8-3.4% |
+| all 60 | 0.3-0.6 T | 1 / 3,934 | 0 / 10,776 | 0 / 11,394 | 0.02-0.6% |
+
+The 8 single-flip successes among the running jobs come from two K = 200 parents. 57-81% of pairs and 78-98% of quadruples (0.6-0.9 T) give an onset the first cell alone does not, so most are real new draws.
+
+**Results, (130 C)** improvements by flips at 0.6-0.9 T, distinct outcomes: records K = 40 / 60 / 100 **0 / 0 / 14 observed**, against 8.6 / 10.8 / 115 if they lived as long as the same parents' flips at 0.3-0.6 T do (K = 100 ratio 0.12, CI 0.05-0.33). Running jobs: 13 against 140. At K = 40-60 the launch rate of
+the earlier-flipped orbits rises through the run: 8.0-8.7 per T at 0.3-0.4 T, 8.7-10.2 at 0.4-0.5, 14-15 at 0.6-0.7, 18-22 at 0.7-0.8 (166-178 launches in the last). At K = 100 the rise is smaller (11 to 15), at K = 200 absent (20 to 20).
+
+**Interpretation:** **(a) Aiming mutations at late cells does speed up the early search at K = 20.** The one pre-stated test on new seeds agrees with the first result, so I now count it as a finding: about x1.27 after 200 generations (81,000 evaluations), mostly by avoiding poor runs. This is against Entry 074's prediction (nothing at
+K = 20, a gain at K >= 40), and Entry 078's explanation after the fact stands as the likely one: weak K = 20 patterns still have late cells, and L finds them ~3x more often. Not shown: that it survives a full-length run, or helps the mu-200 optimiser. **(b) My guess about combinations was wrong.** Pairs and quadruples of
+late cells are new draws, yet they improve strong parents no more often than single flips do. At K = 40-60, none of 2,468 did. So the search does not run dry because it has tried all single flips. **(c) What is hard is the end of the run.** For a finished pattern, changing something late works about 10x less often than the fates of earlier
+changes suggest. Part of the reason at K = 40-60 is that the chance to launch roughly doubles between 0.3-0.5 and 0.7-0.8 of the run. The rest is probably selection: a pattern whose late changes help is replaced by its better child, so a finished record is by definition one where they do not. 127's weaker parents, which had not been
+through that filter, did follow the constant-rate lottery. I cannot separate the two here. This qualifies Entry 078's "about as a lottery with one constant rate per parent says": true for early and weak parents, a ~5-10x over-estimate for finished ones. **(d) How the late climb works.** Improvements become very rare (5 in 11,772 children), tiny (<= 1.3%),
+and in the five seen are supplied by crossover: the other parent, a near-clone, hands over one or (in 4 of 5) 6-12 late cells at once. In the replayed mu-40 runs, 27-46% of improvers needed more than one cell. That makes a set of related but different members useful late on, which fits the concentration result of Entries 062-064 and 078, but five cases cannot carry
+that alone. Caveats: greedy pruning gives upper bounds on set size; "no single cell" means alone on the followed parent; (C)'s expected counts rest on a few parents' long-lived children and overlap between children sharing a first cell, hence bootstrap over parents, and where 0 improvements were observed that bootstrap gives no usable interval; the rate at
+0.9-1.0 T is biased up by construction (parents without improvers) and not used; 16, 16, 16 and 12 parents; 2 replayed jobs per K. Descriptive evidence, not proof.
+
+**Next step:** (1) Does (a) last? 126's L and U at K = 20 for 3,000 generations (~20 min per run early on, longer later: 8 seeds per arm is ~45 min on 4 cores if a run stays under ~11 min; time one first), and K = 10 / 30 at 200 generations to see where the gain ends. Only if L is still ahead at full length is a `late_share` job parameter worth proposing (worker-side, rebuild).
+(2) Separate (c)'s two readings: take *unselected* long runs, e.g. one-flip children of records that happen to live >= 0.8 T, and flip their late cells. If they follow the lottery, the shortfall is selection; if not, the end of long runs is intrinsically harder. ~10 min with 130's `fixed`. (3) Entry 073's step (1) is still open: redo 116, 115 (A) and 056 with on-path
+time removed. (4) Collect `fill-111-0-s24`, `fill-117-0`, `fill-120`, `fill-98-1`, `fill-125`, `fill-128`; keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (summary point 3 and Open list).
