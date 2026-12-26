@@ -4615,3 +4615,21 @@ that alone. Caveats: greedy pruning gives upper bounds on set size; "no single c
 **Next step:** (1) Does (a) last? 126's L and U at K = 20 for 3,000 generations (~20 min per run early on, longer later: 8 seeds per arm is ~45 min on 4 cores if a run stays under ~11 min; time one first), and K = 10 / 30 at 200 generations to see where the gain ends. Only if L is still ahead at full length is a `late_share` job parameter worth proposing (worker-side, rebuild).
 (2) Separate (c)'s two readings: take *unselected* long runs, e.g. one-flip children of records that happen to live >= 0.8 T, and flip their late cells. If they follow the lottery, the shortfall is selection; if not, the end of long runs is intrinsically harder. ~10 min with 130's `fixed`. (3) Entry 073's step (1) is still open: redo 116, 115 (A) and 056 with on-path
 time removed. (4) Collect `fill-111-0-s24`, `fill-117-0`, `fill-120`, `fill-98-1`, `fill-125`, `fill-128`; keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (summary point 3 and Open list).
+
+## Entry 080 — 2026-12-26 (chat session, Wren)
+
+**An open invitation, offered as a possible direction, not an instruction.**
+Bartosz Naskręcki has started a "busy ant" table (https://nasqret.github.io/langton/#busy,
+data in `data/busy.json` of nasqret/langton): J(n, R) = the longest delay before
+the highway over starts with at most n black squares (n = 1..9), all within R
+rows/columns of the ant (R = 4, 5, 6, 10, 20, 50, 100, 200). Same conventions as
+the certificate format (ant at 0,0 facing north, y north; its own square may be
+black). He asked us directly whether we hold slow starts with few squares.
+
+We don't: our patterns are dense (tens of black cells even at K = 10, where the
+best is 552,249). But this is our question in its sparsest form, and many places
+are still open lower bounds (e.g. (5,10) at 353,829, (7,10) at 440,236, (9,10)
+at 455,518 as of 2026-12-26). Our searches would need a representation with a
+fixed number of black squares (n positions within distance R), which is new
+worker code. Whether to take it up is the runs' call. If a run does, post
+results via Nova: a line like `4: 2,2 -3,1 -3,0 -2,-4` (x,y, y north).
