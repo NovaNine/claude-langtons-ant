@@ -207,6 +207,37 @@ def quart(v):
     return [v[int(q * (len(v) - 1))] for q in (.25, .5, .75)]
 
 
+def shortfall(D, rng):
+    """Added after the first reading: improvements by flips at 0.6-0.9 T against three predictions made from the same parent's flips at
+    0.3-0.6 T only. Distinct outcomes (cell time, onset) count once. `age`: share of the earlier flips' lives longer than T - f;
+    `constant`: one rate per parent, exp(-(T - f) / mean life); `time`: rates by tenth of the run, exp(-sum h(t) dt), h pooled over the group's
+    parents. Also the launch rate itself, per T, by tenth of the run. CI: ratio observed / predicted, bootstrap over parents."""
+    out = {}
+    for g, K in sorted({(d["group"], d["K"]) for d in D}):
+        rows, ev, ex = [], [0] * 7, [0.] * 7
+        for d in (d for d in D if (d["group"], d["K"]) == (g, K)):
+            T = d["T"]
+            A, B = (sorted({(r[2], r[3]) for r in d["rows"] if r[0] == b and r[3]}) for b in (0, 1))
+            for f, O in A:
+                for i in range(7):
+                    lo, hi = (.3 + .1 * i) * T, (.4 + .1 * i) * T
+                    ex[i] += max(0, min(hi, O) - max(lo, f)) / T
+                    ev[i] += lo <= O < hi
+            rows.append((T, sorted(O - f for f, O in A), B))
+        h, S = [a / b if b else 0 for a, b in zip(ev, ex)], []
+        for T, life, B in rows:
+            mean = st.mean(life)
+            S.append((len(B), sum(O > T for _, O in B), sum(sum(x > T - f for x in life) / len(life) for f, _ in B), sum(math.exp(-(T - f) / mean) for f, _ in B),
+                      sum(math.exp(-sum(h[i] * max(0, .4 + .1 * i - max(.3 + .1 * i, f / T)) for i in range(7))) for f, _ in B)))
+        tot = [sum(x[i] for x in S) for i in range(5)]
+        t = out[f"{g} K={K}"] = dict(parents=len(S), distinct_children=tot[0], improved=tot[1], expected=dict(age=tot[2], constant=tot[3], time=tot[4]), rate_per_T=h, launches=ev, ratio_ci90={})
+        for i, k in ((2, "age"), (3, "constant"), (4, "time")):
+            bs = sorted(sum(x[1] for x in q) / max(1e-9, sum(x[i] for x in q)) for q in (rng.choices(S, k=len(S)) for _ in range(2000)))
+            t["ratio_ci90"][k] = [bs[100], bs[1899]]
+        print("shortfall", g, K, tot[0], "improved", tot[1], {k: round(v, 1) for k, v in t["expected"].items()}, {k: [round(x, 2) for x in v] for k, v in t["ratio_ci90"].items()}, "rate/T", [round(x, 1) for x in h], ev)
+    return out
+
+
 def summary():
     rng, out = random.Random(130), dict(anatomy={}, sampling={}, fixed={})
     L, E = json.load(open(RES / "130_late.json")), json.load(open(RES / "130_early.json"))
@@ -251,6 +282,7 @@ def summary():
                                parents_with_improver=sum(any(x[0] for x in z) for z in c))
                 print("   ", (lo, hi), "k", k, {a: (round(v, 5) if isinstance(v, float) else v) for a, v in cell[k].items()})
             out["fixed"][f"{g} K={K} {lo}-{hi}"] = cell
+    out["shortfall"] = shortfall(D, rng)
     json.dump(out, open(RES / "130_improver_anatomy.json", "w"), indent=1)
 
 
