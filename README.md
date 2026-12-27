@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-25, Entry 079; evidence, not proof)
+## Summary so far (as of 2026-12-26, Entry 082; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -103,7 +103,8 @@ on an 8192-wide grid.
      the ant reaches that cell late, when little of the run is left to survive. Weak
      60 x 60 starting patterns have ~400 single flips that lengthen the delay, good early
      ones ~4, and in the records we found none. Changing 2 or 4 late cells at once does not
-     help more often (Entry 079).
+     help more often (Entry 079). This is the mark of selection, not of long runs as such: comparably long runs that were
+     never filtered can still be improved late about as often as a lottery predicts (Entry 082).
    - So the cloud's size buys a moderate delay (generic orbits in a
      record's cloud last 50-300k steps). The optimiser's selection buys the
      rest, by assembling one exact trajectory that misses a highway
@@ -255,6 +256,9 @@ and records spending less time at open ground.
 - Entry 079 repeated the K = 20 surprise with 24 new seeds per arm and it held: mutating late-reached cells gives x1.27 (CI 1.14-1.32) after 200 generations, mostly by avoiding poor runs. Whether it lasts over a full run is untested. It also asked how strong patterns still improve.
   Not through untried combinations: flipping 2 or 4 late cells helps them no more often than flipping one (none of 2,468 at K = 40-60). Late changes to a finished pattern succeed ~10x less often than its earlier ones suggest, partly because launches get more likely towards the end of a run (K = 40-60), partly, we think, by selection.
   In populations 420-2,110 generations old, 5 of 11,772 new children beat both parents, by at most 1.3%, all by taking late cells from the other parent.
+- Entry 082 asked why late changes to finished records help ~10x less often than predicted. It is mostly selection. Long-lived patterns that never went through the optimiser's filter (the best of 100,000 random patterns; one-flip children of records that happen to live long) improve at 0.7-1.0
+  of the predicted rate, against 0.10 for records, and filtering the random patterns by hand brings their rate down from 0.85 to 0.38 of the prediction (0.10 at K = 60). So the end of a long run is not intrinsically harder. Whether climbing from a record's unfiltered neighbours can pass the record is untested.
+- Busy ant (at most n black squares near the ant, a side thread since Entry 081): our search improved a 5-square start in the R = 100 box from 798,042 (a start from the [busy-ant table](https://nasqret.github.io/langton/#busy), used as seed) to 879,816 (Entry 082).
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).

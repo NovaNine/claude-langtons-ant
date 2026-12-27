@@ -18,7 +18,7 @@ Fixed before running: flips as in 130 (B) (1, 2, 4 cells; first cell at 0.3-0.6 
 ratio improved / expected for first cells at 0.6-0.9 T, "expected" from the parent's own earlier flips (`age`). Selection predicts ~1 for
 random and child, intrinsic hardness predicts ~0.1 as in records.
 
-    python3 experiments/132_unselected_long_runs.py run | summary
+    python3 experiments/132_unselected_long_runs.py parents | fixed | summary
 Outputs results/132_parents.json, 132_fixed.json, 132_unselected_long_runs.json. Seeds: Random("132:random:K:chunk"), Random("132:child:label"),
 130's Random("130:fixed:" + label) for the flips; bootstrap over parents (children: over records) Random(132). Deterministic.
 """
@@ -70,6 +70,11 @@ def path(m, K, n):
     return e119.Path(t, tr.states(s, t))
 
 
+def fixed_task(par):
+    """Module-level wrapper: Pool cannot pickle functions of importlib-loaded modules."""
+    return e130.fixed(par)
+
+
 def child_task(task):
     """130's flips of a child, with each improvement checked for a return to the record's path."""
     rec, par = task
@@ -109,7 +114,7 @@ def draws(m, K, T, label):
     return out
 
 
-def run():
+def find_parents():
     t0 = time.time()
     run_fast([]), Tracer()
     parents, note = [], {}
@@ -129,11 +134,19 @@ def run():
             d = json.load(open(f))
             if d["K"] in (40, 60):
                 parents.append(("early", f.stem, d["K"], d["best"], d["best_hex"]))
-        byrec = {r[1]: r for r in recs}
-        out = pool.map(e130.fixed, sorted(parents, key=lambda p: -p[3]), chunksize=1)
+    json.dump(dict(parents=parents + ch, **note), open(RES / "132_parents.json", "w"))
+
+
+def fixed():
+    t0 = time.time()
+    run_fast([]), Tracer()
+    P = [tuple(p) for p in json.load(open(RES / "132_parents.json"))["parents"]]
+    byrec = {r[1]: r for r in e130.fixed_parents()}
+    parents, ch = [p for p in P if p[0] != "child"], [p for p in P if p[0] == "child"]
+    with Pool(4) as pool:
+        out = pool.map(fixed_task, sorted(parents, key=lambda p: -p[3]), chunksize=1)
         print("fixed done", round(time.time() - t0), "s", flush=True)
         out += pool.map(child_task, [(byrec[c[1].split("|")[0]], c) for c in sorted(ch, key=lambda p: -p[3])], chunksize=1)
-    json.dump(dict(parents=parents + ch, **note), open(RES / "132_parents.json", "w"))
     json.dump(out, open(RES / "132_fixed.json", "w"))
     print("done", round(time.time() - t0), "s")
 
@@ -182,4 +195,4 @@ def summary():
 
 
 if __name__ == "__main__":
-    dict(run=run, summary=summary)[sys.argv[1]]()
+    dict(parents=find_parents, fixed=fixed, summary=summary)[sys.argv[1]]()

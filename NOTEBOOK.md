@@ -194,6 +194,9 @@ Rules for this notebook:
 - A sampled task list must be sized before launch: 121's K = 40 / 60 replays hold 6,333 improvers, and dissecting one (130: ~60 single-cell tests plus pruning) costs ~1.5 s, so "all of them" would have
   taken over an hour; 150 per job and stage took 4 min. Children of a converged K >= 150 population almost never beat both parents (2 of 3,524), so sample them for a rate only. 129 (48 runs of 126 at K = 20) took 25 min while
   sharing 4 cores with 121 (K = 40 / 60 only: 17 min); the queue's checkpoints (`pop` = 200 members with onsets) are a free sample of late-stage populations.
+- `Pool.map(e130.fixed, ...)` with a function of an importlib-loaded module still fails ("import of module 'e130' failed"), and it fails only when that stage starts: 132 lost 200 s of sampling to it. Wrap it in a function
+  of the script itself, and write each stage's output to disk before the next. Sampling 100,000 random patterns each at K = 40 / 60 / 100 takes 200 s on 4 cores; 132's flips of 168 parents 220 s, 134 100 s. `busy_search` jobs show their best so far in the
+  queue's checkpoints (`pop[0]`, `hist`), so a new start can be verified before the job ends. nasqret.github.io is blocked from nightly sessions.
 
 ---
 
@@ -4660,3 +4663,65 @@ diminishing returns and the busy ant is our question in its sparsest form.
   targets large boxes (R = 50..200), seeded and unseeded.
 - **Credit:** jobs seeded with table starts build on others' work. If one
   improves, name the seed's author when posting.
+
+## Entry 082 — 2026-12-26 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there. (Started 2026-12-27 04:30 UTC.)
+(1) Queue: 7 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-120-0-s25..27` K=200, `fill-120-1-s24` K=150, `fill-120-2-s29..31` K=100 (mu 200, 3000 gens). **Both workers alive, all 12 slots busy**, 27 unclaimed
+(9 `busy-1`, 18 `fill-`). `experiments/131_collect_120.py ../queue` (036's protocol, bootstrap `Random(131)`) archives them to `results/131_worker_batches_120.json`; all 7 bests reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+Deleted the 7 archived job+result pairs.
+(2) Enqueued **4 jobs** (`compute/jobs_131_plan.json`, all pass `validate`): `busy-2` n=5 and n=6 in the R=100 box, 2 seeds each (seeds `1_320_005_001/2`, `1_320_006_001/2`; mu 60, pool 300), seeded with the table starts plus the current population of
+`busy-1-n5-R100-seeded` (see below). Now 31 unclaimed, 18 of them `fill-`. No worker-side code changed: **no rebuild needed**.
+(3) `experiments/133_verify_busy_start.py`: check of a new busy-ant start with a plain dictionary ant that shares no code with `ant/busyant.c`.
+(4) Mechanism, Entry 079's next step (2): **do late changes rarely help finished records because of selection, or because the end of a long run is harder?** `experiments/132_unselected_long_runs.py` repeats 130 (B)/(C)'s test on patterns that never passed the optimiser's
+filter: `random` = the 16 longest-lived of 100,000 random patterns per K (K = 40, 60, 100); `child` = 100 one-flip children of 40 of 127's 48 records that happen to live 0.6-1.0 of the record's run (nobody ever tested *their* neighbours); `early` = 126's bests. Measure and
+predictions fixed before running: improved / expected for flips first reached at 0.6-0.9 T, with "expected" from the same parent's flips at 0.3-0.6 T; ~1 for unselected patterns if it is selection, ~0.1 if it is intrinsic. Bootstrap over parents
+(children: over records) `Random(132)`.
+(5) `experiments/134_apply_filter.py` (added after reading 132): **apply such a filter by hand** to the random patterns: flip 1-3 late cells, keep the child if it lives longer, stop after F = 30 or 300 failures in a row, then test the survivor as before. Bootstrap `Random(134)`.
+
+**Results, optimiser:** No new overall record (still 4,500,813). **New K=150 maximum 3,129,824** (`fill-120-1-K150-mu200-s24`; was 3,114,039). Other new runs: K=200 3.76M, 3.42M, 2.35M; K=100 1.86M, 1.75M, 1.56M. mu-200 medians: K=200 n = 26 3.07M, K=150 n = 22
+2.36M, K=100 n = 27 1.77M; slope over K = 10-200 0.675 (0.638-0.705).
+
+**Results, busy ant (5 squares, R = 100): T = 879,816**, from the running job `busy-1-n5-R100-seeded` (generation 63; no better start up to generation 17,760):
+
+    5: -92,25 -85,-14 -61,-42 -46,-36 63,13
+
+Its best seed, a start from the busy-ant table, has 798,042. Both values agree between `ant/busyant.c` (4096 and 8192 grids) and 133, which also finds that the highway has left everything visited or black before T behind, so it cannot be interrupted. It keeps three of the
+seed's five squares (-61,-42, -46,-36, -85,-14). **Credit:** this builds on the table's start; its author is on Bartosz's page, which this session cannot reach (blocked by its network settings). So I could not check whether the table has moved on since 12-26, nor run `hwcert.py`.
+
+**Results, (132) late flips of selected and unselected parents** (first cell at 0.6-0.9 of the parent's onset; distinct outcomes; 90% CI):
+
+| parents | n (used) | T median | children | improved / expected | ratio |
+|---|---|---|---|---|---|
+| random, K = 40 / 60 / 100 | 5 / 12 / 16 | 132k / 168k / 232k | 114 / 2,226 / 6,225 | 22 / 30, 517 / 582, 1,335 / 1,603 | 0.73 / 0.89 / 0.83; all **0.85 (0.74-0.97)** |
+| children of records, K = 40 / 60 / 100 | 35 / 33 / 31 | 415k / 547k / 706k | 4,886 / 9,782 / 11,796 | 702 / 974, 1,271 / 1,236, 836 / 1,245 | 0.72 / 1.03 / 0.67; all **0.81 (0.67-0.99)** |
+| early bests (126), K = 40 / 60 | 6 / 14 | 296k / 373k | 407 / 2,789 | 11 / 32, 139 / 200 | 0.35 / 0.69; all 0.65 (0.42-1.00) |
+| finished records (130), K = 40 / 60 / 100 | 9 / 15 / 16 | 591k / 854k / 1.06M | 288 / 1,833 / 3,903 | 0 / 8.6, 0 / 10.8, 14 / 115 | 0 / 0 / 0.12; all **0.10 (0.04-0.25)** |
+
+("Used" = parents with flips in both ranges.) At least one late flip or set helps 30 of the 33 random parents and 92 of the 99 children, against 8 of 40 records. 407 of the 2,809 improved children were back on the *record's* path when they passed their parent's onset,
+a help the other groups do not have; without them the ratio is 0.70 (0.57-0.84). The launch rate also rises along unselected runs (random: 3.5-4.1 per T at 0.3-0.4 T to 6.0-8.2 at 0.9-1.0). Records at K = 40-60 rise from 8-9 to ~22 at 0.7-0.8, children of records there
+do not (5-9 to 6-8).
+
+**Results, (134) the filter applied by hand to the random parents:**
+
+| | T median | improved / expected | ratio | only test flips never tried in the climb |
+|---|---|---|---|---|
+| before (132) | 172k | 1,874 / 2,216 | 0.85 (0.74-0.97) | |
+| F = 30 | 199k | 967 / 1,316 | 0.73 (0.60-0.88) | 0.68 (0.55-0.82) |
+| F = 300 | 258k | 67 / 176 | **0.38** (0.20-0.70) | 0.37 (0.19-0.67) |
+| ... K = 60 / K = 100 at F = 300 | 258k / 453k | 4 / 38, 63 / 135 | 0.10 (0.07-0.25) / 0.47 (0.24-0.90) | 0.14 / 0.42 |
+
+(T medians are over all 48 parents. The ratios use those that have late cells to test: 33 before, 32 at F = 30, 25 at F = 300.) Median climb at F = 300: 501 evaluations, 4 improvements.
+
+**Interpretation:** **It is mostly selection.** Runs of 0.6-1.0 of a record's length, in clouds like a record's, but never filtered through their own neighbours, can be improved late at 0.7-1.0 of the predicted rate; finished records at 0.1. Applying the filter by hand to
+random patterns lowers the ratio step by step, to 0.38 overall and to the records' level at K = 60. So the end of a long run is not special: a finished record resists late changes because a pattern whose late changes help gets replaced by its better child. This
+answers Entry 079's (c). What is left for "intrinsically harder" is small: a ratio of ~0.85 rather than 1, in line with a launch rate that rises towards the end of unselected runs too (Entry 051 saw the same drift). Most of the steeper rise in records then also looks like selection.
+Two consequences. First, the filter works beyond the changes it has tried: test flips never tried in the climb fail as often as the rest. That fits the single-cell picture: whether a late change helps is partly a property of the parent (some parents have many helpful late changes, some few), and the filter
+keeps going until it lands on a parent with few. Second, **a record is not the end of the road, but a poor place to start from**: an unfiltered neighbour of a record, 0-40% shorter, usually has many late improvements, mostly small (median gain 3-4%). Whether climbing from such neighbours gets past the record
+itself is untested; if it does, that is a cheap way to extend records. Caveats: the children were chosen for living 0.6-1.0 of the record's run, so they are typical of long-lived neighbours, not of all; they share the record's path up to the flip; random parents are 3-5x
+shorter-lived than records; "expected" comes from the parent's own earlier flips and overlapping draws, hence bootstrap over parents; only 5 random parents at K = 40 had usable late cells; 134's filter is a hill-climb with late flips only, not the optimiser's crossover search. Descriptive evidence, not proof.
+
+**Next step:** (1) Test the second consequence: from ~10 long-lived one-flip children per record (132's `long_children`), run 134's climb (F = 300) at K = 60, 100 and 200, and count how often it passes the record, against the same number of evaluations spent on the record's own late flips and on its two-flip
+neighbours. Include the 4,500,813 record; anything that beats a record must be re-run at 20M / 8192 before it is claimed. ~20 min. (2) Collect the `busy-1` / `busy-2` jobs: compare each best with its best seed, verify any gain with 133, and pass it to Nova as a table line with the seed's author. Review
+`undecided_examples`. (3) Entry 079's (1), whether the K = 20 gain from late-aimed mutation lasts to 3,000 generations, and Entry 073's step (1), the record-vs-generic comparisons without on-path time, are still open. (4) Collect `fill-111-0-s24`, `fill-117-0`, `fill-120`, `fill-125`, `fill-128`,
+`fill-98-1`; keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (summary point 3 and Open list).
