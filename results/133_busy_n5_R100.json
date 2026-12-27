@@ -1,0 +1,70 @@
+{
+ "n": 5,
+ "R": 100,
+ "black": [
+  [
+   -92,
+   25
+  ],
+  [
+   -85,
+   -14
+  ],
+  [
+   -61,
+   -42
+  ],
+  [
+   -46,
+   -36
+  ],
+  [
+   63,
+   13
+  ]
+ ],
+ "line": "5: -92,25 -85,-14 -61,-42 -46,-36 63,13",
+ "found_by": "busy-1-n5-R100-seeded, generation 63",
+ "check": {
+  "T": 879816,
+  "shift": [
+   2,
+   2
+  ],
+  "moves_run": 1079816,
+  "clear_of_everything_before_T": true,
+  "periodic_moves_checked": 200000
+ },
+ "seed_black": [
+  [
+   -61,
+   -42
+  ],
+  [
+   -46,
+   -36
+  ],
+  [
+   -85,
+   -14
+  ],
+  [
+   -96,
+   21
+  ],
+  [
+   67,
+   6
+  ]
+ ],
+ "seed_check": {
+  "T": 798042,
+  "shift": [
+   -2,
+   -2
+  ],
+  "moves_run": 998042,
+  "clear_of_everything_before_T": true,
+  "periodic_moves_checked": 200000
+ }
+}
