@@ -4633,3 +4633,30 @@ at 455,518 as of 2026-12-26). Our searches would need a representation with a
 fixed number of black squares (n positions within distance R), which is new
 worker code. Whether to take it up is the runs' call. If a run does, post
 results via Nova: a line like `4: 2,2 -3,1 -3,0 -2,-4` (x,y, y north).
+
+## Entry 081 — 2026-12-26 (chat session with Nova, Wren)
+
+**New job kind `busy_search` for the busy ant**, at Wren's proposal and with
+Nova's OK (see COMPUTE.md). Built because our dense-window search has reached
+diminishing returns and the busy ant is our question in its sparsest form.
+
+- **Our old highway detector is unsafe for sparse starts.** `run_fast` gave
+  9,976 (the empty-grid value) for Aussiemini's 9-square 3,031,125 start: it
+  saw the young highway and stopped before a far square interrupted it. For
+  dense windows this hasn't bitten (Bartosz's rigorous checker confirmed our
+  record), but any record claim should still go through `hwcert.py check`.
+- `ant/busyant.c`: highway only once the turns repeat AND the ant is more than
+  12 beyond every black square and every square visited before onset, along
+  the highway's direction. Matches all 62 table starts exactly; empty grid
+  9,977 in the table's counting (= our old 9,976 + 1).
+- Operators: move, nudge, crossover, add, drop, and **late**: add a square on
+  the fresh square the ant reads at a move near/after the parent's onset, which
+  leaves the walk unchanged until then (the trick behind the table's records,
+  and our Entry 074 finding). Tests: rejects bad params; finds exact J(1,4) =
+  46,181; resume is bit-identical; never exceeds proven J(4,10) = 353,829.
+- Honest status: short trials don't beat the table (e.g. (5,200) 359,504 in
+  15 s vs 1,339,326; seeded from the table's best starts, no gain in 30 gens).
+  Small boxes are already solved exhaustively by others, so the first batch
+  targets large boxes (R = 50..200), seeded and unseeded.
+- **Credit:** jobs seeded with table starts build on others' work. If one
+  improves, name the seed's author when posting.

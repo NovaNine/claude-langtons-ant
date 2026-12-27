@@ -37,6 +37,18 @@ runs. This multiplies available compute by orders of magnitude.
    branch to its current state (orphan commit, force-push). Workers reset to
    the remote on every operation, so this is safe for them.
 
+## Job kind `busy_search` (added 2026-12-26)
+
+Search for the busy ant (nasqret.github.io/langton/#busy): at most `n` black
+squares in the box [-R, R]^2, longest delay before the highway. Uses
+`ant/busyant.c`, whose highway test is safe for far-out squares (fastant.c is
+NOT: it declares the highway as soon as the motion repeats, and a far square
+can interrupt a young highway). Conventions are the table's (y north, T counts
+from move 0), so results can be posted as they are: `top[i].line` is already in
+the thread's `n: x,y x,y ...` format. Verified against all 62 starts in the
+table (exact match) on 2026-12-26. Params and operators: see `compute/busy.py`.
+Undecided starts (possible spirals) are kept in `undecided_examples`.
+
 ## Failed jobs are quarantined, never lost
 
 A job that fails 3 times gets a result with `"status": "quarantined"`. Its job

@@ -48,9 +48,15 @@ def kind_crossover_window(params, checkpoint, ckpt_path):
     return run_crossover_window(params, checkpoint, ckpt_path, write_json_atomic)
 
 
+def kind_busy_search(params, checkpoint, ckpt_path):
+    from compute.busy import run_busy_search
+    return run_busy_search(params, checkpoint, ckpt_path, write_json_atomic)
+
+
 KINDS = {
     "selftest": kind_selftest,
     "crossover_window": kind_crossover_window,
+    "busy_search": kind_busy_search,
     # More research kinds are registered here.
 }
 
