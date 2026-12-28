@@ -11,6 +11,16 @@ heading 0 = north) plus `T` and `shift`.
 
 | `busy-n5-R100-879816.json` | busy ant (5 squares, R = 92 so fits R = 100) | - | 879,816 | [2, 2] |
 
+| `busy-n6-R100-1236715.json` | busy ant (6 squares, R = 100) | - | 1236715 | [2, 2] |
+| `busy-n7-R100-1644767.json` | busy ant (7 squares, R = 100) | - | 1644767 | [2, 2] |
+| `busy-n8-R100-1806117.json` | busy ant (8 squares, R = 100) | - | 1806117 | [2, 2] |
+| `busy-n9-R100-2047148.json` | busy ant (9 squares, R = 100) | - | 2047148 | [2, 2] |
+| `busy-n5-R50-652081.json` | busy ant (5 squares, R = 50) | - | 652081 | [-2, -2] |
+| `busy-n6-R50-806146.json` | busy ant (6 squares, R = 50) | - | 806146 | [2, 2] |
+| `busy-n7-R50-931153.json` | busy ant (7 squares, R = 50) | - | 931153 | [2, 2] |
+| `busy-n8-R50-1007158.json` | busy ant (8 squares, R = 50) | - | 1007158 | [-2, -2] |
+| `busy-n9-R50-1141664.json` | busy ant (9 squares, R = 50) | - | 1141664 | [2, -2] |
+
 The moves start repeating with period 104 from step 4,500,813; squares,
 directions and colours all repeat from step 4,500,814, which is the least `T`
 the certificate test accepts. Checked on 2026-12-24 with `hwcert.py check`
@@ -45,3 +55,9 @@ dictionary ant (`experiments/140_verify_staged.py`); **not yet run through `hwce
 
 The four R = 100 starts keep three squares (-85,-14 -61,-42 -46,-36) of Aussiemini's 798,042 start; the R = 50 ones were built from an
 empty start.
+
+The nine `busy-n*-R50-*` / `busy-n*-R100-*` starts from 2026-12-27/28 (Entry
+083): built square by square at R = 50 (from scratch) and R = 100 (the R = 100
+chain keeps -85,-14 -61,-42 -46,-36 from Aussiemini's start). Each checked
+with `hwcert.py check` (OK at T, fails at T - 1), `ant/busyant.c`, and a
+separate simulator. All beat Bartosz's table as of 2026-12-28 06:23 UTC.
