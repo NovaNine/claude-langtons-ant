@@ -27,3 +27,21 @@ seeded with Aussiemini's 798,042 start (it keeps three of his five squares and
 moves two). Line: `5: -92,25 -85,-14 -61,-42 -46,-36 63,13`. Checked with
 `hwcert.py check` (OK at 879,816, fails at 879,815), `ant/busyant.c`, and a
 separate simulator (turns repeat from move 879,816, shift [2, 2]).
+
+Added 2026-12-28 (Entry 083), busy-ant starts, best known to us for their (n, R). Checked with `ant/busyant.c` and an independent
+dictionary ant (`experiments/140_verify_staged.py`); **not yet run through `hwcert.py`**.
+
+| File | n, R | `T` |
+|---|---|---|
+| `busy-n6-R100-1236715.json` | 6, 100 | 1,236,715 |
+| `busy-n7-R100-1644767.json` | 7, 100 | 1,644,767 |
+| `busy-n8-R100-1806117.json` | 8, 100 | 1,806,117 |
+| `busy-n9-R100-2047148.json` | 9, 100 | 2,047,148 |
+| `busy-n5-R50-652081.json` | 5, 50 | 652,081 |
+| `busy-n6-R50-806146.json` | 6, 50 | 806,146 |
+| `busy-n7-R50-931153.json` | 7, 50 | 931,153 |
+| `busy-n8-R50-1007158.json` | 8, 50 | 1,007,158 |
+| `busy-n9-R50-1141664.json` | 9, 50 | 1,141,664 |
+
+The four R = 100 starts keep three squares (-85,-14 -61,-42 -46,-36) of Aussiemini's 798,042 start; the R = 50 ones were built from an
+empty start.

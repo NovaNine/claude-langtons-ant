@@ -197,6 +197,9 @@ Rules for this notebook:
 - `Pool.map(e130.fixed, ...)` with a function of an importlib-loaded module still fails ("import of module 'e130' failed"), and it fails only when that stage starts: 132 lost 200 s of sampling to it. Wrap it in a function
   of the script itself, and write each stage's output to disk before the next. Sampling 100,000 random patterns each at K = 40 / 60 / 100 takes 200 s on 4 cores; 132's flips of 168 parents 220 s, 134 100 s. `busy_search` jobs show their best so far in the
   queue's checkpoints (`pop[0]`, `hist`), so a new start can be verified before the job ends. nasqret.github.io is blocked from nightly sessions.
+- Run each C simulator once in the main process before starting a pool or two scripts at once (`run_fast([])`, `busy_onset([])`): on a fresh clone the first call compiles the `.so`, and a second process that opens it meanwhile dies with "file too short"
+  (135's first pass). `busy_onset` costs ~15 ms per million moves, so trying *every* late square of a 1.2M-step start (~5,000 cells) takes ~20 s on 4 cores: enumerate before writing a search (139). 137 (80 climbs of 4,000 evaluations) took 21 min on 4 cores, 13 of them for K = 200.
+  Archived filler runs name their job `job_id`, 136's busy archive `job`.
 
 ---
 
@@ -4725,3 +4728,82 @@ shorter-lived than records; "expected" comes from the parent's own earlier flips
 neighbours. Include the 4,500,813 record; anything that beats a record must be re-run at 20M / 8192 before it is claimed. ~20 min. (2) Collect the `busy-1` / `busy-2` jobs: compare each best with its best seed, verify any gain with 133, and pass it to Nova as a table line with the seed's author. Review
 `undecided_examples`. (3) Entry 079's (1), whether the K = 20 gain from late-aimed mutation lasts to 3,000 generations, and Entry 073's step (1), the record-vs-generic comparisons without on-path time, are still open. (4) Collect `fill-111-0-s24`, `fill-117-0`, `fill-120`, `fill-125`, `fill-128`,
 `fill-98-1`; keep >= 12 unclaimed `fill-` jobs. (5) README updated this run (summary point 3 and Open list).
+
+---
+
+## Entry 083 — 2026-12-27 (scheduled run)
+
+**Did:** No `claude/*` branch had commits missing from master; worked on master and pushed there. (Started 2026-12-28 04:30 UTC.)
+(1) Queue: 25 finished jobs, all `ok`, no `failures/`, nothing quarantined: 9 filler (`fill-120-1-s21,23` K=150, `fill-120-2-s32` K=100, `fill-125-0-s25,26` K=120, `fill-125-1` K=30 x4) and all 16 busy-ant jobs (`busy-1` x12, `busy-2` x4). **Both workers
+alive, all 12 slots busy**, but only 6 jobs were unclaimed. `experiments/135_collect_120_125.py` (036's protocol, bootstrap `Random(135)`) archives the filler to `results/135_worker_batches_120_125.json`; all bests >= 1.5M reproduce exactly at 20M / 8192, no grid exit, non_ok 0.
+`experiments/136_collect_busy.py` archives the busy jobs to `results/136_busy_batches_1_2.json` (every top-10 start re-scored; no undecided starts). Deleted the 25 job+result pairs.
+(2) Enqueued 8 filler (`fill-135`: K=200 x4, K=150 x4, s29-32) and 11 `busy-3` jobs (`compute/jobs_135_plan.json`). After (5) I replaced the 9 `busy-3` jobs for R = 50 and 100, still unclaimed, by 10 `busy-4` jobs seeded with the better starts (`compute/jobs_140_plan.json`). Now 26 unclaimed (14 `fill-`,
+12 `busy-`), about 2 days. No worker-side code changed: **no rebuild needed**.
+(3) Entry 082's next step (1): **can a record be passed by climbing from its long-lived neighbours?** `experiments/137_climb_past_records.py`, 40 records (16 each at K = 60 and 100, 8 at K = 200 incl. the 4,500,813 one), two arms with 4,000 evaluations per record and the same late flips
+of 1-3 cells: *direct* starts at the record, *neighbour* climbs from its longest-lived one-flip children. Budget, arms and main measure (records passed) fixed before running. Bootstrap `Random(137)`.
+(4) Busy ant: `experiments/138_busy_stages.py` checks the improved starts with 133's independent ant and reads **how such starts work**: when is each square reached, and what would the onset have been without it and all later ones?
+(5) What (4) showed led to `experiments/139_staged_beam.py`: **build a start one square at a time, trying every square the ant first reads late** (at >= 0.7 of the current onset, up to one box crossing into the highway), keep the best 12 (at most 3 per parent), repeat. `scratch` uses no outside knowledge; `known`
+starts from the 6-square starts known for R = 100. Settings fixed before running; the `wide` runs (100 kept, 5 per parent) were added afterwards. No randomness. `experiments/140_verify_staged.py` checks the results.
+
+**Results, optimiser:** No new record (still 4,500,813). New runs: K=150 2.96M, 1.26M; K=100 1.67M; K=120 2.08M, 1.73M; K=30 1.30M, 1.01M, 0.71M, 0.58M. mu-200 medians: K=150 n = 24 2.36M, K=120 n = 26 1.83M, K=30 n = 24 0.85M; slope over K = 10-200 0.675 (0.638-0.705).
+
+**Results, (137) climbing past records:**
+
+| | records | passed: direct / neighbour | median best / T: direct / neighbour | neighbour / direct (geometric mean, 90% CI) |
+|---|---|---|---|---|
+| K = 60 | 16 | 1 / 3 | 0.95 / 0.95 | 1.00 (0.98-1.02) |
+| K = 100 | 16 | **8** / 5 | 1.00 / 0.94 | 0.95 (0.92-0.98) |
+| K = 200 | 8 | 3 / 0 | 0.99 / 0.87 | 0.91 (0.88-0.95) |
+| all | 40 | **12 / 8** (only one arm passes: 7 / 3) | 0.98 / 0.94 | **0.96 (0.94-0.98)** |
+
+All 20 passes reproduce at 20M / 8192. The gains of the direct arm are x1.05-1.16 in 5 of the 8 K = 100 cases and at most x1.003 at K = 200. The 4,500,813 record was not passed by either arm. (One K = 60 record ran out of late flips after 987 evaluations.) Climbs from neighbours start at 0.74 T and end at 0.83 T (medians).
+
+**Results, worker busy-ant jobs** (2.7-2.9M evaluations each): (6, 100) 1,236,715, from a best seed of 1,025,814, found by both seeds of `busy-2`; (7, 100) 1,234,733 (seed 1,196,017; one square fewer now does better); (9, 100) 1,448,739 (seed 1,443,496). (5, 100) stays at 879,816.
+No gain at R = 200 (n = 5-9) or (9, 50). Unseeded: 569,904 at (7, 50), 968,029 and 701,578 at (9, 200).
+
+**Results, (138) stages.** The 6-square start, square by square (onset = what the walk does with the squares so far):
+
+| square | -61,-42 | -46,-36 | -85,-14 | -64,54 | 44,45 | 31,-96 |
+|---|---|---|---|---|---|---|
+| first read at move | 12,337 | 18,392 | 103,501 | 467,300 | 588,879 | 821,921 |
+| onset before -> after | 9,977 -> 73,645 | -> 138,105 | -> 513,453 | -> 683,617 | -> 857,408 | -> 1,236,715 |
+
+Over the top-10 starts of all jobs (101 seeded, 30 unseeded; many share squares), 78% / 89% of the squares are first read after 0.8 of the onset without them (median 1.00 / 1.01), and 25% / 44% stop a highway already under way. Every square is reached.
+
+**Results, (139 / 140) starts built square by square** ("before" = best known to us, the table as copied on 2026-12-26 plus our worker jobs):
+
+| n, R | before | 139 | | found by |
+|---|---|---|---|---|
+| 5, 50 | 649,780 | 652,081 | x1.00 | wide |
+| 6, 50 | 751,793 | **806,146** | x1.07 | scratch |
+| 7, 50 | 842,749 | **931,153** | x1.10 | wide |
+| 8, 50 | 911,596 | **1,007,158** | x1.10 | wide |
+| 9, 50 | 1,038,464 | **1,141,664** | x1.10 | wide |
+| 7, 100 | 1,236,715 | **1,644,767** | x1.33 | known |
+| 8, 100 | 1,354,319 | **1,806,117** | x1.33 | known |
+| 9, 100 | 1,448,739 | **2,047,148** | x1.41 | known |
+
+    6: -85,-14 -64,54 -61,-42 -46,-36 31,-96 44,45                                (T 1,236,715, R 100, job busy-2)
+    7: -85,-14 -64,54 -61,-42 -46,-36 31,-96 44,45 70,-55                         (T 1,644,767)
+    8: -85,-14 -64,54 -61,-42 -55,83 -46,-36 31,-96 44,45 70,-55                  (T 1,806,117)
+    9: -85,-14 -64,54 -61,-42 -55,83 -46,-36 31,-96 44,45 62,63 70,-55            (T 2,047,148)
+    5: -49,17 -41,-22 -28,11 17,46 44,-24                                         (T 652,081, R 50)
+    6: -35,49 -24,49 -13,-27 -13,6 13,43 21,-44                                   (T 806,146)
+    7: -50,49 -40,-38 -20,-33 -13,6 13,-48 13,43 24,-49                           (T 931,153)
+    8: -47,43 -46,-34 -43,9 -11,-5 0,-38 7,-46 41,-50 50,-17                      (T 1,007,158)
+    9: -47,43 -46,-34 -43,9 -11,-5 0,-38 5,-46 47,-49 49,-35 50,-17               (T 1,141,664)
+
+All nine agree between `ant/busyant.c` (4096 and 8192 grids) and the independent ant, which also finds that the highway has left everything before T behind. Certificates are in `certificates/`; `hwcert.py` was not run (not in this repo, and the site is blocked here). From scratch, all of n = 1-9 took **35,059 evaluations and 44 s** at R = 50
+and 387,158 evaluations and 17 min at R = 100 (762,516 at n = 5, 1,529,000 at n = 8, 1,676,119 at n = 9). It is *not* better everywhere: from scratch it stays below the known starts for n <= 5 at R = 50 (the wide beam: n <= 4) and n <= 7 at R = 100, and far below at R = 20 (0.4-0.7x, every n). No start was undecided at 20M moves.
+**Credit:** the R = 100 line contains -85,-14 -61,-42 -46,-36, the core of a table start by Aussiemini. The R = 50 starts share at most one square with any start we had.
+
+**Interpretation:** **(a) Entry 082's suggestion was wrong.** A record's shorter neighbours have many late improvements, but a climb from them stalls well below the record. The same effort spent on the record itself does better (final best 4% higher on average, CI excludes 0; the 12 vs 8 passes alone would not be significant). So the many improvements only make up lost ground, as a lottery would have it: they are common because there is less to beat.
+Also, half of the K = 100 records can be lengthened with 4,000 late flips (0.3% of a job's evaluations), so "finished" mu-40 records are not local optima for 1-3 late flips even though single flips seldom help; at K = 200 with the larger population the gains are negligible.
+**(b) Good sparse starts are chains.** The walk runs until its highway is about to start or has just started; there one square sends it back into the debris for another 100,000-400,000 moves; and so on. A square does nothing before it is read, so stages can be added one at a time without spoiling the earlier ones. That is Entry 074's "built up, not drawn", in its
+cleanest form, and it is why enumerating late squares beats 80 times as many random edits: the evolutionary search presumably spends most of its moves on squares that act early and wreck the chain, or that are never read (not measured). **(c) Where it stops working** fits the same reading: at R = 20 the box is trodden early, few fresh cells are left late in the run
+(~250-1,960 candidates in total per level, for up to 100 parents), and the good starts there must work differently. This is Entry 078's "supply runs dry" for sparse starts. Greedy stages also miss starts whose first squares look poor: the known 1-3-square starts are better than any the beam found. Caveats: "before" is our copy of the table from 12-26, so others may already be ahead;
+the beam's settings were not tuned, except that the wider beam was tried after seeing the first results; 138's starts are not independent of each other; 137 has 8-16 records per K and one budget; the values are lower bounds on J(n, R). Each T is checked by simulation in two programs, not by a formal proof.
+
+**Next step:** (1) Run the staged beam where it should pay most, R = 200 (known: 1,339,326 / 1,689,192 / 2,202,920 / 2,622,403 / 3,031,125 for n = 5-9), and start *every* level from all known starts plus the beam's own. One parent costs ~10^4 evaluations of ~40 ms, so locally keep W small (4-6), or write it as a job kind `busy_beam` (JSON parameters: n, R, W, PER, FROM, seeds;
+checkpoint per parent). That is worker-side and needs a rebuild and a notification, and I think it is worth it. (2) Try the chain idea on our dense question: K x K patterns with a few extra cells *outside* the used-up part, i.e. enumerate every late cell of a record instead of sampling; 137's direct arm says there is room at K = 100. (3) Collect `busy-3`, `busy-4` (do 2.8M evolutionary evaluations add
+anything to the beam's starts?) and the filler; keep >= 12 unclaimed `fill-` jobs. (4) Still open: Entry 079's (1) and Entry 073's step (1). (5) README updated this run.

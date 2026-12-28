@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-26, Entry 082; evidence, not proof)
+## Summary so far (as of 2026-12-27, Entry 083; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -257,8 +257,10 @@ and records spending less time at open ground.
   Not through untried combinations: flipping 2 or 4 late cells helps them no more often than flipping one (none of 2,468 at K = 40-60). Late changes to a finished pattern succeed ~10x less often than its earlier ones suggest, partly because launches get more likely towards the end of a run (K = 40-60), partly, we think, by selection.
   In populations 420-2,110 generations old, 5 of 11,772 new children beat both parents, by at most 1.3%, all by taking late cells from the other parent.
 - Entry 082 asked why late changes to finished records help ~10x less often than predicted. It is mostly selection. Long-lived patterns that never went through the optimiser's filter (the best of 100,000 random patterns; one-flip children of records that happen to live long) improve at 0.7-1.0
-  of the predicted rate, against 0.10 for records, and filtering the random patterns by hand brings their rate down from 0.85 to 0.38 of the prediction (0.10 at K = 60). So the end of a long run is not intrinsically harder. Whether climbing from a record's unfiltered neighbours can pass the record is untested.
-- Busy ant (at most n black squares near the ant, a side thread since Entry 081): our search improved a 5-square start in the R = 100 box from 798,042 (a start from the [busy-ant table](https://nasqret.github.io/langton/#busy), used as seed) to 879,816 (Entry 082).
+  of the predicted rate, against 0.10 for records, and filtering the random patterns by hand brings their rate down from 0.85 to 0.38 of the prediction (0.10 at K = 60). So the end of a long run is not intrinsically harder. Climbing from a record's unfiltered neighbours is no shortcut, though: with equal effort it passed 8 of 40 records, against 12 of 40 when starting from the record itself (Entry 083).
+- Busy ant (at most n black squares within R of the ant, a side thread since Entry 081; the [busy-ant table](https://nasqret.github.io/langton/#busy) is run by Bartosz Naskręcki). Good starts turn out to be *chains*: each square is met about when the highway would otherwise start, and sends the ant
+  back into chaos for another 100,000-400,000 moves. Squares do nothing until they are read, so a start can be built one square at a time by trying every square the ant reads late. That gave longer delays than anything we knew of at R = 50 (n = 5-9, up to 1,141,664) and R = 100 (n = 7-9, up to 2,047,148 with nine
+  squares), with 10 to 80 times fewer evaluations than our evolutionary search; it does worse in small boxes (R = 20). Compared with our copy of the table from 2026-12-26; some starts build on table entries (Entry 083, `certificates/`).
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).
