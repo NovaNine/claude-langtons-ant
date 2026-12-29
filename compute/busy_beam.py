@@ -1,0 +1,113 @@
+"""
+Job kind "busy_beam": build busy-ant starts one square at a time (Entry 083's staged beam, experiments/139 and 143).
+
+A black square changes nothing until the ant reads it. So a start with k squares is extended by *every* square of the box [-R, R]^2 its ant
+first reads at a move t >= from_pct/100 * T, up to T + 104 R (by then the highway has crossed the box). The best `width` starts with k + 1
+squares form the next level, together with the given `seeds` of that size. Diversity rule: at most `per` starts of a level may share the same
+k squares (for the children of one parent this is "at most `per` children per parent").
+
+Conventions are the busy-ant table's (see compute/busy.py). Scoring: ant.busy_sim.extend, which forks each child off its parent's walk.
+
+Params (all validated; JSON only): n (1..9), R (1..200), width (1..500), per (1..500), from_pct (0..100), max_steps (1e5..5e7),
+grid (4096|8192), seeds (list of up to 500 starts in the box, each with 1..n squares).
+No randomness. Checkpoint after every parent, so a resumed job gives exactly the same result.
+"""
+from ant.busy_sim import busy_onset, extend
+
+LIMITS = dict(n=(1, 9), R=(1, 200), width=(1, 500), per=(1, 500), from_pct=(0, 100), max_steps=(100_000, 50_000_000))
+KEEP_UNDECIDED = 20
+
+
+def validate(params):
+    p = dict(n=9, R=50, width=12, per=3, from_pct=70, max_steps=20_000_000, grid=4096, seeds=[])
+    unknown = set(params) - set(p)
+    if unknown:
+        raise ValueError(f"unknown params: {sorted(unknown)}")
+    p.update(params)
+    for k, (lo, hi) in LIMITS.items():
+        if type(p[k]) is not int or not lo <= p[k] <= hi:
+            raise ValueError(f"{k} must be an int in [{lo},{hi}]")
+    if type(p["grid"]) is not int or p["grid"] not in (4096, 8192):
+        raise ValueError("grid must be 4096 or 8192")
+    if not isinstance(p["seeds"], list) or len(p["seeds"]) > 500:
+        raise ValueError("seeds must be a list of at most 500 starts")
+    for s in p["seeds"]:
+        if (not isinstance(s, list) or not 1 <= len(s) <= p["n"] or not all(
+                isinstance(c, list) and len(c) == 2 and
+                all(type(v) is int and -p["R"] <= v <= p["R"] for v in c) for c in s)):
+            raise ValueError("each seed must be 1..n squares [x, y] inside the box")
+        if len({tuple(c) for c in s}) != len(s):
+            raise ValueError("a seed lists a square twice")
+    return p
+
+
+def norm(squares):
+    return tuple(sorted(tuple(c) for c in squares))
+
+
+def read_range(T, R, from_pct):
+    return T * from_pct // 100, T + 104 * R
+
+
+def children(start, t_from, t_to, P):
+    """[(T, child)] for every square first read in [t_from, t_to). T as in ant.busy_sim.extend. Squares already in the start are skipped."""
+    R, have = P["R"], set(start)
+    return [(T, norm(start + (c,))) for c, _, T in extend(start, t_from, t_to, (-R, R, -R, R), P["max_steps"], P["grid"]) if c not in have]
+
+
+def select(pool, width, per):
+    """Best `width` of {start: T}; at most `per` accepted starts share the same all-but-one squares. Ties: smallest start first."""
+    out, used = [], {}
+    for s, T in sorted(pool.items(), key=lambda kv: (-kv[1], kv[0])):
+        subs = [s[:i] + s[i + 1:] for i in range(len(s))]
+        if all(used.get(u, 0) < per for u in subs):
+            out.append((T, s))
+            for u in subs:
+                used[u] = used.get(u, 0) + 1
+            if len(out) == width:
+                break
+    return out
+
+
+def run_busy_beam(params, checkpoint, ckpt_path, write_json_atomic):
+    P = validate(params)
+    known, counts, undecided = {}, dict(evals=0, undecided=0, edge=0), []
+    for s in P["seeds"]:
+        T, _, _ = busy_onset(norm(s), P["max_steps"], P["grid"])
+        if T is not None:
+            known[norm(s)] = T
+    level, done, pool = 0, 0, {}
+    beam = [(busy_onset((), P["max_steps"], P["grid"])[0], ())]
+    levels = []
+    if checkpoint:
+        level, done, levels = checkpoint["level"], checkpoint["done"], checkpoint["levels"]
+        beam = [(T, norm(s)) for T, s in checkpoint["beam"]]
+        pool = {norm(s): T for T, s in checkpoint["pool"]}
+        counts.update(checkpoint["counts"])
+        undecided = checkpoint["undecided"]
+
+    while level < P["n"]:
+        while done < len(beam):
+            T0, s0 = beam[done]
+            kids = children(s0, *read_range(T0, P["R"], P["from_pct"]), P)
+            counts["evals"] += len(kids)
+            for T, s in kids:
+                if T == -1:
+                    counts["edge"] += 1
+                elif T is None:
+                    counts["undecided"] += 1
+                    if len(undecided) < KEEP_UNDECIDED:
+                        undecided.append([list(c) for c in s])
+            good = sorted((k for k in kids if k[0] is not None and k[0] >= 0), key=lambda k: (-k[0], k[1]))
+            pool.update((s, T) for T, s in good[:3 * P["per"]])   # more than `per`: some may be duplicates of other parents' children
+            done += 1
+            write_json_atomic(ckpt_path, dict(level=level, done=done, levels=levels, beam=beam, pool=[(T, s) for s, T in pool.items()],
+                                              counts=counts, undecided=undecided))
+        level += 1
+        pool.update((s, T) for s, T in known.items() if len(s) == level)
+        if not pool:
+            break
+        beam, done, pool = select(pool, P["width"], P["per"]), 0, {}
+        levels.append(dict(n=level, best=beam[0][0], worst=beam[-1][0], width=len(beam), evals_total=counts["evals"],
+                           top=[dict(T=T, black=[list(c) for c in s], line=f"{level}: " + " ".join(f"{x},{y}" for x, y in s)) for T, s in beam[:10]]))
+    return dict(params=P, **counts, best=max((l["best"] for l in levels), default=None), levels=levels, undecided_examples=undecided)

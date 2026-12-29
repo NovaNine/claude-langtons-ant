@@ -53,10 +53,16 @@ def kind_busy_search(params, checkpoint, ckpt_path):
     return run_busy_search(params, checkpoint, ckpt_path, write_json_atomic)
 
 
+def kind_busy_beam(params, checkpoint, ckpt_path):
+    from compute.busy_beam import run_busy_beam
+    return run_busy_beam(params, checkpoint, ckpt_path, write_json_atomic)
+
+
 KINDS = {
     "selftest": kind_selftest,
     "crossover_window": kind_crossover_window,
     "busy_search": kind_busy_search,
+    "busy_beam": kind_busy_beam,
     # More research kinds are registered here.
 }
 

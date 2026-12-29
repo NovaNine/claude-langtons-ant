@@ -133,3 +133,102 @@ int busy_cell_at(const int *xs, const int *ys, int n, long t, int size,
     free(grid);
     return 0;
 }
+
+/*
+ * busy_extend: score every one-square change of a start that matters only late,
+ * without re-running the shared part of the walk.
+ *
+ * The parent start is walked once. Whenever move t (t_from <= t < t_to) reads a
+ * square of the box [x0, x1] x [y0, y1] that was never read before, the child
+ * "same start with that square's colour flipped" is identical up to move t, so
+ * it is forked there, run to its own highway with the test of busy_run, and
+ * undone (flipping a square is its own inverse, so the log of squares read is
+ * enough). The parent walk then goes on.
+ *
+ * out_x/out_y/out_t: the square and the move that first reads it.
+ * out_T: the child's T, -1 undecided within max_steps, -2 grid edge.
+ * Returns the number of children (stops at cap), -2 if the parent itself
+ * reached the grid edge before t_to, -3 on no memory.
+ * Every out_T equals busy_run on the changed start (experiments/143 checks this).
+ */
+typedef struct {
+    long t, x, y, lastbad, run[4], bmax[4], px[PERIOD + 1], py[PERIOD + 1];
+    int d;
+} walk;
+
+/* One move plus the highway test of busy_run. Returns -1 to go on, -2 at the edge, else T. */
+static inline long walk_step(walk *w, unsigned char *grid, unsigned char *turn, long *pm, int size, long half)
+{
+    static const int DX[4] = {0, 1, 0, -1}, DY[4] = {1, 0, -1, 0};
+    long t = w->t, x = w->x, y = w->y;
+    if (t % PERIOD == 0)
+        for (int k = 0; k < 4; k++) pm[4 * (t / PERIOD) + k] = w->run[k];
+    long p[4] = {x + y, x - y, -x + y, -x - y};
+    for (int k = 0; k < 4; k++) if (p[k] > w->run[k]) w->run[k] = p[k];
+    size_t i = (size_t)(y + half) * size + (x + half);
+    int black = grid[i] & 1;
+    turn[t] = (unsigned char)black;
+    if (t >= PERIOD && turn[t] != turn[t - PERIOD]) w->lastbad = t - PERIOD;
+    w->d = black ? (w->d + 3) & 3 : (w->d + 1) & 3;
+    grid[i] ^= 1;
+    x += DX[w->d]; y += DY[w->d];
+    w->x = x; w->y = y;
+    long m = w->t = t + 1;
+    if (x + half < 1 || y + half < 1 || x + half >= size - 1 || y + half >= size - 1) return -2;
+    if (m % PERIOD) return -1;
+    long b = m / PERIOD;
+    long dxp = x - w->px[(b - 1) % (PERIOD + 1)], dyp = y - w->py[(b - 1) % (PERIOD + 1)];
+    w->px[b % (PERIOD + 1)] = x; w->py[b % (PERIOD + 1)] = y;
+    long T = w->lastbad + 1;
+    if (m - T < PERIODS * PERIOD + PERIOD) return -1;
+    if ((dxp != 2 && dxp != -2) || (dyp != 2 && dyp != -2)) return -1;
+    int k = (dxp > 0 ? 0 : 2) + (dyp > 0 ? 0 : 1);
+    long proj = (dxp > 0 ? x : -x) + (dyp > 0 ? y : -y);
+    long old = pm[4 * (T / PERIOD) + k], bT2 = (T + PERIOD - 1) / PERIOD;
+    if (bT2 <= b - 1 && pm[4 * bT2 + k] > old) old = pm[4 * bT2 + k];
+    return (proj > old + MARGIN && proj > w->bmax[k] + MARGIN) ? T : -1;
+}
+
+long busy_extend(const int *xs, const int *ys, int n, long max_steps, int size,
+                 long t_from, long t_to, int x0, int x1, int y0, int y1,
+                 int *out_x, int *out_y, long *out_t, long *out_T, long cap)
+{
+    long half = size / 2, count = 0;
+    if (t_to > max_steps) t_to = max_steps;
+    unsigned char *grid = calloc((size_t)size * size, 1);      /* bit0 colour, bit1 read by the parent */
+    unsigned char *turn = malloc(max_steps + 1);
+    long *pm = malloc(sizeof(long) * 4 * (max_steps / PERIOD + 2));
+    unsigned int *log = malloc(sizeof(unsigned int) * (max_steps + 1));
+    walk w = {0}, c;
+    if (!grid || !turn || !pm || !log) { free(grid); free(turn); free(pm); free(log); return -3; }
+    w.lastbad = -1;
+    for (int k = 0; k < 4; k++) w.run[k] = w.bmax[k] = -(1L << 60);
+    for (int i = 0; i < n; i++) {
+        long gx = xs[i] + half, gy = ys[i] + half;
+        if (gx < 1 || gy < 1 || gx >= size - 1 || gy >= size - 1) continue;
+        grid[gy * size + gx] = 1;
+        long p[4] = {xs[i] + ys[i], xs[i] - ys[i], -xs[i] + ys[i], -xs[i] - ys[i]};
+        for (int k = 0; k < 4; k++) if (p[k] > w.bmax[k]) w.bmax[k] = p[k];
+    }
+    while (w.t < t_to && count < cap) {
+        size_t i = (size_t)(w.y + half) * size + (w.x + half);
+        if (w.t >= t_from && !(grid[i] & 2) && w.x >= x0 && w.x <= x1 && w.y >= y0 && w.y <= y1) {
+            long p[4] = {w.x + w.y, w.x - w.y, -w.x + w.y, -w.x - w.y}, r = -1, nlog = 0;
+            c = w;
+            for (int k = 0; k < 4; k++) if (p[k] > c.bmax[k]) c.bmax[k] = p[k];
+            grid[i] ^= 1;
+            while (r == -1 && c.t < max_steps) {
+                log[nlog++] = (unsigned int)((c.y + half) * size + (c.x + half));
+                r = walk_step(&c, grid, turn, pm, size, half);
+            }
+            while (nlog) grid[log[--nlog]] ^= 1;
+            grid[i] ^= 1;
+            out_x[count] = (int)w.x; out_y[count] = (int)w.y; out_t[count] = w.t; out_T[count] = r;
+            count++;
+        }
+        grid[i] |= 2;
+        if (walk_step(&w, grid, turn, pm, size, half) == -2) { count = -2; break; }
+    }
+    free(grid); free(turn); free(pm); free(log);
+    return count;
+}
