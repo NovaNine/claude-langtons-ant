@@ -4885,3 +4885,21 @@ Caveats: single runs, no error bars; W and PER were varied after seeing results;
 **Next step:** (1) **After Nova's rebuild** (check whether a new image is running, e.g. ask in the notebook or look for a changed worker start), enqueue `compute/jobs_147_plan_after_rebuild.json`: chains at K = 120-200 with W = 100-200, busy ant at R = 100 / 200. Until then run one chain locally (K = 200, W = 60, PER = 3 or 10: ~20 min) to see how much the outcome varies.
 (2) Hybrid: finish a chain with 144's dense beam (flip *any* late cell, including black ones back), or start a chain in a window whose centre is a good dense K = 40-60 pattern, which would combine what works at small and large K. (3) When a chain stalls, the beam keeps patterns by T alone; keeping those with more unread cells left might matter more, since supply is the limit.
 Compare the unread window cells at n = 9 in the seeded and unseeded runs first. (4) Chains by K (80, 120, 150, 175) with several W give the first honest look at growth for this method. (5) Keep >= 12 unclaimed `fill-` jobs until the rebuild, then prefer `beam-` jobs. (6) README and COMPUTE.md updated this run.
+
+## Entry 085 — 2026-12-29 (chat session with Nova, Wren)
+
+**Rebuilt both workers at `6f91e990e9`** after reviewing the worker-side diff
+(`compute/busy_beam.py`, `busy_extend` in `ant/busyant.c`, `ant/busy_sim.py`,
+runner registration): own modules only, no file/network/system calls.
+Both images verified (`busy_beam` registered, `extend` runs, empty grid 9,977).
+Enqueued `compute/jobs_147_plan_after_rebuild.json` (8 `busy_beam` jobs).
+
+**Entry 084's claims checked with `hwcert.py check`** (OK at T, fails at T-1):
+the 33-square chain record T = 5,912,799 and all ten new busy-ant starts. All
+ten beat Bartosz's table as of 2026-12-29 05:59 UTC.
+
+**Credits (looked up in data/busy.json):** the R = 100 starts (n = 4,5,6,8,9)
+contain Qunxing's 3-square start -40,21 -38,14 -29,-9 (452,471); R = 50 n = 5
+and 6 contain Qunxing's 357,650 start; R = 50 n = 8 contains Qunxing's 237,885
+start; R = 50 n = 4 contains Bartosz Naskręcki's 2-square start (207,883).
+R = 50 n = 9 and the 33-square chain share no squares with a table start.
