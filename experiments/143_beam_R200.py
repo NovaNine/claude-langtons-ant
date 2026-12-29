@@ -36,7 +36,7 @@ def run(R, W, per, seeds, n=9, out=None, log=True):
         for k in range(1, n + 1):
             tasks = []
             for i, (T, s) in enumerate(beam):
-                a, b = bb.read_range(T, R, P["from_pct"])
+                a, b = bb.read_range(T, P)
                 cut = [a + (b - a) * j // CHUNKS for j in range(CHUNKS + 1)]
                 tasks += [(i, s, u, v, P) for u, v in zip(cut, cut[1:])]
             kids = [[] for _ in beam]
@@ -93,7 +93,10 @@ def check():
     seeds = {bb.norm(s): busy_onset(bb.norm(s))[0] for s in params["seeds"]}
     L = run(20, 5, 2, seeds, n=4, log=False)
     assert [(l["best"], l["evals_total"]) for l in L] == [(l["best"], l["evals_total"]) for l in full["levels"]]
-    for bad in (dict(n=10), dict(R=0), dict(width=True), dict(cmd="x"), dict(seeds=[[[99, 0]]], R=20), dict(grid=4096.0), dict(seeds="x")):
+    ref = json.load(open(ROOT / "results/145_chains_K40_W12.json"))["levels"]          # the K x K window option against experiment 145
+    win = bb.run_busy_beam(dict(n=80, K=40, width=12, per=3, patience=3), None, p, write_json_atomic)
+    assert [(l["best"], l["worst"], l["evals_total"]) for l in win["levels"]] == [(l["best"], l["worst"], l["evals_total"]) for l in ref]
+    for bad in (dict(K=1), dict(K=201), dict(n=20), dict(n=20, K=40, seeds=[[[20, 0]]]), dict(seeds=[[[0, True]]]), dict(n=10), dict(R=0), dict(width=True), dict(cmd="x"), dict(seeds=[[[99, 0]]], R=20), dict(grid=4096.0), dict(seeds="x")):
         try:
             bb.validate(bad)
         except ValueError:

@@ -43,13 +43,14 @@ def task(rec):
     label, K, onset0, h = rec
     t0, start = time.time(), flip_y(unpack(h, K))
     T0 = busy_onset(start, MAX)[0]
-    beam, seen, best = [(T0, start)], {start}, (T0, start)
+    # A pattern is kept as its difference from the record (a small frozenset): whole K = 200 patterns take ~2 MB each.
+    beam, seen, best = [(T0, frozenset())], {frozenset()}, (T0, frozenset())
     levels, evals, stale, unresolved = [], 0, 0, 0
     while beam and len(levels) < MAXLEVEL and stale < PATIENCE:
         new = []
         for T, s in beam:
             kids = {}
-            for c, t, u in extend(s, int(FROM * T), T, box(K), MAX):
+            for c, t, u in extend(start ^ s, int(FROM * T), T, box(K), MAX):
                 evals += 1
                 unresolved += u is None or u < 0
                 k = s ^ {c}
@@ -60,13 +61,13 @@ def task(rec):
             new += [(u, k) for k, u in top]
             if not levels:
                 first = dict(late_cells=len(kids), improving=sum(u > T for u in kids.values()), best=max(kids.values(), default=None))
-        beam = sorted(new, key=lambda v: (-v[0], sorted(v[1] ^ start)))[:W]
+        beam = sorted(new, key=lambda v: (-v[0], sorted(v[1])))[:W]
         if beam and beam[0][0] > best[0]:
             best, stale = beam[0], 0
         else:
             stale += 1
         levels.append((beam[0][0] if beam else None, evals))
-    d = dict(label=label, K=K, onset=onset0, T=T0, best=best[0], best_hex=pack(flip_y(best[1]), K), flips=len(best[1] ^ start), first=first, evals=evals, unresolved=unresolved,
+    d = dict(label=label, K=K, onset=onset0, T=T0, best=best[0], best_hex=pack(flip_y(start ^ best[1]), K), flips=len(best[1]), first=first, evals=evals, unresolved=unresolved,
              levels=levels, seconds=round(time.time() - t0, 1))
     json.dump(d, open(PARTS / f"{label}.json", "w"))
     return d
