@@ -61,3 +61,9 @@ The nine `busy-n*-R50-*` / `busy-n*-R100-*` starts from 2026-12-27/28 (Entry
 chain keeps -85,-14 -61,-42 -46,-36 from Aussiemini's start). Each checked
 with `hwcert.py check` (OK at T, fails at T - 1), `ant/busyant.c`, and a
 separate simulator. All beat Bartosz's table as of 2026-12-28 06:23 UTC.
+
+Added 2026-12-29 (Entry 084). Checked with `ant/busyant.c` (4096 and 8192 grids) and the independent dictionary ant of experiment 133; **not yet run through `hwcert.py`**.
+
+- `chain-K200-5912799.json`: 33 black squares in our 200 x 200 window, `T` = 5,912,799, `shift` [2, -2]. Longest delay we know for that window.
+- `busy-n{4,5,6,8,9}-R100-*` with `T` = 742,052 / 1,044,200 / 1,288,760 / 2,256,691 / 2,589,067: all contain the three-square start -40,21 -38,14 -29,-9 from our seeds (busy-ant table).
+- `busy-n{4,5,6,8,9}-R50-*` with `T` = 540,171 / 667,623 / 810,773 / 1,075,463 / 1,223,764.

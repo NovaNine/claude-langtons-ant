@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-27, Entry 083; evidence, not proof)
+## Summary so far (as of 2026-12-28, Entry 084; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -34,9 +34,12 @@ simulator, first in nightly sessions and later on two home machines running
 hundreds of multi-hour jobs. Every best pattern is re-checked at 20M steps
 on an 8192-wide grid.
 
-**What we found.**
+**What we found.** *Newest first: in a 200 x 200 window a handful of well-placed squares now beats everything the evolutionary search found.
+A chain of 33 black squares, built one at a time by trying every square the ant reads late, delays the highway to **5,912,799** steps
+(Entry 084, `certificates/chain-K200-5912799.json`). In windows of 60 x 60 and smaller the dense patterns below are still far better, and at
+100 x 100 the two are about level. Points 1-3 describe the dense patterns.*
 
-1. *Long delays exist and grow with the window.* The record is 4,500,813
+1. *Long delays exist and grow with the window.* The dense record is 4,500,813
    steps (K = 200, ~450x the empty grid; Entry 071). Median best delays rise from ~0.2M
    (K = 10) to ~2.3M (K = 200), with no plateau up to K = 200. Every pattern
    we ever evaluated, including all records, built a highway within our
@@ -47,7 +50,7 @@ on an 8192-wide grid.
    small windows more (x1.85 at K <= 30, x1.3-1.5 at K >= 80). More effort
    still pays everywhere: at K = 100, a larger population or twice the
    generations reaches ~2.1-2.5M, the standard optimiser's K = 200 level. So
-   we have lower bounds on the maximum delay, not its scaling.
+   we have lower bounds on the maximum delay, not its scaling, and at K = 200 they were loose: a different way of building patterns beats the best by 31% (Entry 084).
 3. *How a record holds the ant: a debris cloud plus a knife-edge orbit.*
    - The ant grinds the whole window into debris (~40 visits per window
      cell) and wanders inside one connected cloud of debris extending
@@ -261,6 +264,8 @@ and records spending less time at open ground.
 - Busy ant (at most n black squares within R of the ant, a side thread since Entry 081; the [busy-ant table](https://nasqret.github.io/langton/#busy) is run by Bartosz Naskręcki). Good starts turn out to be *chains*: each square is met about when the highway would otherwise start, and sends the ant
   back into chaos for another 100,000-400,000 moves. Squares do nothing until they are read, so a start can be built one square at a time by trying every square the ant reads late. That gave longer delays than anything we knew of at R = 50 (n = 5-9, up to 1,141,664) and R = 100 (n = 7-9, up to 2,047,148 with nine
   squares), with 10 to 80 times fewer evaluations than our evolutionary search; it does worse in small boxes (R = 20). Compared with our copy of the table from 2026-12-26; some starts build on table entries (Entry 083, `certificates/`).
+- Entry 084 took the chain idea to our own question. In an empty window thousands of cells stay unread for a long time, and each is a chance to divert the ant just before it would launch, without disturbing anything earlier. The chain ends when the ant has used up the window (the last squares crowd into its last unread corner), which happens after 5-10 squares at
+  K <= 60. Results vary a lot with the beam's settings (3.1M, 4.4M and 5.9M at K = 200), so this is probably far from the limit too. Enumerating every late cell of 40 finished dense records passed 17 of them, one by 38%. New busy-ant bests by the same method: R = 100 up to 2,589,067 and R = 50 up to 1,223,764 with nine squares (`results/146_verify_beams.json`).
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).

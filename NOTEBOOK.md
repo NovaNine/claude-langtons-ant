@@ -200,6 +200,10 @@ Rules for this notebook:
 - Run each C simulator once in the main process before starting a pool or two scripts at once (`run_fast([])`, `busy_onset([])`): on a fresh clone the first call compiles the `.so`, and a second process that opens it meanwhile dies with "file too short"
   (135's first pass). `busy_onset` costs ~15 ms per million moves, so trying *every* late square of a 1.2M-step start (~5,000 cells) takes ~20 s on 4 cores: enumerate before writing a search (139). 137 (80 climbs of 4,000 evaluations) took 21 min on 4 cores, 13 of them for K = 200.
   Archived filler runs name their job `job_id`, 136's busy archive `job`.
+- Forking beats re-running: `ant.busy_sim.extend` (C `busy_extend`) scores *every* one-cell change of a start at cells first read in a given time range, ~12x faster than `busy_onset` per child and equal to it (484 of 484, `143 check`; also exact on dense patterns).
+  A K = 200 pattern as a Python frozenset takes ~2 MB: keeping one per child ran 15 GB out of memory (144's first pass); store the difference from the parent. If a `Pool` worker is killed that way the pool waits for ever, so look at the log early. To pickle functions of an importlib-loaded
+  script, register it first: `m = sys.modules["e142"] = module_from_spec(spec)`. `run_fast` can return 9,976 for a sparse chain (it stops at a young highway the first square later breaks): score them with `busy_onset` only. The cloud clone is shallow (50 commits), so old `claude/*` branches look unmerged; `m06wap` (Entry 050) is
+  a copy of history master already has.
 
 ---
 
@@ -4807,3 +4811,77 @@ the beam's settings were not tuned, except that the wider beam was tried after s
 **Next step:** (1) Run the staged beam where it should pay most, R = 200 (known: 1,339,326 / 1,689,192 / 2,202,920 / 2,622,403 / 3,031,125 for n = 5-9), and start *every* level from all known starts plus the beam's own. One parent costs ~10^4 evaluations of ~40 ms, so locally keep W small (4-6), or write it as a job kind `busy_beam` (JSON parameters: n, R, W, PER, FROM, seeds;
 checkpoint per parent). That is worker-side and needs a rebuild and a notification, and I think it is worth it. (2) Try the chain idea on our dense question: K x K patterns with a few extra cells *outside* the used-up part, i.e. enumerate every late cell of a record instead of sampling; 137's direct arm says there is room at K = 100. (3) Collect `busy-3`, `busy-4` (do 2.8M evolutionary evaluations add
 anything to the beam's starts?) and the filler; keep >= 12 unclaimed `fill-` jobs. (4) Still open: Entry 079's (1) and Entry 073's step (1). (5) README updated this run.
+
+## Entry 084 — 2026-12-28 (scheduled run)
+
+**Did:** No `claude/*` branch had work missing from master (`m06wap` looks unmerged only because the clone is shallow; its Entries 047-050 are in master). Worked on master and pushed there. (Started 2026-12-29 04:30 UTC.)
+(1) Queue: 17 finished jobs, all `ok`, no `failures/`, nothing quarantined: `fill-117-0-s21,23` K=175, `fill-125-0-s27` K=120, `fill-128-1-s23,24` K=80, and all 12 busy-ant jobs (`busy-3` x2, `busy-4` x10). **Both workers alive, all 12 slots busy**, only 9 unclaimed. Archived by `experiments/141_collect_117_128.py`
+(036's protocol, bootstrap `Random(141)`) and `experiments/142_collect_busy.py` (every top-10 start re-scored). Deleted the 17 job+result pairs. Enqueued 20 filler jobs (`compute/jobs_141_plan.json`: K=200, 175, 100, 20, 60, 4 seeds each); now 29 unclaimed, all `fill-`, about 2 days.
+(2) **New C routine `busy_extend`** (`ant/busyant.c`, wrapper `ant.busy_sim.extend`): walks a start once and scores every one-square change at a late first reading by forking the walk there. Same scores as re-running each child (484 of 484, plus dense patterns), ~12x faster.
+(3) **New job kind `busy_beam`** (`compute/busy_beam.py`): Entry 083's staged beam as a worker job, for the busy-ant box or a K x K window. Resume, validation and agreement with the local version are tested (`143 check`). **WORKER-SIDE: NEEDS A REBUILD from commit `5615a657fc` or later.** Nothing of this kind is enqueued yet (old images would quarantine it);
+the first batch is ready in `compute/jobs_147_plan_after_rebuild.json`.
+(4) Entry 083's next step (1): `experiments/143_beam_R200.py`, the beam at R = 200, every level also seeded with all starts known to us. Fixed before running: W = 12, PER = 3. Added after seeing that result: wider beams at R = 50 (W = 200) and R = 100 (W = 60), PER = 5. Checks: `experiments/146_verify_beams.py`.
+(5) Next step (2): `experiments/144_dense_beam.py`, 137's 40 dense records, **every** late cell (first read after 0.3 T) enumerated instead of sampled, W = 12, PER = 3, until 3 levels without a new best. Fixed before running. Bootstrap `Random(144)`.
+(6) Added after (4): nine squares in the R = 100 box gave 2.59M, more than our median mu-40 record of the K = 200 window, which is almost the same box. Our own question has no limit on squares, so `experiments/145_chains_in_window.py` keeps adding them **inside our K x K window**. Fixed before running: W = 12, PER = 3, from the empty grid; the wider and the
+seeded (`known`) runs were added after the first results. `experiments/147_chain_anatomy.py` reads the best chain square by square. No randomness in 143-147 except 144's bootstrap and 143's `check` (`Random(143)`).
+
+**Results, (145) NEW RECORD: T = 5,912,799 in the 200 x 200 window, from 33 black squares** (old record: 4,500,813 from 19,802 black cells; x1.31). Built from the empty grid in 19 min on 4 cores, 3.2M evaluations. y north, ant at (0,0) facing north:
+
+    -100,94 -100,95 -99,60 -99,89 -99,98 -98,94 -98,95 -97,91 -97,92 -97,94 -97,99 -96,-29 -96,85 -95,43 -95,54 -93,-74 -90,-12 -90,43
+    -89,100 -87,74 -86,-1 -80,90 -79,94 -77,73 -58,95 -48,52 -21,90 -17,-84 -1,-53 60,43 81,-11 92,-41 97,92
+
+`ant/busyant.c` (4096 and 8192 grids) and 133's independent dictionary ant agree on T, and the latter finds that the highway has left everything before T behind. Certificate: `certificates/chain-K200-5912799.json`; `hwcert.py` was not run (not in this repo). In our old counting (`run_fast`'s) this is 5,912,798.
+
+| K | W | best T | squares | evaluations | dense search: median mu 40 / mu 200 | dense best |
+|---|---|---|---|---|---|---|
+| 20 | 12 / 100 | 27k / 47k | 1 / 8 | 20 / 265 | 226k / 701k | 957k |
+| 40 | 12 / 100 | 145k / 350k | 5 / 8 | 1.5k / 8.3k | 591k / 1.06M | 1.79M |
+| 60 | 12 / 100 | 340k / 439k | 10 / 6 | 3.1k / 18k | 854k / 1.41M | 1.86M |
+| 100 | 12 / 100 | 1.55M / 1.43M | 20 / 24 | 45k / 338k | 1.06M / 1.76M | 2.54M |
+| 100, seeded | 100 | 1.51M | 17 | 297k | " | " |
+| 200 | 12 / **60** | 3.10M / **5.91M** | 20 / 33 | 571k / 3.2M | 2.27M / 3.07M | 4.50M |
+| 200, seeded | 40 | 4.40M | 23 | 1.7M | " | " |
+
+(Dense mu-40 / mu-200 runs use ~1.2M / ~6M evaluations. No start was undecided at 20M moves.)
+
+**Results, (147) the 33 squares in order of first reading:** all are read. 25 of the 33 add more than 10,000 moves (median gain of those ~200,000, largest 840,272); 8 change little or shorten the run (-303,187 to +308). All but the first are read at 0.73-1.00 of the onset without them; only the first stops a highway already under way.
+The last 13 squares lie together in one corner of the window. Aborted highways make up 0.3% of the run (dense record 0.04%), so the delay is chaos, not trips along highways. The ant's reach (223) and moves per distinct cell (51) are close to the dense record's (220, 42).
+
+**Results, (143 / 146) busy ant,** best known to us before -> now, all checked by both programs:
+
+| n | R = 50 | R = 100 | R = 200 |
+|---|---|---|---|
+| 4 | 533,446 -> **540,171** | 601,099 -> **742,052** | 988,079 (same) |
+| 5 | 652,081 -> **667,623** | 879,816 -> **1,044,200** | 1,339,326 (same) |
+| 6 | 806,146 -> **810,773** | 1,236,715 -> **1,288,760** | 1,689,192 (same) |
+| 7 | 973,647 (same) | 1,644,767 (same) | 2,202,920 (same) |
+| 8 | 1,007,158 -> **1,075,463** | 1,806,117 -> **2,256,691** | 2,622,403 (same) |
+| 9 | 1,141,664 -> **1,223,764** | 2,088,333 -> **2,589,067** | 3,031,125 (same) |
+
+Lines are in `results/146_verify_beams.json`, certificates in `certificates/`. At R = 200 the narrow beam's own best nine-square child reaches 2,993,713, 1% short of the table. **Credit:** the new R = 100 starts all contain the three-square start -40,21 -38,14 -29,-9 (452,471), which was among the seeds taken from the table; I could not look up its author
+(the site is blocked here). The R = 50 n = 6 start extends three known squares too. "Before" is our copy of the table from 12-26 plus our own results.
+Worker jobs `busy-3` / `busy-4` (2.8-2.9M evolutionary evaluations each, seeded with Entry 083's starts): 10 of 12 found nothing better; the two gains were (7, 50) 973,647 and (9, 100) 2,088,333.
+
+**Results, (144) dense records, every late cell:**
+
+| | records | some single late flip improves | passed: beam / 137's 4,000 samples | final best / T, geometric mean (max) | beam / 137 (90% CI) |
+|---|---|---|---|---|---|
+| K = 60 | 16 | 0 | 2 / 1 | 1.006 (1.06) | 1.00 (0.99-1.01) |
+| K = 100 | 16 | 6 | 10 / 8 | 1.076 (**1.38**) | 1.04 (1.01-1.08) |
+| K = 200 | 8 | 4 | 5 / 3 | 1.011 (1.03) | 1.01 (1.00-1.02) |
+| all | 40 | 10 | **17 / 12** | 1.035 | 1.02 (1.01-1.04) |
+
+All 17 reproduce at 20M / 8192. The dense 4,500,813 record itself improves by one flip, to 4,501,189, and by three to 4,501,357 (+0.01%). Seven of the 17 improved only after passing through shorter patterns.
+
+**Results, optimiser:** New dense runs: K=175 2.57M, 1.90M; K=120 1.63M; K=80 2.09M, 1.68M. mu-200 medians: K=175 n = 24 2.67M, K=120 n = 27 1.82M, K=80 n = 24 1.60M; slope over K = 10-200 0.671 (0.635-0.703).
+
+**Interpretation:** **(a) Two months of dense evolutionary search were far from the longest delay at K = 200.** A nearly empty window beats the best of 77 archived dense K = 200 runs, most of them a day or more on one core each, in a little over an hour of core time. Our numbers were always stated as lower bounds; this shows how loose they were, and that the pattern representation
+matters more than effort. The measured growth law describes that optimiser and nothing else. **(b) Why chains win when the window is large.** A dense random window hands the ant all its cells early; what is left to decide late is little (Entries 074, 078). An empty window leaves thousands of cells unread, each a place where one square can divert the ant just
+before it would launch, without disturbing anything earlier. The beam spends that supply one square at a time. The limit is again the supply: the ant uses up the window, the last squares crowd into its last unread corner, and at K <= 60 the supply is gone after 5-10 squares, where the dense search is still far better. At K = 100 the two are about level.
+**(c) The dense records were not local optima either,** at K = 100: 10 of 16 can be passed by late flips alone, one by 38%. At K = 60 no late single flip helps any of the 16, an exact statement now, not a sample. **(d) The beam is erratic.** At K = 200 three settings give 3.1M, 4.4M and 5.9M, and the seeded one, far ahead at nine squares (2.59M vs 1.72M), ended behind.
+At K = 100 a wider beam did worse. So 5.9M is one lucky run of a crude method, probably well below what is possible, and I would not fit a growth law to these six numbers. **(e) Blind spot, again:** `run_fast` gives 9,976 for this record, because it stops at the first young highway. Our dense search could not have found such starts even by chance; `busy_onset` can.
+Caveats: single runs, no error bars; W and PER were varied after seeing results; simulation in two programs, not a formal proof.
+
+**Next step:** (1) **After Nova's rebuild** (check whether a new image is running, e.g. ask in the notebook or look for a changed worker start), enqueue `compute/jobs_147_plan_after_rebuild.json`: chains at K = 120-200 with W = 100-200, busy ant at R = 100 / 200. Until then run one chain locally (K = 200, W = 60, PER = 3 or 10: ~20 min) to see how much the outcome varies.
+(2) Hybrid: finish a chain with 144's dense beam (flip *any* late cell, including black ones back), or start a chain in a window whose centre is a good dense K = 40-60 pattern, which would combine what works at small and large K. (3) When a chain stalls, the beam keeps patterns by T alone; keeping those with more unread cells left might matter more, since supply is the limit.
+Compare the unread window cells at n = 9 in the seeded and unseeded runs first. (4) Chains by K (80, 120, 150, 175) with several W give the first honest look at growth for this method. (5) Keep >= 12 unclaimed `fill-` jobs until the rebuild, then prefer `beam-` jobs. (6) README and COMPUTE.md updated this run.

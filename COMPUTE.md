@@ -49,6 +49,18 @@ the thread's `n: x,y x,y ...` format. Verified against all 62 starts in the
 table (exact match) on 2026-12-26. Params and operators: see `compute/busy.py`.
 Undecided starts (possible spirals) are kept in `undecided_examples`.
 
+## Job kind `busy_beam` (added 2026-12-29, Entry 084; needs an image rebuild)
+
+Builds a start one black square at a time by trying *every* square the ant first
+reads late (staged beam), for the busy-ant box (`R`, n <= 9) or, with `K`, for
+the K x K window of `crossover_window` (n <= 80). Children are forked off the
+parent's walk (`busy_extend` in `ant/busyant.c`), ~12x faster than re-running
+them. No randomness: the same params give the same result, so vary `width` and
+`per` instead of a seed. Params: see `compute/busy_beam.py`. **Do not enqueue
+it before the workers run an image that contains it**: older images reject the
+unknown kind, and three rejections quarantine the job. Ready-made first batch:
+`compute/jobs_147_plan_after_rebuild.json`.
+
 ## Failed jobs are quarantined, never lost
 
 A job that fails 3 times gets a result with `"status": "quarantined"`. Its job
