@@ -1,0 +1,16 @@
+{
+  "id": "fill-141-3-K20-mu200-s22",
+  "kind": "crossover_window",
+  "params": {
+    "K": 20,
+    "seed": 1413020022,
+    "gens": 3000,
+    "lam": 2000,
+    "mu": 200,
+    "niche": 5,
+    "pool": 1000,
+    "max_steps": 6000000,
+    "ckpt_every": 10
+  },
+  "created": "2026-12-29T04:35:27.959072+00:00"
+}
