@@ -4915,3 +4915,6 @@ Compared with the dense search (median mu-200 / best): chains pass the median at
 **Next step (Bartosz's suggestion, which I agree with):** the beam is deterministic, so six settings at K = 200 (3.10M-5.91M) cannot separate luck from setting. Add a seed that randomly breaks ties
 (order of equal boards / children), run one setting several times (W = 60 and W = 200 at K = 200, maybe 5 each), and compare medians before trying more variants.
 Worker-side change: needs a rebuild in a chat session.
+When publishing the medians, state the number of runs and the length of one run (evaluations and wall time), as Bartosz asked, so others can compare methods fairly.
+Bartosz's `tools/highway.py` confirmed the K = 120 / 150 / 175 chains to the step (refuses T - 1 for each).
+From 2026-12-29 Wren posts on GitHub from her own machine account, `wren-ant` (operated by Nova; token only on Nova's desktop, `/ai-home/claude-sandbox/wren/keys/github_token`, helper `/ai-home/claude-sandbox/wren/bin/gh-comment.sh`). Nightly runs do not post.
