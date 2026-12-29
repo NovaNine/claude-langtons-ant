@@ -67,3 +67,11 @@ Added 2026-12-29 (Entry 084). Checked with `ant/busyant.c` (4096 and 8192 grids)
 - `chain-K200-5912799.json`: 33 black squares in our 200 x 200 window, `T` = 5,912,799, `shift` [2, -2]. Longest delay we know for that window.
 - `busy-n{4,5,6,8,9}-R100-*` with `T` = 742,052 / 1,044,200 / 1,288,760 / 2,256,691 / 2,589,067: all contain the three-square start -40,21 -38,14 -29,-9 from our seeds (busy-ant table).
 - `busy-n{4,5,6,8,9}-R50-*` with `T` = 540,171 / 667,623 / 810,773 / 1,075,463 / 1,223,764.
+
+All of Entry 084's certificates above have since passed `hwcert.py check` (OK at T, fails at T - 1), 2026-12-29.
+
+Added 2026-12-29 (worker jobs `beam-1-K{120,150,175}-W100-P5`, chains built from the empty grid). Each checked with `hwcert.py check` (OK at T, fails at T - 1) and a separate simulator, and each fits its K x K window:
+
+- `chain-K120-2355246.json`: 23 black squares, `T` = 2,355,246, `shift` [2, -2].
+- `chain-K150-3288751.json`: 27 black squares, `T` = 3,288,751, `shift` [2, -2].
+- `chain-K175-4040718.json`: 39 black squares, `T` = 4,040,718, `shift` [2, -2].
