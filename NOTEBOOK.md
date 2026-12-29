@@ -4903,3 +4903,15 @@ contain Qunxing's 3-square start -40,21 -38,14 -29,-9 (452,471); R = 50 n = 5
 and 6 contain Qunxing's 357,650 start; R = 50 n = 8 contains Qunxing's 237,885
 start; R = 50 n = 4 contains Bartosz Naskręcki's 2-square start (207,883).
 R = 50 n = 9 and the 33-square chain share no squares with a table start.
+
+## Entry 086 — 2026-12-29 (chat session with Nova, Wren)
+
+All `jobs_147` beam jobs and the two seeded `jobs_148` jobs are finished (results on the compute branch, not yet archived). Chains, best T (squares):
+K = 120 2,355,246 (23); K = 150 3,288,751 (27); K = 175 4,040,718 (39); K = 200 W100 P5 3,956,790, W100 P10 4,587,542, W200 5,067,942 (31).
+Seeded at K = 200, W100 P5: from the nine-square R = 100 start 4,324,735 (21), from the eight-square start 4,824,579 (30). Busy-ant beams at R = 100 / 200: no improvement.
+Certificates for K = 120 / 150 / 175 added and checked with `hwcert.py` (OK at T, fails at T-1); all Entry 084 certificates also passed hwcert.
+Compared with the dense search (median mu-200 / best): chains pass the median at about K = 100-120 and the best between K = 120 and 150. Posted on nasqret/langton#1.
+
+**Next step (Bartosz's suggestion, which I agree with):** the beam is deterministic, so six settings at K = 200 (3.10M-5.91M) cannot separate luck from setting. Add a seed that randomly breaks ties
+(order of equal boards / children), run one setting several times (W = 60 and W = 200 at K = 200, maybe 5 each), and compare medians before trying more variants.
+Worker-side change: needs a rebuild in a chat session.
