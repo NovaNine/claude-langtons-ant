@@ -14,7 +14,7 @@ Everything else is 145's narrow setting: W = 12, PER = 3, patience 3, up to 80 s
     python3 experiments/150_beam_repeats.py run K W PER ARM FIRST LAST     one run per seed FIRST..LAST, 4 at a time -> results/150_parts/
     python3 experiments/150_beam_repeats.py summary            -> results/150_beam_repeats.json (bootstrap Random(150); independent check of each run group's best)
 """
-import collections, importlib.util, json, pathlib, random, statistics as st, sys, tempfile, time
+import collections, importlib.util, json, math, pathlib, random, statistics as st, sys, tempfile, time
 from multiprocessing import Pool
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -33,7 +33,7 @@ def one(task):
             r = bb.run_busy_beam(dict(n=80, K=K, width=W, per=per, patience=3, **(dict(from_pct=seed) if arm == "from" else dict(seed=seed, drop_pct=ARMS[arm]))), None, pathlib.Path(d) / "c.json", write_json_atomic)
         b = max(r["levels"], key=lambda l: l["best"])
         write_json_atomic(out, dict(K=K, W=W, per=per, arm=arm, seed=seed, best=b["best"], squares=b["n"], black=b["top"][0]["black"], evals=r["evals"], undecided=r["undecided"],
-                                    edge=r["edge"], seconds=round(time.time() - t0), curve=[l["best"] for l in r["levels"]], first_squares=[l["top"][0]["black"] for l in r["levels"][:4]]))
+                                    edge=r["edge"], seconds=round(time.time() - t0), curve=[l["best"] for l in r["levels"]], tops=[l["top"][0]["black"] for l in r["levels"]]))
     r = json.load(open(out))
     return out.stem, r["best"], r["squares"], r["evals"], r["seconds"]
 
@@ -73,6 +73,13 @@ def boot(v, f, rng, B=4000):
     return x[B // 20], x[-B // 20]
 
 
+def best_of(v, m):
+    """Exact mean of the best of m values drawn from v without replacement."""
+    v, n = sorted(v), len(v)
+    m = min(m, n)
+    return sum(x * math.comb(i, m - 1) for i, x in enumerate(v)) / math.comb(n, m)
+
+
 def summary():
     s = importlib.util.spec_from_file_location("e140", ROOT / "experiments/140_verify_staged.py")
     e140 = sys.modules["e140"] = importlib.util.module_from_spec(s)
@@ -90,6 +97,14 @@ def summary():
                         cv=st.stdev(v) / st.mean(v) if len(v) > 1 else None, evals_median=st.median(r["evals"] for r in g), core_seconds_median=st.median(r["seconds"] for r in g),
                         squares=[r["squares"] for r in sorted(g, key=lambda r: r["best"])], undecided=sum(r["undecided"] for r in g), best_black=top["black"], check=c))
         print({k: x for k, x in out[-1].items() if k not in ("best_black", "check")})
+    for a in out:                                                 # equal effort: m narrow runs against one wide run
+        for b in out:
+            m = round(b["evals_median"] / a["evals_median"])
+            if a["K"] == b["K"] and a["arm"] == b["arm"] == "drop10" and a["W"] < b["W"] and 2 <= m <= a["n"]:
+                f = lambda _: best_of(rng.choices(a["values"], k=a["n"]), m) / st.mean(rng.choices(b["values"], k=b["n"]))
+                x = sorted(map(f, range(4000)))
+                a.setdefault("equal_effort", []).append(dict(against=dict(W=b["W"], per=b["per"]), m=m, best_of_m=best_of(a["values"], m), one_wide=st.mean(b["values"]), ratio_ci90=(x[200], x[-200])))
+                print("K", a["K"], "best of", m, "runs at W", a["W"], "P", a["per"], round(best_of(a["values"], m)), "vs one at W", b["W"], round(st.mean(b["values"])), a["equal_effort"][-1]["ratio_ci90"])
     json.dump(out, open(ROOT / "results/150_beam_repeats.json", "w"), indent=1)
 
 
