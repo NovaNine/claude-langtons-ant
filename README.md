@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-28, Entry 084; evidence, not proof)
+## Summary so far (as of 2026-12-29, Entry 087; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -37,7 +37,8 @@ on an 8192-wide grid.
 **What we found.** *Newest first: in a 200 x 200 window a handful of well-placed squares now beats everything the evolutionary search found.
 A chain of 33 black squares, built one at a time by trying every square the ant reads late, delays the highway to **5,912,799** steps
 (Entry 084, `certificates/chain-K200-5912799.json`). In windows of 60 x 60 and smaller the dense patterns below are still far better, and at
-100 x 100 the two are about level. Points 1-3 describe the dense patterns.*
+100 x 100 the two are about level. That record is a single run: repeated runs of one setting differ by up to x1.7 at 100 x 100 (Entry 087),
+so we do not yet know whether it is typical of its method. Points 1-3 describe the dense patterns.*
 
 1. *Long delays exist and grow with the window.* The dense record is 4,500,813
    steps (K = 200, ~450x the empty grid; Entry 071). Median best delays rise from ~0.2M
@@ -266,6 +267,8 @@ and records spending less time at open ground.
   squares), with 10 to 80 times fewer evaluations than our evolutionary search; it does worse in small boxes (R = 20). Compared with our copy of the table from 2026-12-26; some starts build on table entries (Entry 083, `certificates/`).
 - Entry 084 took the chain idea to our own question. In an empty window thousands of cells stay unread for a long time, and each is a chance to divert the ant just before it would launch, without disturbing anything earlier. The chain ends when the ant has used up the window (the last squares crowd into its last unread corner), which happens after 5-10 squares at
   K <= 60. Results vary a lot with the beam's settings (3.1M, 4.4M and 5.9M at K = 200), so this is probably far from the limit too. Enumerating every late cell of 40 finished dense records passed 17 of them, one by 38%. New busy-ant bests by the same method: R = 100 up to 2,589,067 and R = 50 up to 1,223,764 with nine squares (`results/146_verify_beams.json`).
+- Entry 087 repeated one beam setting many times, with a random tenth of the candidates thrown away in each run. At K = 100 the outcome varies by up to x1.7 between runs, so our single-run comparisons of settings meant little. Two things do help: a wider beam, and letting fewer close relatives into it (at most 2 instead of 5 starts that share all but one square:
+  about +23%, 90% CI 8-39%). With both, a chain takes 2.6 minutes on one core and reaches a median of 1.66M (12 runs, ~154,000 evaluations each), close to the dense search's 1.76M from ~6M evaluations. At K = 200 eight narrow runs gave 2.98-3.45M; repeats of the setting that found 5.9M are still to come.
 - How the true maximum delay grows with K, and whether it is bounded for
   each K. Other search representations might change the answer.
 - How selection finds such rare orbits so reliably (Entry 074 gives a large part of the answer: by inheriting them piece by piece).

@@ -8,7 +8,9 @@ one setting. Arms:
   drop10  seed s, drop_pct 10   a random tenth of the children is lost as well
   drop30  the same with 30%     does the size of the loss matter?
   from    no seed, from_pct = s instead of 70 (which late squares are tried): spread without any new worker code
-Everything else is 145's narrow setting: W = 12, PER = 3, patience 3, up to 80 squares, from the empty grid.
+Everything else as 145: patience 3, up to 80 squares, from the empty grid. W = 12, PER = 3 (its narrow setting) unless stated. Fixed before running: K = 100 with
+W = 12, PER = 3 and 5, W = 60, PER = 5, and K = 200 with W = 12, PER = 3. Added after seeing that PER = 5 did worse than 3 at W = 12: PER = 1 and 2 at K = 100 (W = 12, 60)
+and 40 more seeds for W = 12, PER = 3 (for experiment 151).
 
     python3 experiments/150_beam_repeats.py check              seed = 0 equals the old results; resume with a seed; validation
     python3 experiments/150_beam_repeats.py run K W PER ARM FIRST LAST     one run per seed FIRST..LAST, 4 at a time -> results/150_parts/

@@ -1,0 +1,199 @@
+[
+ {
+  "id": "beam-3-K200-W60-P2",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 2,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K200-W100-P2",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 100,
+   "per": 2,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K200-W200-P2",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 200,
+   "per": 2,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K200-W100-P3",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 100,
+   "per": 3,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K200-W200-P3",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 200,
+   "per": 3,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K200-W60-P3",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 3,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K175-W100-P2",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 175,
+   "width": 100,
+   "per": 2,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K150-W100-P2",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 150,
+   "width": 100,
+   "per": 2,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K120-W100-P2",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 120,
+   "width": 100,
+   "per": 2,
+   "patience": 4
+  }
+ },
+ {
+  "id": "beam-3-K200-W100-P2-from9",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 100,
+   "per": 2,
+   "patience": 4,
+   "seeds": [
+    [
+     [
+      -93,
+      90
+     ],
+     [
+      -86,
+      3
+     ],
+     [
+      -40,
+      21
+     ],
+     [
+      -38,
+      14
+     ],
+     [
+      -29,
+      -9
+     ],
+     [
+      13,
+      -88
+     ],
+     [
+      66,
+      -63
+     ],
+     [
+      69,
+      43
+     ],
+     [
+      99,
+      40
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "beam-3-K200-W100-P2-from8",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 100,
+   "per": 2,
+   "patience": 4,
+   "seeds": [
+    [
+     [
+      -97,
+      95
+     ],
+     [
+      -86,
+      3
+     ],
+     [
+      -40,
+      21
+     ],
+     [
+      -38,
+      14
+     ],
+     [
+      -29,
+      -9
+     ],
+     [
+      13,
+      -88
+     ],
+     [
+      66,
+      -63
+     ],
+     [
+      69,
+      43
+     ]
+    ]
+   ]
+  }
+ }
+]

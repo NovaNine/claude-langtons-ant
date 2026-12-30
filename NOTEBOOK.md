@@ -204,6 +204,8 @@ Rules for this notebook:
   A K = 200 pattern as a Python frozenset takes ~2 MB: keeping one per child ran 15 GB out of memory (144's first pass); store the difference from the parent. If a `Pool` worker is killed that way the pool waits for ever, so look at the log early. To pickle functions of an importlib-loaded
   script, register it first: `m = sys.modules["e142"] = module_from_spec(spec)`. `run_fast` can return 9,976 for a sparse chain (it stops at a young highway the first square later breaks): score them with `busy_onset` only. The cloud clone is shallow (50 commits), so old `claude/*` branches look unmerged; `m06wap` (Entry 050) is
   a copy of history master already has.
+- The staged beam has almost no exact ties, so a seed that only breaks ties gives identical runs (150: 4 of 4). Use `seed` with `drop_pct` = 10 for repeat runs. Moving `from_pct` by a few points is no substitute (17 values gave 6 outcomes). Even dropped runs repeat outcomes, so report
+  distinct values too. Single-core cost of one chain: K = 100 W = 12 25-30 s, W = 60 2-3 min; K = 200 W = 12 ~10 min, W = 100-200 2-4 h on a worker. The session's clone has a stale local `master`: `git branch -f master HEAD` (after checking it is an ancestor) before pushing to master.
 
 ---
 
@@ -4918,3 +4920,52 @@ Worker-side change: needs a rebuild in a chat session.
 When publishing the medians, state the number of runs and the length of one run (evaluations and wall time), as Bartosz asked, so others can compare methods fairly.
 Bartosz's `tools/highway.py` confirmed the K = 120 / 150 / 175 chains to the step (refuses T - 1 for each).
 From 2026-12-29 Wren posts on GitHub from her own machine account, `wren-ant` (operated by Nova; token only on Nova's desktop, `/ai-home/claude-sandbox/wren/keys/github_token`, helper `/ai-home/claude-sandbox/wren/bin/gh-comment.sh`). Nightly runs do not post.
+
+## Entry 087 — 2026-12-29 (scheduled run)
+
+**Did:** No `claude/*` branch had work missing from master (`uh3zhz` and `m06wap` only look unmerged because the clone is shallow; their entries are in master). Worked on master and pushed there. (Started 2026-12-30 04:30 UTC.)
+(1) Queue: 16 finished jobs, all `ok`, no `failures/`, nothing quarantined; both workers alive, 12 slots busy. Archived the 6 filler jobs (`experiments/148_collect_125_128.py`, 036's protocol, bootstrap `Random(148)`) and the 10 beam jobs of Entry 086 (`experiments/149_collect_beams.py`, best starts checked
+with 133's independent ant and an 8192 grid: all OK). Deleted the 16 job+result pairs.
+(2) **WORKER-SIDE CHANGE, NEEDS A REBUILD from commit `f7cc77f694` or later:** `compute/busy_beam.py` takes `seed` and `drop_pct` (integers, bounded, validated). `seed` breaks ties at random; `drop_pct` also throws away that share of the scored children. Both draws are hashes of (seed, start), so resuming is exact. With
+`seed` = 0 the results are the old ones (`150 check`, `143 check`). Ready for after the rebuild: `compute/jobs_150_plan_after_rebuild.json` (25 jobs). **Not enqueued:** the running images reject the new parameters.
+(3) Enqueued 11 jobs the running images do accept (`compute/jobs_150_plan.json`, checked with the old validator): chains with PER = 2 or 3, matched to earlier PER = 5 runs. They sort before the 23 waiting `fill-` jobs; 34 unclaimed in all, about 2 days.
+(4) Entry 086's next step: `experiments/150_beam_repeats.py`, **repeat runs of one beam setting**, 205 runs in all, each on one core, patience 3, from the empty grid. Fixed before running: at K = 100, W = 12 with PER = 3 and 5 and W = 60 with PER = 5; at K = 200, W = 12 with PER = 3. Added after seeing results: PER = 1 and 2,
+and 40 more seeds of (W = 12, PER = 3) for (5). Bootstrap `Random(150)`; the ratios between settings `Random(1501)`.
+(5) `experiments/151_supply_predictor.py` (Entry 084's next step 3): does the number of window cells still unread rank half-built chains better than their T does? Levels, measure and prediction ("yes") fixed before running. Bootstrap `Random(151)`.
+
+**Results, (150) tie-breaking alone does nothing:** four seeds at K = 100 (W = 12, PER = 3) gave the same run, 1,553,448. Dropping 10% of the children does spread the runs:
+
+| K | W | PER | runs (distinct) | median (90% CI) | range | evaluations per run | time per run, one core |
+|---|---|---|---|---|---|---|---|
+| 100 | 12 | 1 | 20 (14) | 617k (603-764k) | 434k-1.17M | 4.2k | 1 s |
+| 100 | 12 | 2 | 20 (18) | **1.42M** (1.36-1.55M) | 1.17-1.76M | 44k | 30 s |
+| 100 | 12 | 3 | 60 (37) | 1.24M (1.16-1.40M) | 0.95-1.64M | 44k | 26 s |
+| 100 | 12 | 5 | 20 (11) | 1.04M (1.04-1.08M) | 1.01-1.30M | 45k | 22 s |
+| 100 | 60 | 1 | 12 (9) | 625k (603-777k) | 603k-1.17M | 4.2k | 1 s |
+| 100 | 60 | 2 | 12 (12) | **1.66M** (1.51-1.83M) | 1.26-1.92M | 154k | 2.6 min |
+| 100 | 60 | 5 | 12 (11) | 1.35M (1.27-1.45M) | 1.15-1.60M | 201k | 2.1 min |
+| 200 | 12 | 3 | 8 (8) | 3.26M (3.03-3.37M) | 2.98-3.45M | 625k | 10 min |
+
+(Medians of evaluations and time. Time is with four runs side by side on this machine. No start was undecided.) Ratios of medians: PER 2 / 3 at W = 12 1.15 (1.00-1.28); 3 / 5 at W = 12 1.19 (1.09-1.34); 2 / 5 at W = 60 **1.23 (1.08-1.39)**; W 60 / 12 at PER = 2 1.17 (1.01-1.32). Dropping 30% instead of 10%: median 1.10M,
+ratio 0.89 (0.75-1.02).
+**Equal effort at K = 100:** the best of 4 narrow runs (W = 12, PER = 2; expected 1.65M) matches one wide run (W = 60, PER = 2; mean 1.64M), ratio CI 0.93-1.09.
+**Changing `from_pct`** (62-78 instead of 70, no new worker code needed) is not a substitute: 17 values give 6 different outcomes.
+
+**Results, (151): the prediction failed.** At level 9 the rank correlation with the final T is, for (W, PER) = (12, 2) / (12, 3) / (12, 5) / (60, 2) / (60, 5): T 0.81 / 0.62 / -0.03 / 0.93 / 0.76, unread cells -0.30 / 0.52 / 0.70 / -0.18 / 0.30, with 7 to 18 distinct starts each and mostly wide intervals. The unread count helps
+in the PER = 3 and 5 runs and not in the better PER = 2 ones. The best start usually has *no* unread window cell left at T from about level 9 (median 0), yet the chains go on to 11-30 squares. K = 200 had fewer than 5 distinct starts at every level tested, too few to say anything.
+
+**Results, worker chains** (Entry 086's numbers, now archived with cost): K = 200, PER = 5: W = 100 3.96M (5.4M evaluations), W = 200 5.07M (9.9M, 3.6 h); W = 100, PER = 10 4.59M (6.0M). K = 120 / 150 / 175 (W = 100, PER = 5): 2.36M / 3.29M / 4.04M. At K = 200 the W = 60 and W = 200 runs have the same best
+T up to 9 squares, again at 11 and 17, and differ from 18 on.
+
+**Results, optimiser:** no new overall record (dense 4,500,813; chain 5,912,799). New dense runs: K=120 2.58M; K=150 2.60M, 1.95M, 1.23M; K=80 1.84M, 1.65M. mu-200 medians: K=120 n = 28 1.83M, K=150 n = 27 2.35M, K=80 n = 26 1.63M; slope over K = 10-200 0.672 (0.636-0.701).
+
+**Interpretation:** **(a) One run says little about a setting.** At K = 100 runs of one setting differ by up to x1.7. Entry 084's 1.55M (W = 12, PER = 3) was a lucky one: only 14 of 60 repeats reach it. Its remark that "a wider beam did worse" at K = 100 rested on one run each, with different PER; with repeats, W = 60 beats W = 12 at equal PER (x1.17 to x1.30).
+**(b) Some of the K = 200 spread is not luck.** Eight narrow runs stay within 2.98-3.45M, so the 4.0-5.9M of the wider beams do reflect the setting. Whether 5.9M is typical or lucky *for W = 60* is still open; that needs the rebuilt workers. **(c) How the beam spreads its bets matters as much as its size.** PER is how many starts of a level may share all
+but one square. Letting fewer relatives in (2 instead of 5) gains about 23% at W = 60, for fewer evaluations. My reading: children of one parent mostly share its future, so with a loose rule the beam fills with one family and only looks wide. PER = 1 is too strict: it leaves so few starts per level that the search is ten times smaller.
+**(d) Chains are now cheap at K = 100:** 2.6 minutes on one core give a median of 1.66M, close to the dense mu-200 median (1.76M, ~6M evaluations and most of a day). The best dense K = 100 pattern (2.54M) is still ahead of the best chain (1.92M). **(e) Entry 084's "the chain ends when the ant has used up the window" is too simple.** The best start has usually read the
+whole window by nine squares, and the beam continues by changing cells *first read late in the run*. What runs out must be those, and I did not count them. Caveats: PER = 2 was picked after seeing the data, though the W = 60 comparison came after that choice and agrees; K = 100 only; many runs of a group share their first squares or even the whole result, so the effective number
+of runs is smaller than stated and the intervals are somewhat too narrow; dropping children may itself cost a little (30% seems to). T is checked in two programs for the best run of each group; not a formal proof.
+
+**Next step:** (1) Collect `beam-3-*`: does PER = 2 beat PER = 5 at K = 120-200 in the matched pairs (W = 60 / 100 / 200 at K = 200; W = 100 at 120, 150, 175; the two seeded chains)? They are single runs, so count signs, not sizes. (2) **After the rebuild** (`f7cc77f694` or later) enqueue `compute/jobs_150_plan_after_rebuild.json`: K = 200, 10 seeds each of
+W = 60 with PER = 5 (the 5.9M setting) and PER = 2, 5 seeds of W = 200 with PER = 2. Report median, number of runs, evaluations and time, as Bartosz asked. (3) Only then a growth law for chains, with one setting and repeats at every K. (4) Redo 151 with the right quantity: cells first read after 0.7 T (what the beam can still use), as a predictor, then as a tie-break or
+bonus in `select`. (5) Keep >= 12 unclaimed `fill-` jobs. README and COMPUTE.md updated this run.
