@@ -12,12 +12,18 @@ With K > 0 the box is instead the K x K window of compute/crossover.py (turned t
 our own question, longest delay from any pattern in the window (Entry 084, experiments/145). `patience` levels in a row without a new best end the job.
 
 Params (all validated; JSON only): n (1..9, or 1..80 with K), R (1..200), K (0 = off, else 2..200), patience (1..80), width (1..500), per (1..500), from_pct (0..100), max_steps (1e5..5e7),
-grid (4096|8192), seeds (list of up to 500 starts in the box, each with 1..n squares).
-No randomness. Checkpoint after every parent, so a resumed job gives exactly the same result.
+grid (4096|8192), seeds (list of up to 500 starts in the box, each with 1..n squares), seed (0..2^31-1), drop_pct (0..90).
+
+Repeat runs (Entry 087): with seed = 0 (default) there is no randomness and ties go to the smallest start. With seed > 0 ties are broken at random, and
+each scored child is thrown away with probability drop_pct/100 (a fresh draw per start, so a start reached from two parents has one fate). Both
+draws are hashes of (seed, start), not a generator's state. Checkpoint after every parent, so a resumed job gives exactly the same result.
 """
+import hashlib
+
 from ant.busy_sim import busy_onset, extend
 
-LIMITS = dict(n=(1, 80), R=(1, 200), K=(0, 200), patience=(1, 80), width=(1, 500), per=(1, 500), from_pct=(0, 100), max_steps=(100_000, 50_000_000))
+LIMITS = dict(n=(1, 80), R=(1, 200), K=(0, 200), patience=(1, 80), width=(1, 500), per=(1, 500), from_pct=(0, 100), max_steps=(100_000, 50_000_000),
+              seed=(0, 2**31 - 1), drop_pct=(0, 90))
 KEEP_UNDECIDED = 20
 
 
@@ -30,7 +36,7 @@ def box(P):
 
 
 def validate(params):
-    p = dict(n=9, R=50, K=0, patience=80, width=12, per=3, from_pct=70, max_steps=20_000_000, grid=4096, seeds=[])
+    p = dict(n=9, R=50, K=0, patience=80, width=12, per=3, from_pct=70, max_steps=20_000_000, grid=4096, seeds=[], seed=0, drop_pct=0)
     unknown = set(params) - set(p)
     if unknown:
         raise ValueError(f"unknown params: {sorted(unknown)}")
@@ -40,6 +46,8 @@ def validate(params):
             raise ValueError(f"{k} must be an int in [{lo},{hi}]")
     if p["K"] == 1 or (p["K"] == 0 and p["n"] > 9):
         raise ValueError("K must be 0 or 2..200, and n > 9 needs K")
+    if p["drop_pct"] and not p["seed"]:
+        raise ValueError("drop_pct needs seed > 0")
     x0, x1, y0, y1 = box(p)
     if type(p["grid"]) is not int or p["grid"] not in (4096, 8192):
         raise ValueError("grid must be 4096 or 8192")
@@ -59,6 +67,20 @@ def norm(squares):
     return tuple(sorted(tuple(c) for c in squares))
 
 
+def draw(seed, start, what):
+    """Uniform number in [0, 1), fixed by (seed, start, what)."""
+    return int.from_bytes(hashlib.blake2b(f"{seed}:{what}:{start}".encode(), digest_size=8).digest(), "big") / 2**64
+
+
+def tie_key(seed):
+    """Order among starts with equal T: smallest first, or random with a seed."""
+    return (lambda s: (draw(seed, s, "tie"), s)) if seed else (lambda s: s)
+
+
+def dropped(s, seed, drop_pct):
+    return bool(drop_pct) and draw(seed, s, "drop") * 100 < drop_pct
+
+
 def read_range(T, P):
     return T * P["from_pct"] // 100, T + (52 * P["K"] or 104 * P["R"])
 
@@ -69,10 +91,11 @@ def children(start, t_from, t_to, P):
     return [(T, norm(start + (c,))) for c, _, T in extend(start, t_from, t_to, box(P), P["max_steps"], P["grid"]) if c not in have]
 
 
-def select(pool, width, per):
-    """Best `width` of {start: T}; at most `per` accepted starts share the same all-but-one squares. Ties: smallest start first."""
+def select(pool, width, per, seed=0):
+    """Best `width` of {start: T}; at most `per` accepted starts share the same all-but-one squares. Ties: see tie_key."""
+    tie = tie_key(seed)
     out, used = [], {}
-    for s, T in sorted(pool.items(), key=lambda kv: (-kv[1], kv[0])):
+    for s, T in sorted(pool.items(), key=lambda kv: (-kv[1], tie(kv[0]))):
         subs = [s[:i] + s[i + 1:] for i in range(len(s))]
         if all(used.get(u, 0) < per for u in subs):
             out.append((T, s))
@@ -91,6 +114,7 @@ def run_busy_beam(params, checkpoint, ckpt_path, write_json_atomic):
         if T is not None:
             known[norm(s)] = T
     level, done, pool = 0, 0, {}
+    tie = tie_key(P["seed"])
     beam = [(busy_onset((), P["max_steps"], P["grid"])[0], ())]
     levels = []
     if checkpoint:
@@ -117,7 +141,7 @@ def run_busy_beam(params, checkpoint, ckpt_path, write_json_atomic):
                     counts["undecided"] += 1
                     if len(undecided) < KEEP_UNDECIDED:
                         undecided.append([list(c) for c in s])
-            good = sorted((k for k in kids if k[0] is not None and k[0] >= 0), key=lambda k: (-k[0], k[1]))
+            good = sorted((k for k in kids if k[0] is not None and k[0] >= 0 and not dropped(k[1], P["seed"], P["drop_pct"])), key=lambda k: (-k[0], tie(k[1])))
             pool.update((s, T) for T, s in good[:3 * P["per"]])   # more than `per`: some may be duplicates of other parents' children
             done += 1
             write_json_atomic(ckpt_path, dict(level=level, done=done, levels=levels, beam=beam, pool=[(T, s) for s, T in pool.items()],
@@ -126,7 +150,7 @@ def run_busy_beam(params, checkpoint, ckpt_path, write_json_atomic):
         pool.update((s, T) for s, T in known.items() if len(s) == level)
         if not pool:
             break
-        beam, done, pool = select(pool, P["width"], P["per"]), 0, {}
+        beam, done, pool = select(pool, P["width"], P["per"], P["seed"]), 0, {}
         levels.append(dict(n=level, best=beam[0][0], worst=beam[-1][0], width=len(beam), evals_total=counts["evals"],
                            top=[dict(T=T, black=[list(c) for c in s], line=f"{level}: " + " ".join(f"{x},{y}" for x, y in s)) for T, s in beam[:10]]))
     return dict(params=P, **counts, best=max((l["best"] for l in levels), default=None), levels=levels, undecided_examples=undecided)
