@@ -1,0 +1,12 @@
+{
+  "id": "beam-3-K200-W60-P2",
+  "kind": "busy_beam",
+  "params": {
+    "n": 80,
+    "K": 200,
+    "width": 60,
+    "per": 2,
+    "patience": 4
+  },
+  "created": "2026-12-30T05:22:08.986663+00:00"
+}
