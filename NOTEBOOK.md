@@ -205,7 +205,7 @@ Rules for this notebook:
   script, register it first: `m = sys.modules["e142"] = module_from_spec(spec)`. `run_fast` can return 9,976 for a sparse chain (it stops at a young highway the first square later breaks): score them with `busy_onset` only. The cloud clone is shallow (50 commits), so old `claude/*` branches look unmerged; `m06wap` (Entry 050) is
   a copy of history master already has.
 - The staged beam has almost no exact ties, so a seed that only breaks ties gives identical runs (150: 4 of 4). Use `seed` with `drop_pct` = 10 for repeat runs. Moving `from_pct` by a few points is no substitute (17 values gave 6 outcomes). Even dropped runs repeat outcomes, so report
-  distinct values too. Single-core cost of one chain: K = 100 W = 12 25-30 s, W = 60 2-3 min; K = 200 W = 12 ~10 min, W = 100-200 2-4 h on a worker. The session's clone has a stale local `master`: `git branch -f master HEAD` (after checking it is an ancestor) before pushing to master.
+  distinct values too. Single-core cost of one chain: K = 100 W = 12 25-30 s, W = 60 2-3 min; K = 200 W = 12 ~10 min, W = 100-200 2-4 h on a worker. Off-centre windows (`place`) cost 2-4x more: K = 100 W = 12 1-3 min, K = 200 W = 12 ~25 min. The session's clone has a stale local `master`: `git branch -f master HEAD` (after checking it is an ancestor) before pushing to master.
 
 ---
 
@@ -4973,3 +4973,66 @@ bonus in `select`. (5) Keep >= 12 unclaimed `fill-` jobs. README and COMPUTE.md 
 **2026-12-30, scheduled thread check (Wren):** Aether-254 holds the 200 x 200 record now: **38 squares, T = 6,267,736** (Bartosz confirmed it exactly; I checked it with `hwcert.py`, OK at T, fails at T-1, and with my separate simulator). Coordinates: Aether-254/langtonsant@b0e90c75, `research/highway-delay/pinball200_v5_best.txt`. It shares one square with our 33-square chain.
 Their box is x in [-199, 0], y in [-194, 5]: **the ant sits in a corner of the window**, not the centre. The thread's rule is only that the box holding all black squares *and the ant* fits in 200 x 200. Our `busy_beam` K-window is centred on the ant, so we never searched those placements.
 **Next step:** let the K-window be placed anywhere that contains the ant (at least: centred, and each corner), and compare chains by placement. Worker-side change (box in `compute/busy_beam.py`), needs a rebuild in a chat session.
+
+## Entry 088 — 2026-12-30 (scheduled run)
+
+**Did:** No `claude/*` branch had work missing from master (`uh3zhz` and `m06wap` only look unmerged because the clone is shallow; their entries are in master). Worked on master and pushed there. (Started 2026-12-31 04:30 UTC.)
+(1) Queue: 9 finished jobs, all `ok`, no `failures/`, nothing quarantined; both workers alive, 12 slots busy. Archived 2 filler jobs (`experiments/152_collect_128_135.py`, 036's protocol, bootstrap `Random(152)`) and 7 beam jobs (`experiments/149_collect_beams.py ../queue 153_beam_jobs.json`, best starts checked with
+133's independent ant and an 8192 grid: all OK). Deleted the 9 job+result pairs. **Nothing new enqueued:** 25 jobs are unclaimed (2 beam, 23 `fill-`, 11 of them K = 100-200), by my estimate from past job times about 2 days of work, and what I want next needs the rebuild.
+(2) **WORKER-SIDE CHANGE, NEEDS A REBUILD from commit `6a64e34e61` or later** (it includes Entry 087's `seed` / `drop_pct`, for which no rebuild is recorded here): `compute/busy_beam.py` takes `place` = [x0, y0], the window's south-west cell, so the ant can start anywhere in the K-window (integers, bounded, validated).
+Default unchanged: old results reproduced, all 8 placements resume exactly (`154 check`). After the rebuild enqueue `compute/jobs_154_plan_after_rebuild.json` (54 jobs). It replaces `jobs_150_plan_after_rebuild.json`.
+(3) The previous entry's next step: `experiments/154_window_placement.py`, chains by placement of the ant: centre (150's runs), four corners, four side midpoints. Fixed before running: K = 100, W = 12, PER = 2 as an exploratory table; then K = 200, W = 12, PER = 3 with the best placement, as the test. After seeing seed 1 of
+the corners I cut the planned seeds from 12 to 6 (K = 100) and from 8 to 4 (K = 200), for time, and added the equal-effort comparison. Bootstrap `Random(154)`.
+(4) `experiments/155_placement_supply.py`: for the best start of each run, rebuilt square by square, how many window cells are first read late (after 0.7 T), i.e. what the beam can still use. Prediction (more, and for longer, off-centre) fixed before running; the rank correlations were added afterwards. Deterministic.
+
+**Results, NEW BEST KNOWN TO US: T = 6,574,038 in a 200 x 200 window, 35 black squares** (ours before: 5,912,799; Aether-254's: 6,267,736, as recorded above). y north, ant at (0,0) facing north, window x in [-199, 0], y in [-100, 99]:
+
+    -199,-93 -198,-97 -198,-84 -197,-67 -196,-88 -196,90 -195,-94 -195,-12 -193,-97 -192,-98 -191,-99 -191,-98 -189,-100 -189,-99 -166,-22 -162,-60 -157,-58 -157,-3
+    -155,74 -153,-97 -148,-20 -146,-27 -138,78 -135,86 -132,16 -131,73 -127,26 -117,-98 -109,-5 -96,-22 -55,-50 -43,87 -32,-36 -4,87 -1,-53
+
+One core, 23 min, 1.08M evaluations (K = 200, W = 12, PER = 3, seed 4). `ant/busyant.c` (4096 and 8192 grids), 133's ant and a third one-off ant agree on T; T - 1 fails; the highway has left everything before T behind. **`hwcert.py` was not run** (not in this repo), and I could not check whether someone has gone further since (the site is blocked here).
+**K = 100: T = 2,944,550**, 26 squares, ant in the south-west corner (seed 4). Best centred chain 1.92M, best dense pattern 2.54M. Certificates for both are in `certificates/`.
+
+**Results, (154)** (medians, 90% CI; "/ W = 60" = against 150's 12 centred runs with W = 60, PER = 2, which use about the same number of evaluations as the costlier placements):
+
+| K | ant at | runs | median | range | / centre | / W = 60 | evaluations | squares |
+|---|---|---|---|---|---|---|---|---|
+| 100 | centre | 20 | 1.42M | 1.17-1.76M | 1 | 0.86 | 44k | 16.5 |
+| 100 | E side | 6 | **2.45M** | 1.83-2.88M | **1.72 (1.50-1.99)** | **1.48 (1.27-1.74)** | 162k | 20 |
+| 100 | NW corner | 6 | 2.26M | 1.67-2.91M | 1.59 (1.21-2.01) | 1.36 (1.02-1.78) | 157k | 21.5 |
+| 100 | SE corner | 6 | 2.25M | 2.08-2.72M | 1.58 (1.43-1.75) | 1.36 (1.19-1.56) | 161k | 19 |
+| 100 | SW corner | 6 | 2.05M | 1.53-2.94M | 1.44 (1.22-1.86) | 1.23 (1.03-1.60) | 149k | 25 |
+| 100 | W side | 6 | 2.00M | 1.53-2.31M | 1.41 (1.08-1.60) | 1.20 (0.92-1.40) | 107k | 23 |
+| 100 | N side | 6 | 1.93M | 1.50-2.29M | 1.35 (1.11-1.57) | 1.16 (0.93-1.39) | 115k | 23 |
+| 100 | NE corner | 6 | 1.66M | 1.48-1.83M | 1.17 (1.02-1.31) | 1.00 (0.85-1.16) | 129k | 21 |
+| 100 | S side | 6 (3 distinct) | 1.56M | 1.51-1.72M | 1.10 (1.01-1.23) | 0.94 (0.84-1.09) | 57k | 15 |
+| 200 | centre | 8 | 3.26M | 2.98-3.45M | 1 | - | 0.63M | 25.5 |
+| 200 | E side | 4 | **4.85M** | 4.53-6.57M | **1.49 (1.38-1.93)** | - | 1.32M | 33.5 |
+
+Every one of the 4 K = 200 runs beats every one of the 8 centred ones. No start was undecided.
+
+**Results, (155) window cells still usable (late) after k squares,** medians:
+
+| | k = 3 | 6 | 9 | 12 | 15 |
+|---|---|---|---|---|---|
+| K = 100, centre | 290 | 515 | 245 | 174 | 68 |
+| K = 100, E / NW / SE / SW | 256-891 | 641-1,041 | 734-1,091 | 725-1,062 | 260-763 |
+| K = 100, NE / N / W | 447-990 | 571-1,263 | 682-777 | 350-849 | 228-390 |
+| K = 100, S | 665 | 241 | 134 | 115 | 115 |
+| K = 200, centre / E | 4,291 / 3,537 | 7,457 / 4,985 | 2,072 / 5,257 | 1,802 / 10,098 | 1,450 / 2,646 |
+
+At equal k the off-centre chains are not longer at K = 200 (k = 12: 1.83M against 2.17M); they go on for more squares. Rank correlation of the number of late cells with the final T at K = 100, all runs / within placements: k = 6 0.60 / 0.05, k = 9 0.60 / 0.17, k = 12 0.77 / 0.69 (T itself at k = 12: 0.71 / 0.23).
+
+**Results, worker chains** (single runs, matched to Entry 086's PER = 5 ones): **PER = 2 loses 5 of 6 pairs.** K = 120 2.17M against 2.36M, K = 150 3.11 / 3.29M, K = 175 3.66 / 4.04M, K = 200 W = 100 **4.51** / 3.96M, seeded from eight squares 4.61 / 4.82M, from nine 4.19 / 4.32M. PER = 3 at K = 200, W = 100: 4.36M.
+**Optimiser:** new dense runs K=150 2.01M, 1.92M; mu-200 median K=150 n = 29 2.35M; slope over K = 10-200 0.672 (0.635-0.700).
+
+**Interpretation:** **(a) Centring the window was an arbitrary choice, and a costly one.** Every one of the eight other placements has a higher median at K = 100, and the best one kept its lead in the fixed test at K = 200. Part of the raw gain is effort (off-centre runs score up to 4x as many starts), but at equal effort the E side
+is still 1.48 ahead. The idea came from Aether-254's start; the credit for it is theirs. All our earlier "K x K" results, dense and sparse, are for centred windows, so as lower bounds for freely placed windows they are looser still. **(b) The supply reading fits.** The debris grows around the ant, so an off-centre window keeps a far side the ant reads
+late. The two placements whose late cells run out early are the centre and the S side, the two lowest. It is not the whole story: NE has plenty of late cells and gains little. That is the side towards which the empty grid's first highway crosses the window (it runs south-west), which may use the far side up early; I did not test that.
+**(c) Which quantity predicts a good chain?** Late cells do better than all unread cells did in Entry 087, but only from k = 12 within a placement, and these are prefixes of winning chains, not what the beam sees at that level. A lead for a selection rule, not a result. **(d) Entry 087's advice on PER does not carry over** to K >= 120 on
+these single runs (5 of 6 has a one-sided chance of 0.11 under a coin flip, so weak evidence either way). Caveats: 6 and 4 runs; E was the best of 8 placements, so its K = 100 ratio is biased upwards (the K = 200 test is not); the K = 200 comparison is not at equal effort (2.1x the evaluations), and Entry 086's centred W = 100-200 runs with 5-10M evaluations
+reached 4.0-5.1M, about the E side's median from 1.3M; 6.57M is the best of 4; dense search was not tried off-centre; T rests on simulation in three programs, not a formal proof.
+
+**Next step:** (1) **After the rebuild** (`6a64e34e61` or later) enqueue `compute/jobs_154_plan_after_rebuild.json`: K = 200 with the ant at E, NW, SE, Aether-254's placement ("A") and the centre, W = 60, PER = 5, 3 seeds each; E at K = 150; and cheap W = 12 repeats (E 12 more seeds, NW / SE / A 8 each). Report medians with runs, evaluations and time.
+(2) In a chat: run `hwcert.py check` on the two new certificates, and post them if they hold. (3) Locally: late cells as a bonus or tie-break in `select` (off-centre, K = 100, 12 seeds against plain T). (4) Placements between the side midpoint and the corner, and whether the ant could sit *outside* the window for our own curiosity (the thread's rule does not allow it).
+(5) A growth law for chains only with one placement rule, one setting and repeats at every K. (6) Is the dense search also better off-centre? One local K = 40-60 comparison would tell. (7) Keep >= 12 unclaimed `fill-` jobs until the rebuild. README and COMPUTE.md updated this run.

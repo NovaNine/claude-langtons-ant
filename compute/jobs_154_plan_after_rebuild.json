@@ -1,0 +1,908 @@
+[
+ {
+  "id": "beam-5-s01-K200-W60-P5-E",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s01-K200-W60-P5-C",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 1,
+   "drop_pct": 10
+  }
+ },
+ {
+  "id": "beam-5-s01-K200-W60-P5-A",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s01-K200-W60-P5-NW",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s01-K200-W60-P5-SE",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s01-K150-W60-P5-E",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 150,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    -149,
+    -75
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s02-K200-W60-P5-E",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s02-K200-W60-P5-C",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 2,
+   "drop_pct": 10
+  }
+ },
+ {
+  "id": "beam-5-s02-K200-W60-P5-A",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s02-K200-W60-P5-NW",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s02-K200-W60-P5-SE",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s02-K150-W60-P5-E",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 150,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    -149,
+    -75
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s03-K200-W60-P5-E",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s03-K200-W60-P5-C",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 3,
+   "drop_pct": 10
+  }
+ },
+ {
+  "id": "beam-5-s03-K200-W60-P5-A",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s03-K200-W60-P5-NW",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s03-K200-W60-P5-SE",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-s03-K150-W60-P5-E",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 150,
+   "width": 60,
+   "per": 5,
+   "patience": 4,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    -149,
+    -75
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s05",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 5,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s06",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 6,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s07",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 7,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s08",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 8,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s09",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 9,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s10",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 10,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s11",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 11,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s12",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 12,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s13",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 13,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s14",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 14,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s15",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 15,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-E-s16",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 16,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -100
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s01",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s02",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s03",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s04",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 4,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s05",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 5,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s06",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 6,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s07",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 7,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-NW-s08",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 8,
+   "drop_pct": 10,
+   "place": [
+    0,
+    -199
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s01",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s02",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s03",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s04",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 4,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s05",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 5,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s06",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 6,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s07",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 7,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-SE-s08",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 8,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    0
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s01",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 1,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s02",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 2,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s03",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 3,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s04",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 4,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s05",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 5,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s06",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 6,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s07",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 7,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ },
+ {
+  "id": "beam-5-w12-K200-P3-A-s08",
+  "kind": "busy_beam",
+  "params": {
+   "n": 80,
+   "K": 200,
+   "width": 12,
+   "per": 3,
+   "patience": 3,
+   "seed": 8,
+   "drop_pct": 10,
+   "place": [
+    -199,
+    -194
+   ]
+  }
+ }
+]

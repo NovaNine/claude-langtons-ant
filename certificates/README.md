@@ -21,6 +21,9 @@ heading 0 = north) plus `T` and `shift`.
 | `busy-n8-R50-1007158.json` | busy ant (8 squares, R = 50) | - | 1007158 | [-2, -2] |
 | `busy-n9-R50-1141664.json` | busy ant (9 squares, R = 50) | - | 1141664 | [2, -2] |
 
+| `chain-K200-6574038.json` | 35-square chain, ant on the east edge of the window (Entry 088; not yet run through `hwcert.py`) | 200 x 200 | 6,574,038 | [2, -2] |
+| `chain-K100-2944550.json` | 26-square chain, ant in the south-west corner (Entry 088; not yet run through `hwcert.py`) | 100 x 100 | 2,944,550 | [2, -2] |
+
 The moves start repeating with period 104 from step 4,500,813; squares,
 directions and colours all repeat from step 4,500,814, which is the least `T`
 the certificate test accepts. Checked on 2026-12-24 with `hwcert.py check`

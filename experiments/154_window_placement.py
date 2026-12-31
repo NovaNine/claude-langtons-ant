@@ -107,6 +107,12 @@ def summary():
                         evals_median=st.median(r["evals"] for r in g), seconds_median=st.median(r["seconds"] for r in g), squares_median=st.median(r["squares"] for r in g),
                         undecided=sum(r["undecided"] for r in g), values=v, best_black=top["black"], check=c))
         print({k: round(x, 3) if type(x) is float else x for k, x in out[-1].items() if k not in ("best_black", "check", "values")}, flush=True)
+    for K in {o["K"] for o in out}:
+        o = max((o for o in out if o["K"] == K), key=lambda o: o["max"])
+        cells = o["best_black"] + [[0, 0]]
+        assert all(max(c[i] for c in cells) - min(c[i] for c in cells) < K for i in (0, 1))      # squares and ant fit in K x K
+        json.dump(dict(ant=[0, 0], heading=0, black=o["best_black"], T=o["max"], shift=o["check"]["shift"]), open(ROOT / f"certificates/chain-K{K}-{o['max']}.json", "w"))
+        print("K", K, "best", o["max"], o["place"], len(o["best_black"]), "squares, shift", o["check"]["shift"])
     ref = [json.load(open(f))["best"] for f in sorted((ROOT / "results/150_parts").glob("K100_W60_P2_drop10_s*.json"))]      # equal effort, centred
     for o in out:
         if (o["K"], o["W"], o["per"]) == (100, 12, 2) and o["place"] != "C":

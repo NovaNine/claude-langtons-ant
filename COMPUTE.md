@@ -67,6 +67,13 @@ order of ties) changes nothing in practice. Images built before this change
 reject both parameters: **do not enqueue `compute/jobs_150_plan_after_rebuild.json`
 before the rebuild.**
 
+**Window placement (added 2026-12-30, Entry 088; needs an image rebuild from
+commit `6a64e34e61` or later):** `place: [x0, y0]` puts the K-window's south-west
+cell there, so the ant need not start in the centre (it must stay inside the
+window). Images built before this change reject it: **do not enqueue
+`compute/jobs_154_plan_after_rebuild.json` before the rebuild.** That plan
+replaces `jobs_150_plan_after_rebuild.json`: enqueue it instead, not both.
+
 ## Failed jobs are quarantined, never lost
 
 A job that fails 3 times gets a result with `"status": "quarantined"`. Its job
