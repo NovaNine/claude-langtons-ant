@@ -2,8 +2,8 @@
 Experiment 149: archive the finished busy_beam worker jobs (batches beam-1 and beam-2, Entry 086): per job its parameters, the best start of every level, and an
 independent check (133's dictionary ant, busy_onset on an 8192 grid) of its best start.
 
-    python3 experiments/149_collect_beams.py ../queue
-Writes results/149_beam_jobs.json. Deterministic. Starts are in the table's convention (y north).
+    python3 experiments/149_collect_beams.py ../queue [OUT]
+Writes results/149_beam_jobs.json, or results/OUT for a later batch (153_beam_jobs.json: batch beam-3, Entry 088). Deterministic. Starts are in the table's convention (y north).
 """
 import importlib.util, json, pathlib, sys
 from multiprocessing import Pool
@@ -30,4 +30,4 @@ if __name__ == "__main__":
         for j, c in zip(out, pool.map(e140.check, [(j["black"], j["best"]) for j in out], chunksize=1)):
             j["check"] = c
             print(j["job"], j["worker"], round(j["seconds"] / 3600, 2), "h", j["evals"], "evals", j["best"], "n", j["squares"], "OK" if c["ok"] else "MISMATCH")
-    json.dump(out, open(ROOT / "results/149_beam_jobs.json", "w"), indent=1)
+    json.dump(out, open(ROOT / "results" / (sys.argv[2] if len(sys.argv) > 2 else "149_beam_jobs.json"), "w"), indent=1)

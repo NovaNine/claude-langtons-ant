@@ -11,8 +11,12 @@ Conventions are the busy-ant table's (see compute/busy.py). Scoring: ant.busy_si
 With K > 0 the box is instead the K x K window of compute/crossover.py (turned to y north; R is ignored) and n may go up to 80: chains for
 our own question, longest delay from any pattern in the window (Entry 084, experiments/145). `patience` levels in a row without a new best end the job.
 
+`place` = [x0, y0] (Entry 088) puts the window's south-west cell there instead of centring the window on the ant; the ant's own cell must stay inside
+(-(K-1) <= x0, y0 <= 0). [] (default) is the centred window. Example, K = 200: [-199, -194] is the window of Aether-254's 38-square start.
+
 Params (all validated; JSON only): n (1..9, or 1..80 with K), R (1..200), K (0 = off, else 2..200), patience (1..80), width (1..500), per (1..500), from_pct (0..100), max_steps (1e5..5e7),
-grid (4096|8192), seeds (list of up to 500 starts in the box, each with 1..n squares), seed (0..2^31-1), drop_pct (0..90).
+grid (4096|8192), seeds (list of up to 500 starts in the box, each with 1..n squares), seed (0..2^31-1), drop_pct (0..90),
+place ([] or two ints, needs K).
 
 Repeat runs (Entry 087): with seed = 0 (default) there is no randomness and ties go to the smallest start. With seed > 0 ties are broken at random, and
 each scored child is thrown away with probability drop_pct/100 (a fresh draw per start, so a start reached from two parents has one fate). Both
@@ -29,6 +33,9 @@ KEEP_UNDECIDED = 20
 
 def box(P):
     """(x0, x1, y0, y1), y north."""
+    if P.get("place"):
+        x0, y0 = P["place"]
+        return x0, x0 + P["K"] - 1, y0, y0 + P["K"] - 1
     if P["K"]:
         lo, hi = -(P["K"] // 2), P["K"] - P["K"] // 2 - 1
         return lo, hi, -hi, -lo
@@ -36,7 +43,7 @@ def box(P):
 
 
 def validate(params):
-    p = dict(n=9, R=50, K=0, patience=80, width=12, per=3, from_pct=70, max_steps=20_000_000, grid=4096, seeds=[], seed=0, drop_pct=0)
+    p = dict(n=9, R=50, K=0, patience=80, width=12, per=3, from_pct=70, max_steps=20_000_000, grid=4096, seeds=[], seed=0, drop_pct=0, place=[])
     unknown = set(params) - set(p)
     if unknown:
         raise ValueError(f"unknown params: {sorted(unknown)}")
@@ -48,6 +55,9 @@ def validate(params):
         raise ValueError("K must be 0 or 2..200, and n > 9 needs K")
     if p["drop_pct"] and not p["seed"]:
         raise ValueError("drop_pct needs seed > 0")
+    q = p["place"]
+    if not isinstance(q, list) or (q and not (p["K"] and len(q) == 2 and all(type(v) is int and 1 - p["K"] <= v <= 0 for v in q))):
+        raise ValueError("place must be [] or [x0, y0] with K > 0 and the ant's cell inside the window")
     x0, x1, y0, y1 = box(p)
     if type(p["grid"]) is not int or p["grid"] not in (4096, 8192):
         raise ValueError("grid must be 4096 or 8192")
