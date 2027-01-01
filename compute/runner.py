@@ -58,11 +58,17 @@ def kind_busy_beam(params, checkpoint, ckpt_path):
     return run_busy_beam(params, checkpoint, ckpt_path, write_json_atomic)
 
 
+def kind_lazy_beam(params, checkpoint, ckpt_path):
+    from compute.lazy import run_lazy_beam
+    return run_lazy_beam(params, checkpoint, ckpt_path, write_json_atomic)
+
+
 KINDS = {
     "selftest": kind_selftest,
     "crossover_window": kind_crossover_window,
     "busy_search": kind_busy_search,
     "busy_beam": kind_busy_beam,
+    "lazy_beam": kind_lazy_beam,
     # More research kinds are registered here.
 }
 
