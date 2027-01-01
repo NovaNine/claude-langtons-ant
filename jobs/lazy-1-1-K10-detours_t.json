@@ -1,0 +1,15 @@
+{
+  "id": "lazy-1-1-K10-detours_t",
+  "kind": "lazy_beam",
+  "params": {
+    "K": 10,
+    "rule": "detours_t",
+    "width": 100,
+    "D": 1000,
+    "levels": 100,
+    "budget": 50000000000,
+    "runs": 24,
+    "seed": 160210000
+  },
+  "created": "2027-01-01T10:48:45.886610+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lazy-1-0-K200-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+    "K": 200,
+    "rule": "unread_t",
+    "width": 30,
+    "ugroup": 100,
+    "budget": 50000000000,
+    "runs": 24,
+    "seed": 160080000
+  },
+  "created": "2027-01-01T10:48:45.886300+00:00"
+}
