@@ -312,12 +312,15 @@ static int64_t rollout(sim *s, const walk *w0, int random, size_t *touched)
  *   4 group = undecided cells left, key = own delay, i.e. T if every undecided cell is white (our chains' rule)
  *   5 group = undecided cells left, key = mean T of m random completions
  *   6 no beam: independent random colourings from the roots
+ * With D = 0 every reading is a "detour", so rule 2 then has the SAME groups as rule 0: use D > 0 with it (Entry 090's first pass missed this).
+ * Budget per group: what is left / groups left for the unread rules. For rules 2 and 3 the number of groups is not known in advance: each gets 1/levels of the
+ * pass's budget, so `levels` must be at least the number of groups a long walk goes through, or the late ones get nothing.
  * With ugroup > 1, `ugroup` neighbouring unread counts share a group (needed for large K, to bound memory).
  * A candidate is every reading of an undecided cell that comes >= D moves after the last one. From the kept starts, random completions are run to
  * the highway; each passes candidates on to later groups. `budget` counts ALL simulated moves, rollouts for keys included. If a pass ends with
  * budget left, another starts from the roots (out[2] = passes). Returns best T; best_init = its colours (never-read cells white; the column is found by re-walking, ant/lazy_sim.py), out = moves, bad, passes, walks.
  */
-int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int64_t budget, uint64_t seed, int size, int64_t max_t,
+int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int levels, int64_t budget, uint64_t seed, int size, int64_t max_t,
                   unsigned char *best_init, int64_t *out, int ncurve, int64_t *curve)
 {
     sim s; int N = K * K, NG = rule == 3 ? 1200 : rule == 2 ? N + 1 : N / ugroup + 2;
@@ -343,8 +346,7 @@ int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int6
             if (!b->n) continue;
             if (s.steps >= budget) { for (int i = 0; i < b->n; i++) cand_free(&b->h[i]); b->n = 0; continue; }
             if (rule == 6) per_level = budget - s.steps;
-            else if (rule == 2) per_level = (budget - start) / 40;
-            else if (rule == 3) per_level = (budget - start) / 150;
+            else if (rule == 2 || rule == 3) per_level = (budget - start) / levels;
             else per_level = (budget - s.steps) / (NG - 1 - g > 0 ? NG - 1 - g : 1);
             int64_t lev0 = s.steps;
             for (int i = 0; i < b->n; i++) {

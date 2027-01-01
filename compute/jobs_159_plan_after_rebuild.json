@@ -1,0 +1,417 @@
+[
+ {
+  "id": "lazy-1-0-K7-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 7,
+   "rule": "unread_t",
+   "width": 1000,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160000000
+  }
+ },
+ {
+  "id": "lazy-1-0-K10-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 10,
+   "rule": "unread_t",
+   "width": 100,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160010000
+  }
+ },
+ {
+  "id": "lazy-1-0-K15-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 15,
+   "rule": "unread_t",
+   "width": 100,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160020000
+  }
+ },
+ {
+  "id": "lazy-1-0-K20-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "rule": "unread_t",
+   "width": 100,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160030000
+  }
+ },
+ {
+  "id": "lazy-1-0-K30-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 30,
+   "rule": "unread_t",
+   "width": 100,
+   "ugroup": 2,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160040000
+  }
+ },
+ {
+  "id": "lazy-1-0-K40-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "rule": "unread_t",
+   "width": 100,
+   "ugroup": 4,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160050000
+  }
+ },
+ {
+  "id": "lazy-1-0-K60-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 60,
+   "rule": "unread_t",
+   "width": 60,
+   "ugroup": 9,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160060000
+  }
+ },
+ {
+  "id": "lazy-1-0-K100-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 100,
+   "rule": "unread_t",
+   "width": 50,
+   "ugroup": 25,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160070000
+  }
+ },
+ {
+  "id": "lazy-1-0-K200-unread_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 200,
+   "rule": "unread_t",
+   "width": 30,
+   "ugroup": 100,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160080000
+  }
+ },
+ {
+  "id": "lazy-1-1-K7-time_unread",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 7,
+   "rule": "time_unread",
+   "width": 300,
+   "levels": 250,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160090000
+  }
+ },
+ {
+  "id": "lazy-1-1-K7-random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 7,
+   "rule": "random",
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160100000
+  }
+ },
+ {
+  "id": "lazy-1-1-K7-unread_random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 7,
+   "rule": "unread_random",
+   "width": 1000,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160110000
+  }
+ },
+ {
+  "id": "lazy-1-1-K10-time_unread",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 10,
+   "rule": "time_unread",
+   "width": 100,
+   "levels": 250,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160120000
+  }
+ },
+ {
+  "id": "lazy-1-1-K10-random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 10,
+   "rule": "random",
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160130000
+  }
+ },
+ {
+  "id": "lazy-1-1-K10-unread_random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 10,
+   "rule": "unread_random",
+   "width": 100,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160140000
+  }
+ },
+ {
+  "id": "lazy-1-1-K20-time_unread",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "rule": "time_unread",
+   "width": 100,
+   "levels": 250,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160150000
+  }
+ },
+ {
+  "id": "lazy-1-1-K20-random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "rule": "random",
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160160000
+  }
+ },
+ {
+  "id": "lazy-1-1-K20-unread_random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "rule": "unread_random",
+   "width": 100,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160170000
+  }
+ },
+ {
+  "id": "lazy-1-1-K40-time_unread",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "rule": "time_unread",
+   "width": 100,
+   "levels": 250,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160180000
+  }
+ },
+ {
+  "id": "lazy-1-1-K40-random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "rule": "random",
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160190000
+  }
+ },
+ {
+  "id": "lazy-1-1-K40-unread_random",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "rule": "unread_random",
+   "width": 100,
+   "ugroup": 4,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160200000
+  }
+ },
+ {
+  "id": "lazy-1-1-K10-detours_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 10,
+   "rule": "detours_t",
+   "width": 100,
+   "D": 1000,
+   "levels": 100,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160210000
+  }
+ },
+ {
+  "id": "lazy-1-1-K20-detours_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "rule": "detours_t",
+   "width": 100,
+   "D": 1000,
+   "levels": 100,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160220000
+  }
+ },
+ {
+  "id": "lazy-1-1-K40-detours_t",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "rule": "detours_t",
+   "width": 40,
+   "D": 1000,
+   "levels": 100,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160230000
+  }
+ },
+ {
+  "id": "lazy-1-2-K20-B2e9",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 100,
+   "ugroup": 1,
+   "budget": 2000000000,
+   "runs": 96,
+   "seed": 160240000
+  }
+ },
+ {
+  "id": "lazy-1-2-K40-B2e9",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "width": 100,
+   "ugroup": 4,
+   "budget": 2000000000,
+   "runs": 96,
+   "seed": 160250000
+  }
+ },
+ {
+  "id": "lazy-1-2-K20-B10e9",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 100,
+   "ugroup": 1,
+   "budget": 10000000000,
+   "runs": 48,
+   "seed": 160260000
+  }
+ },
+ {
+  "id": "lazy-1-2-K40-B10e9",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 40,
+   "width": 100,
+   "ugroup": 4,
+   "budget": 10000000000,
+   "runs": 48,
+   "seed": 160270000
+  }
+ },
+ {
+  "id": "lazy-1-3-K20-W10-U1",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 10,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160280000
+  }
+ },
+ {
+  "id": "lazy-1-3-K20-W30-U1",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 30,
+   "ugroup": 1,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160290000
+  }
+ },
+ {
+  "id": "lazy-1-3-K20-W100-U4",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 100,
+   "ugroup": 4,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160300000
+  }
+ },
+ {
+  "id": "lazy-1-3-K20-W300-U4",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 300,
+   "ugroup": 4,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160310000
+  }
+ },
+ {
+  "id": "lazy-1-3-K20-W1000-U20",
+  "kind": "lazy_beam",
+  "params": {
+   "K": 20,
+   "width": 1000,
+   "ugroup": 20,
+   "budget": 50000000000,
+   "runs": 24,
+   "seed": 160320000
+  }
+ }
+]

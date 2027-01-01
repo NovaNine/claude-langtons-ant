@@ -26,7 +26,7 @@ def _load():
         _lib.lazy_path.argtypes = [C_INT, C_INT, PTR, C_INT, C_LONG, PTR, PTR, PTR]
         _lib.lazy_tree.argtypes = [C_INT, C_INT, PTR] + [C_INT] * 4 + [ctypes.c_uint64, C_INT, C_LONG] + [PTR] * 5 + [C_LONG, PTR]
         _lib.lazy_beam.restype = C_LONG
-        _lib.lazy_beam.argtypes = [C_INT, C_INT, C_INT, C_LONG, C_INT, C_INT, C_LONG, ctypes.c_uint64, C_INT, C_LONG, PTR, PTR, C_INT, PTR]
+        _lib.lazy_beam.argtypes = [C_INT, C_INT, C_INT, C_LONG, C_INT, C_INT, C_INT, C_LONG, ctypes.c_uint64, C_INT, C_LONG, PTR, PTR, C_INT, PTR]
     return _lib
 
 
@@ -51,10 +51,11 @@ def tree(K, c, prefix=(), nrec=-1, nfull=10**6, nmax=10**6, seed=1, ct=None, cow
     return dict(stats=st, rows=rows[:int(out[4])], best=int(out[0]), bad=int(out[1]), leaves=out[2], steps=out[3], V=int(out[5]), own=int(out[6]), mean=out[7])
 
 
-def beam(K, rule="unread_t", width=100, D=0, m=4, ugroup=1, budget=10**9, seed=1, size=SIZE, max_t=100_000_000, ncurve=10):
-    """Beam search (rules: see lazy.c; `ugroup` = how many unread counts share a group). Returns dict(T, colours [K][K], column, curve, steps, bad, passes, walks). T is re-walked with `path` on a 4096 grid."""
+def beam(K, rule="unread_t", width=100, D=0, m=4, ugroup=1, budget=10**9, seed=1, levels=300, size=SIZE, max_t=100_000_000, ncurve=10):
+    """Beam search (rules: see lazy.c; `ugroup` = how many unread counts share a group; `levels`: rules detours_t and
+    time_unread only, see lazy.c). Returns dict(T, colours [K][K], column, curve, steps, bad, passes, walks). T is re-walked with `path` on a 4096 grid."""
     init, out, cur = (ctypes.c_uint8 * (K * K))(*[2] * (K * K)), (C_LONG * 4)(), (C_LONG * ncurve)()
-    T = _load().lazy_beam(K, RULES[rule], width, D, m, ugroup, budget, seed, size, max_t, init, out, ncurve, cur)
+    T = _load().lazy_beam(K, RULES[rule], width, D, m, ugroup, levels, budget, seed, size, max_t, init, out, ncurve, cur)
     if T < 0:
         raise RuntimeError(f"lazy_beam returned {T}")
     col = [list(init[y * K:(y + 1) * K]) for y in range(K)]

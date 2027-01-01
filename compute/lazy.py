@@ -3,18 +3,18 @@ Job kind "lazy_beam" (Entry 090): repeat runs of one setting of the lazy-colouri
 reads it). Made for comparing selection rules at equal numbers of simulated moves.
 
 Params (all validated; JSON only): K (3..200), rule (see ant.lazy_sim.RULES), width (1..5000), D (0..10^6, least detour in moves), m (1..64, completions per key for rule
-unread_mean), ugroup (1..2000, unread counts per group), budget (10^6..10^11 moves per run; ~10^8 moves/s), runs (1..200), seed (1..2^31-1; run i uses seed + i).
+unread_mean), ugroup (1..2000, unread counts per group), levels (1..2000, rules detours_t and time_unread: share of the budget per group = 1/levels), budget (10^6..10^11 moves per run; ~10^8 moves/s), runs (1..200), seed (1..2^31-1; run i uses seed + i).
 Memory is bounded by MAX_BYTES in validate (worst case: every group full). One checkpoint per finished run, so keep budget <= ~5*10^10 (~10 min). Deterministic.
 """
 from ant.lazy_sim import RULES, beam, to_start
 from ant.busy_sim import busy_onset
 
-LIMITS = dict(K=(3, 200), width=(1, 5000), D=(0, 10**6), m=(1, 64), ugroup=(1, 2000), budget=(10**6, 10**11), runs=(1, 200), seed=(1, 2**31 - 1))
+LIMITS = dict(K=(3, 200), width=(1, 5000), D=(0, 10**6), m=(1, 64), ugroup=(1, 2000), levels=(1, 2000), budget=(10**6, 10**11), runs=(1, 200), seed=(1, 2**31 - 1))
 MAX_BYTES = 10**9
 
 
 def validate(params):
-    p = dict(rule="unread_t", width=100, D=0, m=4, ugroup=1, runs=8, seed=1)
+    p = dict(rule="unread_t", width=100, D=0, m=4, ugroup=1, levels=300, runs=8, seed=1)
     unknown = set(params) - set(p) - {"K", "budget"}
     if unknown:
         raise ValueError(f"unknown params: {sorted(unknown)}")
@@ -24,6 +24,8 @@ def validate(params):
             raise ValueError(f"{k} must be an int in [{lo},{hi}]")
     if type(p["rule"]) is not str or p["rule"] not in RULES:
         raise ValueError(f"rule must be one of {sorted(RULES)}")
+    if p["rule"] == "detours_t" and p["D"] == 0:
+        raise ValueError("detours_t needs D > 0 (with D = 0 it has unread_t's groups)")
     K = p["K"]
     groups = 300 if p["rule"] == "time_unread" else K * K if p["rule"] == "detours_t" else K * K // p["ugroup"] + 2
     if p["rule"] != "random" and p["width"] * groups * ((K + 250) ** 2 // 8 + K * K + 2000) > MAX_BYTES:
@@ -35,7 +37,7 @@ def run_lazy_beam(params, checkpoint, ckpt_path, write_json_atomic):
     P = validate(params)
     runs = checkpoint["runs"] if checkpoint else []
     while len(runs) < P["runs"]:
-        r = beam(P["K"], P["rule"], P["width"], P["D"], P["m"], P["ugroup"], P["budget"], P["seed"] + len(runs))
+        r = beam(P["K"], P["rule"], P["width"], P["D"], P["m"], P["ugroup"], P["budget"], P["seed"] + len(runs), levels=P["levels"])
         black = to_start(P["K"], r["column"], r.pop("colours"))
         r["T_start"] = busy_onset(black, 200_000_000)[0]         # independent simulator, ant inside the window (normally T + 1)
         r["line"] = f"{len(black)}: " + " ".join(f"{x},{y}" for x, y in black)

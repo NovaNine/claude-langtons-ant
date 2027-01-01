@@ -7,10 +7,14 @@ or the key, or neither? ant/lazy.c has both exchangeable (rules: see there). Fix
   B  K = 10, 2e9 moves: unread_t with width 10 / 30 / 300 / 1000, and with D = 300 / 1000; unread_own and unread_mean with D = 1000 (far fewer, so cheaper, keys). 8 seeds.
   C  K = 20, 6e9 moves, width 100, D = 0: all 7 rules, 4 seeds.
   D  K = 5 and 6, 2e9 moves, width 1000: unread_t, unread_random, random, 8 seeds, against the exact maxima.
+  E, F  (added after A-D; A's and C's rows for detours_t and time_unread are INVALID as tests of the grouping: with D = 0 detours_t has unread_t's own groups, and both rules
+     ran out of budget before the late groups, which ant/lazy.c then hard-wired as 1/40 and 1/150 of the budget per group; rerunning A or C now uses levels = 300 for them).
+     E: K = 10, 2e9 moves, 8 seeds: detours_t with D = 1000 (levels 50, 100, 200) and D = 300 (levels 100, 300), time_unread (levels 200, 400).
+     F: K = 20, 6e9 moves, 4 seeds: unread_t and detours_t (levels 100, 300) with D = 1000, time_unread (levels 250).
 Main comparison: median T of unread_t against detours_t (grouping) and unread_random (key) in A, repeated in C.
 Moves spent on keys count towards the budget. Seeds: 159_000_000 + 1000 * setting index + run.
 
-    python3 experiments/159_selection_rules.py check | A | B | C | D          (each writes results/159_selection_rules_<part>.json)
+    python3 experiments/159_selection_rules.py check | A | B | C | D | E | F | tail        (each writes results/159_selection_rules_<part>.json)
 Every best start is re-walked from inside the window with ant/busyant.c (T_start; normally T + 1).
 """
 import json, pathlib, random, statistics as st, sys, time
@@ -28,6 +32,10 @@ PARTS = {
           + [dict(K=10, rule=r, width=100, D=1000, budget=2 * 10**9) for r in ("unread_own", "unread_mean")], 8),
     "C": ([dict(K=20, rule=r, width=100, budget=6 * 10**9) for r in ALL], 4),
     "D": ([dict(K=K, rule=r, width=1000, budget=2 * 10**9) for K in (5, 6) for r in ("unread_t", "unread_random", "random")], 8),
+    "E": ([dict(K=10, rule="detours_t", width=100, D=d, levels=l, budget=2 * 10**9) for d, l in ((1000, 50), (1000, 100), (1000, 200), (300, 100), (300, 300))]
+          + [dict(K=10, rule="time_unread", width=100, levels=l, budget=2 * 10**9) for l in (200, 400)], 8),
+    "F": ([dict(K=20, rule="unread_t", width=100, D=1000, budget=6 * 10**9)] + [dict(K=20, rule="detours_t", width=100, D=1000, levels=l, budget=6 * 10**9) for l in (100, 300)]
+          + [dict(K=20, rule="time_unread", width=100, levels=250, budget=6 * 10**9)], 4),
 }
 
 
@@ -39,6 +47,16 @@ def one(a):
     r.update(setting=i, seed=seed, black=black, T_start=busy_onset(black, 200_000_000)[0], seconds=round(time.time() - t, 1))
     del r["colours"]
     return r
+
+
+def tail(a):
+    """Re-run one archived setting and seed, and read when its best start's cells are first read (share of T, by share of the window still unread)."""
+    setting, seed = a
+    r = beam(seed=seed, **setting)
+    T, tr, _ = path(setting["K"], r["column"], r["colours"])
+    N = setting["K"] ** 2
+    return dict(setting, seed=seed, T=T, cells_read=len(tr), last_reading=tr[-1], t_when_unread={q: tr[min(int(N * (1 - q / 100)), len(tr) - 1)] for q in (50, 20, 10, 5)},
+                moves_in_gaps_ge_1000=sum(b - a for a, b in zip(tr, tr[1:] + [T]) if b - a >= 1000))
 
 
 def check():
@@ -65,9 +83,22 @@ if __name__ == "__main__":
     part = sys.argv[1]
     if part == "check":
         check(); sys.exit()
+    if part == "tail":                                            # best run of unread_t and of random in A and C
+        tasks = []
+        for p in "AC":
+            runs = json.load(open(ROOT / f"results/159_selection_rules_{p}.json"))["runs"]
+            for i in (0, 6):
+                b = max((r for r in runs if r["setting"] == i), key=lambda r: r["T_start"])
+                tasks.append((PARTS[p][0][i], b["seed"]))
+        with Pool(4) as pool:
+            out = pool.map(tail, tasks, chunksize=1)
+        for o in out:
+            print(o)
+        json.dump(out, open(ROOT / "results/159_selection_rules_tail.json", "w"), indent=1)
+        sys.exit()
     settings, n = PARTS[part]
     path(3, 0, [[0] * 3] * 3); busy_onset([])
-    tasks = [(i, s, 159_000_000 + 100_000 * "ABCD".index(part) + 1000 * i + k) for k in range(n) for i, s in enumerate(settings)]
+    tasks = [(i, s, 159_000_000 + 100_000 * "ABCDEF".index(part) + 1000 * i + k) for k in range(n) for i, s in enumerate(settings)]
     with Pool(4) as pool:
         runs = list(pool.imap_unordered(one, tasks))
     R, out = random.Random(159), []
