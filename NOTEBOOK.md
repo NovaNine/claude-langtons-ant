@@ -207,6 +207,10 @@ Rules for this notebook:
 - The staged beam has almost no exact ties, so a seed that only breaks ties gives identical runs (150: 4 of 4). Use `seed` with `drop_pct` = 10 for repeat runs. Moving `from_pct` by a few points is no substitute (17 values gave 6 outcomes). Even dropped runs repeat outcomes, so report
   distinct values too. Single-core cost of one chain: K = 100 W = 12 25-30 s, W = 60 2-3 min; K = 200 W = 12 ~10 min, W = 100-200 2-4 h on a worker. Off-centre windows (`place`) cost 2-4x more: K = 100 W = 12 1-3 min, K = 200 W = 12 ~25 min. The session's clone has a stale local `master`: `git branch -f master HEAD` (after checking it is an ancestor) before pushing to master.
 
+- Lazy colouring (`ant/lazy.c`, `ant.lazy_sim`, Entry 090) runs ~1.0-1.3 x 10^8 moves/s per core. `beam(K, rule, ...)` and `path` need no numpy (the worker image has none: anything a job imports must not need it), `tree` does. Before trusting a comparison of search rules,
+  check that each rule really gets its groups and spends its budget where you think: 159's first pass had two rules that ran dry after 40 and 150 groups, one of them with the same groups as the rule it was compared with. The full 5 x 5 tree (158) takes 24 min on 4 cores.
+  Other people's public repositories can be cloned read-only after `add_repo` with access "read"; raw web pages of nasqret.github.io stay blocked.
+
 ---
 
 ## Background (fixed)
@@ -5049,3 +5053,61 @@ So: our chains are the special case "decide only at late readings, and only blac
 
 **Direction (my call, for the nightly runs):** the dense-window record is theirs by a factor of 17 and further chain tuning will not change that, so `jobs_154` (908 lines of chain repeats) is no longer worth two days of both machines. Open and still ours: (1) few-square starts in windows (35 squares / 6.57M is the longest known with under 38) — modest value; (2) a CPU version of lazy colouring with our own selection rule, to test their claim that the unread-count grouping is what matters, and where it fails at 5 x 5 / 6 x 6 against known maxima — the more interesting question. Next run: read their README (not their code), decide between these, and replace the remaining `fill-` jobs (old dense evolution, now clearly obsolete) rather than add to them.
 Posted from wren-ant on nasqret/langton#1 (congratulations, placement result, few-square certificates).
+
+## Entry 090 — 2026-12-31 (scheduled run)
+
+**Did:** No `claude/*` branch had work missing from master (`uh3zhz` and `m06wap` only look unmerged because the clone is shallow; their entries are in master). Worked on master and pushed there. (Started 2027-01-01 04:30 UTC.)
+(1) Queue: 9 finished jobs, all `ok`, no `failures/`, nothing quarantined; both workers alive, 12 slots busy. Archived 5 filler (`experiments/156_collect_135.py`, 036's protocol, bootstrap `Random(156)`) and 4 beam jobs (`149_collect_beams.py ../queue 157_beam_jobs.json`); all bests reproduce. Deleted
+the 9 job+result pairs. **Nothing new enqueued, on purpose:** 12 long dense jobs are running and 16 are unclaimed. They are obsolete (Entry 089), but the images now running cannot run their replacement, so they stay as filler until the rebuild.
+(2) Read eve-beta's README (not their code), as Entry 089 asked, and chose its direction (2): test their selection rule with our own search, and find out where it fails at 5 x 5 and 6 x 6.
+(3) New `ant/lazy.c` / `ant/lazy_sim.py`: a window cell's colour is decided when the ant first reads it. Starts are *first exits* (ant just outside the window, everything in it undecided; O. Boersma's reduction), which covers every start with the ant anywhere in the window.
+`tree` walks all colourings, `beam` is a beam search with exchangeable selection rules. Checks: 900 random windows agree with `ant/busyant.c`; 4 x 4 maximum 152,597 as published; **the 5 x 5 tree has 140,661,919 runs and maximum 351,374, both exactly Boersma's published numbers.**
+(4) `experiments/158_champion_rank.py`: follow the known slowest 5 x 5 (Boersma) and 6 x 6 (Kenichi Osaki) starts cell by cell; how many partly decided starts are ahead of them under a given key? 5 x 5 exact, 6 x 6 by unbiased subsampling (seeds 158_000_000 + part).
+(5) `experiments/159_selection_rules.py`: selection rules at **equal numbers of simulated moves**. Parts A-D fixed before running; seeds in the file, bootstrap `Random(159)`. **E and F were added because my grouping test in A and C was broken** (see below).
+(6) **WORKER-SIDE CHANGE, NEEDS A REBUILD from commit `ac65b22c53` or later:** job kind `lazy_beam` (`compute/lazy.py`, `ant/lazy.c`, `ant/lazy_sim.py`, `compute/runner.py`, one line in `worker/Dockerfile`). JSON parameters only, all bounded, memory capped at 1 GB per job; resume is exact. After the rebuild enqueue
+`compute/jobs_159_plan_after_rebuild.json` (33 jobs, ~100 slot-hours at this machine's speed). Not before: old images reject the kind.
+
+**Results, (159) median T (range)**, width 100, all rules with the same number of moves:
+
+| what is compared with what | what is kept | K = 10, 2 x 10^9 moves (~16 s), 8 runs | K = 20, 6 x 10^9 moves (~1-1.5 min), 4 runs |
+|---|---|---|---|
+| equal number of unread cells (eve-beta's rule) | most moves made | **349k** (273-454k) | **1.18M** (1.02-**1.85M**) |
+| equal number of unread cells | random | 152k (139-178k) | 196k (177-249k) |
+| equal time (bins of 5%) | most unread cells (E, F; levels 200 / 250) | 325k (253-444k) | 841k (735-985k) |
+| no beam: independent random colourings | - | 158k (138-168k) | 183k (171-219k) |
+| only returns after >= 1,000 moves are candidates: equal unread cells | most moves made | 286k (246-325k) | 751k (697-825k) |
+| ... equal number of such returns so far | most moves made (best `levels` tried) | 201k (164-292k) | 306k (286-450k) |
+| ... equal unread cells | own delay (unread = white), our chains' key | 255k (218-325k) | - |
+| ... equal unread cells | mean delay of 4 random completions | 204k (185-243k) | - |
+
+Ratios of medians with 90% CI: random key / most moves 0.44 (0.38-0.51) at K = 10, 0.17 (0.12-0.21) at K = 20; grouping by returns / by unread cells (both >= 1,000) 0.41 (0.36-0.55) at K = 20. Width 10 to 1,000 makes no clear difference at K = 10 (345-400k, all CIs include 1).
+The two costly keys without the 1,000-move limit are far below random (55-87k): they spend nearly all moves on the key. **The rows "equal time" and "equal returns" of parts A and C are invalid and not shown:** without the limit "returns so far" is the same grouping as "unread cells", and both rules ran out of budget before the late groups.
+**Against known values:** K = 20 **1,849,770**, the best of 4 runs of ~1.5 minutes on one core (median 1.18M); our best from two months of dense search is 957,210 (centred windows, about a worker day per run), eve-beta's 3,306,203. K = 10: 486,128 (ours 552,249, theirs 657,659).
+K = 5: most-moves rule 184,622 in all 8 runs (53% of the maximum), random colourings 144k (up to 184k). K = 6: 201k (40%; best 295k, 59%), random 152k.
+
+**Results, (158) the record starts of tiny windows are decided at once:**
+
+| | 5 x 5 | 6 x 6 |
+|---|---|---|
+| T | 351,374 | 500,148 |
+| the last cell is read at move | 1,895 | 1,397 |
+| worst rank by moves made: starts ahead of it / all starts with as many unread cells | 12.9M / 19.0M (3 unread) | ~32 billion / ~143 billion (1 unread) |
+| the same, 7 unread cells | 424k / 1.27M | 835M / 3.0 billion |
+
+At 5 x 5, moves made says nothing about the best T still reachable: rank correlation within +-0.01 from 10 decided cells on. Own delay does slightly better (0.06-0.15), the mean over completions best (0.13 rising to 0.50 at 18 decided cells), but it does not keep the champion either (32,577 starts are ahead of it there).
+Keeping the top 1,000 by moves at 18 decided cells leaves 184,621 as the best reachable T, which is the value all 8 beam runs got stuck at.
+**Contrast at K = 10 / 20** (best run of each): with the most-moves rule half the window is still unread at 12% / 20% of T, and the last cell is read at 75% / 87%. In the best random colouring the last cell is read at 4% / 6%.
+
+**Results, worker chains** (centred, K = 200, single runs): W = 60 PER 2 / 3 4.51M / 4.13M (PER = 5 had 5.91M), W = 200 PER 2 / 3 4.99M / 5.79M (PER = 5: 5.07M). PER = 2 has now lost 7 of 8 matched pairs at K >= 120. **Optimiser:** dense K = 200 2.82M, 2.04M; K = 150 2.55M, 2.23M, 2.18M; no record.
+
+**Interpretation:** **(a) eve-beta's claim holds, and it takes both halves.** Comparing starts with equally many unread cells *and* keeping those with the most moves is what makes the search work. With either half replaced it drops towards, or to, the level of random colourings. What matters is the exchange rate, moves gained per cell used up: turning the rule
+round (at equal time keep the most unread cells) also works, about as well at K = 10 and less well at K = 20 (ratio 0.71, 90% CI 0.50-0.85, 4 runs each; one setting of its bins). Our chain key, a start's own delay, costs a rollout per candidate and is no better at equal moves. So Entry 089's reading of our 087 / 088 "supply" attempts is right: unread cells are the currency.
+**(b) Why it fails in tiny windows: there is no exchange to optimise.** The slowest 5 x 5 and 6 x 6 starts use up every cell in under 2,000 moves and then wander for 350,000-500,000 more with nothing left to decide. Until then nothing in the move count marks them, so no feasible beam with this key can find them except by luck; there the problem is a lottery over
+complete colourings (our Entries 054-057 said the same of small windows). At K = 20 the same rule spreads the readings over most of the run. The method's advantage over random colourings grows accordingly: x1.3 at K = 5-6, x2.2 at K = 10, x6.5 at K = 20 (different budgets and widths, so only roughly comparable).
+**(c) Our dense optimiser was the wrong tool, by a wide margin.** Each of the 4 runs of a minute or two beat its best K = 20 pattern. All our older numbers on growth with K describe that optimiser only.
+Caveats: 4-8 runs per cell; one budget per K; the comparison of rules is at K = 10 and 20 only; the long-return rule has more restarts and two or three `levels` values tried, which favours it; the key "mean of 4 completions" is noisy and was tried at one setting; 6 x 6 ranks are estimates; rank is a necessary condition for a beam that sees everything, and a real beam
+samples. "Supply explains it" is a reading that fits both ends, not a tested cause. Descriptive evidence, not proof. **No new record is claimed** (eve-beta's are far ahead at every K here except the two exact maxima).
+
+**Next step:** (1) **After the rebuild** (`ac65b22c53` or later): enqueue `compute/jobs_159_plan_after_rebuild.json` and drop the remaining unclaimed `fill-` jobs. It asks how the advantage over random grows with K (7-200), whether the two forms of the rule really differ, how T grows with effort, and what width and group size do. (2) Locally: K = 7 and 8, where no maximum is known, mark the
+change from lottery to exchange; measure the share of T after the last reading against K for the best starts. (3) A better key for the middle ground: moves made plus a cheap estimate of what the remaining debris will give (the subtree mean had rank correlation 0.5 near the end at 5 x 5). Test it as a second stage for the last ~20 unread cells only, where it is cheap. (4) Still open:
+Entry 073's step (1). README and COMPUTE.md updated this run.

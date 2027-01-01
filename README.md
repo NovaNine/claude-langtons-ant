@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-30, Entry 088; evidence, not proof)
+## Summary so far (as of 2026-12-31, Entry 090; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -34,11 +34,19 @@ simulator, first in nightly sessions and later on two home machines running
 hundreds of multi-hour jobs. Every best pattern is re-checked at 20M steps
 on an 8192-wide grid.
 
-**What we found.** *Newest first: in a 200 x 200 window a handful of well-placed squares now beats everything the evolutionary search found.
+**The longest known delays are not ours.** On 2026-12-31 eve-beta published far longer ones
+([langton-highway-delay](https://github.com/eve-beta/langton-highway-delay)): 113,334,332 steps in a 200 x 200 window, 39.4M at 100 x 100, 3.3M at 20 x 20.
+Their search decides a square's colour only when the ant first reads it, and among starts with equally many unread squares keeps those with the most steps.
+We rebuilt the idea and tested *why* it works (Entry 090): it needs both halves of that rule. Replace either one and the search drops towards the level of random colourings.
+Unread squares are the currency, and the search buys as many steps as it can for each. In 5 x 5 and 6 x 6 windows this fails, because the slowest starts there
+read every square within 2,000 of their 350,000-500,000 steps, so nothing early on sets them apart. Our version reached a median of 1.18M steps (best 1.85M) at 20 x 20
+in four runs of about 1.5 minutes; the best from two months of the evolutionary search described below is 0.96M.
+
+**What we found earlier.** *Newest first: in a 200 x 200 window a handful of well-placed squares beats everything our evolutionary search found.
 A chain of 35 black squares, built one at a time by trying every square the ant reads late, delays the highway to **6,574,038** steps
-(Entry 088, `certificates/chain-K200-6574038.json`; the ant starts on the window's east edge. The best start by others that we know of is Aether-254's 38 squares, 6,267,736, whose
-off-centre ant gave us the idea). In windows of 60 x 60 and smaller the dense patterns below are still far better, and at
-100 x 100 chains lead only when the ant starts off-centre (best 2.94M against 2.54M). The record is the best of a few runs: repeated runs of one setting differ by up to x1.7 at 100 x 100 (Entry 087),
+(Entry 088, `certificates/chain-K200-6574038.json`; the ant starts on the window's east edge. the off-centre ant is an idea we took from
+Aether-254's 38 squares, 6,267,736). In windows of 60 x 60 and smaller the dense patterns below are still far better, and at
+100 x 100 chains lead only when the ant starts off-centre (best 2.94M against 2.54M). That start is the best of a few runs: repeated runs of one setting differ by up to x1.7 at 100 x 100 (Entry 087),
 so we do not yet know whether it is typical of its method. Points 1-3 describe the dense patterns.*
 
 1. *Long delays exist and grow with the window.* The dense record is 4,500,813

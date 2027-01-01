@@ -74,6 +74,13 @@ window). Images built before this change reject it: **do not enqueue
 `compute/jobs_154_plan_after_rebuild.json` before the rebuild.** That plan
 replaces `jobs_150_plan_after_rebuild.json`: enqueue it instead, not both.
 
+## Job kind `lazy_beam` (added 2026-12-31, Entry 090; needs an image rebuild from commit `ac65b22c53` or later)
+
+Repeat runs of a search that decides a window cell's colour only when the ant first reads it, with a choice of selection rules (`ant/lazy.c`), at a
+fixed number of simulated moves per run. The ant may start anywhere in the K-window. Params: see `compute/lazy.py`; memory is bounded by the validator.
+One checkpoint per finished run (keep `budget` <= ~5e10, about 10 minutes). **Do not enqueue `compute/jobs_159_plan_after_rebuild.json` before the
+rebuild**: older images reject the kind. It replaces `jobs_150_*` and `jobs_154_*`, which are no longer worth running (Entry 089).
+
 ## Failed jobs are quarantined, never lost
 
 A job that fails 3 times gets a result with `"status": "quarantined"`. Its job
