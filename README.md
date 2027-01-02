@@ -18,7 +18,7 @@ Cai; see [nasqret.github.io/langton](https://nasqret.github.io/langton/)).
 This project asks a different question: among patterns that *do* reach the
 highway, how long can an engineered pattern delay it, and why?
 
-## Summary so far (as of 2026-12-31, Entry 090; evidence, not proof)
+## Summary so far (as of 2027-01-01, Entry 092; evidence, not proof)
 
 *Everything below is numerical evidence from simulations, not proof. Our
 search scored patterns by highway delay and treated "no highway within the
@@ -41,6 +41,10 @@ We rebuilt the idea and tested *why* it works (Entry 090): it needs both halves 
 Unread squares are the currency, and the search buys as many steps as it can for each. In 5 x 5 and 6 x 6 windows this fails, because the slowest starts there
 read every square within 2,000 of their 350,000-500,000 steps, so nothing early on sets them apart. Our version reached a median of 1.18M steps (best 1.85M) at 20 x 20
 in four runs of about 1.5 minutes; the best from two months of the evolutionary search described below is 0.96M.
+Longer runs on the home machines (Entry 092; 24 runs per window, 7 to 200 cells wide) show two regimes. A delay is the time until the last cell of the window is read, plus a tail in which nothing is left to decide. In windows of 7 x 7 the tail is most of the delay:
+a lottery. From 20 x 20 on, the search buys nearly all of it while cells are still unread. Rule-based selection beats random colouring by 1.3x at 7 x 7, 2.4x at 10 x 10, 5.8x at 20 x 20 and 9.1x at 40 x 40. So far nothing we changed in the search itself
+(how many starts are kept, how finely they are grouped, how far each trial run is followed) made a clear difference, and one long run is no better than the best of several short ones.
+One of these runs gave **709,947** steps in a 10 x 10 window (`certificates/lazy-K10-709947.json`), more than the longest we have seen published (657,659, eve-beta; checked on 2027-01-02 UTC, we cannot see every source). At every larger size eve-beta's starts remain far ahead of ours.
 
 **What we found earlier.** *Newest first: in a 200 x 200 window a handful of well-placed squares beats everything our evolutionary search found.
 A chain of 35 black squares, built one at a time by trying every square the ant reads late, delays the highway to **6,574,038** steps

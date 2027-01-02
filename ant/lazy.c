@@ -227,60 +227,74 @@ int lazy_tree(int K, int c, const unsigned char *pre, int npre, int nrec, int nf
 
 /* ---------- beam search ---------- */
 typedef struct {
-    double key; walk w; uint64_t hash;
+    walk w; uint64_t hash;
     unsigned char *init;   /* K*K: 0/1 decided colour, UNDEC otherwise */
-    unsigned char *bits;   /* colours of the bounding box, packed */
+    unsigned char *bits;   /* colours of the bounding box, packed, every row starting on a new byte */
     int x0, x1, y0, y1;
 } cand;
-typedef struct { cand *h; int n; } bucket;
+typedef struct { double key; uint64_t sig; cand *c; } slot;    /* small, so that heaps and the search for duplicates stay cheap at large widths */
+typedef struct { slot *h; int n; } bucket;
 
-static void cand_free(cand *c) { free(c->init); free(c->bits); c->init = c->bits = NULL; }
+static void cand_free(cand *c) { free(c->init); free(c->bits); free(c); }
 
-static void sift_down(cand *h, int n, int i)
+static void sift_down(slot *h, int n, int i)
 {
     for (;;) {
         int l = 2 * i + 1, m = i;
         if (l < n && h[l].key < h[m].key) m = l;
         if (l + 1 < n && h[l + 1].key < h[m].key) m = l + 1;
         if (m == i) return;
-        cand t = h[i]; h[i] = h[m]; h[m] = t; i = m;
+        slot t = h[i]; h[i] = h[m]; h[m] = t; i = m;
     }
 }
-static void sift_up(cand *h, int i)
+static void sift_up(slot *h, int i)
 {
-    while (i && h[i].key < h[(i - 1) / 2].key) { int p = (i - 1) / 2; cand t = h[i]; h[i] = h[p]; h[p] = t; i = p; }
+    while (i && h[i].key < h[(i - 1) / 2].key) { int p = (i - 1) / 2; slot t = h[i]; h[i] = h[p]; h[p] = t; i = p; }
 }
+
+/* 8 colours (the low bits of 8 grid bytes) <-> 1 byte, first cell in the lowest bit; little-endian machines only */
+#define LOW8 0x0101010101010101ULL
+static inline unsigned char pack8(const unsigned char *g) { uint64_t v; memcpy(&v, g, 8); return (unsigned char)(((v & LOW8) * 0x0102040810204080ULL) >> 56); }
+static inline void unpack8(unsigned char b, unsigned char *g) { uint64_t v = (((uint64_t)b * LOW8) & 0x8040201008040201ULL) + 0x7F7F7F7F7F7F7F7FULL; v = (v >> 7) & LOW8; memcpy(g, &v, 8); }
 
 static void offer(sim *s, bucket *b, int width, double key, const walk *w, const unsigned char *init, uint64_t hash)
 {
     if (b->n == width && key <= b->h[0].key) return;
-    for (int i = 0; i < b->n; i++) if (b->h[i].w.t == w->t && b->h[i].hash == hash) return;   /* same partly decided start */
-    cand c;
+    uint64_t sig = hash ^ ((uint64_t)w->t * 0x9E3779B97F4A7C15ULL);
+    for (int i = 0; i < b->n; i++) if (b->h[i].sig == sig && b->h[i].c->w.t == w->t && b->h[i].c->hash == hash) return;   /* same partly decided start */
+    cand *c = malloc(sizeof(cand));
     int lim = s->half - 1;
-    c.key = key; c.w = *w; c.hash = hash;
-    c.x0 = w->bb[0] - EVERY; c.x1 = w->bb[1] + EVERY; c.y0 = w->bb[2] - EVERY; c.y1 = w->bb[3] + EVERY;
-    if (c.x0 < -lim) c.x0 = -lim;
-    if (c.y0 < -lim) c.y0 = -lim;
-    if (c.x1 > lim) c.x1 = lim;
-    if (c.y1 > lim) c.y1 = lim;
-    size_t nx = c.x1 - c.x0 + 1, ny = c.y1 - c.y0 + 1, k = 0;
-    c.bits = calloc((nx * ny + 7) / 8, 1);
-    c.init = malloc(s->K * s->K);
-    memcpy(c.init, init, s->K * s->K);
-    for (int y = c.y0; y <= c.y1; y++) {
-        const unsigned char *g = s->grid + at(s, c.x0, y);
-        for (size_t x = 0; x < nx; x++, k++) c.bits[k >> 3] |= (unsigned char)((g[x] & 1) << (k & 7));
+    c->w = *w; c->hash = hash;
+    c->x0 = w->bb[0] - EVERY; c->x1 = w->bb[1] + EVERY; c->y0 = w->bb[2] - EVERY; c->y1 = w->bb[3] + EVERY;
+    if (c->x0 < -lim) c->x0 = -lim;
+    if (c->y0 < -lim) c->y0 = -lim;
+    if (c->x1 > lim) c->x1 = lim;
+    if (c->y1 > lim) c->y1 = lim;
+    size_t nx = c->x1 - c->x0 + 1, ny = c->y1 - c->y0 + 1, row = (nx + 7) / 8;
+    c->bits = calloc(row * ny, 1);
+    c->init = malloc(s->K * s->K);
+    memcpy(c->init, init, s->K * s->K);
+    for (int y = c->y0; y <= c->y1; y++) {
+        const unsigned char *g = s->grid + at(s, c->x0, y);
+        unsigned char *o = c->bits + row * (y - c->y0);
+        size_t x = 0;
+        for (; x + 8 <= nx; x += 8) o[x >> 3] = pack8(g + x);
+        for (; x < nx; x++) o[x >> 3] |= (unsigned char)((g[x] & 1) << (x & 7));
     }
-    if (b->n == width) { cand_free(&b->h[0]); b->h[0] = c; sift_down(b->h, b->n, 0); }
-    else { b->h[b->n++] = c; sift_up(b->h, b->n - 1); }
+    slot z = {key, sig, c};
+    if (b->n == width) { cand_free(b->h[0].c); b->h[0] = z; sift_down(b->h, b->n, 0); }
+    else { b->h[b->n++] = z; sift_up(b->h, b->n - 1); }
 }
 
 static void load(sim *s, const cand *c)
 {
-    size_t nx = c->x1 - c->x0 + 1, k = 0;
+    size_t nx = c->x1 - c->x0 + 1, row = (nx + 7) / 8;
     for (int y = c->y0; y <= c->y1; y++) {
         unsigned char *g = s->grid + at(s, c->x0, y);
-        for (size_t x = 0; x < nx; x++, k++) g[x] = (c->bits[k >> 3] >> (k & 7)) & 1;
+        const unsigned char *o = c->bits + row * (y - c->y0);
+        size_t x = 0;
+        for (; x + 8 <= nx; x += 8) unpack8(o[x >> 3], g + x);
+        for (; x < nx; x++) g[x] = (o[x >> 3] >> (x & 7)) & 1;
     }
     for (int i = 0; i < s->K * s->K; i++) if (c->init[i] == UNDEC) s->grid[at(s, i % s->K, i / s->K)] = UNDEC;
 }
@@ -318,9 +332,12 @@ static int64_t rollout(sim *s, const walk *w0, int random, size_t *touched)
  * With ugroup > 1, `ugroup` neighbouring unread counts share a group (needed for large K, to bound memory).
  * A candidate is every reading of an undecided cell that comes >= D moves after the last one. From the kept starts, random completions are run to
  * the highway; each passes candidates on to later groups. `budget` counts ALL simulated moves, rollouts for keys included. If a pass ends with
- * budget left, another starts from the roots (out[2] = passes). Returns best T; best_init = its colours (never-read cells white; the column is found by re-walking, ant/lazy_sim.py), out = moves, bad, passes, walks.
+ * budget left, another starts from the roots (out[2] = passes).
+ * horizon = H > 0 (rules 0, 1, 4, 5 only; Entry 092) cuts a walk off once it has passed on candidates to the next H groups, instead of running it to the highway: more
+ * starts are then compared per move spent. Only walks within H groups of the end finish. H = 0: no cut, as before.
+ * Returns best T; best_init = its colours (never-read cells white; the column is found by re-walking, ant/lazy_sim.py), out = moves, bad, passes, walks.
  */
-int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int levels, int64_t budget, uint64_t seed, int size, int64_t max_t,
+int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int levels, int horizon, int64_t budget, uint64_t seed, int size, int64_t max_t,
                   unsigned char *best_init, int64_t *out, int ncurve, int64_t *curve)
 {
     sim s; int N = K * K, NG = rule == 3 ? 1200 : rule == 2 ? N + 1 : N / ugroup + 2;
@@ -329,7 +346,7 @@ int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int 
     uint64_t *zob = malloc(sizeof(uint64_t) * 2 * N);
     { uint64_t keep = s.rng; s.rng = 12345; for (int i = 0; i < 2 * N; i++) zob[i] = rnd(&s); s.rng = keep; rnd(&s); }
     bucket *B = calloc(NG, sizeof(bucket));
-    for (int i = 0; i < NG; i++) B[i].h = malloc(sizeof(cand) * (i ? width : (width > K ? width : K)));
+    for (int i = 0; i < NG; i++) B[i].h = malloc(sizeof(slot) * (i ? width : (width > K ? width : K)));
     unsigned char *init = malloc(N);
     size_t *touched = malloc(sizeof(size_t) * N), *mine = malloc(sizeof(size_t) * N);
     int nc = 0;
@@ -344,13 +361,13 @@ int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int 
         for (int g = 0; g < NG; g++) {
             bucket *b = &B[g];
             if (!b->n) continue;
-            if (s.steps >= budget) { for (int i = 0; i < b->n; i++) cand_free(&b->h[i]); b->n = 0; continue; }
+            if (s.steps >= budget) { for (int i = 0; i < b->n; i++) cand_free(b->h[i].c); b->n = 0; continue; }
             if (rule == 6) per_level = budget - s.steps;
             else if (rule == 2 || rule == 3) per_level = (budget - start) / levels;
             else per_level = (budget - s.steps) / (NG - 1 - g > 0 ? NG - 1 - g : 1);
             int64_t lev0 = s.steps;
             for (int i = 0; i < b->n; i++) {
-                cand *c = &b->h[i];
+                cand *c = b->h[i].c;
                 int64_t until = lev0 + per_level * (i + 1) / b->n;
                 load(&s, c);
                 int once = 1;
@@ -371,12 +388,14 @@ int64_t lazy_beam(int K, int rule, int width, int64_t D, int m, int ugroup, int 
                             if (rule == 5) { key = 0; for (int j = 0; j < m; j++) key += (double)rollout(&s, &w, 1, touched) / m; }
                             if (rule != 6 && h > g && h < NG) offer(&s, &B[h], width, key, &w, init, hash);
                         }
+                        if (horizon && (N - w.u + ugroup - 1) / ugroup >= g + horizon) { r = 4; break; }
                         int col = (int)(rnd(&s) & 1);
                         mine[n++] = at(&s, w.x, w.y);
                         s.grid[mine[n - 1]] = (unsigned char)col; init[cell] = (unsigned char)col; hash ^= zob[2 * cell + col];
                         w.u--; w.tread = w.t;
                     }
-                    if (r != 1) { bad++; }
+                    if (r == 4) { }                        /* cut off at the horizon */
+                    else if (r != 1) { bad++; }
                     else if (T > best) {
                         best = T; memcpy(best_init, init, N);
                     }

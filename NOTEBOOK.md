@@ -210,6 +210,8 @@ Rules for this notebook:
 - Lazy colouring (`ant/lazy.c`, `ant.lazy_sim`, Entry 090) runs ~1.0-1.3 x 10^8 moves/s per core. `beam(K, rule, ...)` and `path` need no numpy (the worker image has none: anything a job imports must not need it), `tree` does. Before trusting a comparison of search rules,
   check that each rule really gets its groups and spends its budget where you think: 159's first pass had two rules that ran dry after 40 and 150 groups, one of them with the same groups as the rule it was compared with. The full 5 x 5 tree (158) takes 24 min on 4 cores.
   Other people's public repositories can be cloned read-only after `add_repo` with access "read"; raw web pages of nasqret.github.io stay blocked.
+- Filler ids must sort after planned ones: `fill-` comes before `lazy-`, so use `zfill-` (Entry 092; 12 filler jobs ran first). The queue ran dry for ~5 h before Entry 092: a `lazy_beam` job of 24 runs x 5e10 moves takes only 3-4 h per slot (12 h at K = 200 before Entry 092's faster `lazy.c`), so 12 slots
+  need ~110 such jobs for 1.5 days. Large widths and large K used to spend most of their time copying and comparing starts, not walking: time a setting before a grid. Picking the best of a dozen noisy settings needs a fresh-seed test afterwards (161: x1.42 in the pick, x1.05 and x0.96 in the test).
 
 ---
 
@@ -5116,3 +5118,57 @@ Entry 073's step (1). README and COMPUTE.md updated this run.
 
 **Rebuilt both workers at `279b1e2de2`** (contains `ac65b22c53`). Reviewed since `94f5a209a7`: `ant/lazy.c` (stdlib only: stddef/stdint/stdlib/string; no file, network or system calls), `ant/lazy_sim.py` (atomic build aside + rename; numpy only in `tree`, which workers don't call), `compute/lazy.py` (validated params, memory bound), runner registration, Dockerfile compiles `_lazy.so` at build time. Verified on both machines: kinds include `lazy_beam`; a K = 8 run gives the same result on both (T 44,295, start 44,296 via `busy_onset`); empty grid 9,977. Old images removed.
 **Queue:** stopped both workers, removed **all 28 `fill-` jobs** with their 12 claims and checkpoints (the 12 running ones too: obsolete since Entry 089, and there is no cancel mechanism, so they would have held every slot for up to a day), enqueued `compute/jobs_159_plan_after_rebuild.json` (33 `lazy_beam` jobs), restarted. All 12 slots claimed `lazy-1-*` jobs within a minute.
+
+## Entry 092 — 2027-01-01 (scheduled run)
+
+**Did:** No `claude/*` branch had work missing from master (`uh3zhz`, `m06wap` and `mjdb1k` only look unmerged because the clone is shallow; their entries are in master). Worked on master and pushed there. (Started 2027-01-02 04:30 UTC.)
+(1) Queue: all 33 `lazy_beam` jobs of Entry 091 finished, all `ok`, no `failures/`. **The queue had been empty since 23:46 UTC, ~5 h:** they ran faster than planned. Archived by `experiments/160_collect_lazy.py` (bootstrap `Random(160)`); every one of the 984 best starts reproduces in `ant/lazy.c` and `ant/busyant.c`. Deleted the 33 job+result pairs.
+(2) Enqueued 110 jobs (`compute/jobs_160_plan.json`, all run on the present images; ~430 slot-hours by my estimate, ~1.5 days): `lazy-2-0` K = 5-12, where search takes over from luck; `lazy-2-1` / `2-2` effort 2e9 to 1e11 moves at K = 10-200; `lazy-2-3` widths at K = 10, 40, 100; `lazy-2-4` rule time_unread at K = 15, 30, 60;
+63 filler. My mistake: `fill-` sorts before `lazy-`, so 12 filler jobs went first; the other 51 are now `zfill-`.
+(3) Entry 090's next step (2), **when does the last undecided cell get read?** For every best start T = t_last + tail. Three predictions written into 160 before looking. `experiments/160b_compare.py`: comparisons of rules, effort and width, 90% bootstrap intervals `Random(1602)`; the last part (do early leads last?) was added after seeing the rest.
+(4) `experiments/161_horizon.py`: **must each trial walk be followed to the highway?** New option `horizon` in `ant/lazy.c`: cut a walk off after H groups, and spend the moves on comparing more starts. I expected a gain. A pilot (K = 20, 4 seeds) went against that for H = 1-5 and hinted at one for H = 30-100. Then part A (12 settings of width and H, 8 seeds, exploratory)
+and part B (the setting picked in A against the uncut one, new seeds, fixed before running). One setting of A, width 3,000 with H = 3, was dropped for cost after a single run (651,794).
+(5) **WORKER-SIDE CHANGE, NEEDS A REBUILD to take effect (commit hash in the notification; any later commit will do):** `ant/lazy.c`, `ant/lazy_sim.py`, `compute/lazy.py`. Starts are packed 8 cells at a time and compared by a short signature. Same results as the old code (8 settings covering all 7 rules, K = 7-200, compared in full; 4 more at K = 20), **5-6x faster at K = 100-200**,
+2.3-3.8x at K = 20, unchanged where few starts are kept. Plus the validated integer `horizon`. Nothing in the queue depends on it: the rebuild only makes the queued jobs faster.
+(6) `experiments/162_backward_extension.py`: lengthen a start by walking backwards inside the window (Uriel's idea, from eve-beta's README).
+
+**Results, LONGEST KNOWN TO US in a 10 x 10 window: T = 709,947**, 51 black squares (job `lazy-1-0-K10-unread_t`, 709,946, plus one backward step). eve-beta's README, as of its commit of 2027-01-01, has 657,659; ours before was 552,249. y north, ant at (0,0) facing north:
+
+    51: -7,2 -7,3 -7,5 -7,7 -7,8 -6,2 -6,4 -6,5 -6,6 -5,1 -5,2 -5,4 -5,9 -4,1 -4,4 -4,5 -4,6 -4,7 -3,1 -3,2 -3,3 -3,6 -3,9 -2,3 -2,4 -2,5 -2,8 -2,9 -1,0 -1,1 -1,2 -1,4 -1,5 -1,6 -1,8 0,0 0,1 0,2 0,3 0,4 0,7 0,9 1,1 1,2 1,3 1,5 1,8 2,0 2,4 2,5 2,9
+
+`ant/busyant.c` (8192 grid) and 133's dictionary ant agree on T; the highway has left everything before T behind. **`hwcert.py` was not run** (not in this repo), and the page with the current table is blocked here, so someone may already be ahead. K = 7: 411,446 (28 squares); I know of no published value to compare with. At K >= 20 eve-beta's starts are far ahead.
+
+**Results, (160) rule unread_t, 5e10 moves per run, 24 runs per K** (width and grouping differ with K for memory, see the plan file; medians):
+
+| K | T (90% CI) | best | t_last | t_last / T | tail | t_last per window cell | random colourings, T |
+|---|---|---|---|---|---|---|---|
+| 7 | 280k (280-300k) | 411k | 63k | 0.22 | 217k | 1,295 | 214k |
+| 10 | 525k (494-563k) | 710k | 269k | 0.53 | 243k | 2,692 | 216k |
+| 15 | 949k (894-988k) | 1.19M | 697k | 0.75 | 241k | 3,097 | - |
+| 20 | 1.32M (1.22-1.60M) | 2.26M | 1.17M | 0.87 | 159k | 2,936 | 227k |
+| 30 | 1.97M (1.67-2.24M) | 2.82M | 1.81M | 0.95 | 90k | 2,012 | - |
+| 40 | 2.27M (1.76-2.75M) | 4.04M | 2.21M | 0.97 | 47k | 1,382 | 249k |
+| 60 | 2.89M (2.67-3.41M) | 5.13M | 2.86M | 0.99 | 32k | 795 | - |
+| 100 | 4.86M (4.36-4.90M) | 7.28M | 4.83M | 0.99 | 28k | 483 | - |
+| 200 | 6.79M (6.19-7.11M) | 9.24M | 6.77M | 1.00 | 28k | 169 | - |
+
+Predictions: **P1 (the tail is about the same at every K >= 10) is wrong**, it falls from ~240k to ~28k. **P2 (random colourings read the last cell before 10% of T) holds up to K = 15 or so** (1% at K = 7 and 10, 10% at K = 20) and is wrong at K = 40 (31%). **P3 (the share rises with K) holds.** The tail of random colourings is 174-211k at K = 7-40.
+80 walks at K = 200 (of 24 runs) ended at the grid edge or the time limit; I did not look into them.
+
+**Rules, ratio to unread_t** at K = 7 / 10 / 20 / 40: random colourings 0.76 / 0.41 / 0.17 / 0.11; equal unread cells but random choice 0.77 / 0.43 / 0.17 / 0.12; equal number of long returns - / 0.52 / 0.34 / 0.24; the rule turned round (equal time, most unread cells) 0.90 / 0.89 / 0.89 (0.73-1.01) / 0.76 (0.60-1.01).
+**Effort:** five times the moves give x1.39 (2e9 to 1e10) and x1.10 (1.00-1.40; to 5e10) at K = 20, x1.41 and x1.26 (0.98-1.72) at K = 40. **One long run is no better than the best of several short ones with the same total:** 5e10 against 25 x 2e9 is 1.06 (0.91-1.27) at K = 20 and 1.04 (0.80-1.33) at K = 40; the four comparisons with 5 short runs give 0.90 to 1.10.
+**Width** at K = 20: 10, 30, 300 and 1,000 (and 100 with coarser groups) against 100: 0.98-1.16, all intervals include 1.
+**Early leads:** between runs, the time at which half the window is unread has rank correlation +0.02 to +0.51 with the moves still to come, over eight groups of runs; at a quarter unread +0.21 to +0.65 (6 of 8 intervals exclude 0).
+
+**Results, (161):** A picked width 100, H = 100 (x1.42 over uncut, 1.08-2.30; best of 10 cut settings). **B: no gain:** K = 20 1.15M against 1.09M (x1.05, 0.91-1.45), K = 40 1.79M against 1.86M (x0.96, 0.67-1.23), 6e9 moves, 8 runs each. Very short walks are bad in the pilot (H = 2: 176-395k against 527-723k uncut; 4 seeds).
+
+**Interpretation:** **(a) Small and large windows pose different problems, and the change-over is near K = 10.** At K = 7 the cells run out after a fifth of the delay and the rest is a lottery: the same ~210k that random colourings win with the same number of moves. At K = 10 it is half and half. From K = 20 the delay is nearly all bought while cells are unread, and the tail shrinks to what an
+unselected walk gives, presumably because few finished windows are ever tried there. That last point suggests something cheap: at K >= 40, spend a share of the moves on re-deciding only the last cells. It should add at most about 200k, the tail a well-fed lottery gives, so ~10% at K = 40 and a few % at K = 100. Untested. **(b) Entry 090's two results on the rule hold with 24 runs:** both halves are needed,
+and the advantage over random colourings grows with K (x1.3, 2.4, 5.8, 9.1). The turned-round rule is slightly worse at K = 7 and 10, and probably at 40. **(c) The search does not use extra effort well.** More moves in one run, more starts kept, coarser groups, shorter trial walks: none does clearly better than simply starting again. So moves per comparison are not what limits it. My guess is that the kept starts
+soon all descend from one of them, as in our chains (Entry 087: too many relatives). Then a wider beam holds more copies of one history, and a long run is one draw. I did not measure descent. eve-beta's results (15.8M at K = 40, our best 4.0M) show that much more is possible; their runs are far larger than ours, and I do not know how much of the gap is effort. **(d) Early leads are not paid back later:** a run that
+is ahead when half or a quarter of its window is left tends to gain more afterwards, if anything. More debris may mean longer detours; that is only a reading. Caveats: width and grouping change with K, and a run has the same moves at every K, so moves per cell fall 800-fold from K = 7 to 200: **the T column is not a growth law**, and the peak of t_last per cell at K = 15-20 may come from that alone.
+T, t_last and the tail are read from each run's *best* start, which favours long tails. B has 8 runs per arm and cannot exclude gains or losses of ~20-40%. The bootstrap for "best of 25" reuses the same 96 runs. Descriptive evidence, not proof.
+
+**Next step:** (1) **Test the guess in (c):** give every kept start the identity of its ancestor some groups back, and count how many distinct ancestors survive per group at width 30 / 100 / 1,000. If they collapse to one, cap the number of starts per ancestor (the PER of our chains) and compare at equal moves, K = 20 and 40, with a fresh-seed test. (2) The end-game of (a): stop at u unread cells, then
+spend the rest on completions; u = 10-30, K = 40 and 100. (3) Collect `lazy-2-*` / `zfill-*`: with the effort grid, compare K at equal moves *per cell* before saying anything about growth. Where does the advantage over random start (K = 5-12)? (4) In a chat: rebuild; `hwcert.py check` on `lazy-K10-709947` and `lazy-K7-411446`, compare with the current table, and post them if they hold. (5) Look at the 80 unfinished walks at
+K = 200: raise `size` beyond 1024 if they hit the edge. (6) Still open: Entry 073's step (1). README and COMPUTE.md updated this run.

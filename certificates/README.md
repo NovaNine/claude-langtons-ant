@@ -24,6 +24,9 @@ heading 0 = north) plus `T` and `shift`.
 | `chain-K200-6574038.json` | 35-square chain, ant on the east edge of the window (Entry 088; not yet run through `hwcert.py`) | 200 x 200 | 6,574,038 | [2, -2] |
 | `chain-K100-2944550.json` | 26-square chain, ant in the south-west corner (Entry 088; not yet run through `hwcert.py`) | 100 x 100 | 2,944,550 | [2, -2] |
 
+| `lazy-K10-709947.json` | lazy colouring, 51 squares (Entry 092; not yet run through `hwcert.py`) | 10 x 10 | 709,947 | [-2, -2] |
+| `lazy-K7-411446.json` | lazy colouring, 28 squares (Entry 092; not yet run through `hwcert.py`) | 7 x 7 | 411,446 | [-2, 2] |
+
 The moves start repeating with period 104 from step 4,500,813; squares,
 directions and colours all repeat from step 4,500,814, which is the least `T`
 the certificate test accepts. Checked on 2026-12-24 with `hwcert.py check`

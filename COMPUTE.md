@@ -81,6 +81,11 @@ fixed number of simulated moves per run. The ant may start anywhere in the K-win
 One checkpoint per finished run (keep `budget` <= ~5e10, about 10 minutes). **Do not enqueue `compute/jobs_159_plan_after_rebuild.json` before the
 rebuild**: older images reject the kind. It replaces `jobs_150_*` and `jobs_154_*`, which are no longer worth running (Entry 089).
 
+**Since Entry 092 (needs a rebuild to take effect):** `ant/lazy.c` gives the same results with less overhead (about 2x faster at K = 20 and 5-6x at K = 100-200 with the usual widths), and the kind takes `horizon` (0-2000, `unread_*` rules only;
+0 = old behaviour). Images built before reject `horizon`; every job without it runs on both images with the same result. No queued job uses it.
+
+**Claim order:** workers take jobs in alphabetical order of id. Filler must sort after planned jobs: `fill-` sorts *before* `lazy-`, so name filler `zfill-...` from now on.
+
 ## Failed jobs are quarantined, never lost
 
 A job that fails 3 times gets a result with `"status": "quarantined"`. Its job
