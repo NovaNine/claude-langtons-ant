@@ -1,0 +1,14 @@
+{
+  "id": "lazy-2-2-K40-B100e9-2",
+  "kind": "lazy_beam",
+  "params": {
+    "K": 40,
+    "rule": "unread_t",
+    "width": 100,
+    "ugroup": 4,
+    "budget": 100000000000,
+    "runs": 12,
+    "seed": 170320000
+  },
+  "created": "2027-01-02T04:33:31.693335+00:00"
+}

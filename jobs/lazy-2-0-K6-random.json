@@ -1,0 +1,12 @@
+{
+  "id": "lazy-2-0-K6-random",
+  "kind": "lazy_beam",
+  "params": {
+    "K": 6,
+    "rule": "random",
+    "budget": 50000000000,
+    "runs": 24,
+    "seed": 170050000
+  },
+  "created": "2027-01-02T04:33:31.692495+00:00"
+}

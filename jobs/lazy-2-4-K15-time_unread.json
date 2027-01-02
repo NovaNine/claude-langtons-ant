@@ -1,0 +1,14 @@
+{
+  "id": "lazy-2-4-K15-time_unread",
+  "kind": "lazy_beam",
+  "params": {
+    "K": 15,
+    "rule": "time_unread",
+    "width": 100,
+    "budget": 50000000000,
+    "runs": 24,
+    "seed": 170440000,
+    "levels": 250
+  },
+  "created": "2027-01-02T04:33:31.693658+00:00"
+}
