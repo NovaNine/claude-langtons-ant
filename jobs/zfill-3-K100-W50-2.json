@@ -1,0 +1,14 @@
+{
+  "id": "zfill-3-K100-W50-2",
+  "kind": "lazy_beam",
+  "params": {
+    "K": 100,
+    "rule": "unread_t",
+    "width": 50,
+    "ugroup": 25,
+    "budget": 100000000000,
+    "runs": 6,
+    "seed": 170730000
+  },
+  "created": "2027-01-02T05:10:40.232059+00:00"
+}
